@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-11-30-1235",
+  "cuando": "2026-11-30T12:35:34Z",
+  "tipo": "preapertura",
+  "titular": "Los futuros siguen al alza y el miedo, en mínimos de dos semanas",
+  "hoy": "Hoy no se compra nada. Los futuros suben (S&P +0,5 %, Nasdaq +0,9 % antes de abrir), Europa también y el VIX sigue en 23,8. Las ideas abiertas mejoran: Nasdaq +7,9 % y chips −2,6 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 3
+ },
+ {
   "id": "2026-11-30-0740",
   "cuando": "2026-11-30T07:40:17Z",
   "tipo": "mañana",
