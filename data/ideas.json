@@ -1,32 +1,25 @@
 {
- "actualizado": "2026-11-30T07:40:17Z",
+ "actualizado": "2026-11-30T12:35:34Z",
  "sesion": {
-  "cuando": "2026-11-30T07:40:17Z",
-  "tipo": "mañana",
-  "titular": "Asia sigue el rebote: *el Kospi sube más de un 3 %* y los futuros, al alza",
+  "cuando": "2026-11-30T12:35:34Z",
+  "tipo": "preapertura",
+  "titular": "Los futuros siguen al alza y el miedo, *en mínimos de dos semanas*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. El rebote sigue: Asia sube con fuerza y los futuros americanos también (S&P +0,9 %, Nasdaq +1,3 %). Las dos ideas abiertas van mejorando (Nasdaq +7,0 %, chips −4,2 % desde la entrada) y la idea europea no tiene el miedo alto que necesita. Revisión del lunes: aún no hay casos con 20 sesiones; con 5, los descartes acertaron en 5 de 8."
+   "texto": "Hoy no se compra nada. Los futuros suben (S&P +0,5 %, Nasdaq +0,9 % antes de abrir), Europa también y el VIX sigue en 23,8. Las ideas abiertas mejoran: Nasdaq +7,9 % y chips −2,6 % desde la entrada."
   },
   "cambios": [
-   "Revisión del lunes: 54 casos propios apuntados, 11 con resultado a 5 sesiones y ninguno a 20. De los 8 descartes con resultado, 5 habrían perdido frente al S&P 500 (acierto de descartarlos) y 3 habrían ganado poco (+0,2 % a +2,4 %). Con 5 sesiones no se cambia ninguna lección.",
-   "Calibración de la convicción: 2 ideas compradas (convicción 3), sin resultado a 20 sesiones todavía.",
-   "Alerta del oro (+2,9 % el viernes): beneficiario evidente → nada («obvio»).",
-   "Mañana, primera edición de diciembre: se vuelve a entrenar y se añaden los casos con nombre de noviembre."
+   "Nasdaq (abierta): QQQ +7,9 % sobre la entrada antes de abrir.",
+   "Chips (abierta): SMH −2,6 % desde la entrada.",
+   "Pánico en Europa (vigilancia): Europa sube y el VIX está en 23,8; sin condición de miedo alto.",
+   "Alerta del oro (+2,9 % el viernes): nada («obvio»)."
   ],
-  "pulso": "El viernes, en media sesión, el S&P 500 subió un 1,6 % (SPY 728,32 $) y el Nasdaq-100 un 2,7 %; el VIX cerró en 23,8. Esta noche Asia sigue al alza: el Nikkei sube un 2,3 % y roza los 60.000 puntos, el Kospi más de un 3 % (según la prensa, Corea amplía su fondo de estabilización de la bolsa) y el Hang Seng un 0,8 %. Los futuros americanos suben un 0,9 % (S&P) y un 1,3 % (Nasdaq). Esta semana llega el dato de empleo de EE. UU. El Brent baja a 91,7 $ y el oro está en 3.689 $.",
+  "pulso": "Antes de abrir, el SPY sube un 0,5 % (731,7 $) y el QQQ un 0,9 %; Nvidia cae un 2,2 %, pero el SMH sube un 1,7 %. Europa amplía el rebote: el Euro Stoxx 50 +0,4 %, el DAX +0,3 % y el Ibex +0,3 % a las 13:20. El VIX está en 23,8. El Brent cae un 3,4 % (88,6 $) y el oro está en 3.678 $. Esta semana: dato de empleo el viernes.",
   "hechos": [
    {
-    "titulo": "Corea amplía su fondo para sostener la bolsa",
-    "detalle": "Según la prensa, las autoridades financieras y los grandes bancos coreanos acuerdan ampliar el fondo de estabilización del mercado. El Kospi sube entre un 3 % y un 5 % según la hora.",
-    "efecto": "Ayuda al rebote de los chips asiáticos, y de rebote a la idea de chips. No es una idea por sí sola.",
-    "tono": "oportunidad",
-    "nuevo": true
-   },
-   {
-    "titulo": "Semana del dato de empleo",
-    "detalle": "El viernes se publica el empleo de noviembre en EE. UU., antes de la reunión de la Fed de diciembre.",
-    "efecto": "Con la subida de tipos casi descontada, un dato muy fuerte podría reavivar el miedo a más subidas.",
+    "titulo": "El petróleo cae un 3,4 %",
+    "detalle": "El Brent baja a 88,6 $. No he encontrado una noticia confirmada que lo explique.",
+    "efecto": "Sin un hecho duradero detrás, comprar a los beneficiados (aerolíneas) no ha funcionado (lecciones «obvio» y «estructural»).",
     "tono": "neutro",
     "nuevo": true
    }
@@ -129,7 +122,6 @@
     {
      "fecha": "2026-11-30",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El VIX cerró el viernes en 23,8 y los mercados suben: la condición del miedo alto no se cumple. Caduca el miércoles 2; salvo un vuelco, se cerrará como «no saltó»."
     }
    ],
@@ -277,8 +269,13 @@
     {
      "fecha": "2026-11-30",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró el viernes en 650,99 $, +7,0 % sobre la entrada. Los futuros del Nasdaq suben otro 1,3 % esta mañana. Sin cambios; horizonte de 90 sesiones."
+    },
+    {
+     "fecha": "2026-11-30",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 656,6 $: +7,9 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -495,8 +492,13 @@
     {
      "fecha": "2026-11-30",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El SMH cerró el viernes en 440,06 $, −4,2 % desde la entrada. Los chips asiáticos lideran el rebote de esta noche (SK Hynix y SoftBank suben más de un 4 %, según la prensa). Sin ruptura."
+    },
+    {
+     "fecha": "2026-11-30",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 447,5 $: −2,6 % desde la entrada, con Nvidia a la baja (−2,2 %) y el resto de chips al alza. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -1292,6 +1294,10 @@
   {
    "cuando": "2026-11-30T07:40:17Z",
    "resumen": "Mañana del lunes: Asia sube (Kospi +3 %, Nikkei +2,3 %), futuros al alza. Ideas abiertas mejorando. Revisión: con 5 sesiones, los descartes acertaron 5 de 8; sin cambios en las lecciones. Nada que comprar."
+  },
+  {
+   "cuando": "2026-11-30T12:35:34Z",
+   "resumen": "Preapertura: futuros al alza, VIX 23,8. QQQ +7,9 %, SMH −2,6 % desde la entrada. Nada que comprar."
   }
  ]
 }
