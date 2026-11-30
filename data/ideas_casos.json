@@ -758,6 +758,22 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-11-30-comprar-ciberseguridad-tras-el-salto-del-411",
+   "fecha": "2026-11-30",
+   "titulo": "Comprar ciberseguridad tras el salto del 4–11 %",
+   "tipo": "susto",
+   "valores": [
+    "PANW",
+    "CRWD",
+    "ZS",
+    "NET"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -787,5 +803,5 @@
    }
   }
  },
- "generado": 1796042147
+ "generado": 1796069463
 }

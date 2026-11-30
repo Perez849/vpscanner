@@ -1,25 +1,25 @@
 {
- "actualizado": "2026-11-30T12:35:34Z",
+ "actualizado": "2026-11-30T20:10:41Z",
  "sesion": {
-  "cuando": "2026-11-30T12:35:34Z",
-  "tipo": "preapertura",
-  "titular": "Los futuros siguen al alza y el miedo, *en mínimos de dos semanas*",
+  "cuando": "2026-11-30T20:10:41Z",
+  "tipo": "cierre",
+  "titular": "La ciberseguridad se dispara por *un rumor*: nada que comprar al cierre",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Los futuros suben (S&P +0,5 %, Nasdaq +0,9 % antes de abrir), Europa también y el VIX sigue en 23,8. Las ideas abiertas mejoran: Nasdaq +7,9 % y chips −2,6 % desde la entrada."
+   "texto": "Al cierre de hoy no se compra nada. Wall Street sube con calma (S&P 500 +0,6 %, Nasdaq-100 +1,1 %) y el VIX baja a 22,0. Las empresas de ciberseguridad suben entre un 4 % y un 11 % sin un ataque confirmado detrás, por los avisos sobre la seguridad de la inteligencia artificial y un rumor sin confirmar: no es idea. Nasdaq +8,1 % y chips −2,3 % desde la entrada."
   },
   "cambios": [
-   "Nasdaq (abierta): QQQ +7,9 % sobre la entrada antes de abrir.",
-   "Chips (abierta): SMH −2,6 % desde la entrada.",
-   "Pánico en Europa (vigilancia): Europa sube y el VIX está en 23,8; sin condición de miedo alto.",
-   "Alerta del oro (+2,9 % el viernes): nada («obvio»)."
+   "Alerta: Palo Alto +10,9 %, con sus competidoras también al alza (CrowdStrike +7,7 %, Zscaler +8,2 %, Cloudflare +11 %) → no hay castigo que comprar («contagio»), y sin un ataque confirmado no es la lección «ataque».",
+   "Corrección: el Brent que di esta mañana (−3,4 %) era un salto por el cambio de contrato de futuros, no una caída real. El petróleo de referencia de EE. UU. (WTI) solo cae un 0,7 % hoy.",
+   "Nasdaq (abierta): QQQ +8,1 % sobre la entrada. Chips (abierta): SMH −2,3 %.",
+   "Pánico en Europa (vigilancia): sin miedo alto (VIX 22,0); caduca el miércoles."
   ],
-  "pulso": "Antes de abrir, el SPY sube un 0,5 % (731,7 $) y el QQQ un 0,9 %; Nvidia cae un 2,2 %, pero el SMH sube un 1,7 %. Europa amplía el rebote: el Euro Stoxx 50 +0,4 %, el DAX +0,3 % y el Ibex +0,3 % a las 13:20. El VIX está en 23,8. El Brent cae un 3,4 % (88,6 $) y el oro está en 3.678 $. Esta semana: dato de empleo el viernes.",
+  "pulso": "Sesión tranquila y al alza. A las 21:10, el S&P 500 sube un 0,6 % (SPY 732,8 $), el Nasdaq-100 un 1,1 % y el Russell 2000 está plano. Los chips suben un 2,1 % (SMH). La ciberseguridad se dispara: Cloudflare +11 %, Palo Alto +10,9 %, Zscaler +8,2 %, CrowdStrike +7,7 %. El VIX baja a 22,0. Europa cerró plana (Euro Stoxx 50 +0,1 %, Ibex +0,04 %). El WTI baja un 0,7 % (82,5 $); el trigo sube un 3,8 %.",
   "hechos": [
    {
-    "titulo": "El petróleo cae un 3,4 %",
-    "detalle": "El Brent baja a 88,6 $. No he encontrado una noticia confirmada que lo explique.",
-    "efecto": "Sin un hecho duradero detrás, comprar a los beneficiados (aerolíneas) no ha funcionado (lecciones «obvio» y «estructural»).",
+    "titulo": "La ciberseguridad sube por los avisos sobre la seguridad de la inteligencia artificial",
+    "detalle": "Según la prensa, el consejero delegado de Anthropic volvió a pedir que los grandes laboratorios frenen el ritmo, y circula por internet un rumor sin confirmar de que una inteligencia artificial ha roto el cifrado RSA. CrowdStrike, además, dice que su negocio de seguridad en la nube supera los 1.000 millones de ingresos recurrentes. No hay ningún ataque confirmado.",
+    "efecto": "La lección «ataque» exige un ataque real que obligue a gastar; esto es un rumor y un aviso. Todo el sector sube a la vez, así que tampoco hay castigo que comprar. No es idea.",
     "tono": "neutro",
     "nuevo": true
    }
@@ -274,8 +274,13 @@
     {
      "fecha": "2026-11-30",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 656,6 $: +7,9 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-11-30",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el QQQ está en 658,0 $ (+1,1 %): +8,1 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -497,8 +502,13 @@
     {
      "fecha": "2026-11-30",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 447,5 $: −2,6 % desde la entrada, con Nvidia a la baja (−2,2 %) y el resto de chips al alza. Sin ruptura."
+    },
+    {
+     "fecha": "2026-11-30",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el SMH está en 449,1 $ (+2,1 %): −2,3 % desde la entrada. Applied Materials +2,9 %, Lam Research +2,2 %. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -754,6 +764,20 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Comprar ciberseguridad tras el salto del 4–11 %",
+   "por_que": "No hay un ataque confirmado: es un aviso y un rumor sin confirmar sobre el cifrado. La subida ya es del 8–11 % en un día y todo el sector sube a la vez. Los sustos y rumores de un día se devuelven.",
+   "leccion": "«susto» y «ataque» (solo con un ataque real).",
+   "tipo": "susto",
+   "valores": [
+    "PANW",
+    "CRWD",
+    "ZS",
+    "NET"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-11-27",
    "titulo": "Comprar fertilizantes porque el trigo y el maíz se disparan",
@@ -1298,6 +1322,10 @@
   {
    "cuando": "2026-11-30T12:35:34Z",
    "resumen": "Preapertura: futuros al alza, VIX 23,8. QQQ +7,9 %, SMH −2,6 % desde la entrada. Nada que comprar."
+  },
+  {
+   "cuando": "2026-11-30T20:10:41Z",
+   "resumen": "Cierre: subida tranquila (S&P +0,6 %), VIX 22,0. Ciberseguridad +4–11 % por un rumor → descarte. Corrección del Brent (cambio de contrato). QQQ +8,1 %, SMH −2,3 %. Nada que comprar."
   }
  ]
 }
