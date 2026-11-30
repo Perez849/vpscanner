@@ -174,7 +174,7 @@
     "BURL"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 2.21,
    "e20": null,
    "e60": null
   },
@@ -189,7 +189,7 @@
     "JETS"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.38,
    "e20": null,
    "e60": null
   },
@@ -202,7 +202,7 @@
     "LOW"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 8.52,
    "e20": null,
    "e60": null
   },
@@ -215,7 +215,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.35,
    "e20": null,
    "e60": null
   },
@@ -228,7 +228,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.35,
    "e20": null,
    "e60": null
   },
@@ -241,7 +241,7 @@
     "GDX"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 7.76,
    "e20": null,
    "e60": null
   },
@@ -787,5 +787,5 @@
    }
   }
  },
- "generado": 1795810246
+ "generado": 1796024429
 }
