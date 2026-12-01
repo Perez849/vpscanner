@@ -1,25 +1,41 @@
 {
- "actualizado": "2026-12-01T12:36:11Z",
+ "actualizado": "2026-12-01T20:11:01Z",
  "sesion": {
-  "cuando": "2026-12-01T12:36:11Z",
-  "tipo": "preapertura",
-  "titular": "Nvidia sube un 4,5 % antes de abrir por *una información sin confirmar*: nada que comprar",
+  "cuando": "2026-12-01T20:11:01Z",
+  "tipo": "cierre",
+  "titular": "Minas en Ormuz: el petróleo sube un 4,7 % y el bono a diez años pasa del 5 %, pero Wall Street sube",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Los futuros suben (S&P +0,5 %, Nasdaq +0,8 %), Europa sube un 0,6 % y el VIX baja a 20,6. Nvidia sube un 4,5 % antes de abrir porque, según la prensa, Trump estudia que el Gobierno entre en su capital, sin conversaciones con la empresa: no es idea. Los chips tiran y las ideas abiertas mejoran: Nasdaq +9,2 % y chips +0,7 % desde la entrada."
+   "texto": "Al cierre de hoy no se compra nada. Wall Street sube (S&P 500 +0,9 %, Nasdaq-100 +1,7 %, chips +4,1 %) y el VIX baja a 19,3. El petróleo sube un 4,7 % porque Irán dice que tres petroleros han chocado con minas en Ormuz (sin confirmación independiente), y el bono a diez años vuelve al 5,06 %. Comprar petroleras, bancos o fertilizantes por estos movimientos es lo evidente y no funciona. Las ideas abiertas, en máximos: Nasdaq +10,1 % y chips +1,8 % desde la entrada."
   },
   "cambios": [
-   "Alerta: Palo Alto subió ayer un 10,1 %, y sus competidoras también (CrowdStrike, Zscaler, Cloudflare) y siguen subiendo antes de abrir → no hay castigo que comprar («contagio»). Ya descartado ayer como «susto».",
-   "Nuevo descarte: comprar Nvidia por la posible entrada del Gobierno en su capital. Es una información de prensa sin conversaciones confirmadas y ya sube un 4,5 %.",
-   "Chips (abierta): antes de abrir, el SMH está en 462,8 $ (+3,0 %), +0,7 % sobre la entrada; vuelve a terreno positivo por primera vez desde el 20 de noviembre. Nasdaq (abierta): QQQ en 664,7 $, +9,2 %.",
-   "Pánico en Europa (vigilancia): Europa sube y el VIX baja a 20,6; caduca mañana."
+   "Alerta: petróleo +4,7 % (WTI 86,3 $). Según la Guardia Revolucionaria iraní, tres petroleros han chocado con minas al salir de Ormuz; las agencias marítimas aún no lo confirman. Las petroleras apenas suben (XLE +1,6 %) y las aerolíneas caen poco (Delta −1,9 %, American −3,7 %). No es idea: es un movimiento del petróleo dentro de una guerra que dura desde febrero, sin un hecho duradero nuevo («obvio»).",
+   "Alerta: el bono a diez años sube 13 puntos básicos, hasta el 5,06 %, porque el mercado espera que la Reserva Federal suba tipos la semana que viene. Los bancos no lo recogen (KBE −0,6 %): no hay beneficiario claro que comprar («obvio»).",
+   "Alerta: trigo +5,5 % y maíz +4,5 %. Los fertilizantes suben poco (Mosaic +1,5 %, CF +1,7 %), y la combinación no funciona desde 2014 (descarte del 27 de noviembre, «segundo»).",
+   "Corrección: esta mañana dije que Jensen Huang declara en el Senado el miércoles 3; es el jueves 3. Hoy ha comparecido a puerta cerrada ante dos comités de la Cámara de Representantes.",
+   "Chips (abierta): el SMH sube un 4,1 % (467,7 $) y la idea pasa a +1,8 % desde la entrada. Nasdaq (abierta): QQQ en 669,7 $, +10,1 %.",
+   "Pánico en Europa (vigilancia): el VIX está en 19,3; caduca mañana y se cerrará como «no saltó» en la próxima edición."
   ],
-  "pulso": "Antes de abrir, los futuros suben: S&P +0,5 %, Nasdaq +0,8 %, Russell 2000 +0,5 %. Los chips tiran: Nvidia +4,4 %, Applied Materials +3,6 %, Lam Research +3,9 % (SMH +3,0 %). La ciberseguridad sigue al alza (Cloudflare +9,3 %, Palo Alto +8,2 % frente al cierre del viernes). El VIX baja a 20,6. Europa sube: Euro Stoxx 50 +0,6 %, Ibex +0,6 %, DAX +0,8 %. El WTI sube un 1,8 % (83,9 $), el oro un 0,6 % y el bono a diez años está en el 4,92 %.",
+  "pulso": "A las 21:10, el S&P 500 sube un 0,9 % (SPY 739,2 $), el Nasdaq-100 un 1,7 % y el Russell 2000 un 0,9 %. Los chips tiran: AMD +8,5 %, Intel +6 %, Lam Research +4,6 %, Nvidia +3,1 % (SMH +4,1 %). La ciberseguridad se toma un respiro (Palo Alto −1,5 %, CrowdStrike −1,1 %). El VIX baja a 19,3, mínimo desde antes del pánico. El WTI sube un 4,7 % (86,3 $), el trigo un 5,5 % y el maíz un 4,5 %; el oro baja un 0,7 %. El bono a diez años, en el 5,06 % (+13 pb). Europa cerró al alza: Euro Stoxx 50 +0,7 %, Ibex +0,4 %.",
   "hechos": [
    {
-    "titulo": "Nvidia sube por la posible entrada del Gobierno en su capital",
-    "detalle": "Según la prensa, Trump estudia «seriamente» que el Gobierno de EE. UU. tome una participación en Nvidia, aunque no ha habido conversaciones con la empresa. Nvidia presentó también un sistema de computación espacial desarrollado con SpaceX. Intel sube un 3 % antes de abrir.",
-    "efecto": "Es una información sin confirmar y ya está en el precio (+4,5 %). Los anuncios de un día se suelen devolver: no es idea.",
+    "titulo": "Irán dice que tres petroleros han chocado con minas en Ormuz",
+    "detalle": "La Guardia Revolucionaria iraní lo anunció el martes; las agencias marítimas independientes no lo habían confirmado aún. La Marina británica cuenta 17 petroleros atacados en Ormuz desde el 1 de noviembre, y el Mando Central de EE. UU. dice que ha destruido una lancha no tripulada que iba a colocar minas.",
+    "efecto": "El petróleo sube un 4,7 %, pero dentro de una guerra que dura desde febrero. No es un hecho duradero nuevo, así que comprar petroleras o vender aerolíneas por esto es lo evidente («obvio»). No es idea.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "El bono a diez años vuelve a superar el 5 %",
+    "detalle": "La rentabilidad sube 13 puntos básicos, hasta el 5,06 %, por unos datos económicos fuertes y el miedo a la inflación por el petróleo. El mercado espera que la Reserva Federal suba tipos en su reunión de la semana que viene.",
+    "efecto": "Una subida de tipos ya esperada no es idea. Si la Reserva Federal sorprende y el mercado cae con el miedo alto, se mirará con la lección «pánico».",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Jensen Huang comparece ante el Congreso por el caso de la presunta espía china",
+    "detalle": "Hoy ha declarado a puerta cerrada ante dos comités de la Cámara de Representantes. Dice que no dio información sensible a la presunta espía y que Nvidia no vendió chips restringidos a clientes que creyera que los desviaban a China. Legisladores de los dos partidos piden más detalle. La sesión pública en el Comité de Banca del Senado es el jueves.",
+    "efecto": "Nvidia sube un 3,1 % hoy. Hasta el jueves no hay hecho que comprar o descartar.",
     "tono": "neutro",
     "nuevo": true
    }
@@ -132,8 +148,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Europa sube (Euro Stoxx +0,6 %, Ibex +0,6 %) y el VIX baja a 20,6: no hay miedo alto. Caduca mañana; salvo un vuelco, se cerrará como «no saltó»."
+    },
+    {
+     "fecha": "2026-12-01",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "El VIX baja a 19,3 y Europa cerró al alza (Euro Stoxx +0,7 %, Ibex +0,4 %). Caduca mañana; se cerrará como «no saltó» en la próxima edición."
     }
    ],
    "fuentes": [
@@ -300,8 +321,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 664,7 $ (+1,0 %): +9,2 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-01",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el QQQ está en 669,7 $ (+1,7 %): +10,1 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -538,8 +564,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 462,8 $ (+3,0 %): +0,7 % sobre la entrada, con Applied Materials +3,6 % y Lam Research +3,9 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-01",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el SMH está en 467,7 $ (+4,1 %): +1,8 % desde la entrada. Applied Materials +3,2 %, Lam Research +4,6 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -797,14 +828,25 @@
  "descartes": [
   {
    "fecha": "2026-12-01",
+   "titulo": "Comprar petroleras porque el petróleo sube un 4,7 % por las minas en Ormuz",
+   "por_que": "Es un movimiento del petróleo dentro de una guerra que dura desde febrero, sin un hecho duradero nuevo, y el ataque lo anuncia Irán sin confirmación independiente. Las petroleras apenas suben (XLE +1,6 %).",
+   "leccion": "«obvio» y «estructural».",
+   "tipo": "obvio",
+   "valores": [
+    "XLE",
+    "XOM"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-01",
    "titulo": "Comprar Nvidia por la posible entrada del Gobierno en su capital",
    "por_que": "Según la prensa, Trump lo estudia, pero no ha habido conversaciones con la empresa: no es un hecho. Y Nvidia ya sube un 4,5 % antes de abrir. Los anuncios de un día se suelen devolver.",
    "leccion": "«susto».",
    "tipo": "susto",
    "valores": [
     "NVDA"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-11-30",
@@ -1375,6 +1417,10 @@
   {
    "cuando": "2026-12-01T12:36:11Z",
    "resumen": "Preapertura del 1-dic. Sin ideas nuevas. Un descarte: Nvidia por la posible entrada del Gobierno (información sin confirmar, ya +4,5 %). La alerta de Palo Alto no es contagio."
+  },
+  {
+   "cuando": "2026-12-01T20:11:01Z",
+   "resumen": "Cierre del 1-dic. Sin ideas nuevas. Cuatro alertas (petróleo por las minas en Ormuz, bono a diez años, trigo y maíz), todas «obvio» o «segundo». Un descarte: petroleras. Corregido el día de la declaración de Huang en el Senado (jueves 3)."
   }
  ]
 }

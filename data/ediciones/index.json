@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-01-2011",
+  "cuando": "2026-12-01T20:11:01Z",
+  "tipo": "cierre",
+  "titular": "Minas en Ormuz: el petróleo sube un 4,7 % y el bono a diez años pasa del 5 %, pero Wall Street sube",
+  "hoy": "Al cierre de hoy no se compra nada. Wall Street sube (S&P 500 +0,9 %, Nasdaq-100 +1,7 %, chips +4,1 %) y el VIX baja a 19,3. El petróleo sube un 4,7 % porque Irán dice que tres petroleros han chocado con minas en Ormuz (sin confirmación independiente), y el bono a diez años vuelve al 5,06 %. Comprar petroleras, bancos o fertilizantes por estos movimientos es lo evidente y no funciona. Las ideas abiertas, en máximos: Nasdaq +10,1 % y chips +1,8 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 3
+ },
+ {
   "id": "2026-12-01-1236",
   "cuando": "2026-12-01T12:36:11Z",
   "tipo": "preapertura",

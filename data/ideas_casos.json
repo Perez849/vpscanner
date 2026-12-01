@@ -787,6 +787,20 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-01-comprar-petroleras-porque-el-petroleo-sube-un-4-",
+   "fecha": "2026-12-01",
+   "titulo": "Comprar petroleras porque el petróleo sube un 4,7 % por las minas en Ormuz",
+   "tipo": "obvio",
+   "valores": [
+    "XLE",
+    "XOM"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -816,5 +830,5 @@
    }
   }
  },
- "generado": 1796128584
+ "generado": 1796155884
 }
