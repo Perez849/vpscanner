@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-01-1236",
+  "cuando": "2026-12-01T12:36:11Z",
+  "tipo": "preapertura",
+  "titular": "Nvidia sube un 4,5 % antes de abrir por una información sin confirmar: nada que comprar",
+  "hoy": "Hoy no se compra nada. Los futuros suben (S&P +0,5 %, Nasdaq +0,8 %), Europa sube un 0,6 % y el VIX baja a 20,6. Nvidia sube un 4,5 % antes de abrir porque, según la prensa, Trump estudia que el Gobierno entre en su capital, sin conversaciones con la empresa: no es idea. Los chips tiran y las ideas abiertas mejoran: Nasdaq +9,2 % y chips +0,7 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 3
+ },
+ {
   "id": "2026-12-01-0746",
   "cuando": "2026-12-01T07:46:11Z",
   "tipo": "mañana",
