@@ -1295,6 +1295,11 @@ CASES = [
  ('2021-09-14', 'El Gobierno recorta los beneficios de las eléctricas → comprar el castigo', 'IBE.MC ELE.MC NTGY.MC', 'N'),
  ('2023-03-08', 'Países Bajos limitan las ventas de ASML a China → comprar ASML', 'ASML.AS', 'N'),
  ('2024-10-15', 'ASML se hunde por sus previsiones → comprar ASML', 'ASML.AS', 'C'),
+ # noviembre de 2026 (los que tienen menos de 60 sesiones se completan solos en los siguientes entrenamientos)
+ ('2026-11-16', 'Comercio cierra el acceso remoto a chips avanzados → comprar el castigo', 'SMH AMAT LRCX', 'N'),
+ ('2026-11-18', 'Medicare propone recuperar pagos a las aseguradoras → comprar el castigo', 'UNH HUM ELV CNC', 'N'),
+ ('2026-11-19', 'Informe de Hunterbrook contra AMD → comprar el castigo', 'AMD', 'X'),
+ ('2026-11-23', 'Nvidia vuelve a nombrar a Jensen Huang → comprar Nvidia', 'NVDA', 'J'),
 ]
 done = []
 for d, name, b, tp in CASES:

@@ -254,7 +254,7 @@
     "AMD"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -12.03,
    "e20": null,
    "e60": null
   },
@@ -268,7 +268,7 @@
     "QQQ"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.15,
    "e20": null,
    "e60": null
   },
@@ -281,7 +281,7 @@
     "QQQ"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.31,
    "e20": null,
    "e60": null
   },
@@ -296,7 +296,7 @@
     "HUM"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -2.34,
    "e20": null,
    "e60": null
   },
@@ -309,7 +309,7 @@
     "GDX"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 7.57,
    "e20": null,
    "e60": null
   },
@@ -322,7 +322,7 @@
     "UNH"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.76,
    "e20": null,
    "e60": null
   },
@@ -335,7 +335,7 @@
     "WMT"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.54,
    "e20": null,
    "e60": null
   },
@@ -348,7 +348,7 @@
     "QQQ"
    ],
    "dada": true,
-   "e5": null,
+   "e5": 0.31,
    "e20": null,
    "e60": null,
    "conviccion": 3,
@@ -365,7 +365,7 @@
     "ZS"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 10.65,
    "e20": null,
    "e60": null
   },
@@ -803,5 +803,5 @@
    }
   }
  },
- "generado": 1796069463
+ "generado": 1796111184
 }
