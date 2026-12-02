@@ -1,17 +1,16 @@
 {
- "generado": 1796155865,
+ "generado": 1796197247,
  "ideas": {
   "2026-11-25-panico-europa": {
-   "estado": "vigilancia",
+   "estado": "cerrada",
    "desde": "2026-11-25",
-   "hasta": "2026-11-30",
+   "hasta": "2026-12-01",
    "por_valor": {
     "^STOXX50E": {
      "ref": 5964.86,
-     "ahora": 6092.09,
-     "pct": 2.13,
+     "ahora": 6137.36,
+     "pct": 2.89,
      "serie": [
-      6413.17,
       6311.56,
       6268.97,
       6325.13,
@@ -70,16 +69,16 @@
       5894.46,
       6014.74,
       6089.2,
-      6092.09
+      6092.09,
+      6137.36
      ],
-     "i0": 56
+     "i0": 55
     },
     "^IBEX": {
      "ref": 18866.0,
-     "ahora": 19394.1,
-     "pct": 2.8,
+     "ahora": 19469.3,
+     "pct": 3.2,
      "serie": [
-      19997.1,
       19695.3,
       19659.8,
       19838.5,
@@ -138,28 +137,28 @@
       18635.8,
       19057.9,
       19386.6,
-      19394.1
+      19394.1,
+      19469.3
      ],
-     "i0": 56
+     "i0": 55
     }
    },
-   "media": 2.46,
-   "spy": 1.97,
+   "media": 3.04,
+   "spy": 2.82,
    "indice": "SPY",
    "pendiente": false,
-   "hipotetica": false
+   "hipotetica": true
   },
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-11-30",
+   "hasta": "2026-12-01",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 658.15,
-     "pct": 8.17,
+     "ahora": 670.01,
+     "pct": 10.12,
      "serie": [
-      718.96,
       718.36,
       716.31,
       708.69,
@@ -218,13 +217,14 @@
       638.1,
       633.93,
       650.99,
-      658.15
+      658.15,
+      670.01
      ],
-     "i0": 54
+     "i0": 53
     }
    },
-   "media": 8.17,
-   "spy": 6.25,
+   "media": 10.12,
+   "spy": 7.14,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -232,14 +232,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-11-30",
+   "hasta": "2026-12-01",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 449.22,
-     "pct": -2.25,
+     "ahora": 467.13,
+     "pct": 1.65,
      "serie": [
-      567.01,
       573.73,
       574.29,
       560.28,
@@ -298,16 +297,16 @@
       426.75,
       422.46,
       440.06,
-      449.22
+      449.22,
+      467.13
      ],
-     "i0": 52
+     "i0": 51
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 331.63,
-     "pct": -5.87,
+     "ahora": 345.56,
+     "pct": -1.91,
      "serie": [
-      454.71,
       472.79,
       468.85,
       454.01,
@@ -366,16 +365,16 @@
       323.76,
       311.18,
       322.04,
-      331.63
+      331.63,
+      345.56
      ],
-     "i0": 52
+     "i0": 51
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 198.08,
-     "pct": -6.42,
+     "ahora": 207.14,
+     "pct": -2.14,
      "serie": [
-      307.65,
       320.42,
       315.84,
       298.01,
@@ -434,13 +433,14 @@
       196.16,
       185.01,
       192.69,
-      198.08
+      198.08,
+      207.14
      ],
-     "i0": 52
+     "i0": 51
     }
    },
-   "media": -4.85,
-   "spy": 0.37,
+   "media": -0.8,
+   "spy": 1.21,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -812,8 +812,7 @@
  },
  "alertas": [
   "Bono a 10 años +13 pb en un día: el beneficiario evidente (bancos, constructoras) ya lo ha recogido (lección «obvio»).",
-  "Petróleo +4.7 %: no comprar aerolíneas ni petroleras por el movimiento en sí (lección «obvio»); solo cuenta si hay un hecho duradero detrás (lección «estructural»).",
-  "Trigo +5.5 %: pista de fertilizantes (lección «segundo»).",
-  "Maíz +4.5 %: pista de fertilizantes (lección «segundo»)."
+  "Petróleo +4.9 %: no comprar aerolíneas ni petroleras por el movimiento en sí (lección «obvio»); solo cuenta si hay un hecho duradero detrás (lección «estructural»).",
+  "PANW +10.1 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas."
  ]
 }
