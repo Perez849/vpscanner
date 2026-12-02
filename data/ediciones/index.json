@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-02-2011",
+  "cuando": "2026-12-02T20:11:01Z",
+  "tipo": "cierre",
+  "titular": "Sesión tranquila y el miedo, en 18,5: nada que comprar al cierre",
+  "hoy": "Al cierre de hoy no se compra nada. Wall Street apenas se mueve (S&P 500 +0,2 %, Nasdaq-100 −0,1 %), los chips caen un 1,4 % por la investigación a Nvidia y el VIX baja a 18,5. Europa cerró al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %). Las alertas del trigo y del maíz son un error de dato por el cambio de contrato, no una subida real. Ideas abiertas: Nasdaq +10,0 % y chips +0,2 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-02-1235",
   "cuando": "2026-12-02T12:35:32Z",
   "tipo": "preapertura",

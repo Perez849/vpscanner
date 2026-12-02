@@ -1,25 +1,24 @@
 {
- "actualizado": "2026-12-02T12:35:32Z",
+ "actualizado": "2026-12-02T20:11:01Z",
  "sesion": {
-  "cuando": "2026-12-02T12:35:32Z",
-  "tipo": "preapertura",
-  "titular": "Grifols se hunde por la marcha de su consejero delegado; los chips abrirán a la baja",
+  "cuando": "2026-12-02T20:11:01Z",
+  "tipo": "cierre",
+  "titular": "Sesión tranquila y el miedo, en 18,5: nada que comprar al cierre",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Europa sube (Euro Stoxx 50 +0,8 %, Ibex +0,9 %) y, antes de abrir, el S&P 500 está plano y el Nasdaq cae un 0,5 %, con los chips a la baja (−1,9 %) por la investigación a Nvidia. El VIX sigue en 19,4. Grifols cae un 10 % por la salida de su consejero delegado, pero sin miedo alto no se compra. Berkshire apenas se mueve (−0,7 %) tras la muerte de Buffett: no hay susto. Ideas abiertas: Nasdaq +9,5 % y chips −0,3 % desde la entrada."
+   "texto": "Al cierre de hoy no se compra nada. Wall Street apenas se mueve (S&P 500 +0,2 %, Nasdaq-100 −0,1 %), los chips caen un 1,4 % por la investigación a Nvidia y el VIX baja a 18,5. Europa cerró al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %). Las alertas del trigo y del maíz son un error de dato por el cambio de contrato, no una subida real. Ideas abiertas: Nasdaq +10,0 % y chips +0,2 % desde la entrada."
   },
   "cambios": [
-   "Alerta: Grifols −10,4 %. Anunció anoche que su consejero delegado, Nacho Abia, se irá el 31 de marzo de 2027, y la acción perdió además el derecho al dividendo (0,15 €). Es una grande que cae sin miedo alto: no se compra («caido» y «europa»).",
-   "Berkshire Hathaway, −0,7 % antes de abrir tras la muerte de Buffett: no hay castigo que mirar.",
-   "Alertas de días anteriores (petróleo, bono a diez años, Palo Alto): ya atendidas; ninguna es idea.",
-   "Chips (abierta): antes de abrir, el SMH está en 458,3 $ (−1,9 %), −0,3 % desde la entrada. Nasdaq (abierta): QQQ en 666,3 $, +9,5 %."
+   "Corrección: las subidas del trigo (+5,4 %) y del maíz (+4,4 %) que da hoy la alerta, y las que di ayer al cierre (+5,5 % y +4,5 %), son saltos por el cambio del contrato de diciembre al de marzo, no movimientos reales. Comparando el mismo contrato, el trigo sube un 0,5 % hoy y el maíz un 1,1 %. No hay pista de fertilizantes, que apenas se mueven (Mosaic +1,2 %, CF +1,2 %).",
+   "Grifols cerró con −9,2 %, ya descartada esta mañana («caido»).",
+   "Nasdaq (abierta): a las 21:10, QQQ en 669,1 $ (−0,1 %), +10,0 % sobre la entrada. Chips (abierta): SMH en 460,4 $ (−1,4 %), +0,2 %."
   ],
-  "pulso": "Antes de abrir, el S&P 500 está plano (SPY 739,5 $) y el Nasdaq-100 cae un 0,5 %. Los chips bajan: Nvidia −1,7 %, AMD −2,6 %, Applied Materials −2,3 %, Lam Research −2,5 % (SMH −1,9 %). Berkshire −0,7 %. El VIX, en 19,4. Europa sube: Euro Stoxx 50 +0,8 %, Ibex +0,9 %, DAX +0,7 %; Grifols, en el lado malo (−10 %). El WTI sube un 1,5 % (87,7 $) y el oro un 1 %.",
+  "pulso": "A las 21:10, el S&P 500 sube un 0,2 % (SPY 740,7 $), el Nasdaq-100 cae un 0,1 % y el Russell 2000 sube un 0,7 %. Los chips bajan: Nvidia −2,4 %, Applied Materials −2,9 %, Lam Research −2,5 % (SMH −1,4 %). Macy's cae un 15 %; argenx sube un 17 % y GitLab un 10 %. Berkshire sube un 0,6 %. El VIX baja a 18,5. Europa cerró al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %; Grifols −9,2 %). El WTI sube un 0,7 % (87,0 $), el oro un 1,7 % y el bono a diez años está en el 5,08 %.",
   "hechos": [
    {
-    "titulo": "Grifols anuncia la salida de su consejero delegado",
-    "detalle": "Nacho Abia dejará el cargo el 31 de marzo de 2027. La empresa mantiene sus previsiones para 2026. La acción cae además por perder el derecho al dividendo de 0,15 €, y su ADR en EE. UU. ya se desplomó un 10 % ayer.",
-    "efecto": "Una grande europea que cae un 10 % solo se compra si el miedo es alto (VIX 19,4 hoy). Sin eso, el entrenamiento no ve ventaja: no es idea.",
+    "titulo": "La investigación a Nvidia pesa sobre los chips",
+    "detalle": "Nvidia cae un 2,4 % y arrastra a los fabricantes de equipos. Hoy declara ante el Congreso el jefe de los servicios jurídicos de Nvidia; mañana, jueves, Huang comparece en público ante el Comité de Banca del Senado.",
+    "efecto": "Una caída del 1–2 % por una investigación abierta no es un castigo que comprar. Se mira después de la comparecencia de mañana.",
     "tono": "negativo",
     "nuevo": true
    }
@@ -326,8 +325,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 666,3 $ (−0,6 %): +9,5 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el QQQ está en 669,1 $ (−0,1 %): +10,0 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -579,8 +583,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 458,3 $ (−1,9 %) por la investigación a Nvidia: −0,3 % desde la entrada. Sin ruptura."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el SMH está en 460,4 $ (−1,4 %): +0,2 % desde la entrada. Applied Materials −2,9 %, Lam Research −2,5 %. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -844,8 +853,7 @@
    "tipo": "caido",
    "valores": [
     "GRF.MC"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-01",
@@ -1449,6 +1457,10 @@
   {
    "cuando": "2026-12-02T12:35:32Z",
    "resumen": "Preapertura del 2-dic. Sin ideas nuevas. Un descarte: Grifols (−10 % por la salida del consejero delegado, sin miedo alto). Berkshire, sin susto."
+  },
+  {
+   "cuando": "2026-12-02T20:11:01Z",
+   "resumen": "Cierre del 2-dic. Sin ideas nuevas. Corregidas las alertas del trigo y del maíz (cambio de contrato, no subida real), también las del cierre de ayer."
   }
  ]
 }
