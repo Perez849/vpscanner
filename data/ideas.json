@@ -1,42 +1,32 @@
 {
- "actualizado": "2026-12-01T20:11:01Z",
+ "actualizado": "2026-12-02T07:40:44Z",
  "sesion": {
-  "cuando": "2026-12-01T20:11:01Z",
-  "tipo": "cierre",
-  "titular": "Minas en Ormuz: el petróleo sube un 4,7 % y el bono a diez años pasa del 5 %, pero Wall Street sube",
+  "cuando": "2026-12-02T07:40:44Z",
+  "tipo": "mañana",
+  "titular": "Muere Warren Buffett y el Nasdaq abre en rojo por la investigación a Nvidia",
   "hoy": {
    "accion": "nada",
-   "texto": "Al cierre de hoy no se compra nada. Wall Street sube (S&P 500 +0,9 %, Nasdaq-100 +1,7 %, chips +4,1 %) y el VIX baja a 19,3. El petróleo sube un 4,7 % porque Irán dice que tres petroleros han chocado con minas en Ormuz (sin confirmación independiente), y el bono a diez años vuelve al 5,06 %. Comprar petroleras, bancos o fertilizantes por estos movimientos es lo evidente y no funciona. Las ideas abiertas, en máximos: Nasdaq +10,1 % y chips +1,8 % desde la entrada."
+   "texto": "Hoy no se compra nada. Berkshire Hathaway anunció anoche la muerte de Warren Buffett, a los 96 años; la sucesión está hecha desde enero. Los futuros bajan (S&P −0,4 %, Nasdaq −1,1 %) porque los congresistas anuncian una investigación a fondo de Nvidia tras la declaración de Huang. El VIX cerró en 19,3: no hay miedo alto. Se cierra la idea del pánico en Europa: caducó sin saltar. Ideas abiertas: Nasdaq +10,1 % y chips +1,7 % desde la entrada."
   },
   "cambios": [
-   "Alerta: petróleo +4,7 % (WTI 86,3 $). Según la Guardia Revolucionaria iraní, tres petroleros han chocado con minas al salir de Ormuz; las agencias marítimas aún no lo confirman. Las petroleras apenas suben (XLE +1,6 %) y las aerolíneas caen poco (Delta −1,9 %, American −3,7 %). No es idea: es un movimiento del petróleo dentro de una guerra que dura desde febrero, sin un hecho duradero nuevo («obvio»).",
-   "Alerta: el bono a diez años sube 13 puntos básicos, hasta el 5,06 %, porque el mercado espera que la Reserva Federal suba tipos la semana que viene. Los bancos no lo recogen (KBE −0,6 %): no hay beneficiario claro que comprar («obvio»).",
-   "Alerta: trigo +5,5 % y maíz +4,5 %. Los fertilizantes suben poco (Mosaic +1,5 %, CF +1,7 %), y la combinación no funciona desde 2014 (descarte del 27 de noviembre, «segundo»).",
-   "Corrección: esta mañana dije que Jensen Huang declara en el Senado el miércoles 3; es el jueves 3. Hoy ha comparecido a puerta cerrada ante dos comités de la Cámara de Representantes.",
-   "Chips (abierta): el SMH sube un 4,1 % (467,7 $) y la idea pasa a +1,8 % desde la entrada. Nasdaq (abierta): QQQ en 669,7 $, +10,1 %.",
-   "Pánico en Europa (vigilancia): el VIX está en 19,3; caduca mañana y se cerrará como «no saltó» en la próxima edición."
+   "Cerrada: «pánico en Europa» caduca hoy sin que saltara el disparador (el VIX nunca volvió a 28; ayer cerró en 19,3). Motivo: «no saltó». No llegó a comprarse.",
+   "Alertas de ayer (petróleo +4,9 %, bono a diez años +13 pb, Palo Alto +10,1 %): atendidas en la edición del cierre; ninguna es idea.",
+   "Nasdaq (abierta): QQQ cerró ayer en 670,0 $, +10,1 % sobre la entrada. Chips (abierta): SMH en 467,1 $, +1,7 %."
   ],
-  "pulso": "A las 21:10, el S&P 500 sube un 0,9 % (SPY 739,2 $), el Nasdaq-100 un 1,7 % y el Russell 2000 un 0,9 %. Los chips tiran: AMD +8,5 %, Intel +6 %, Lam Research +4,6 %, Nvidia +3,1 % (SMH +4,1 %). La ciberseguridad se toma un respiro (Palo Alto −1,5 %, CrowdStrike −1,1 %). El VIX baja a 19,3, mínimo desde antes del pánico. El WTI sube un 4,7 % (86,3 $), el trigo un 5,5 % y el maíz un 4,5 %; el oro baja un 0,7 %. El bono a diez años, en el 5,06 % (+13 pb). Europa cerró al alza: Euro Stoxx 50 +0,7 %, Ibex +0,4 %.",
+  "pulso": "Wall Street cerró ayer al alza: S&P 500 +0,8 % (SPY 739,1 $), Nasdaq-100 +1,8 %, chips +4,0 % (SMH). El VIX cerró en 19,3. Esta mañana los futuros bajan: S&P −0,4 % y Nasdaq −1,1 %. En Asia, el Kospi sube un 1,2 % y el Nikkei un 0,5 %; Hong Kong cae un 0,7 %. Europa cerró ayer al alza (Euro Stoxx 50 +0,7 %, Ibex +0,4 %). El WTI sigue subiendo (+1,3 %, 87,5 $), el oro está plano y el bono a diez años, en el 5,05 %.",
   "hechos": [
    {
-    "titulo": "Irán dice que tres petroleros han chocado con minas en Ormuz",
-    "detalle": "La Guardia Revolucionaria iraní lo anunció el martes; las agencias marítimas independientes no lo habían confirmado aún. La Marina británica cuenta 17 petroleros atacados en Ormuz desde el 1 de noviembre, y el Mando Central de EE. UU. dice que ha destruido una lancha no tripulada que iba a colocar minas.",
-    "efecto": "El petróleo sube un 4,7 %, pero dentro de una guerra que dura desde febrero. No es un hecho duradero nuevo, así que comprar petroleras o vender aerolíneas por esto es lo evidente («obvio»). No es idea.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "El bono a diez años vuelve a superar el 5 %",
-    "detalle": "La rentabilidad sube 13 puntos básicos, hasta el 5,06 %, por unos datos económicos fuertes y el miedo a la inflación por el petróleo. El mercado espera que la Reserva Federal suba tipos en su reunión de la semana que viene.",
-    "efecto": "Una subida de tipos ya esperada no es idea. Si la Reserva Federal sorprende y el mercado cae con el miedo alto, se mirará con la lección «pánico».",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Jensen Huang comparece ante el Congreso por el caso de la presunta espía china",
-    "detalle": "Hoy ha declarado a puerta cerrada ante dos comités de la Cámara de Representantes. Dice que no dio información sensible a la presunta espía y que Nvidia no vendió chips restringidos a clientes que creyera que los desviaban a China. Legisladores de los dos partidos piden más detalle. La sesión pública en el Comité de Banca del Senado es el jueves.",
-    "efecto": "Nvidia sube un 3,1 % hoy. Hasta el jueves no hay hecho que comprar o descartar.",
+    "titulo": "Muere Warren Buffett a los 96 años",
+    "detalle": "Berkshire Hathaway anunció anoche la muerte de su presidente emérito. Greg Abel es consejero delegado desde el 1 de enero de 2026 y, según Bloomberg, Howard Buffett pasa a presidir el consejo, como preveía la empresa.",
+    "efecto": "La sucesión está hecha y anunciada hace tiempo: no cambia el negocio. Si Berkshire cae con fuerza al abrir, se mirará en la preapertura como un posible «susto»; por ahora no es idea.",
     "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "Los congresistas quieren investigar Nvidia a fondo tras la declaración de Huang",
+    "detalle": "Tras la comparecencia a puerta cerrada de ayer, legisladores de los dos partidos piden más detalle y anuncian una investigación a fondo. Hoy declara el jefe de los servicios jurídicos de Nvidia, y el jueves Huang comparece en público ante el Comité de Banca del Senado.",
+    "efecto": "Los futuros del Nasdaq caen un 1,1 %. Es una investigación, no una norma ni una sanción: no hay castigo que comprar. Se mira después del jueves.",
+    "tono": "negativo",
     "nuevo": true
    }
   ]
@@ -45,7 +35,7 @@
   {
    "id": "2026-11-25-panico-europa",
    "fecha": "2026-11-25",
-   "estado": "vigilancia",
+   "estado": "cerrada",
    "conviccion": 2,
    "tipo": "europa",
    "caduca": "2026-12-02",
@@ -153,8 +143,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "El VIX baja a 19,3 y Europa cerró al alza (Euro Stoxx +0,7 %, Ibex +0,4 %). Caduca mañana; se cerrará como «no saltó» en la próxima edición."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cerrada como «no saltó»: caduca hoy y el miedo alto nunca volvió (el VIX cerró ayer en 19,3). No llegó a comprarse."
     }
    ],
    "fuentes": [
@@ -166,7 +161,9 @@
      "t": "TipRanks: Wall Street ante la inflación",
      "u": "https://www.tipranks.com/news/stock-market-today-nov-25-wall-street-braces-for-inflation-data-after-tech-led-selloff"
     }
-   ]
+   ],
+   "salida": "2026-12-02",
+   "motivo_cierre": "no saltó"
   },
   {
    "id": "2026-11-19-panico-miedo",
@@ -326,8 +323,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el QQQ está en 669,7 $ (+1,7 %): +10,1 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 670,0 $: +10,1 % sobre la entrada. Futuros del Nasdaq −1,1 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -569,8 +571,13 @@
     {
      "fecha": "2026-12-01",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el SMH está en 467,7 $ (+4,1 %): +1,8 % desde la entrada. Applied Materials +3,2 %, Lam Research +4,6 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró ayer en 467,1 $ (+4,0 %): +1,7 % desde la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -835,8 +842,7 @@
    "valores": [
     "XLE",
     "XOM"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-01",
@@ -1421,6 +1427,10 @@
   {
    "cuando": "2026-12-01T20:11:01Z",
    "resumen": "Cierre del 1-dic. Sin ideas nuevas. Cuatro alertas (petróleo por las minas en Ormuz, bono a diez años, trigo y maíz), todas «obvio» o «segundo». Un descarte: petroleras. Corregido el día de la declaración de Huang en el Senado (jueves 3)."
+  },
+  {
+   "cuando": "2026-12-02T07:40:44Z",
+   "resumen": "Mañana del 2-dic. Sin ideas nuevas. Muere Warren Buffett (sucesión hecha). Futuros a la baja por la investigación a Nvidia. Cerrada la idea del pánico en Europa: no saltó."
   }
  ]
 }

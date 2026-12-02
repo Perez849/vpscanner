@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-02-0740",
+  "cuando": "2026-12-02T07:40:44Z",
+  "tipo": "mañana",
+  "titular": "Muere Warren Buffett y el Nasdaq abre en rojo por la investigación a Nvidia",
+  "hoy": "Hoy no se compra nada. Berkshire Hathaway anunció anoche la muerte de Warren Buffett, a los 96 años; la sucesión está hecha desde enero. Los futuros bajan (S&P −0,4 %, Nasdaq −1,1 %) porque los congresistas anuncian una investigación a fondo de Nvidia tras la declaración de Huang. El VIX cerró en 19,3: no hay miedo alto. Se cierra la idea del pánico en Europa: caducó sin saltar. Ideas abiertas: Nasdaq +10,1 % y chips +1,7 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-01-2011",
   "cuando": "2026-12-01T20:11:01Z",
   "tipo": "cierre",

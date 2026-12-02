@@ -378,7 +378,7 @@
     "AMD"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -4.8,
    "e20": null,
    "e60": null
   },
@@ -391,7 +391,7 @@
     "QQQ"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.11,
    "e20": null,
    "e60": null
   },
@@ -406,7 +406,7 @@
     "MU"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.05,
    "e20": null,
    "e60": null
   },
@@ -421,7 +421,7 @@
     "000660.KS"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 7.67,
    "e20": null,
    "e60": null
   },
@@ -434,7 +434,7 @@
     "QQQ"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.11,
    "e20": null,
    "e60": null
   },
@@ -830,5 +830,5 @@
    }
   }
  },
- "generado": 1796155884
+ "generado": 1796197259
 }
