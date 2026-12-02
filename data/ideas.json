@@ -1,31 +1,25 @@
 {
- "actualizado": "2026-12-02T07:40:44Z",
+ "actualizado": "2026-12-02T12:35:32Z",
  "sesion": {
-  "cuando": "2026-12-02T07:40:44Z",
-  "tipo": "mañana",
-  "titular": "Muere Warren Buffett y el Nasdaq abre en rojo por la investigación a Nvidia",
+  "cuando": "2026-12-02T12:35:32Z",
+  "tipo": "preapertura",
+  "titular": "Grifols se hunde por la marcha de su consejero delegado; los chips abrirán a la baja",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Berkshire Hathaway anunció anoche la muerte de Warren Buffett, a los 96 años; la sucesión está hecha desde enero. Los futuros bajan (S&P −0,4 %, Nasdaq −1,1 %) porque los congresistas anuncian una investigación a fondo de Nvidia tras la declaración de Huang. El VIX cerró en 19,3: no hay miedo alto. Se cierra la idea del pánico en Europa: caducó sin saltar. Ideas abiertas: Nasdaq +10,1 % y chips +1,7 % desde la entrada."
+   "texto": "Hoy no se compra nada. Europa sube (Euro Stoxx 50 +0,8 %, Ibex +0,9 %) y, antes de abrir, el S&P 500 está plano y el Nasdaq cae un 0,5 %, con los chips a la baja (−1,9 %) por la investigación a Nvidia. El VIX sigue en 19,4. Grifols cae un 10 % por la salida de su consejero delegado, pero sin miedo alto no se compra. Berkshire apenas se mueve (−0,7 %) tras la muerte de Buffett: no hay susto. Ideas abiertas: Nasdaq +9,5 % y chips −0,3 % desde la entrada."
   },
   "cambios": [
-   "Cerrada: «pánico en Europa» caduca hoy sin que saltara el disparador (el VIX nunca volvió a 28; ayer cerró en 19,3). Motivo: «no saltó». No llegó a comprarse.",
-   "Alertas de ayer (petróleo +4,9 %, bono a diez años +13 pb, Palo Alto +10,1 %): atendidas en la edición del cierre; ninguna es idea.",
-   "Nasdaq (abierta): QQQ cerró ayer en 670,0 $, +10,1 % sobre la entrada. Chips (abierta): SMH en 467,1 $, +1,7 %."
+   "Alerta: Grifols −10,4 %. Anunció anoche que su consejero delegado, Nacho Abia, se irá el 31 de marzo de 2027, y la acción perdió además el derecho al dividendo (0,15 €). Es una grande que cae sin miedo alto: no se compra («caido» y «europa»).",
+   "Berkshire Hathaway, −0,7 % antes de abrir tras la muerte de Buffett: no hay castigo que mirar.",
+   "Alertas de días anteriores (petróleo, bono a diez años, Palo Alto): ya atendidas; ninguna es idea.",
+   "Chips (abierta): antes de abrir, el SMH está en 458,3 $ (−1,9 %), −0,3 % desde la entrada. Nasdaq (abierta): QQQ en 666,3 $, +9,5 %."
   ],
-  "pulso": "Wall Street cerró ayer al alza: S&P 500 +0,8 % (SPY 739,1 $), Nasdaq-100 +1,8 %, chips +4,0 % (SMH). El VIX cerró en 19,3. Esta mañana los futuros bajan: S&P −0,4 % y Nasdaq −1,1 %. En Asia, el Kospi sube un 1,2 % y el Nikkei un 0,5 %; Hong Kong cae un 0,7 %. Europa cerró ayer al alza (Euro Stoxx 50 +0,7 %, Ibex +0,4 %). El WTI sigue subiendo (+1,3 %, 87,5 $), el oro está plano y el bono a diez años, en el 5,05 %.",
+  "pulso": "Antes de abrir, el S&P 500 está plano (SPY 739,5 $) y el Nasdaq-100 cae un 0,5 %. Los chips bajan: Nvidia −1,7 %, AMD −2,6 %, Applied Materials −2,3 %, Lam Research −2,5 % (SMH −1,9 %). Berkshire −0,7 %. El VIX, en 19,4. Europa sube: Euro Stoxx 50 +0,8 %, Ibex +0,9 %, DAX +0,7 %; Grifols, en el lado malo (−10 %). El WTI sube un 1,5 % (87,7 $) y el oro un 1 %.",
   "hechos": [
    {
-    "titulo": "Muere Warren Buffett a los 96 años",
-    "detalle": "Berkshire Hathaway anunció anoche la muerte de su presidente emérito. Greg Abel es consejero delegado desde el 1 de enero de 2026 y, según Bloomberg, Howard Buffett pasa a presidir el consejo, como preveía la empresa.",
-    "efecto": "La sucesión está hecha y anunciada hace tiempo: no cambia el negocio. Si Berkshire cae con fuerza al abrir, se mirará en la preapertura como un posible «susto»; por ahora no es idea.",
-    "tono": "neutro",
-    "nuevo": true
-   },
-   {
-    "titulo": "Los congresistas quieren investigar Nvidia a fondo tras la declaración de Huang",
-    "detalle": "Tras la comparecencia a puerta cerrada de ayer, legisladores de los dos partidos piden más detalle y anuncian una investigación a fondo. Hoy declara el jefe de los servicios jurídicos de Nvidia, y el jueves Huang comparece en público ante el Comité de Banca del Senado.",
-    "efecto": "Los futuros del Nasdaq caen un 1,1 %. Es una investigación, no una norma ni una sanción: no hay castigo que comprar. Se mira después del jueves.",
+    "titulo": "Grifols anuncia la salida de su consejero delegado",
+    "detalle": "Nacho Abia dejará el cargo el 31 de marzo de 2027. La empresa mantiene sus previsiones para 2026. La acción cae además por perder el derecho al dividendo de 0,15 €, y su ADR en EE. UU. ya se desplomó un 10 % ayer.",
+    "efecto": "Una grande europea que cae un 10 % solo se compra si el miedo es alto (VIX 19,4 hoy). Sin eso, el entrenamiento no ve ventaja: no es idea.",
     "tono": "negativo",
     "nuevo": true
    }
@@ -148,7 +142,6 @@
     {
      "fecha": "2026-12-02",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cerrada como «no saltó»: caduca hoy y el miedo alto nunca volvió (el VIX cerró ayer en 19,3). No llegó a comprarse."
     }
    ],
@@ -328,8 +321,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró ayer en 670,0 $: +10,1 % sobre la entrada. Futuros del Nasdaq −1,1 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 666,3 $ (−0,6 %): +9,5 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -576,8 +574,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El SMH cerró ayer en 467,1 $ (+4,0 %): +1,7 % desde la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-02",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 458,3 $ (−1,9 %) por la investigación a Nvidia: −0,3 % desde la entrada. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -833,6 +836,17 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-02",
+   "titulo": "Comprar Grifols tras caer un 10 % por la salida de su consejero delegado",
+   "por_que": "Una grande que cae un 10 % solo tiene ventaja con el miedo alto, y el VIX está en 19,4. Además, parte de la caída es el dividendo que se descuenta y las dudas sobre su gobierno vienen de lejos.",
+   "leccion": "«caido» y «europa».",
+   "tipo": "caido",
+   "valores": [
+    "GRF.MC"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-01",
    "titulo": "Comprar petroleras porque el petróleo sube un 4,7 % por las minas en Ormuz",
@@ -1431,6 +1445,10 @@
   {
    "cuando": "2026-12-02T07:40:44Z",
    "resumen": "Mañana del 2-dic. Sin ideas nuevas. Muere Warren Buffett (sucesión hecha). Futuros a la baja por la investigación a Nvidia. Cerrada la idea del pánico en Europa: no saltó."
+  },
+  {
+   "cuando": "2026-12-02T12:35:32Z",
+   "resumen": "Preapertura del 2-dic. Sin ideas nuevas. Un descarte: Grifols (−10 % por la salida del consejero delegado, sin miedo alto). Berkshire, sin susto."
   }
  ]
 }

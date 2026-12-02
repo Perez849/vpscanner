@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-02-1235",
+  "cuando": "2026-12-02T12:35:32Z",
+  "tipo": "preapertura",
+  "titular": "Grifols se hunde por la marcha de su consejero delegado; los chips abrirán a la baja",
+  "hoy": "Hoy no se compra nada. Europa sube (Euro Stoxx 50 +0,8 %, Ibex +0,9 %) y, antes de abrir, el S&P 500 está plano y el Nasdaq cae un 0,5 %, con los chips a la baja (−1,9 %) por la investigación a Nvidia. El VIX sigue en 19,4. Grifols cae un 10 % por la salida de su consejero delegado, pero sin miedo alto no se compra. Berkshire apenas se mueve (−0,7 %) tras la muerte de Buffett: no hay susto. Ideas abiertas: Nasdaq +9,5 % y chips −0,3 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-02-0740",
   "cuando": "2026-12-02T07:40:44Z",
   "tipo": "mañana",
