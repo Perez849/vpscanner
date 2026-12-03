@@ -1,25 +1,31 @@
 {
- "actualizado": "2026-12-02T20:11:01Z",
+ "actualizado": "2026-12-03T07:40:34Z",
  "sesion": {
-  "cuando": "2026-12-02T20:11:01Z",
-  "tipo": "cierre",
-  "titular": "Sesión tranquila y el miedo, en 18,5: nada que comprar al cierre",
+  "cuando": "2026-12-03T07:40:34Z",
+  "tipo": "mañana",
+  "titular": "El Kospi sube más de un 3 % y Huang declara hoy en el Senado",
   "hoy": {
    "accion": "nada",
-   "texto": "Al cierre de hoy no se compra nada. Wall Street apenas se mueve (S&P 500 +0,2 %, Nasdaq-100 −0,1 %), los chips caen un 1,4 % por la investigación a Nvidia y el VIX baja a 18,5. Europa cerró al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %). Las alertas del trigo y del maíz son un error de dato por el cambio de contrato, no una subida real. Ideas abiertas: Nasdaq +10,0 % y chips +0,2 % desde la entrada."
+   "texto": "Hoy no se compra nada. Wall Street cerró plana (S&P 500 −0,03 %), con los chips a la baja (−2,5 %). Los futuros apenas se mueven (S&P −0,2 %, Nasdaq +0,1 %) y el VIX cerró en 18,4. Ninguna condición del entrenamiento se activa. Hoy Huang comparece en público ante el Comité de Banca del Senado y mañana se publica el empleo de EE. UU. Ideas abiertas: Nasdaq +9,5 % y chips −0,9 % desde la entrada."
   },
   "cambios": [
-   "Corrección: las subidas del trigo (+5,4 %) y del maíz (+4,4 %) que da hoy la alerta, y las que di ayer al cierre (+5,5 % y +4,5 %), son saltos por el cambio del contrato de diciembre al de marzo, no movimientos reales. Comparando el mismo contrato, el trigo sube un 0,5 % hoy y el maíz un 1,1 %. No hay pista de fertilizantes, que apenas se mueven (Mosaic +1,2 %, CF +1,2 %).",
-   "Grifols cerró con −9,2 %, ya descartada esta mañana («caido»).",
-   "Nasdaq (abierta): a las 21:10, QQQ en 669,1 $ (−0,1 %), +10,0 % sobre la entrada. Chips (abierta): SMH en 460,4 $ (−1,4 %), +0,2 %."
+   "Sin alertas. El trigo y el maíz, medidos ya con el contrato de marzo, apenas se mueven (+0,3 % y +0,7 %).",
+   "Nasdaq (abierta): QQQ cerró ayer en 666,3 $ (−0,6 %), +9,5 % sobre la entrada. Chips (abierta): SMH en 455,4 $ (−2,5 %), −0,9 %."
   ],
-  "pulso": "A las 21:10, el S&P 500 sube un 0,2 % (SPY 740,7 $), el Nasdaq-100 cae un 0,1 % y el Russell 2000 sube un 0,7 %. Los chips bajan: Nvidia −2,4 %, Applied Materials −2,9 %, Lam Research −2,5 % (SMH −1,4 %). Macy's cae un 15 %; argenx sube un 17 % y GitLab un 10 %. Berkshire sube un 0,6 %. El VIX baja a 18,5. Europa cerró al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %; Grifols −9,2 %). El WTI sube un 0,7 % (87,0 $), el oro un 1,7 % y el bono a diez años está en el 5,08 %.",
+  "pulso": "Wall Street cerró ayer plana: S&P 500 −0,03 % (SPY 738,9 $), Nasdaq-100 −0,6 %, chips −2,5 % (SMH), con Nvidia −3,2 %. El VIX cerró en 18,4. Esta mañana los futuros apenas se mueven: S&P −0,2 % y Nasdaq +0,1 %. En Asia, el Kospi sube un 3,2 % y el Nikkei un 1,6 %; Hong Kong cae un 0,6 %. Europa cerró ayer al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %). El WTI está plano (87,0 $), el oro sube un 0,3 % y el bono a diez años está en el 5,08 %.",
   "hechos": [
    {
-    "titulo": "La investigación a Nvidia pesa sobre los chips",
-    "detalle": "Nvidia cae un 2,4 % y arrastra a los fabricantes de equipos. Hoy declara ante el Congreso el jefe de los servicios jurídicos de Nvidia; mañana, jueves, Huang comparece en público ante el Comité de Banca del Senado.",
-    "efecto": "Una caída del 1–2 % por una investigación abierta no es un castigo que comprar. Se mira después de la comparecencia de mañana.",
-    "tono": "negativo",
+    "titulo": "Huang comparece hoy en público ante el Senado",
+    "detalle": "El consejero delegado de Nvidia declara ante el Comité de Banca del Senado, tras dos días de comparecencias a puerta cerrada en la Cámara de Representantes por el caso de la presunta espía china. Nvidia ha caído un 3,2 % ayer.",
+    "efecto": "Hasta que no haya una sanción o una norma, no hay hecho que comprar o descartar. Si de la comparecencia sale un castigo a todo el sector, se mirará con la lección «norma».",
+    "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "Mañana, el dato de empleo de EE. UU.",
+    "detalle": "El informe de empleo de noviembre se publica el viernes, con el mercado esperando una subida de tipos de la Reserva Federal la semana que viene.",
+    "efecto": "Un dato no es idea. Solo si el mercado cae con fuerza y el miedo sube mucho se mirará la lección «pánico».",
+    "tono": "neutro",
     "nuevo": true
    }
   ]
@@ -330,8 +336,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el QQQ está en 669,1 $ (−0,1 %): +10,0 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-03",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 666,3 $ (−0,6 %): +9,5 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -588,8 +599,13 @@
     {
      "fecha": "2026-12-02",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el SMH está en 460,4 $ (−1,4 %): +0,2 % desde la entrada. Applied Materials −2,9 %, Lam Research −2,5 %. Sin ruptura."
+    },
+    {
+     "fecha": "2026-12-03",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró ayer en 455,4 $ (−2,5 %): −0,9 % desde la entrada. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -1461,6 +1477,10 @@
   {
    "cuando": "2026-12-02T20:11:01Z",
    "resumen": "Cierre del 2-dic. Sin ideas nuevas. Corregidas las alertas del trigo y del maíz (cambio de contrato, no subida real), también las del cierre de ayer."
+  },
+  {
+   "cuando": "2026-12-03T07:40:34Z",
+   "resumen": "Mañana del 3-dic. Sin ideas nuevas ni alertas. Hoy, Huang en el Senado; mañana, el empleo."
   }
  ]
 }
