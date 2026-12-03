@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-03-2010",
+  "cuando": "2026-12-03T20:10:12Z",
+  "tipo": "cierre",
+  "titular": "Wall Street borra la caída del aviso sobre el cifrado; la ciberseguridad sube un 15 %",
+  "hoy": "Al cierre de hoy no se compra nada. Wall Street ha borrado la caída de antes de abrir: el S&P 500 está plano (−0,1 %), el Nasdaq-100 sube un 0,8 % y el VIX acaba en 19,0, sin miedo alto. La ciberseguridad sube entre un 13 % y un 15 % y las criptomonedas se hunden (bitcoin −12 %), los dos ya descartados esta mañana. Ideas abiertas: Nasdaq +10,3 % y chips +1,5 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-03-1236",
   "cuando": "2026-12-03T12:36:36Z",
   "tipo": "preapertura",
