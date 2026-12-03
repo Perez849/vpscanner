@@ -1,31 +1,34 @@
 {
- "actualizado": "2026-12-03T07:40:34Z",
+ "actualizado": "2026-12-03T12:36:36Z",
  "sesion": {
-  "cuando": "2026-12-03T07:40:34Z",
-  "tipo": "mañana",
-  "titular": "El Kospi sube más de un 3 % y Huang declara hoy en el Senado",
+  "cuando": "2026-12-03T12:36:36Z",
+  "tipo": "preapertura",
+  "titular": "La NSA pide cambiar el cifrado: la ciberseguridad sube un 10 % y el bitcoin cae un 12 %",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Wall Street cerró plana (S&P 500 −0,03 %), con los chips a la baja (−2,5 %). Los futuros apenas se mueven (S&P −0,2 %, Nasdaq +0,1 %) y el VIX cerró en 18,4. Ninguna condición del entrenamiento se activa. Hoy Huang comparece en público ante el Comité de Banca del Senado y mañana se publica el empleo de EE. UU. Ideas abiertas: Nasdaq +9,5 % y chips −0,9 % desde la entrada."
+   "texto": "Hoy no se compra nada. La NSA, junto a otras agencias y ocho grandes tecnológicas, pide actualizar ya el cifrado tras unos descubrimientos de la inteligencia artificial, aunque dice que no hay una amenaza inmediata. Antes de abrir, la ciberseguridad sube entre un 7 % y un 11 %, las empresas de criptomonedas caen entre un 10 % y un 17 %, los futuros bajan un 1,2 % y el VIX sube a 21,6. No es pánico (haría falta el miedo alto) y comprar lo que ya ha subido es lo evidente. Ideas abiertas: Nasdaq +8,2 % y chips −2,3 % desde la entrada."
   },
   "cambios": [
-   "Sin alertas. El trigo y el maíz, medidos ya con el contrato de marzo, apenas se mueven (+0,3 % y +0,7 %).",
-   "Nasdaq (abierta): QQQ cerró ayer en 666,3 $ (−0,6 %), +9,5 % sobre la entrada. Chips (abierta): SMH en 455,4 $ (−2,5 %), −0,9 %."
+   "Sin alertas del entrenamiento: el miedo sube (VIX 21,6), pero lejos del nivel alto.",
+   "Nuevo descarte: comprar ciberseguridad por el aviso de la NSA. Ya sube un 7–11 % antes de abrir, tras otro 4–11 % el 30 de noviembre. Es un aviso, no un ataque: una comprobación rápida de seis avisos parecidos (Heartbleed, Spectre, Log4j, los estándares poscuánticos…) da resultados mixtos, con 4 de 6 por debajo del mercado a 20 sesiones.",
+   "Nuevo descarte: comprar el castigo de las criptomonedas (Coinbase −14 %, Strategy −17 %, Robinhood −10 %). El aviso afecta a la propia base de su negocio, las firmas con curvas elípticas: no es un susto pasajero.",
+   "Nuevo descarte: Salesforce −8,5 % antes de abrir. Bate las estimaciones, pero sus previsiones para el trimestre decepcionan. Es un problema propio sin miedo alto («caido»).",
+   "Chips (abierta): antes de abrir, el SMH está en 448,8 $ (−1,5 %), −2,3 % desde la entrada. Nasdaq (abierta): QQQ en 658,1 $ (−1,2 %), +8,2 %."
   ],
-  "pulso": "Wall Street cerró ayer plana: S&P 500 −0,03 % (SPY 738,9 $), Nasdaq-100 −0,6 %, chips −2,5 % (SMH), con Nvidia −3,2 %. El VIX cerró en 18,4. Esta mañana los futuros apenas se mueven: S&P −0,2 % y Nasdaq +0,1 %. En Asia, el Kospi sube un 3,2 % y el Nikkei un 1,6 %; Hong Kong cae un 0,6 %. Europa cerró ayer al alza (Euro Stoxx 50 +1,2 %, Ibex +0,9 %). El WTI está plano (87,0 $), el oro sube un 0,3 % y el bono a diez años está en el 5,08 %.",
+  "pulso": "Antes de abrir, los futuros caen: S&P −1,2 % (SPY 730,5 $), Nasdaq −1,3 %. El VIX sube a 21,6 (+18 %). La ciberseguridad se dispara: Cloudflare +11 %, Palo Alto +10 %, Zscaler +9 %, CrowdStrike +9 %, Fortinet +7 %. Las criptomonedas se hunden: bitcoin −12 % (51.800 $), Strategy −17 %, Coinbase −14 %, Robinhood −10 %. Salesforce −8,5 %, Nvidia −3,4 %, chips −1,5 % (SMH). El oro sube un 2,8 % (3.783 $) y el WTI cae un 1,6 % (85,6 $). Europa baja: Euro Stoxx 50 −0,5 %, Ibex −0,8 %.",
   "hechos": [
    {
-    "titulo": "Huang comparece hoy en público ante el Senado",
-    "detalle": "El consejero delegado de Nvidia declara ante el Comité de Banca del Senado, tras dos días de comparecencias a puerta cerrada en la Cámara de Representantes por el caso de la presunta espía china. Nvidia ha caído un 3,2 % ayer.",
-    "efecto": "Hasta que no haya una sanción o una norma, no hay hecho que comprar o descartar. Si de la comparecencia sale un castigo a todo el sector, se mirará con la lección «norma».",
-    "tono": "neutro",
+    "titulo": "La NSA pide actualizar ya el cifrado tras descubrimientos de la inteligencia artificial",
+    "detalle": "La NSA, la agencia de ciberseguridad CISA y la Oficina del Director Nacional de Ciberseguridad piden acelerar el paso al cifrado poscuántico por descubrimientos que laboratorios de inteligencia artificial comunicaron en privado al Gobierno. Dicen que no suponen «una amenaza inmediata y generalizada», pero avisan de que se está guardando información cifrada para descifrarla más adelante. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle se suman al llamamiento. Anthropic dice que uno de sus modelos encontró un nuevo método teórico, sin consecuencias prácticas hoy; la NSA no confirma si su aviso tiene que ver con eso. Un criptógrafo cree que el aviso apunta a las curvas elípticas más usadas.",
+    "efecto": "Es un aviso oficial, no un ataque. La ciberseguridad ya lo ha recogido (+7–11 % antes de abrir). Las criptomonedas, cuyas firmas usan curvas elípticas, caen por un riesgo para la base de su negocio. Ninguna de las dos cosas es idea hoy.",
+    "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Mañana, el dato de empleo de EE. UU.",
-    "detalle": "El informe de empleo de noviembre se publica el viernes, con el mercado esperando una subida de tipos de la Reserva Federal la semana que viene.",
-    "efecto": "Un dato no es idea. Solo si el mercado cae con fuerza y el miedo sube mucho se mirará la lección «pánico».",
-    "tono": "neutro",
+    "titulo": "Salesforce cae por sus previsiones",
+    "detalle": "Ingresos récord de 11.630 millones (+13 %) y beneficio por encima de lo esperado, pero previsiones para el cuarto trimestre por debajo de las estimaciones y una cartera de contratos que baja frente al trimestre anterior.",
+    "efecto": "Problema propio sin miedo alto: no se compra («caido»).",
+    "tono": "negativo",
     "nuevo": true
    }
   ]
@@ -341,8 +344,13 @@
     {
      "fecha": "2026-12-03",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró ayer en 666,3 $ (−0,6 %): +9,5 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-03",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 658,1 $ (−1,2 %): +8,2 % sobre la entrada. Caída general, no de las tecnológicas por un problema propio. Sin cambios."
     }
    ],
    "fuentes": [
@@ -604,8 +612,13 @@
     {
      "fecha": "2026-12-03",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El SMH cerró ayer en 455,4 $ (−2,5 %): −0,9 % desde la entrada. Sin ruptura."
+    },
+    {
+     "fecha": "2026-12-03",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 448,8 $ (−1,5 %): −2,3 % desde la entrada. Nvidia −3,4 % el día de Huang en el Senado. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -861,6 +874,45 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Comprar ciberseguridad por el aviso de la NSA sobre el cifrado",
+   "por_que": "Es un aviso oficial, no un ataque que obligue a gastar ya, y el propio aviso dice que no hay una amenaza inmediata. Ya sube un 7–11 % antes de abrir, tras otro 4–11 % el 30 de noviembre. En una comprobación rápida de seis avisos parecidos (Heartbleed, Spectre, Log4j, los estándares poscuánticos de 2022 y 2024 y las filtraciones de herramientas de la NSA de 2016), 4 de 6 quedaron por debajo del mercado a 20 sesiones.",
+   "leccion": "«ataque» (solo con un ataque real) y «susto».",
+   "tipo": "ataque",
+   "valores": [
+    "PANW",
+    "CRWD",
+    "ZS",
+    "NET",
+    "FTNT"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Comprar el castigo de las criptomonedas tras el aviso sobre el cifrado",
+   "por_que": "El aviso afecta a la base de su negocio (las firmas con curvas elípticas): no es un castigo excesivo por un susto, es un riesgo nuevo que puede durar. Y el miedo general no es alto.",
+   "leccion": "«estructural» (aquí en contra) y «miedo».",
+   "tipo": "estructural",
+   "valores": [
+    "COIN",
+    "MSTR",
+    "HOOD"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Comprar Salesforce tras caer un 8,5 % por sus previsiones",
+   "por_que": "Bate las estimaciones, pero las previsiones decepcionan y la cartera de contratos baja: es un problema propio, y sin miedo alto comprar al grande que cae no ha funcionado.",
+   "leccion": "«caido».",
+   "tipo": "caido",
+   "valores": [
+    "CRM"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-02",
    "titulo": "Comprar Grifols tras caer un 10 % por la salida de su consejero delegado",
@@ -1481,6 +1533,10 @@
   {
    "cuando": "2026-12-03T07:40:34Z",
    "resumen": "Mañana del 3-dic. Sin ideas nuevas ni alertas. Hoy, Huang en el Senado; mañana, el empleo."
+  },
+  {
+   "cuando": "2026-12-03T12:36:36Z",
+   "resumen": "Preapertura del 3-dic. Sin ideas nuevas. La NSA pide actualizar el cifrado: tres descartes (ciberseguridad, criptomonedas y Salesforce)."
   }
  ]
 }

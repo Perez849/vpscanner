@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-03-1236",
+  "cuando": "2026-12-03T12:36:36Z",
+  "tipo": "preapertura",
+  "titular": "La NSA pide cambiar el cifrado: la ciberseguridad sube un 10 % y el bitcoin cae un 12 %",
+  "hoy": "Hoy no se compra nada. La NSA, junto a otras agencias y ocho grandes tecnológicas, pide actualizar ya el cifrado tras unos descubrimientos de la inteligencia artificial, aunque dice que no hay una amenaza inmediata. Antes de abrir, la ciberseguridad sube entre un 7 % y un 11 %, las empresas de criptomonedas caen entre un 10 % y un 17 %, los futuros bajan un 1,2 % y el VIX sube a 21,6. No es pánico (haría falta el miedo alto) y comprar lo que ya ha subido es lo evidente. Ideas abiertas: Nasdaq +8,2 % y chips −2,3 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-03-0740",
   "cuando": "2026-12-03T07:40:34Z",
   "tipo": "mañana",
