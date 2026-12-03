@@ -448,7 +448,7 @@
     "AVGO"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 7.0,
    "e20": null,
    "e60": null
   },
@@ -461,7 +461,7 @@
     "CRWD"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 10.33,
    "e20": null,
    "e60": null
   },
@@ -474,7 +474,7 @@
     "INTU"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -1.52,
    "e20": null,
    "e60": null
   },
@@ -490,7 +490,7 @@
     "ANET"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 2.48,
    "e20": null,
    "e60": null
   },
@@ -503,7 +503,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -7.95,
    "e20": null,
    "e60": null
   },
@@ -516,7 +516,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -7.95,
    "e20": null,
    "e60": null
   },
@@ -530,7 +530,7 @@
     "KRE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.51,
    "e20": null,
    "e60": null
   },
@@ -543,7 +543,7 @@
     "QQQ"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.78,
    "e20": null,
    "e60": null
   },
@@ -586,7 +586,7 @@
     "IFX.DE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.44,
    "e20": null,
    "e60": null
   },
@@ -639,7 +639,7 @@
     "SAN.PA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 2.23,
    "e20": null,
    "e60": null
   },
@@ -843,5 +843,5 @@
    }
   }
  },
- "generado": 1796242279
+ "generado": 1796283647
 }
