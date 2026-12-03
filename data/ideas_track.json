@@ -1,5 +1,5 @@
 {
- "generado": 1796301398,
+ "generado": 1796328616,
  "ideas": {
   "2026-11-25-panico-europa": {
    "estado": "cerrada",
@@ -810,5 +810,11 @@
    "hipotetica": true
   }
  },
- "alertas": []
+ "alertas": [
+  "Trigo +4.4 %: pista de fertilizantes (lección «segundo»).",
+  "Oro +2.8 %: las mineras lo recogen el mismo día (lección «obvio»).",
+  "COIN -10.0 %: gigante caído: no se compra (lección «caido»); mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).",
+  "PANW +15.6 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas.",
+  "CRWD +14.3 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas."
+ ]
 }
