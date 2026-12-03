@@ -814,6 +814,51 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-03-comprar-ciberseguridad-por-el-aviso-de-la-nsa-so",
+   "fecha": "2026-12-03",
+   "titulo": "Comprar ciberseguridad por el aviso de la NSA sobre el cifrado",
+   "tipo": "ataque",
+   "valores": [
+    "PANW",
+    "CRWD",
+    "ZS",
+    "NET",
+    "FTNT"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-03-comprar-el-castigo-de-las-criptomonedas-tras-el-",
+   "fecha": "2026-12-03",
+   "titulo": "Comprar el castigo de las criptomonedas tras el aviso sobre el cifrado",
+   "tipo": "estructural",
+   "valores": [
+    "COIN",
+    "MSTR",
+    "HOOD"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-03-comprar-salesforce-tras-caer-un-8-5-por-sus-prev",
+   "fecha": "2026-12-03",
+   "titulo": "Comprar Salesforce tras caer un 8,5 % por sus previsiones",
+   "tipo": "caido",
+   "valores": [
+    "CRM"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -843,5 +888,5 @@
    }
   }
  },
- "generado": 1796283647
+ "generado": 1796301411
 }
