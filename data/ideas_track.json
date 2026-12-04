@@ -1,5 +1,5 @@
 {
- "generado": 1796328616,
+ "generado": 1796370011,
  "ideas": {
   "2026-11-25-panico-europa": {
    "estado": "cerrada",
@@ -152,14 +152,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-02",
+   "hasta": "2026-12-03",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 666.26,
-     "pct": 9.5,
+     "ahora": 672.16,
+     "pct": 10.47,
      "serie": [
-      716.31,
       708.69,
       714.88,
       709.18,
@@ -218,13 +217,14 @@
       650.99,
       658.15,
       670.01,
-      666.26
+      666.26,
+      672.16
      ],
-     "i0": 52
+     "i0": 51
     }
    },
-   "media": 9.5,
-   "spy": 7.11,
+   "media": 10.47,
+   "spy": 7.16,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -232,14 +232,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-02",
+   "hasta": "2026-12-03",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 455.42,
-     "pct": -0.9,
+     "ahora": 469.17,
+     "pct": 2.1,
      "serie": [
-      574.29,
       560.28,
       568.53,
       541.5,
@@ -298,16 +297,16 @@
       440.06,
       449.22,
       467.13,
-      455.42
+      455.42,
+      469.17
      ],
-     "i0": 50
+     "i0": 49
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 331.23,
-     "pct": -5.98,
+     "ahora": 344.08,
+     "pct": -2.33,
      "serie": [
-      468.85,
       454.01,
       456.49,
       424.21,
@@ -366,16 +365,16 @@
       322.04,
       331.63,
       345.56,
-      331.23
+      331.23,
+      344.08
      ],
-     "i0": 50
+     "i0": 49
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 199.11,
-     "pct": -5.93,
+     "ahora": 210.94,
+     "pct": -0.34,
      "serie": [
-      315.84,
       298.01,
       298.22,
       273.49,
@@ -434,13 +433,14 @@
       192.69,
       198.08,
       207.14,
-      199.11
+      199.11,
+      210.94
      ],
-     "i0": 50
+     "i0": 49
     }
    },
-   "media": -4.27,
-   "spy": 1.19,
+   "media": -0.19,
+   "spy": 1.23,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -811,10 +811,8 @@
   }
  },
  "alertas": [
-  "Trigo +4.4 %: pista de fertilizantes (lección «segundo»).",
-  "Oro +2.8 %: las mineras lo recogen el mismo día (lección «obvio»).",
-  "COIN -10.0 %: gigante caído: no se compra (lección «caido»); mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).",
-  "PANW +15.6 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas.",
-  "CRWD +14.3 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas."
+  "Oro +2.5 %: las mineras lo recogen el mismo día (lección «obvio»).",
+  "PANW +14.2 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas.",
+  "CRWD +13.5 %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas."
  ]
 }

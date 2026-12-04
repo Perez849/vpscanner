@@ -1,33 +1,31 @@
 {
- "actualizado": "2026-12-03T20:10:12Z",
+ "actualizado": "2026-12-04T07:40:09Z",
  "sesion": {
-  "cuando": "2026-12-03T20:10:12Z",
-  "tipo": "cierre",
-  "titular": "Wall Street borra la caída del aviso sobre el cifrado; la ciberseguridad sube un 15 %",
+  "cuando": "2026-12-04T07:40:09Z",
+  "tipo": "mañana",
+  "titular": "Vuelven las dudas sobre la inteligencia artificial: el Kospi cae un 5 % y el Nasdaq, un 2,3 % en futuros",
   "hoy": {
    "accion": "nada",
-   "texto": "Al cierre de hoy no se compra nada. Wall Street ha borrado la caída de antes de abrir: el S&P 500 está plano (−0,1 %), el Nasdaq-100 sube un 0,8 % y el VIX acaba en 19,0, sin miedo alto. La ciberseguridad sube entre un 13 % y un 15 % y las criptomonedas se hunden (bitcoin −12 %), los dos ya descartados esta mañana. Ideas abiertas: Nasdaq +10,3 % y chips +1,5 % desde la entrada."
+   "texto": "Hoy no se compra nada todavía. Wall Street cerró plana ayer y el VIX en 18,5, pero esta noche Asia se ha hundido (Kospi −5 %, Nikkei −2,7 %) y los futuros del Nasdaq caen un 2,3 %, por un informe de prensa según el cual los ingresos de OpenAI han dejado de crecer. Hoy se publica el empleo de EE. UU. Si el golpe llega con el miedo alto, la lección «pánico» se mirará al cierre. Ideas abiertas: Nasdaq +10,5 % y chips +2,1 % desde la entrada al cierre de ayer."
   },
   "cambios": [
-   "Alertas: Palo Alto +15,4 % y CrowdStrike +14,2 %, con todas sus competidoras también al alza (Cloudflare +15 %, Zscaler +15 %, Fortinet +13 %) → no hay castigo que comprar («contagio»). Ya descartado esta mañana.",
-   "Alerta: Coinbase −10,2 %. Sus competidoras no suben (Strategy −17 %, bitcoin −12 %), así que no hay rival que comprar («rival»). Ya descartado esta mañana.",
-   "Alerta: oro +2,8 % (3.781 $). Las mineras lo recogen el mismo día («obvio»).",
-   "Alerta del trigo (+4,4 %): otra vez el cambio de contrato. Con el mismo contrato de marzo, el trigo cae un 0,6 % y el maíz está plano.",
-   "Nasdaq (abierta): a las 21:10, QQQ en 671,4 $ (+0,8 %), +10,3 % sobre la entrada. Chips (abierta): SMH en 466,4 $ (+2,4 %), +1,5 %."
+   "Alertas de ayer (ciberseguridad +14 %, oro +2,5 %): atendidas al cierre; ninguna es idea. El oro ya devuelve la subida esta noche (−2,8 %).",
+   "Atentos hoy: si el S&P 500 cae un 2 % o más con el miedo alto, salta la condición de la lección «pánico», en EE. UU. y, mañana, en Europa.",
+   "Nasdaq (abierta): QQQ cerró ayer en 672,2 $, +10,5 % sobre la entrada; con los futuros, rondaría +8 %. Chips (abierta): SMH en 469,2 $, +2,1 %."
   ],
-  "pulso": "A las 21:10, el S&P 500 cae un 0,1 % (SPY 738,3 $), el Nasdaq-100 sube un 0,8 % y el Russell 2000 cae un 0,3 %. La ciberseguridad se dispara: Palo Alto +15 %, Cloudflare +15 %, Zscaler +15 %, CrowdStrike +14 %, Fortinet +13 %. Las criptomonedas se hunden: bitcoin −12 % (51.500 $), Strategy −17 %, Coinbase −10 %. Los chips suben un 2,4 % (Lam Research +5,4 %, Applied Materials +3,6 %), aunque Nvidia cae un 1,7 %. Salesforce −6,2 %. El VIX acaba en 19,0. El oro sube un 2,8 % y el WTI cae un 3,1 % (84,3 $). Europa cerró mixta: Euro Stoxx 50 +0,2 %, Ibex −0,3 %.",
+  "pulso": "Wall Street cerró ayer plana: S&P 500 +0,04 % (SPY 739,2 $), Nasdaq-100 +0,9 %, chips +3,0 % (SMH). El VIX cerró en 18,5. Esta noche, venta general: futuros del S&P −1,1 % y del Nasdaq −2,3 %; Kospi −5,0 %, Nikkei −2,7 %, Hong Kong −1,3 %. El bitcoin sigue cayendo (51.300 $). El oro baja un 2,8 % (3.665 $) y el WTI un 0,8 % (83,7 $). El bono a diez años, en el 5,08 %. Europa cerró ayer mixta (Euro Stoxx 50 +0,2 %, Ibex −0,3 %).",
   "hechos": [
    {
-    "titulo": "Huang, en el Senado: admite que chips de Nvidia han llegado de contrabando a China",
-    "detalle": "En una comparecencia de unas tres horas ante el Comité de Banca, con preguntas duras de los dos partidos, Huang dijo que cree que chips de Nvidia han llegado a China de contrabando y negó haber pasado información sensible a la presunta espía. Admitió una relación con una subordinada de Nvidia. Al terminar, el comité votó citar al secretario de Comercio, Howard Lutnick.",
-    "efecto": "Nvidia cae un 1,7 %, pero el resto de los chips sube. Todavía no hay sanción ni norma nueva: no hay castigo que comprar. Si Comercio endurece las exportaciones, se mirará con la lección «norma».",
+    "titulo": "Un informe sobre OpenAI hunde a los valores de la inteligencia artificial en Asia",
+    "detalle": "Según la prensa, un informe dice que los ingresos anualizados de OpenAI rondaban los 50.000 millones de dólares a finales de noviembre, casi lo mismo que dos meses antes. La empresa no lo ha confirmado. El Kospi, que llegó a subir casi un 3 %, acabó cayendo un 5 %.",
+    "efecto": "Es un dato sin confirmar sobre una empresa que no cotiza. Por sí solo no es idea. Si arrastra a todo el mercado con el miedo alto, se mirará la lección «pánico» al cierre.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "El mercado digiere el aviso de la NSA sobre el cifrado",
-    "detalle": "Los futuros llegaron a caer un 1,2 % antes de abrir, pero el S&P 500 acaba plano. La ciberseguridad sube con fuerza y las criptomonedas caen.",
-    "efecto": "Sin miedo alto (VIX 19,0), no hay pánico que comprar. Los descartes de esta mañana se mantienen.",
+    "titulo": "Hoy, el empleo de noviembre en EE. UU.",
+    "detalle": "El mercado da casi por hecha una subida de tipos de un cuarto de punto en la reunión de la Reserva Federal del 8 y 9 de diciembre.",
+    "efecto": "Un dato no es idea. Puede añadir volatilidad a un día ya nervioso.",
     "tono": "neutro",
     "nuevo": true
    }
@@ -354,8 +352,13 @@
     {
      "fecha": "2026-12-03",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el QQQ está en 671,4 $ (+0,8 %): +10,3 % sobre la entrada, nuevo máximo de la idea. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 672,2 $: +10,5 % sobre la entrada. Los futuros del Nasdaq caen un 2,3 % esta mañana por el informe sobre OpenAI: es una caída general, no una ruptura. Sin cambios."
     }
    ],
    "fuentes": [
@@ -627,8 +630,13 @@
     {
      "fecha": "2026-12-03",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el SMH está en 466,4 $ (+2,4 %): +1,5 % desde la entrada. Lam Research +5,4 %, Applied Materials +3,6 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró ayer en 469,2 $ (+3,0 %): +2,1 % desde la entrada. Esta mañana los chips asiáticos caen con fuerza. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -1548,6 +1556,10 @@
   {
    "cuando": "2026-12-03T20:10:12Z",
    "resumen": "Cierre del 3-dic. Sin ideas nuevas. Wall Street borra la caída por el aviso de la NSA; las alertas de ciberseguridad, Coinbase, oro y trigo se atienden sin idea."
+  },
+  {
+   "cuando": "2026-12-04T07:40:09Z",
+   "resumen": "Mañana del 4-dic. Sin ideas nuevas. Venta en Asia y en los futuros del Nasdaq por un informe sobre OpenAI; hoy, el empleo. Atentos a la lección «pánico» al cierre."
   }
  ]
 }

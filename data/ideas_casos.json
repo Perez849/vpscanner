@@ -557,7 +557,7 @@
     "AVGO"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 18.88,
    "e20": null,
    "e60": null
   },
@@ -572,7 +572,7 @@
     "JETS"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -1.63,
    "e20": null,
    "e60": null
   },
@@ -600,7 +600,7 @@
     "TXN"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 20.09,
    "e20": null,
    "e60": null
   },
@@ -613,7 +613,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.6,
    "e20": null,
    "e60": null
   },
@@ -626,7 +626,7 @@
     "XBI"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.41,
    "e20": null,
    "e60": null
   },
@@ -654,7 +654,7 @@
     "BMW.DE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -4.12,
    "e20": null,
    "e60": null
   },
@@ -668,7 +668,7 @@
     "^IBEX"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.85,
    "e20": null,
    "e60": null
   },
@@ -681,7 +681,7 @@
     "^IBEX"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -1.7,
    "e20": null,
    "e60": null
   },
@@ -724,7 +724,7 @@
     "^IBEX"
    ],
    "dada": true,
-   "e5": null,
+   "e5": -0.85,
    "e20": null,
    "e60": null,
    "conviccion": 2,
@@ -888,5 +888,5 @@
    }
   }
  },
- "generado": 1796328635
+ "generado": 1796370022
 }
