@@ -859,6 +859,21 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-04-comprar-nvidia-oracle-o-arm-tras-caer-un-810",
+   "fecha": "2026-12-04",
+   "titulo": "Comprar Nvidia, Oracle o Arm tras caer un 8–10 %",
+   "tipo": "caido",
+   "valores": [
+    "NVDA",
+    "ORCL",
+    "ARM"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -888,5 +903,5 @@
    }
   }
  },
- "generado": 1796387719
+ "generado": 1796415049
 }

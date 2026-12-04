@@ -1,23 +1,40 @@
 {
- "actualizado": "2026-12-04T12:35:05Z",
+ "actualizado": "2026-12-04T20:10:31Z",
  "sesion": {
-  "cuando": "2026-12-04T12:35:05Z",
-  "tipo": "preapertura",
-  "titular": "Los chips caen un 4 % antes de abrir; Europa aguanta",
+  "cuando": "2026-12-04T20:10:31Z",
+  "tipo": "cierre",
+  "titular": "Nvidia se hunde un 8 % por el retraso de sus cuentas y el empleo cae: sin miedo alto, no se compra",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada antes de abrir. La venta por las dudas sobre la inteligencia artificial sigue en los chips (SMH −4 %, Nvidia −4,5 %, Oracle −5,8 %), pero el S&P 500 solo cae un 0,5 % en futuros, Europa sube un poco y el VIX está en 20,0: no hay miedo alto. A las 14:30 se publica el empleo de EE. UU. Ideas abiertas: Nasdaq +8,8 % y chips −2,0 % desde la entrada."
+   "texto": "Al cierre de hoy no se compra nada. El S&P 500 cae un 1,6 % y el Nasdaq-100 un 2,6 %, pero el VIX solo sube a 20,3: lejos del miedo alto que pide la lección «pánico». El empleo de noviembre cae por sorpresa (−6.000 puestos) y Nvidia se hunde un 8,4 % porque, según la prensa, no presentará a tiempo sus cuentas trimestrales. Comprar a Nvidia, Oracle o Arm por la caída es comprar un problema propio. Ideas abiertas: Nasdaq +7,6 % y chips −3,7 % desde la entrada."
   },
   "cambios": [
-   "Alertas de días anteriores (oro, Palo Alto, CrowdStrike): atendidas; ninguna es idea. El oro devuelve hoy la subida (−2,7 %).",
-   "Chips (abierta): antes de abrir, el SMH está en 450,4 $ (−4,0 %), −2,0 % desde la entrada. Es la venta general de la inteligencia artificial, no la norma de exportación que la invalidaría. Nasdaq (abierta): QQQ en 661,9 $ (−1,5 %), +8,8 %."
+   "Alerta: Arm −10,2 %. Sus competidoras no suben (los chips caen un 5,7 %), así que no hay rival que comprar, y comprar a la grande que cae no funciona sin miedo alto («caido»).",
+   "Alerta: los chips de EE. UU. caen un 4,1 % más que el S&P 500. No se compran ASML ni Infineon mañana por contagio: en Europa siguen peor después («europa»).",
+   "Nuevo descarte: comprar Nvidia, Oracle o Arm tras caer un 8–10 %. Son problemas propios (el retraso de las cuentas de Nvidia, la dependencia de Oracle de OpenAI), con el VIX en 20.",
+   "Nasdaq (abierta): a las 21:10, QQQ en 654,6 $ (−2,6 %), +7,6 % sobre la entrada. Ojo: parte de la caída de hoy es un problema propio de Nvidia, no solo venta general; si eso pasa a ser lo que mueve al índice, se cumpliría la invalidación. De momento, no.",
+   "Chips (abierta): SMH en 442,6 $ (−5,7 %), −3,7 % desde la entrada. El retraso de Nvidia no es lo que invalida la idea (ampliar la norma o recortar previsiones por ella), pero pesa en contra. Dentro de lo normal del camino (mediana −8 %)."
   ],
-  "pulso": "Antes de abrir, los futuros del S&P 500 caen un 0,5 % (SPY 735,6 $) y los del Nasdaq un 1,6 %. Los chips y la nube, a la baja: Oracle −5,8 %, Lam Research −4,8 %, AMD −4,5 %, Nvidia −4,5 %, Applied Materials −4,2 %, Broadcom −4,0 % (SMH −4,0 %), Microsoft −2,3 %. El VIX sube a 20,0. Europa aguanta: Euro Stoxx 50 +0,1 %, Ibex +0,2 %, DAX +0,5 %. El WTI cae un 2,6 % (82,1 $) y el oro un 2,7 % (3.671 $). El bitcoin, en 52.000 $.",
+  "pulso": "A las 21:10, el S&P 500 cae un 1,6 % (SPY 727,7 $), el Nasdaq-100 un 2,6 % y el Russell 2000 un 0,4 %. La inteligencia artificial se hunde: Oracle −9,5 %, Nvidia −8,4 %, Broadcom −8,1 %, AMD −7,9 %, Arm −10,2 %, Applied Materials −6,2 %, Lam Research −6,1 % (SMH −5,7 %), Microsoft −3,8 %. El VIX sube a 20,3. El bitcoin cae otro 8,5 % (48.300 $). El bono a diez años baja al 5,03 % tras el empleo; el oro sube un 1 % y el WTI cae un 1,5 % (83,1 $). Europa cerró a la baja: Euro Stoxx 50 −0,3 %, Ibex −0,6 %.",
   "hechos": [
    {
-    "titulo": "La venta de la inteligencia artificial llega a los chips de EE. UU.",
-    "detalle": "Tras el hundimiento de Asia por el informe sin confirmar sobre los ingresos de OpenAI, los fabricantes de chips y las empresas de la nube caen entre un 2 % y un 6 % antes de abrir. El resto del mercado aguanta mejor.",
-    "efecto": "Una caída sectorial con el VIX en 20 no es pánico. Se mira al cierre: si el S&P 500 cae un 2 % o más con el miedo alto, salta la lección «pánico».",
+    "titulo": "El empleo cae por sorpresa en noviembre",
+    "detalle": "EE. UU. perdió 6.000 empleos en noviembre, frente a una subida de unos 85.000–90.000 que se esperaba. El paro baja al 4,0 % y los salarios suben solo un 0,2 %, lo menos en cinco años. El mercado sigue esperando una subida de tipos el 9 de diciembre.",
+    "efecto": "Un dato no es idea. Baja la rentabilidad del bono, pero no hay pánico (VIX 20).",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Nvidia no presentará a tiempo sus cuentas trimestrales, según la prensa",
+    "detalle": "Según Semafor, Nvidia no presentará su informe trimestral (10-Q) antes del plazo de hoy. Su directora financiera dice que necesitan más tiempo para describir los riesgos; un analista de UBS dice que Nvidia le explicó que se trata de añadir riesgos por la investigación a Huang. La prensa recuerda que el mes pasado se informó de que la SEC revisa posibles problemas contables. Nvidia cae un 8,4 %.",
+    "efecto": "Es un problema propio de Nvidia: comprar a la grande que cae por un problema suyo no ha funcionado («caido»). Pesa sobre las dos ideas abiertas.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "El informe sobre los ingresos de OpenAI arrastra a Oracle",
+    "detalle": "Según The Wall Street Journal, el crecimiento de los ingresos de OpenAI se ha frenado. Oracle, socio importante de OpenAI, cae por debajo de 100 $, su mínimo desde mayo de 2023.",
+    "efecto": "Problema propio de Oracle por su dependencia de un cliente: no se compra.",
     "tono": "negativo",
     "nuevo": true
    }
@@ -354,8 +371,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 661,9 $ (−1,5 %): +8,8 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el QQQ está en 654,6 $ (−2,6 %): +7,6 % sobre la entrada. Parte de la caída es un problema propio de Nvidia; se vigila si eso pasa a ser lo que mueve al índice (sería la invalidación). De momento, no."
     }
    ],
    "fuentes": [
@@ -637,8 +659,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 450,4 $ (−4,0 %): −2,0 % desde la entrada. Caída general de la inteligencia artificial, no la ampliación de la norma. Sin ruptura."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A las 21:10, el SMH está en 442,6 $ (−5,7 %): −3,7 % desde la entrada. Nvidia −8,4 % por el retraso de sus cuentas. No es la invalidación (ampliar la norma o recortar previsiones por ella), pero pesa en contra. Dentro de lo normal del camino."
     }
    ],
    "fuentes": [
@@ -894,6 +921,19 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-04",
+   "titulo": "Comprar Nvidia, Oracle o Arm tras caer un 8–10 %",
+   "por_que": "Son problemas propios: Nvidia retrasa sus cuentas mientras la investigan, Oracle depende de un OpenAI que, según la prensa, crece menos, y Arm cae con todo el sector. Con el VIX en 20, comprar a la grande que cae no ha funcionado.",
+   "leccion": "«caido» y «miedo» (solo con el miedo alto).",
+   "tipo": "caido",
+   "valores": [
+    "NVDA",
+    "ORCL",
+    "ARM"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-03",
    "titulo": "Comprar ciberseguridad por el aviso de la NSA sobre el cifrado",
@@ -1566,6 +1606,10 @@
   {
    "cuando": "2026-12-04T12:35:05Z",
    "resumen": "Preapertura del 4-dic. Sin ideas nuevas. Chips −4 % antes de abrir; Europa aguanta; el empleo a las 14:30."
+  },
+  {
+   "cuando": "2026-12-04T20:10:31Z",
+   "resumen": "Cierre del 4-dic. Sin ideas nuevas. S&P −1,6 % con el VIX en 20: no es pánico. Empleo −6.000; Nvidia −8 % por el retraso de sus cuentas. Un descarte (Nvidia, Oracle, Arm)."
   }
  ]
 }
