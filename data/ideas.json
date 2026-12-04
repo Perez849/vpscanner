@@ -1,32 +1,24 @@
 {
- "actualizado": "2026-12-04T07:40:09Z",
+ "actualizado": "2026-12-04T12:35:05Z",
  "sesion": {
-  "cuando": "2026-12-04T07:40:09Z",
-  "tipo": "mañana",
-  "titular": "Vuelven las dudas sobre la inteligencia artificial: el Kospi cae un 5 % y el Nasdaq, un 2,3 % en futuros",
+  "cuando": "2026-12-04T12:35:05Z",
+  "tipo": "preapertura",
+  "titular": "Los chips caen un 4 % antes de abrir; Europa aguanta",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada todavía. Wall Street cerró plana ayer y el VIX en 18,5, pero esta noche Asia se ha hundido (Kospi −5 %, Nikkei −2,7 %) y los futuros del Nasdaq caen un 2,3 %, por un informe de prensa según el cual los ingresos de OpenAI han dejado de crecer. Hoy se publica el empleo de EE. UU. Si el golpe llega con el miedo alto, la lección «pánico» se mirará al cierre. Ideas abiertas: Nasdaq +10,5 % y chips +2,1 % desde la entrada al cierre de ayer."
+   "texto": "Hoy no se compra nada antes de abrir. La venta por las dudas sobre la inteligencia artificial sigue en los chips (SMH −4 %, Nvidia −4,5 %, Oracle −5,8 %), pero el S&P 500 solo cae un 0,5 % en futuros, Europa sube un poco y el VIX está en 20,0: no hay miedo alto. A las 14:30 se publica el empleo de EE. UU. Ideas abiertas: Nasdaq +8,8 % y chips −2,0 % desde la entrada."
   },
   "cambios": [
-   "Alertas de ayer (ciberseguridad +14 %, oro +2,5 %): atendidas al cierre; ninguna es idea. El oro ya devuelve la subida esta noche (−2,8 %).",
-   "Atentos hoy: si el S&P 500 cae un 2 % o más con el miedo alto, salta la condición de la lección «pánico», en EE. UU. y, mañana, en Europa.",
-   "Nasdaq (abierta): QQQ cerró ayer en 672,2 $, +10,5 % sobre la entrada; con los futuros, rondaría +8 %. Chips (abierta): SMH en 469,2 $, +2,1 %."
+   "Alertas de días anteriores (oro, Palo Alto, CrowdStrike): atendidas; ninguna es idea. El oro devuelve hoy la subida (−2,7 %).",
+   "Chips (abierta): antes de abrir, el SMH está en 450,4 $ (−4,0 %), −2,0 % desde la entrada. Es la venta general de la inteligencia artificial, no la norma de exportación que la invalidaría. Nasdaq (abierta): QQQ en 661,9 $ (−1,5 %), +8,8 %."
   ],
-  "pulso": "Wall Street cerró ayer plana: S&P 500 +0,04 % (SPY 739,2 $), Nasdaq-100 +0,9 %, chips +3,0 % (SMH). El VIX cerró en 18,5. Esta noche, venta general: futuros del S&P −1,1 % y del Nasdaq −2,3 %; Kospi −5,0 %, Nikkei −2,7 %, Hong Kong −1,3 %. El bitcoin sigue cayendo (51.300 $). El oro baja un 2,8 % (3.665 $) y el WTI un 0,8 % (83,7 $). El bono a diez años, en el 5,08 %. Europa cerró ayer mixta (Euro Stoxx 50 +0,2 %, Ibex −0,3 %).",
+  "pulso": "Antes de abrir, los futuros del S&P 500 caen un 0,5 % (SPY 735,6 $) y los del Nasdaq un 1,6 %. Los chips y la nube, a la baja: Oracle −5,8 %, Lam Research −4,8 %, AMD −4,5 %, Nvidia −4,5 %, Applied Materials −4,2 %, Broadcom −4,0 % (SMH −4,0 %), Microsoft −2,3 %. El VIX sube a 20,0. Europa aguanta: Euro Stoxx 50 +0,1 %, Ibex +0,2 %, DAX +0,5 %. El WTI cae un 2,6 % (82,1 $) y el oro un 2,7 % (3.671 $). El bitcoin, en 52.000 $.",
   "hechos": [
    {
-    "titulo": "Un informe sobre OpenAI hunde a los valores de la inteligencia artificial en Asia",
-    "detalle": "Según la prensa, un informe dice que los ingresos anualizados de OpenAI rondaban los 50.000 millones de dólares a finales de noviembre, casi lo mismo que dos meses antes. La empresa no lo ha confirmado. El Kospi, que llegó a subir casi un 3 %, acabó cayendo un 5 %.",
-    "efecto": "Es un dato sin confirmar sobre una empresa que no cotiza. Por sí solo no es idea. Si arrastra a todo el mercado con el miedo alto, se mirará la lección «pánico» al cierre.",
+    "titulo": "La venta de la inteligencia artificial llega a los chips de EE. UU.",
+    "detalle": "Tras el hundimiento de Asia por el informe sin confirmar sobre los ingresos de OpenAI, los fabricantes de chips y las empresas de la nube caen entre un 2 % y un 6 % antes de abrir. El resto del mercado aguanta mejor.",
+    "efecto": "Una caída sectorial con el VIX en 20 no es pánico. Se mira al cierre: si el S&P 500 cae un 2 % o más con el miedo alto, salta la lección «pánico».",
     "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Hoy, el empleo de noviembre en EE. UU.",
-    "detalle": "El mercado da casi por hecha una subida de tipos de un cuarto de punto en la reunión de la Reserva Federal del 8 y 9 de diciembre.",
-    "efecto": "Un dato no es idea. Puede añadir volatilidad a un día ya nervioso.",
-    "tono": "neutro",
     "nuevo": true
    }
   ]
@@ -357,8 +349,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró ayer en 672,2 $: +10,5 % sobre la entrada. Los futuros del Nasdaq caen un 2,3 % esta mañana por el informe sobre OpenAI: es una caída general, no una ruptura. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 661,9 $ (−1,5 %): +8,8 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -635,8 +632,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El SMH cerró ayer en 469,2 $ (+3,0 %): +2,1 % desde la entrada. Esta mañana los chips asiáticos caen con fuerza. Sin ruptura."
+    },
+    {
+     "fecha": "2026-12-04",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 450,4 $ (−4,0 %): −2,0 % desde la entrada. Caída general de la inteligencia artificial, no la ampliación de la norma. Sin ruptura."
     }
    ],
    "fuentes": [
@@ -1560,6 +1562,10 @@
   {
    "cuando": "2026-12-04T07:40:09Z",
    "resumen": "Mañana del 4-dic. Sin ideas nuevas. Venta en Asia y en los futuros del Nasdaq por un informe sobre OpenAI; hoy, el empleo. Atentos a la lección «pánico» al cierre."
+  },
+  {
+   "cuando": "2026-12-04T12:35:05Z",
+   "resumen": "Preapertura del 4-dic. Sin ideas nuevas. Chips −4 % antes de abrir; Europa aguanta; el empleo a las 14:30."
   }
  ]
 }

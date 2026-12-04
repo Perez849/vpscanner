@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-04-1235",
+  "cuando": "2026-12-04T12:35:05Z",
+  "tipo": "preapertura",
+  "titular": "Los chips caen un 4 % antes de abrir; Europa aguanta",
+  "hoy": "Hoy no se compra nada antes de abrir. La venta por las dudas sobre la inteligencia artificial sigue en los chips (SMH −4 %, Nvidia −4,5 %, Oracle −5,8 %), pero el S&P 500 solo cae un 0,5 % en futuros, Europa sube un poco y el VIX está en 20,0: no hay miedo alto. A las 14:30 se publica el empleo de EE. UU. Ideas abiertas: Nasdaq +8,8 % y chips −2,0 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-04-0740",
   "cuando": "2026-12-04T07:40:09Z",
   "tipo": "mañana",
