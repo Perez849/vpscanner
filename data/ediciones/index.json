@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-04-2010",
+  "cuando": "2026-12-04T20:10:31Z",
+  "tipo": "cierre",
+  "titular": "Nvidia se hunde un 8 % por el retraso de sus cuentas y el empleo cae: sin miedo alto, no se compra",
+  "hoy": "Al cierre de hoy no se compra nada. El S&P 500 cae un 1,6 % y el Nasdaq-100 un 2,6 %, pero el VIX solo sube a 20,3: lejos del miedo alto que pide la lección «pánico». El empleo de noviembre cae por sorpresa (−6.000 puestos) y Nvidia se hunde un 8,4 % porque, según la prensa, no presentará a tiempo sus cuentas trimestrales. Comprar a Nvidia, Oracle o Arm por la caída es comprar un problema propio. Ideas abiertas: Nasdaq +7,6 % y chips −3,7 % desde la entrada.",
+  "accion": "nada",
+  "vivas": 2
+ },
+ {
   "id": "2026-12-04-1235",
   "cuando": "2026-12-04T12:35:05Z",
   "tipo": "preapertura",
