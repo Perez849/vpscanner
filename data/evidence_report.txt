@@ -1,135 +1,135 @@
-ESTUDIO DE EVIDENCIA · 500 valores · 1,229,346 barras · 2016-11-23 → 2026-11-27 · coste 0.15 % · salida a 10 sesiones
+ESTUDIO DE EVIDENCIA · 498 valores · 1,224,941 barras · 2016-11-30 → 2026-12-04 · coste 0.15 % · salida a 10 sesiones
 
-=== Los 50 valores más negociados en cada fecha (122,850 barras) · umbral del mejor de 103: |t| ≥ 3.52 (p95) / 4.02 (p99, poco preciso) ===
+=== Los 50 valores más negociados en cada fecha (122,900 barras) · umbral del mejor de 103: |t| ≥ 3.62 (p95) / 4.13 (p99, poco preciso) ===
   patrón                            n    ganan   media  exceso      t  años+   vs año     t
-  ▼ resistance_reject             257    51.8%  +0.20%  +0.97%   +2.7   9/10   +0.93%  +2.1
-  ▼ diamond_bear                  115    39.1%  -2.61%  -1.51%   -2.4   1/8    -1.85%  -2.3
-  ▲ base_near_high                846    51.7%  -0.05%  -0.37%   -2.3   4/10   -0.68%  -2.9
-  ▼ three_outside_dn              394    39.3%  -1.78%  -0.88%   -2.1   2/10   -0.96%  -1.7
-  ▲ diamond_bull                  103    46.6%  -0.64%  -1.25%   -2.1   1/7    -1.07%  -1.4
-  ▲ bb_squeeze_up                1179    52.5%  +0.20%  -0.37%   -2.0   3/10   -0.39%  -1.4
-  ▲ box_up                       1667    53.0%  +0.21%  -0.30%   -1.9   4/10   -0.34%  -1.4
-  ▼ sym_tri_dn                     27    44.4%  +0.28%  +1.42%   +1.9   0/0    +0.99%  +1.4
-  ▲ cup_handle                     73    41.1%  -1.25%  -1.06%   -1.8   1/5    -1.60%  -2.7
-  ▼ donch55_dn                   1703    39.3%  -1.50%  -0.38%   -1.8   1/10   -0.91%  -1.3
-  ▲ marubozu_bull                 320    56.2%  +0.75%  +0.76%   +1.8   7/10   +0.33%  +0.5
+  ▼ resistance_reject             259    52.1%  +0.21%  +1.02%   +2.7   9/10   +0.95%  +2.1
+  ▼ diamond_bear                  116    38.8%  -2.64%  -1.53%   -2.4   1/8    -1.88%  -2.3
+  ▲ diamond_bull                  103    46.6%  -0.64%  -1.25%   -2.4   1/7    -1.07%  -1.5
+  ▲ base_near_high                838    51.4%  -0.07%  -0.38%   -2.3   4/10   -0.70%  -3.5
+  ▲ bb_squeeze_up                1177    52.6%  +0.21%  -0.36%   -2.0   3/10   -0.39%  -1.4
+  ▼ sym_tri_dn                     26    46.2%  +0.34%  +1.48%   +2.0   0/0    +1.06%  +1.1
+  ▼ three_outside_dn              394    39.3%  -1.77%  -0.86%   -1.9   2/10   -0.95%  -1.6
+  ▼ donch55_dn                   1716    39.3%  -1.51%  -0.36%   -1.9   1/10   -0.91%  -1.5
+  ▲ box_up                       1666    53.1%  +0.21%  -0.29%   -1.8   4/10   -0.34%  -1.3
   ▲ keyrev_bull                   336    54.2%  +0.13%  -0.59%   -1.8   3/10   -0.14%  -0.2
-  ▲ three_outside_up              221    48.9%  -1.33%  -0.76%   -1.7   2/10   -1.74%  -2.3
-  ▲ belt_bull                     256    60.5%  +1.10%  +0.58%   +1.7   7/10   +0.79%  +1.2
-  ▼ bear_pennant                   77    48.1%  -1.24%  -2.08%   -1.6   0/5    -0.58%  -0.2
-  ▲ asc_triangle                   59    50.8%  -0.75%  -0.83%   -1.6   3/5    -1.39%  -2.3
-  ▼ crows                          91    49.5%  -1.29%  -1.00%   -1.4   2/5    -0.61%  -0.7
-  ▲ hs_inverse                     54    42.6%  -0.77%  -1.19%   -1.4   0/1    -1.33%  -1.6
-  ▼ trendline_dn:hq               117    43.6%  -2.12%  -1.27%   -1.4   3/8    -1.20%  -1.0
-  ▼ harami_cross_bear              61    50.8%  -1.09%  -1.52%   -1.4   1/4    -0.34%  -0.3
-  ▼ box_dn                       1381    42.2%  -1.30%  -0.28%   -1.4   3/10   -0.56%  -1.6
+  ▲ three_outside_up              221    48.9%  -1.33%  -0.76%   -1.8   2/10   -1.75%  -2.3
+  ▲ cup_handle                     73    41.1%  -1.25%  -1.06%   -1.8   1/5    -1.60%  -2.4
+  ▲ belt_bull                     256    60.5%  +1.10%  +0.59%   +1.7   7/10   +0.79%  +1.2
+  ▲ marubozu_bull                 319    56.1%  +0.74%  +0.75%   +1.6   7/10   +0.32%  +0.4
+  ▼ bear_pennant                   79    48.1%  -1.21%  -1.89%   -1.5   0/6    -0.56%  -0.2
+  ▼ crows                          91    49.5%  -1.29%  -1.00%   -1.5   2/5    -0.61%  -0.7
+  ▲ bull_pennant                  149    55.0%  +0.79%  +0.73%   +1.5   6/9    +0.18%  +0.3
+  ▲ asc_triangle                   59    50.8%  -0.75%  -0.83%   -1.5   3/5    -1.39%  -2.3
+  ▼ trendline_dn:hq               118    43.2%  -2.13%  -1.25%   -1.5   3/8    -1.20%  -1.2
+  ▲ hs_inverse                     54    42.6%  -0.77%  -1.19%   -1.5   0/1    -1.34%  -1.6
+  ▼ harami_cross_bear              60    50.0%  -1.14%  -1.57%   -1.4   1/4    -0.38%  -0.3
+  ▲ consenso_alcista_2            592    54.2%  +0.27%  -0.38%   -1.4   3/10   -0.05%  -0.1
+  ▲ bull_flag:hq                  103    59.2%  +1.69%  +1.04%   +1.4   4/7    +1.10%  +1.2
   ▲ outside_up                    150    57.3%  +0.77%  -0.56%   -1.4   2/8    +0.68%  +0.6
-  ▼ stick_sandwich_bear            30    33.3%  -0.07%  +1.04%   +1.4   0/0    +0.70%  +0.8
-  ▼ trendline_dn                 1223    46.2%  -0.99%  -0.30%   -1.4   2/10   -0.13%  -0.3
-  ▲ bull_pennant                  151    55.0%  +0.75%  +0.69%   +1.4   6/9    +0.14%  +0.3
-  potencia: con el error estándar medio de estos patrones (mediana 0.49 %, el de los 10 más raros 1.48 %) el estudio detecta con un 80 % de probabilidad efectos de ≥ 2.16 % en un patrón típico y de ≥ 6.47 % en los más raros
+  ▼ stick_sandwich_bear            30    33.3%  -0.07%  +1.04%   +1.4   0/0    +0.71%  +0.8
+  potencia: con el error estándar medio de estos patrones (mediana 0.47 %, el de los 10 más raros 1.52 %) el estudio detecta con un 80 % de probabilidad efectos de ≥ 2.11 % en un patrón típico y de ≥ 6.79 % en los más raros
   superan el umbral del mejor de 103: 0 (ninguno); por azar se esperarían ≈ 5.2 si se miraran sueltos
-  figuras      alcistas  15 patrones · exceso medio -0.133 % · mediano -0.082 % · positivos 47 %
-  figuras      bajistas  11 patrones · exceso medio -0.165 % · mediano +0.018 % · positivos 55 %
-  rupturas     alcistas   6 patrones · exceso medio -0.132 % · mediano -0.164 % · positivos 33 %
-  rupturas     bajistas   5 patrones · exceso medio -0.278 % · mediano -0.333 % · positivos 0 %
-  velas        alcistas  23 patrones · exceso medio +0.062 % · mediano -0.042 % · positivos 48 %
-  velas        bajistas  22 patrones · exceso medio -0.211 % · mediano -0.096 % · positivos 36 %
-  directrices  alcistas   1 patrones · exceso medio +0.079 % · mediano +0.079 % · positivos 100 %
-  directrices  bajistas   1 patrones · exceso medio -0.298 % · mediano -0.298 % · positivos 0 %
-  rebotes      alcistas   1 patrones · exceso medio -0.564 % · mediano -0.564 % · positivos 0 %
-  rebotes      bajistas   1 patrones · exceso medio +0.975 % · mediano +0.975 % · positivos 100 %
+  figuras      alcistas  15 patrones · exceso medio -0.125 % · mediano -0.082 % · positivos 47 %
+  figuras      bajistas  11 patrones · exceso medio -0.147 % · mediano +0.018 % · positivos 55 %
+  rupturas     alcistas   6 patrones · exceso medio -0.133 % · mediano -0.162 % · positivos 33 %
+  rupturas     bajistas   5 patrones · exceso medio -0.260 % · mediano -0.291 % · positivos 0 %
+  velas        alcistas  23 patrones · exceso medio +0.056 % · mediano -0.012 % · positivos 48 %
+  velas        bajistas  22 patrones · exceso medio -0.206 % · mediano -0.093 % · positivos 41 %
+  directrices  alcistas   1 patrones · exceso medio +0.088 % · mediano +0.088 % · positivos 100 %
+  directrices  bajistas   1 patrones · exceso medio -0.282 % · mediano -0.282 % · positivos 0 %
+  rebotes      alcistas   1 patrones · exceso medio -0.523 % · mediano -0.523 % · positivos 0 %
+  rebotes      bajistas   1 patrones · exceso medio +1.018 % · mediano +1.018 % · positivos 100 %
   controles positivos (anomalías documentadas medidas con el mismo método y el mismo umbral; si el método funciona deben aparecer):
-    momentum alto (10 % mejor a 120 sesiones)                n   11,930 · exceso +0.990 % ± 0.584 (t +3.3)
-    momentum bajo (10 % peor a 120 sesiones)                 n   11,926 · exceso +0.125 % ± 0.472 (t +0.5)
-    volatilidad alta (10 % superior de ATR / precio)         n   12,230 · exceso +1.051 % ± 0.629 (t +3.3)
-    sobreventa a corto (RSI 2 < 10 sobre la media de 200)    n    6,644 · exceso +0.286 % ± 0.292 (t +1.9)
-  coincidencias (cada valor-día cuenta una vez; 109,210 con señal alcista, 107,938 con señal bajista, 3,365 contradictorios, 75,864 con varias señales):
-    alcistas  solo velas                       n   3,790 · ganan 53.7 % · exceso +0.009 % (t +0.1) · vs año -0.027 % (t -0.1)
-    alcistas  solo estructura                  n   6,647 · ganan 52.5 % · exceso -0.187 % (t -2.2) · vs año -0.260 % (t -1.3)
-    alcistas  velas y estructura juntas        n     342 · ganan 47.4 % · exceso -0.175 % (t -0.4) · vs año -0.629 % (t -1.2)
-    alcistas  todas (cada valor-día una vez)   n  10,779 · ganan 52.8 % · exceso -0.118 % (t -1.8) · vs año -0.190 % (t -0.8)
-    bajistas  solo velas                       n   5,274 · ganan 44.9 % · exceso -0.252 % (t -1.9) · vs año -0.065 % (t -0.3)
-    bajistas  solo estructura                  n   5,012 · ganan 43.2 % · exceso -0.172 % (t -1.5) · vs año -0.398 % (t -1.1)
-    bajistas  velas y estructura juntas        n     258 · ganan 42.6 % · exceso +0.069 % (t +0.2) · vs año -0.188 % (t -0.3)
-    bajistas  todas (cada valor-día una vez)   n  10,544 · ganan 44.1 % · exceso -0.206 % (t -3.0) · vs año -0.226 % (t -0.8)
+    momentum alto (10 % mejor a 120 sesiones)                n   11,935 · exceso +0.991 % ± 0.551 (t +3.5)
+    momentum bajo (10 % peor a 120 sesiones)                 n   11,935 · exceso +0.132 % ± 0.459 (t +0.6)
+    volatilidad alta (10 % superior de ATR / precio)         n   12,240 · exceso +1.060 % ± 0.627 (t +3.3)
+    sobreventa a corto (RSI 2 < 10 sobre la media de 200)    n    6,668 · exceso +0.296 % ± 0.278 (t +2.1)
+  coincidencias (cada valor-día cuenta una vez; 108,812 con señal alcista, 107,520 con señal bajista, 3,364 contradictorios, 75,536 con varias señales):
+    alcistas  solo velas                       n   3,791 · ganan 53.7 % · exceso +0.006 % (t +0.1) · vs año -0.033 % (t -0.1)
+    alcistas  solo estructura                  n   6,632 · ganan 52.5 % · exceso -0.182 % (t -2.2) · vs año -0.260 % (t -1.3)
+    alcistas  velas y estructura juntas        n     344 · ganan 47.7 % · exceso -0.150 % (t -0.4) · vs año -0.609 % (t -1.2)
+    alcistas  todas (cada valor-día una vez)   n  10,767 · ganan 52.8 % · exceso -0.115 % (t -1.8) · vs año -0.191 % (t -0.9)
+    bajistas  solo velas                       n   5,262 · ganan 45.0 % · exceso -0.248 % (t -1.9) · vs año -0.059 % (t -0.2)
+    bajistas  solo estructura                  n   5,038 · ganan 43.2 % · exceso -0.164 % (t -1.4) · vs año -0.399 % (t -1.1)
+    bajistas  velas y estructura juntas        n     259 · ganan 42.5 % · exceso +0.082 % (t +0.2) · vs año -0.210 % (t -0.4)
+    bajistas  todas (cada valor-día una vez)   n  10,559 · ganan 44.1 % · exceso -0.200 % (t -2.9) · vs año -0.225 % (t -0.9)
     por familia (todas las señales de la familia, cada valor-día una vez; 10 contrastes: umbral de Bonferroni |t| ≥ 2,8):
-      figuras alcistas       15 patrones · n   1,862 · ganan 54.0 % · exceso -0.027 % ± 0.341 (t -0.2)
-      figuras bajistas       13 patrones · n   1,500 · ganan 43.6 % · exceso -0.207 % ± 0.367 (t -1.1)
-      rupturas alcistas       7 patrones · n   5,335 · ganan 52.1 % · exceso -0.127 % ± 0.214 (t -1.2)
-      rupturas bajistas       6 patrones · n   3,421 · ganan 41.5 % · exceso -0.198 % ± 0.288 (t -1.3)
-      velas alcistas         29 patrones · n   4,328 · ganan 53.2 % · exceso -0.015 % ± 0.235 (t -0.1)
-      velas bajistas         32 patrones · n   5,790 · ganan 44.9 % · exceso -0.209 % ± 0.243 (t -1.7)
-      directrices alcistas    1 patrones · n     957 · ganan 54.1 % · exceso +0.079 % ± 0.429 (t +0.4)
-      directrices bajistas    1 patrones · n   1,223 · ganan 46.2 % · exceso -0.298 % ± 0.431 (t -1.4)
-      rebotes alcistas        1 patrones · n     275 · ganan 50.9 % · exceso -0.564 % ± 0.904 (t -1.2)
-      rebotes bajistas        1 patrones · n     257 · ganan 51.8 % · exceso +0.975 % ± 0.715 (t +2.7)
-    contradictorias, medidas en largo: n 393 · exceso -0.307 % (t -0.9)
-    contradictorias, medidas en corto: n 393 · exceso +0.307 % (t +0.9)
+      figuras alcistas       15 patrones · n   1,858 · ganan 54.1 % · exceso -0.018 % ± 0.323 (t -0.1)
+      figuras bajistas       13 patrones · n   1,508 · ganan 43.5 % · exceso -0.208 % ± 0.367 (t -1.1)
+      rupturas alcistas       7 patrones · n   5,329 · ganan 52.1 % · exceso -0.124 % ± 0.206 (t -1.2)
+      rupturas bajistas       6 patrones · n   3,437 · ganan 41.5 % · exceso -0.190 % ± 0.286 (t -1.3)
+      velas alcistas         29 patrones · n   4,331 · ganan 53.2 % · exceso -0.016 % ± 0.202 (t -0.2)
+      velas bajistas         32 patrones · n   5,781 · ganan 44.9 % · exceso -0.205 % ± 0.241 (t -1.7)
+      directrices alcistas    1 patrones · n     956 · ganan 54.2 % · exceso +0.088 % ± 0.445 (t +0.4)
+      directrices bajistas    1 patrones · n   1,227 · ganan 46.2 % · exceso -0.282 % ± 0.419 (t -1.3)
+      rebotes alcistas        1 patrones · n     275 · ganan 51.3 % · exceso -0.523 % ± 0.911 (t -1.1)
+      rebotes bajistas        1 patrones · n     259 · ganan 52.1 % · exceso +1.018 % ± 0.739 (t +2.7)
+    contradictorias, medidas en largo: n 395 · exceso -0.311 % (t -0.9)
+    contradictorias, medidas en corto: n 395 · exceso +0.311 % (t +0.9)
 
-=== Los 300 valores más negociados en cada fecha (737,100 barras) · umbral del mejor de 130: |t| ≥ 3.83 (p95) / 4.22 (p99, poco preciso) ===
+=== Los 300 valores más negociados en cada fecha (737,400 barras) · umbral del mejor de 130: |t| ≥ 3.61 (p95) / 4.27 (p99, poco preciso) ===
   patrón                            n    ganan   media  exceso      t  años+   vs año     t
-  ▼ sym_tri_dn                    237    52.7%  +0.22%  +0.88%   +3.1  10/10   +0.95%  +3.0
-  ▼ rising_wedge                 2288    46.8%  -0.10%  +0.27%   +2.7   8/10   +0.59%  +3.1
-  ▼ resistance_reject            1946    46.2%  -0.38%  +0.36%   +2.5   8/10   +0.29%  +1.4
-  ▼ three_outside_dn             2246    41.9%  -1.17%  -0.38%   -2.2   1/10   -0.46%  -1.5
-  ▲ hs_inverse:hq                  97    56.7%  +1.32%  +1.22%   +2.0   5/6    +0.95%  +1.5
-  ▲ marubozu_bull                1836    54.9%  +0.11%  +0.53%   +1.8   8/10   -0.24%  -0.4
-  ▼ sym_tri_dn:hq                 131    50.4%  +0.27%  +0.73%   +1.8   7/8    +0.98%  +2.2
+  ▼ sym_tri_dn                    234    53.0%  +0.24%  +0.91%   +3.1  10/10   +0.98%  +2.9
+  ▼ rising_wedge                 2286    46.7%  -0.11%  +0.28%   +2.6   8/10   +0.59%  +3.2
+  ▼ three_outside_dn             2247    41.9%  -1.17%  -0.39%   -2.3   1/10   -0.47%  -1.5
+  ▼ resistance_reject            1945    46.2%  -0.39%  +0.34%   +2.2   8/10   +0.29%  +1.3
+  ▲ hs_inverse:hq                  97    56.7%  +1.32%  +1.22%   +2.0   5/6    +0.95%  +1.4
+  ▼ inside_break_dn              1775    43.3%  -0.76%  -0.36%   -1.9   2/10   -0.14%  -0.2
+  ▲ marubozu_bull                1834    55.0%  +0.11%  +0.52%   +1.8   8/10   -0.25%  -0.4
+  ▼ sym_tri_dn:hq                 130    50.0%  +0.27%  +0.73%   +1.7   7/8    +0.98%  +2.1
   ▼ kicker_bear                   103    40.8%  -0.77%  -1.10%   -1.7   3/6    +0.02%  +0.0
-  ▲ bb_squeeze_up                7121    52.5%  +0.13%  -0.15%   -1.7   3/10   -0.29%  -1.6
-  ▼ inside_break_dn              1772    43.2%  -0.76%  -0.36%   -1.6   2/10   -0.15%  -0.2
-  ▲ sym_tri_up:hq                 161    55.9%  +0.42%  +0.54%   +1.6   6/8    +0.02%  +0.1
-  ▲ bull_pennant:hq               115    59.1%  +1.46%  +1.01%   +1.6   7/10   +1.04%  +1.5
-  ▼ donch55_dn                  10767    41.6%  -0.95%  -0.23%   -1.5   2/10   -0.38%  -0.5
-  ▼ marubozu_bear                2438    43.2%  -0.42%  +0.23%   +1.5   7/10   +0.16%  +0.3
-  ▲ bull_flag:hq                  505    55.6%  +0.87%  +0.51%   +1.5   7/10   +0.42%  +0.9
-  ▼ donch100_dn                  7003    40.9%  -1.07%  -0.30%   -1.5   3/10   -0.54%  -0.6
-  ▲ bull_pennant                  678    52.8%  +0.19%  +0.31%   +1.5   6/10   -0.24%  -0.8
-  ▲ asc_triangle:hq               261    50.2%  -0.30%  -0.42%   -1.4   2/10   -0.77%  -2.4
-  ▼ stick_sandwich_bear           200    44.0%  -0.05%  +0.37%   +1.4   8/10   +0.66%  +1.6
-  ▲ asc_triangle                  482    49.8%  -0.27%  -0.31%   -1.4   0/10   -0.72%  -2.8
-  ▲ diamond_bull                  592    49.5%  -0.07%  -0.35%   -1.4   3/10   -0.43%  -1.1
-  ▼ bear_flag                    1668    41.6%  -0.70%  -0.34%   -1.3   4/10   -0.13%  -0.2
-  ▲ hs_inverse                    346    51.2%  +0.68%  +0.49%   +1.3   6/10   +0.27%  +0.7
-  ▼ shooting_star                3744    45.7%  -0.40%  +0.17%   +1.3   8/10   +0.29%  +1.5
-  ▼ rect_dn:hq                     33    30.3%  +0.72%  +1.20%   +1.3   0/0    +1.46%  +1.1
-  potencia: con el error estándar medio de estos patrones (mediana 0.29 %, el de los 10 más raros 1.93 %) el estudio detecta con un 80 % de probabilidad efectos de ≥ 1.33 % en un patrón típico y de ≥ 9.01 % en los más raros
+  ▲ bb_squeeze_up                7115    52.6%  +0.14%  -0.15%   -1.7   3/10   -0.29%  -1.7
+  ▼ donch55_dn                  10796    41.5%  -0.96%  -0.23%   -1.6   2/10   -0.38%  -0.6
+  ▲ bull_flag:hq                  505    55.6%  +0.87%  +0.51%   +1.6   7/10   +0.42%  +0.9
+  ▲ diamond_bull                  593    49.4%  -0.08%  -0.37%   -1.5   3/10   -0.44%  -1.2
+  ▼ donch100_dn                  7029    40.9%  -1.07%  -0.29%   -1.5   3/10   -0.54%  -0.8
+  ▲ bull_pennant:hq               114    58.8%  +1.47%  +1.01%   +1.5   7/10   +1.04%  +1.5
+  ▲ asc_triangle:hq               261    50.2%  -0.28%  -0.40%   -1.5   3/10   -0.75%  -2.5
+  ▲ bull_pennant                  676    52.7%  +0.19%  +0.31%   +1.5   6/10   -0.24%  -0.9
+  ▲ asc_triangle                  486    49.8%  -0.27%  -0.30%   -1.5   0/10   -0.72%  -3.0
+  ▼ bear_flag                    1680    41.4%  -0.74%  -0.37%   -1.5   3/10   -0.17%  -0.2
+  ▲ sym_tri_up:hq                 160    55.6%  +0.39%  +0.49%   +1.5   6/8    -0.01%  -0.0
+  ▲ hs_inverse                    346    51.2%  +0.68%  +0.49%   +1.4   6/10   +0.27%  +0.7
+  ▲ triple_bottom                 230    56.5%  +0.89%  +0.59%   +1.4   7/10   +0.50%  +0.9
+  ▼ stick_sandwich_bear           198    44.4%  -0.03%  +0.39%   +1.4   8/10   +0.68%  +1.6
+  ▼ marubozu_bear                2442    43.1%  -0.43%  +0.23%   +1.3   7/10   +0.15%  +0.2
+  ▲ doji_bull                    2670    53.7%  +0.28%  -0.21%   -1.3   3/10   -0.01%  -0.0
+  potencia: con el error estándar medio de estos patrones (mediana 0.28 %, el de los 10 más raros 1.88 %) el estudio detecta con un 80 % de probabilidad efectos de ≥ 1.25 % en un patrón típico y de ≥ 8.39 % en los más raros
   superan el umbral del mejor de 130: 0 (ninguno); por azar se esperarían ≈ 6.5 si se miraran sueltos
-  figuras      alcistas  15 patrones · exceso medio +0.010 % · mediano -0.017 % · positivos 47 %
-  figuras      bajistas  13 patrones · exceso medio -0.018 % · mediano -0.101 % · positivos 38 %
-  rupturas     alcistas   7 patrones · exceso medio +0.252 % · mediano -0.057 % · positivos 14 %
-  rupturas     bajistas   6 patrones · exceso medio -0.713 % · mediano -0.152 % · positivos 0 %
-  velas        alcistas  29 patrones · exceso medio +0.054 % · mediano -0.036 % · positivos 41 %
-  velas        bajistas  30 patrones · exceso medio -0.182 % · mediano -0.049 % · positivos 33 %
-  directrices  alcistas   1 patrones · exceso medio +0.119 % · mediano +0.119 % · positivos 100 %
-  directrices  bajistas   1 patrones · exceso medio -0.114 % · mediano -0.114 % · positivos 0 %
-  rebotes      alcistas   1 patrones · exceso medio +0.063 % · mediano +0.063 % · positivos 100 %
-  rebotes      bajistas   1 patrones · exceso medio +0.358 % · mediano +0.358 % · positivos 100 %
+  figuras      alcistas  15 patrones · exceso medio +0.007 % · mediano -0.011 % · positivos 47 %
+  figuras      bajistas  13 patrones · exceso medio -0.025 % · mediano -0.091 % · positivos 31 %
+  rupturas     alcistas   7 patrones · exceso medio +0.252 % · mediano -0.061 % · positivos 14 %
+  rupturas     bajistas   6 patrones · exceso medio -0.710 % · mediano -0.149 % · positivos 0 %
+  velas        alcistas  29 patrones · exceso medio +0.051 % · mediano -0.036 % · positivos 41 %
+  velas        bajistas  30 patrones · exceso medio -0.183 % · mediano -0.053 % · positivos 33 %
+  directrices  alcistas   1 patrones · exceso medio +0.120 % · mediano +0.120 % · positivos 100 %
+  directrices  bajistas   1 patrones · exceso medio -0.104 % · mediano -0.104 % · positivos 0 %
+  rebotes      alcistas   1 patrones · exceso medio +0.068 % · mediano +0.068 % · positivos 100 %
+  rebotes      bajistas   1 patrones · exceso medio +0.340 % · mediano +0.340 % · positivos 100 %
   controles positivos (anomalías documentadas medidas con el mismo método y el mismo umbral; si el método funciona deben aparecer):
-    momentum alto (10 % mejor a 120 sesiones)                n   71,580 · exceso +0.494 % ± 0.349 (t +2.8)
-    momentum bajo (10 % peor a 120 sesiones)                 n   71,575 · exceso +0.143 % ± 0.316 (t +0.9)
-    volatilidad alta (10 % superior de ATR / precio)         n   73,405 · exceso +0.568 % ± 0.431 (t +2.6)
-    sobreventa a corto (RSI 2 < 10 sobre la media de 200)    n   37,204 · exceso +0.120 % ± 0.206 (t +1.1)
-  coincidencias (cada valor-día cuenta una vez; 109,210 con señal alcista, 107,938 con señal bajista, 3,365 contradictorios, 75,864 con varias señales):
-    alcistas  solo velas                       n  22,755 · ganan 53.1 % · exceso -0.063 % (t -0.9) · vs año -0.179 % (t -0.4)
-    alcistas  solo estructura                  n  39,491 · ganan 52.6 % · exceso -0.059 % (t -1.2) · vs año -0.197 % (t -1.4)
-    alcistas  velas y estructura juntas        n   2,022 · ganan 53.7 % · exceso +0.202 % (t +1.3) · vs año -0.021 % (t -0.1)
-    alcistas  todas (cada valor-día una vez)   n  64,268 · ganan 52.8 % · exceso -0.052 % (t -1.5) · vs año -0.185 % (t -0.9)
-    bajistas  solo velas                       n  30,732 · ganan 45.0 % · exceso -0.041 % (t -0.7) · vs año +0.115 % (t +0.6)
-    bajistas  solo estructura                  n  31,062 · ganan 43.5 % · exceso -0.104 % (t -1.4) · vs año -0.169 % (t -0.5)
-    bajistas  velas y estructura juntas        n   2,117 · ganan 43.4 % · exceso -0.010 % (t -0.1) · vs año +0.018 % (t +0.0)
-    bajistas  todas (cada valor-día una vez)   n  63,911 · ganan 44.2 % · exceso -0.071 % (t -2.0) · vs año -0.027 % (t -0.1)
+    momentum alto (10 % mejor a 120 sesiones)                n   71,610 · exceso +0.490 % ± 0.333 (t +2.9)
+    momentum bajo (10 % peor a 120 sesiones)                 n   71,610 · exceso +0.150 % ± 0.306 (t +1.0)
+    volatilidad alta (10 % superior de ATR / precio)         n   73,440 · exceso +0.578 % ± 0.439 (t +2.6)
+    sobreventa a corto (RSI 2 < 10 sobre la media de 200)    n   37,377 · exceso +0.123 % ± 0.200 (t +1.2)
+  coincidencias (cada valor-día cuenta una vez; 108,812 con señal alcista, 107,520 con señal bajista, 3,364 contradictorios, 75,536 con varias señales):
+    alcistas  solo velas                       n  22,757 · ganan 53.1 % · exceso -0.065 % (t -0.9) · vs año -0.183 % (t -0.4)
+    alcistas  solo estructura                  n  39,455 · ganan 52.6 % · exceso -0.059 % (t -1.1) · vs año -0.199 % (t -1.3)
+    alcistas  velas y estructura juntas        n   2,021 · ganan 53.7 % · exceso +0.201 % (t +1.3) · vs año -0.024 % (t -0.1)
+    alcistas  todas (cada valor-día una vez)   n  64,233 · ganan 52.8 % · exceso -0.053 % (t -1.5) · vs año -0.188 % (t -0.9)
+    bajistas  solo velas                       n  30,688 · ganan 45.0 % · exceso -0.041 % (t -0.6) · vs año +0.115 % (t +0.6)
+    bajistas  solo estructura                  n  31,126 · ganan 43.4 % · exceso -0.104 % (t -1.4) · vs año -0.172 % (t -0.5)
+    bajistas  velas y estructura juntas        n   2,118 · ganan 43.4 % · exceso -0.003 % (t -0.0) · vs año +0.025 % (t +0.0)
+    bajistas  todas (cada valor-día una vez)   n  63,932 · ganan 44.2 % · exceso -0.070 % (t -2.0) · vs año -0.027 % (t -0.1)
     por familia (todas las señales de la familia, cada valor-día una vez; 10 contrastes: umbral de Bonferroni |t| ≥ 2,8):
-      figuras alcistas       15 patrones · n  10,865 · ganan 52.6 % · exceso +0.013 % ± 0.141 (t +0.2)
-      figuras bajistas       13 patrones · n   8,978 · ganan 45.2 % · exceso -0.036 % ± 0.182 (t -0.4)
-      rupturas alcistas       7 patrones · n  31,668 · ganan 52.2 % · exceso -0.059 % ± 0.127 (t -0.9)
-      rupturas bajistas       6 patrones · n  21,704 · ganan 42.7 % · exceso -0.142 % ± 0.204 (t -1.4)
-      velas alcistas         29 patrones · n  25,869 · ganan 53.1 % · exceso -0.028 % ± 0.127 (t -0.4)
-      velas bajistas         32 patrones · n  34,210 · ganan 44.8 % · exceso -0.041 % ± 0.106 (t -0.8)
-      directrices alcistas    1 patrones · n   5,775 · ganan 55.9 % · exceso +0.119 % ± 0.208 (t +1.1)
-      directrices bajistas    1 patrones · n   7,621 · ganan 44.5 % · exceso -0.114 % ± 0.188 (t -1.2)
-      rebotes alcistas        1 patrones · n   1,670 · ganan 54.3 % · exceso +0.063 % ± 0.323 (t +0.4)
-      rebotes bajistas        1 patrones · n   1,946 · ganan 46.2 % · exceso +0.358 % ± 0.276 (t +2.5)
-    contradictorias, medidas en largo: n 2,139 · exceso +0.190 % (t +1.1)
-    contradictorias, medidas en corto: n 2,139 · exceso -0.190 % (t -1.1)
+      figuras alcistas       15 patrones · n  10,851 · ganan 52.7 % · exceso +0.013 % ± 0.139 (t +0.2)
+      figuras bajistas       13 patrones · n   8,986 · ganan 45.1 % · exceso -0.038 % ± 0.186 (t -0.4)
+      rupturas alcistas       7 patrones · n  31,655 · ganan 52.2 % · exceso -0.059 % ± 0.133 (t -0.9)
+      rupturas bajistas       6 patrones · n  21,748 · ganan 42.7 % · exceso -0.140 % ± 0.202 (t -1.4)
+      velas alcistas         29 patrones · n  25,870 · ganan 53.1 % · exceso -0.030 % ± 0.127 (t -0.5)
+      velas bajistas         32 patrones · n  34,177 · ganan 44.9 % · exceso -0.041 % ± 0.116 (t -0.7)
+      directrices alcistas    1 patrones · n   5,771 · ganan 55.9 % · exceso +0.120 % ± 0.221 (t +1.1)
+      directrices bajistas    1 patrones · n   7,640 · ganan 44.5 % · exceso -0.104 % ± 0.188 (t -1.1)
+      rebotes alcistas        1 patrones · n   1,666 · ganan 54.6 % · exceso +0.068 % ± 0.318 (t +0.4)
+      rebotes bajistas        1 patrones · n   1,945 · ganan 46.2 % · exceso +0.340 % ± 0.308 (t +2.2)
+    contradictorias, medidas en largo: n 2,149 · exceso +0.188 % (t +1.0)
+    contradictorias, medidas en corto: n 2,149 · exceso -0.188 % (t -1.0)
