@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-07",
- "resumen": "He simulado 253 tipos de idea sobre más de 72.000 hechos pasados desde 2000, incluidas la burbuja puntocom y la crisis de 2008, en EE. UU. y también en Europa y España, y 416 episodios con nombre propio de 23 familias. Lo que paga: los hechos consumados que cambian el mundo, comprar el miedo solo cuando ya es alto (también en el Euro Stoxx 50 y el Ibex), el sector castigado por una norma y, al cruzar lecciones, los castigos que llegan en plena tormenta. Lo que no: lo evidente, los sustos de un día, las decisiones anunciadas, el gigante que cae desde máximos, las buenas noticias de la propia empresa y, por sí solos, los aranceles, las multas de Bruselas, las fusiones rotas y las recompras. Y cómo se sale: por un hecho o por el horizonte, no con un stop ajustado.",
+ "resumen": "He simulado 253 tipos de idea sobre más de 72.000 hechos pasados desde 2000, incluidas la burbuja puntocom y la crisis de 2008, en EE. UU. y también en Europa y España, y 425 episodios con nombre propio de 23 familias. Lo que paga: los hechos consumados que cambian el mundo, comprar el miedo solo cuando ya es alto (también en el Euro Stoxx 50 y el Ibex), y entonces no solo tecnología: los sectores cíclicos más castigados rebotan igual o más, el sector castigado por una norma y, al cruzar lecciones, los castigos que llegan en plena tormenta. Lo que no: lo evidente, los sustos de un día, las decisiones anunciadas, el gigante que cae desde máximos, las buenas noticias de la propia empresa y, por sí solos, los aranceles, las multas de Bruselas, las fusiones rotas y las recompras. Y cómo se sale: por un hecho o por el horizonte, no con un stop ajustado.",
  "metodo": "Para cada tipo de idea he buscado todos los días desde 2000 en que ocurrió el hecho (por ejemplo, el petróleo cayendo un 4 % o más) y he simulado comprar los valores «lógicos» en la apertura del día siguiente, que es cuando de verdad podrías actuar. Se mide lo que ganan de más sobre el S&P 500 y se resta lo que ese grupo hace en un día cualquiera. Los valores europeos se miden igual, pero frente a la media de las grandes europeas (o del Ibex), que cotizan en su mismo horario. Y en «Salidas» se sigue cada idea día a día durante sus 60 sesiones, para ver cuánto cae por el camino y qué habría hecho un stop. De ahí salen estas lecciones, que son el filtro de cada lectura.",
  "cautelas": "Cautelas: las acciones son las que hoy siguen en el S&P 1500, así que faltan las que quebraron o fueron excluidas; eso infla «comprar la caída» en valores ya hundidos, y pesa más en 2000–2008, cuando muchas de las empresas que se hundieron con la burbuja ya no están en los índices. Los casos con nombre están elegidos y clasificados a mano, a toro pasado, y varios tipos tienen menos de diez. Al revisar los «no» he probado unas cuarenta variantes: por puro azar, alguna tenía que salir bien, así que las excepciones encontradas son pistas a vigilar con los casos propios, no certezas. Y un promedio histórico no garantiza el caso siguiente. Las combinaciones se han validado en dos mitades del periodo para no quedarse con casualidades, pero las de acciones sueltas en pleno pánico son las más expuestas al sesgo de supervivencia: muchas de las que se hundieron en 2000–2002 y 2008 y no se recuperaron ya no están en los índices. En Europa, la lista es la de las grandes actuales de la zona euro y del Ibex (con el mismo sesgo de supervivencia), el Euro Stoxx 50 solo tiene datos desde 2007, los sectores se han puesto a mano y el calendario es el de Nueva York (un festivo europeo no cuenta como sesión). Los precios europeos de Yahoo traen errores que se limpian antes de usarlos (ajustes por dividendo rotos, splits sin aplicar, precios congelados, picos de un día); lo que no se ha podido limpiar con seguridad se deja fuera. Y detrás de cada regla de pánico hay menos crisis distintas que casos: unas 12 a 16, con mucho peso de 2008.",
  "lecciones": [
@@ -29,15 +29,15 @@
    "id": "panico",
    "veredicto": "dar",
    "titulo": "El pánico se compra solo cuando el miedo ya es alto",
-   "texto": "Al incluir la burbuja puntocom y la crisis de 2008, la regla general desaparece: comprar el Nasdaq tras un día de −2 % da lo mismo que un tramo cualquiera. Lo que sí funciona, y con más fuerza que antes, es comprar cuando el mercado ya venía asustado (índice del miedo de 28 o más), tras un día de −2 % o tras una racha de tres días que sume −3 %. Sin ese miedo no hay ventaja, ni viniendo de calma ni en plena tendencia bajista; con él, funciona también en tendencia bajista. Comprar al cierre o en la apertura siguiente da lo mismo. Y dentro del pánico con miedo alto, lo que más se castiga es lo que más rebota: los semiconductores han ganado más que el Nasdaq entero, en las dos mitades del periodo.",
-   "cifra": "Día de −2 % con el VIX previo ≥ 28: +10,7 % en precio en 60 sesiones (57 casos, gana el 77 %, t 5,9). Racha de tres días con miedo alto: +8,0 % (44 casos). Cualquier día de −2 %: +2,3 %; viniendo de calma: +0,7 %; en tendencia bajista: +1,3 %. Un tramo cualquiera de 60 sesiones da +2,6 %. Con miedo alto, semiconductores: +10,4 % (+8,0 % en 2000–2013 y +15,8 % en 2014–2026); hueco de apertura ≥ 1,5 % a la baja: +6,6 % comprando al cierre. Midiendo más lejos, y restando lo que hace el Nasdaq en un tramo cualquiera: +8,2 % a 60 sesiones y +11,4 % a 90 (lección «salidas»)."
+   "texto": "Al incluir la burbuja puntocom y la crisis de 2008, la regla general desaparece: comprar el Nasdaq tras un día de −2 % da lo mismo que un tramo cualquiera. Lo que sí funciona, y con más fuerza que antes, es comprar cuando el mercado ya venía asustado (índice del miedo de 28 o más), tras un día de −2 % o tras una racha de tres días que sume −3 %. Sin ese miedo no hay ventaja, ni viniendo de calma ni en plena tendencia bajista; con él, funciona también en tendencia bajista. Comprar al cierre o en la apertura siguiente da lo mismo. Y dentro del pánico con miedo alto, lo que más se castiga es lo que más rebota: los semiconductores han ganado más que el Nasdaq entero, en las dos mitades del periodo. Y no hace falta comprar siempre tecnología: en un pánico con miedo alto rebotan con fuerza casi todos los sectores cíclicos, y comprar el fondo del sector (sin contar la tecnología) que más haya caído en el último mes ha dado incluso más que el Nasdaq, en las dos mitades del periodo. Lo que apenas rebota son los refugios: básicos, eléctricas y salud.",
+   "cifra": "Día de −2 % con el VIX previo ≥ 28: +10,7 % en precio en 60 sesiones (57 casos, gana el 77 %, t 5,9). Racha de tres días con miedo alto: +8,0 % (44 casos). Cualquier día de −2 %: +2,3 %; viniendo de calma: +0,7 %; en tendencia bajista: +1,3 %. Un tramo cualquiera de 60 sesiones da +2,6 %. Con miedo alto, semiconductores: +10,4 % (+8,0 % en 2000–2013 y +15,8 % en 2014–2026); hueco de apertura ≥ 1,5 % a la baja: +6,6 % comprando al cierre. Midiendo más lejos, y restando lo que hace el Nasdaq en un tramo cualquiera: +8,2 % a 60 sesiones y +11,4 % a 90 (lección «salidas»). Por sectores, sobre lo normal a 60 sesiones y en las dos mitades: el sector no tecnológico más castigado del último mes +10,9 % (t 3,5); comercio minorista (XRT) +10,6 %; constructoras (XHB) +9,6 %; mineras de oro +9,6 %; petroleras (XOP) +8,8 %; biotecnología grande (IBB) +7,7 % (t 4,2); pequeñas +6,3 %; defensa +5,8 %; materiales y consumo +5,6 %; industria +5,2 %. Sin sostenerse en las dos mitades: bancos +5,4 %, transporte +4,7 %, energía +3,8 %, bancos regionales +2,1 %. Refugios: salud +3,6 %, eléctricas +1,6 %, básicos +0,8 %."
   },
   {
    "id": "miedo",
    "veredicto": "esperar",
    "titulo": "El miedo alto convierte castigos normales en oportunidades",
-   "texto": "Al cruzar las lecciones sale un hilo común: muchas ideas que por sí solas son un «no» funcionan cuando llegan en plena tormenta (índice del miedo de 28 o más). En calma, si una acción grande se hunde un 10 % es porque tiene un problema y suele seguir cayendo. En pánico, la misma caída es en buena parte venta indiscriminada, y se ha recuperado con creces. Lo mismo pasa con las competidoras castigadas cuando el líder se dispara, o con el castigado de un susto. Cada combinación se ha comprobado por separado en 2000–2013 y en 2014–2026. La condición que no se puede saltar: que la caída no sea por un problema propio, porque los escándalos y los malos resultados famosos no rebotaron ni en plena tormenta. Dos matices de la revisión de diciembre. El primero, de calibración: casi toda la media la ponen las crisis de verdad; con el VIX entre 28 y 35 la ventaja es real pero menor, y por debajo de 28 desaparece (el umbral está bien puesto). El segundo, de método: la cifra no filtra por motivo, así que no encontrar por qué ha caído una acción no es un problema propio; solo lo es uno grave y confirmado (escándalo, fraude, investigación, quiebra, unos resultados que hunden el negocio). Y no hace falta llegar el primer día: entrar hasta una semana después ha dado casi lo mismo (lección «ventana»).",
-   "cifra": "Una grande cae ≥ 10 % con VIX ≥ 28 (635 casos): +18,6 % en 60 sesiones (t 7,3; +19,5 % en 2000–2013 y +12,3 % en 2014–2026). La misma caída en calma (VIX < 18): −1,3 %. Competidoras castigadas cuando el líder se dispara, con miedo alto: +8,9 % (126 casos). Castigado de un susto con miedo alto: +4,8 % (16 casos), frente a +1,9 % en calma (15). Caídas famosas por un problema propio con miedo alto: −7,7 % en 20 sesiones. En Europa se repite: +18,0 % (87 casos; lección «europa»). Ojo, por el camino: la grande castigada en plena tormenta cae de mediana otro 18 % antes de recuperarse (lección «salidas»). A 90 sesiones, la grande castigada con miedo alto llega a +21,1 % (t 8,0). Por tramos del VIX previo (60 sesiones): entre 25 y 28, +2,6 % (444 casos, t 1,3; no se sostiene); entre 28 y 35, +8,4 % (276; t 3,3; en las dos mitades); 35 o más, +26,3 % (361; t 6,6)."
+   "texto": "Al cruzar las lecciones sale un hilo común: muchas ideas que por sí solas son un «no» funcionan cuando llegan en plena tormenta (índice del miedo de 28 o más). En calma, si una acción grande se hunde un 10 % es porque tiene un problema y suele seguir cayendo. En pánico, la misma caída es en buena parte venta indiscriminada, y se ha recuperado con creces. Lo mismo pasa con las competidoras castigadas cuando el líder se dispara, o con el castigado de un susto. Cada combinación se ha comprobado por separado en 2000–2013 y en 2014–2026. La condición que no se puede saltar: que la caída no sea por un problema propio, porque los escándalos y los malos resultados famosos no rebotaron ni en plena tormenta. Dos matices de la revisión de diciembre. El primero, de calibración: casi toda la media la ponen las crisis de verdad; con el VIX entre 28 y 35 la ventaja es real pero menor, y por debajo de 28 desaparece (el umbral está bien puesto). El segundo, de método: la cifra no filtra por motivo, así que no encontrar por qué ha caído una acción no es un problema propio; solo lo es uno grave y confirmado (escándalo, fraude, investigación, quiebra, unos resultados que hunden el negocio). Y no hace falta llegar el primer día: entrar hasta una semana después ha dado casi lo mismo (lección «ventana»). Y funciona mejor fuera de la tecnología que dentro, también cuando la caída es lenta: una grande que se queda un 20 % por detrás del mercado en un mes, con miedo alto, se ha recuperado; en calma ha seguido cayendo. (Con los valores medianos sale todavía más, pero no me fío: solo están las empresas que siguen hoy en el índice, y las que se hundieron y quebraron no cuentan.)",
+   "cifra": "Una grande cae ≥ 10 % con VIX ≥ 28 (635 casos): +18,6 % en 60 sesiones (t 7,3; +19,5 % en 2000–2013 y +12,3 % en 2014–2026). La misma caída en calma (VIX < 18): −1,3 %. Competidoras castigadas cuando el líder se dispara, con miedo alto: +8,9 % (126 casos). Castigado de un susto con miedo alto: +4,8 % (16 casos), frente a +1,9 % en calma (15). Caídas famosas por un problema propio con miedo alto: −7,7 % en 20 sesiones. En Europa se repite: +18,0 % (87 casos; lección «europa»). Ojo, por el camino: la grande castigada en plena tormenta cae de mediana otro 18 % antes de recuperarse (lección «salidas»). A 90 sesiones, la grande castigada con miedo alto llega a +21,1 % (t 8,0). Por tramos del VIX previo (60 sesiones): entre 25 y 28, +2,6 % (444 casos, t 1,3; no se sostiene); entre 28 y 35, +8,4 % (276; t 3,3; en las dos mitades); 35 o más, +26,3 % (361; t 6,6). Grande no tecnológica que cae ≥ 10 % con miedo alto (455 casos): +19,7 % en 60 sesiones (t 6,0); tecnológica (182): +15,8 %. Grande −20 % frente al S&P 500 en 20 sesiones: con miedo alto (826), +8,5 % (t 7,7, en las dos mitades); en calma (1.263), −2,0 % (t −3,0). Sector −10 % en 20 sesiones con miedo alto (161): +2,9 %."
   },
   {
    "id": "europa",
@@ -50,8 +50,8 @@
    "id": "norma",
    "veredicto": "esperar",
    "titulo": "El sector castigado por una norma o una sanción",
-   "texto": "Cuando una regulación o un veto golpea a un sector entero (los tres vetos de chips a China, las amenazas a aseguradoras o farmacéuticas), el castigo del primer día ha solido ser excesivo y a tres meses se había recuperado con creces. Son pocos casos y casi todos de chips en años de subida, así que es una pista, no una regla. Y por el camino cae: de mediana, un 8 % antes de recuperarse. Ojo con extenderla: que un sector entero caiga mucho en un día, sin más, no se recupera en calma (cientos de casos sin ventaja); lo que distingue a estos siete es que el castigo viene de una norma o una sanción concreta. Por eso sigue siendo una pista con condiciones y no una regla general. A cambio, no hay prisa: comprando una o dos semanas después del hecho, los siete casos dieron lo mismo.",
-   "cifra": "7 casos: −5,2 % el día de la noticia; comprando al día siguiente, +3,4 % en 20 sesiones y +16,4 % en 60 (suben el 86 %). Los tres vetos de chips: +12 %, +25 % y +51 % a 60 sesiones. Los dos impuestos españoles de 2022 se miden aparte (lección «europa»). Comprando 5 sesiones después: +16,5 % en 60; 10 después: +15,7 %. Un sector cualquiera que cae ≥ 3 % frente al S&P 500 en un día, en calma (571 casos): −0,1 % en 60 sesiones; con nervios (482): +1,0 %; con miedo alto (391): +2,5 % (t 2,9)."
+   "texto": "Cuando una regulación, una sanción o la amenaza creíble de una golpea a un sector entero, el castigo del primer día ha solido ser excesivo y a tres meses se había recuperado. Al principio eran siete casos, casi todos vetos de chips, y daban un +16 %. En diciembre de 2026 añadí nueve fuera de la tecnología (la regla Volcker contra la banca, las cárceles privadas, la nicotina y el mentol, las tarifas de Medicare) y la ventaja baja a la mitad, pero sigue: ahora es una lección de todos los sectores. Con un matiz que se ve claro en los casos: funciona cuando el negocio castigado sigue siendo rentable con la norma (aseguradoras, bancos, cárceles privadas) y falla cuando la norma acelera un declive que ya estaba en marcha (las tabaqueras siguieron cayendo las tres veces). Ojo con extenderla: un sector que cae mucho en un día sin una norma concreta detrás no se recupera en calma. Por el camino cae (de mediana, un 5,5 %), y no hay prisa: comprando una o dos semanas después dio lo mismo.",
+   "cifra": "16 casos en EE. UU. (7 de chips y 9 de otros sectores): comprando al día siguiente, +2,2 % en 20 sesiones y +8,5 % en 60 (t 2,1), +12,6 % a 90; en precio suben el 81 %. Fuera de la tecnología, a 60 sesiones: aseguradoras +18,6 % (2019), +5,5 % (2023) y −3,0 % (2024); regla Volcker, bancos +9,4 %; cárceles privadas +24,3 % (2016) y +2,0 % (2021); tabaqueras −7,1 % (2017), −14,2 % (2018) y +1,8 % (2022); biotecnología tras Clinton −11,4 %. Comprando 5 o 10 sesiones después: +6,0 % y +7,9 % en 60. Un sector cualquiera que cae ≥ 3 % frente al S&P 500 en un día, en calma (571 casos): −0,1 % en 60 sesiones; con miedo alto (391): +2,5 % (t 2,9). Los impuestos europeos se miden aparte (lección «europa»)."
   },
   {
    "id": "ataque",
@@ -71,8 +71,8 @@
    "id": "rival",
    "veredicto": "esperar",
    "titulo": "La competencia del que tropieza",
-   "texto": "En general no da nada, pero hay un caso en que sí: cuando el mismo día del tropiezo las competidoras suben con fuerza (un 2 % o más). Ahí el mercado está viendo un trasvase real de negocio. Es lento: a uno y a tres meses se ve poco, pero a unos cuatro meses (90 sesiones) se distingue con claridad del azar.",
-   "cifra": "Competidoras que suben ≥ 2 % el día de la caída (113 casos): +2,7 % en 20 sesiones (t 2,1) y +3,6 % en 60 (t 1,7). 30 casos con nombre, sin filtrar: −0,9 % en 20. Midiendo más lejos, el trasvase cobra a 90 sesiones: +6,9 % (t 2,9)."
+   "texto": "En general no da nada, pero hay un caso en que sí: cuando el mismo día del tropiezo las competidoras suben con fuerza (un 2 % o más). Ahí el mercado está viendo un trasvase real de negocio. Es lento: a uno y a tres meses se ve poco, pero a unos cuatro meses (90 sesiones) se distingue con claridad del azar. Y es sobre todo una lección de fuera de la tecnología: cuando tropieza una empresa industrial, de consumo, de salud o financiera y sus competidoras suben, el trasvase se ha cumplido en las dos mitades del periodo; en la tecnología, no.",
+   "cifra": "Competidoras que suben ≥ 2 % el día de la caída (113 casos): +2,7 % en 20 sesiones (t 2,1) y +3,6 % en 60 (t 1,7). 30 casos con nombre, sin filtrar: −0,9 % en 20. Midiendo más lejos, el trasvase cobra a 90 sesiones: +6,9 % (t 2,9). Tropiezo de una no tecnológica (64 casos): +6,2 % en 60 sesiones (t 2,6; en las dos mitades). De una tecnológica (45): −0,1 %."
   },
   {
    "id": "contagio",
@@ -177,7 +177,7 @@
    "veredicto": "esperar",
    "titulo": "Cuándo salir: aguantar el horizonte, sin stops ajustados",
    "texto": "He seguido día a día, durante sus 60 sesiones, cada tipo de idea que funciona. Dos cosas claras. La primera: las ideas buenas caen por el camino antes de dar fruto, y no poco. Comprar el Nasdaq en un pánico con miedo alto ha caído de mediana un 4 % antes de subir, y una de cada cinco veces más de un 13 %. La segunda: un stop de precio las estropea casi todas. Con un stop al −10 %, el pánico con miedo alto pasa de +10,7 % a +7,4 %, y comprar a la grande castigada en plena tormenta pasa de +23,6 % a +7,1 %. Por eso la salida es por un hecho (la invalidación) o por el horizonte, no por el precio. Y el horizonte importa, y no es el mismo para todas. Midiendo de 5 a 120 sesiones: el pánico y los castigos con miedo alto siguen dando hasta las 90 sesiones (unos cuatro meses), que es donde más se distinguen del azar; las competidoras con trasvase también cobran a 90. El sector castigado por una norma y el Ibex, a 60. Los hechos consumados dan casi todo en el primer mes y medio (20 a 40 sesiones), y el split y la entrada en el índice son de semanas. La señal de alarma no es la caída en sí, sino la caída en calma: de las grandes castigadas que caen otro 10 % después de comprarlas, en calma solo acaba en positivo una de cada cuatro; en plena tormenta, la mitad. Cada idea abierta lleva en «Por el camino» la caída que es normal esperar.",
-   "cifra": "En precio, a 60 sesiones. Pánico con miedo alto → Nasdaq-100 (57 casos): caída mediana por el camino −3,9 % (peor 20 %: −13,1 %); +10,7 % sin stop y +7,4 % con stop al −10 %. Semiconductores (55): −5,2 % (−16,2 %); +12,6 % sin stop, +10,3 % con stop. Grande castigada con miedo alto (635): −17,9 % (−42,3 %); +23,6 % sin stop, +7,1 % con stop. Sector castigado por una norma (7): −8,0 % (−9,0 %); +23,0 %. Ibex tras un pánico con miedo alto (59): −4,3 % (−13,2 %); +5,3 %. Un tramo cualquiera del S&P 500: −3,1 % (−8,3 %); +2,2 %. Horizontes (ganancia sobre lo normal; t entre paréntesis): pánico con miedo → Nasdaq +8,2 % a 60 y +11,4 % a 90 (t 5,6); semiconductores +9,1 % y +12,8 %; grande castigada con miedo +18,6 % y +21,1 % (t 8,0); competidoras con trasvase +3,6 % y +6,9 % (t 2,9); hechos consumados +6,1 % a 20 (t 2,9) y +8,7 % a 40; norma +16,4 % a 60 (t 2,3); Ibex +4,7 % a 60 (t 2,9) y +4,5 % a 90; split +3,7 % a 10 y +0,9 % a 40."
+   "cifra": "En precio, a 60 sesiones. Pánico con miedo alto → Nasdaq-100 (57 casos): caída mediana por el camino −3,9 % (peor 20 %: −13,1 %); +10,7 % sin stop y +7,4 % con stop al −10 %. Semiconductores (55): −5,2 % (−16,2 %); +12,6 % sin stop, +10,3 % con stop. Grande castigada con miedo alto (635): −17,9 % (−42,3 %); +23,6 % sin stop, +7,1 % con stop. Sector castigado por una norma (16): −5,5 % (−9,2 %); +13,7 %. Ibex tras un pánico con miedo alto (59): −4,3 % (−13,2 %); +5,3 %. Un tramo cualquiera del S&P 500: −3,1 % (−8,3 %); +2,2 %. Horizontes (ganancia sobre lo normal; t entre paréntesis): pánico con miedo → Nasdaq +8,2 % a 60 y +11,4 % a 90 (t 5,6); semiconductores +9,1 % y +12,8 %; grande castigada con miedo +18,6 % y +21,1 % (t 8,0); competidoras con trasvase +3,6 % y +6,9 % (t 2,9); hechos consumados +6,1 % a 20 (t 2,9) y +8,7 % a 40; norma +8,5 % a 60 (t 2,1); Ibex +4,7 % a 60 (t 2,9) y +4,5 % a 90; split +3,7 % a 10 y +0,9 % a 40."
   }
  ],
  "estudios": [
@@ -5109,14 +5109,14 @@
   {
    "grupo": "Casos con nombre · resumen por tipo",
    "nombre": "Sector castigado por una norma o sanción → comprar el castigo",
-   "logica": "9 casos elegidos a mano",
-   "n": 9,
-   "d0": -5.52,
-   "e5": -0.6,
-   "e20": 3.4,
-   "e60": 16.39,
-   "hit20": 57,
-   "hit60": 86,
+   "logica": "18 casos elegidos a mano",
+   "n": 18,
+   "d0": -7.33,
+   "e5": 0.79,
+   "e20": 2.2,
+   "e60": 8.47,
+   "hit20": 56,
+   "hit60": 75,
    "tipo": "N"
   },
   {
@@ -7934,6 +7934,25 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Obama anuncia la regla Volcker contra la banca → comprar los bancos castigados",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -3.4,
+   "e5": 0.23,
+   "e20": 0.27,
+   "e60": 9.35,
+   "valores": [
+    "JPM",
+    "GS",
+    "MS",
+    "BAC",
+    "C"
+   ],
+   "fecha": "2010-01-21",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Merkel frena las nucleares tras Fukushima → comprar RWE y E.ON castigadas",
    "logica": "Sector castigado por una norma o sanción → comprar el castigo",
    "n": 1,
@@ -7964,6 +7983,69 @@
     "XBI"
    ],
    "fecha": "2015-09-21",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Justicia abandona las cárceles privadas → comprar GEO y CoreCivic",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -37.74,
+   "e5": -0.88,
+   "e20": -3.7,
+   "e60": 24.27,
+   "valores": [
+    "GEO",
+    "CXW"
+   ],
+   "fecha": "2016-08-18",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Trump: las farmacéuticas «se están saliendo con la suya» → comprar biotecnología",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -3.5,
+   "e5": 0.79,
+   "e20": 3.3,
+   "e60": 2.16,
+   "valores": [
+    "IBB",
+    "XBI"
+   ],
+   "fecha": "2017-01-11",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "La FDA quiere recortar la nicotina → comprar tabaqueras",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -4.49,
+   "e5": -0.97,
+   "e20": -0.91,
+   "e60": -7.12,
+   "valores": [
+    "MO",
+    "PM"
+   ],
+   "fecha": "2017-07-28",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "La FDA planea prohibir el mentol → comprar Altria",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -4.12,
+   "e5": -2.89,
+   "e20": -2.39,
+   "e60": -14.16,
+   "valores": [
+    "MO"
+   ],
+   "fecha": "2018-11-15",
    "tipo": "N"
   },
   {
@@ -8003,6 +8085,22 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Biden ordena dejar las cárceles privadas → comprar GEO y CoreCivic",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -6.69,
+   "e5": 19.74,
+   "e20": 10.81,
+   "e60": 1.97,
+   "valores": [
+    "GEO",
+    "CXW"
+   ],
+   "fecha": "2021-01-26",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Pekín reprime a sus tecnológicas → comprar las chinas cotizadas en EE. UU.",
    "logica": "Sector castigado por una norma o sanción → comprar el castigo",
    "n": 1,
@@ -8036,6 +8134,21 @@
    "tipo": "N",
    "nota": "frente a la media de las grandes europeas",
    "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "La FDA prepara un tope de nicotina → comprar Altria",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -9.01,
+   "e5": 0.03,
+   "e20": -2.42,
+   "e60": 1.8,
+   "valores": [
+    "MO"
+   ],
+   "fecha": "2022-06-22",
+   "tipo": "N"
   },
   {
    "grupo": "Casos con nombre",
@@ -8098,6 +8211,22 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Medicare anuncia tarifas de 2024 peores de lo esperado → comprar aseguradoras",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -6.38,
+   "e5": 2.23,
+   "e20": 3.02,
+   "e60": 5.52,
+   "valores": [
+    "UNH",
+    "HUM"
+   ],
+   "fecha": "2023-02-02",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Países Bajos limitan las ventas de ASML a China → comprar ASML",
    "logica": "Sector castigado por una norma o sanción → comprar el castigo",
    "n": 1,
@@ -8145,6 +8274,24 @@
     "AMD"
    ],
    "fecha": "2023-10-17",
+   "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Medicare fija tarifas de 2025 muy por debajo de lo esperado → comprar aseguradoras",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -6.94,
+   "e5": 1.23,
+   "e20": 3.47,
+   "e60": -2.96,
+   "valores": [
+    "HUM",
+    "UNH",
+    "CVS",
+    "ELV"
+   ],
+   "fecha": "2024-04-02",
    "tipo": "N"
   },
   {
@@ -12259,21 +12406,21 @@
    "grupo": "Salidas · cuánto cae por el camino y cuándo salir",
    "nombre": "Sector castigado por una norma → comprar el castigo (casos con nombre)",
    "logica": "Como la idea del veto de chips.",
-   "n": 7,
+   "n": 16,
    "d0": null,
-   "e5": -1.85,
-   "e20": 7.02,
-   "e60": 23.02,
-   "hit20": 57,
-   "hit60": 86,
-   "mae_med": -8.0,
-   "mae_p80": -9.0,
-   "stop10": 21.78,
-   "stop15": 21.5,
-   "mejor60": 100,
-   "rec10": 0,
-   "n_hondo": 1,
-   "nota": "en precio, no frente al índice. Por el camino cae de mediana un -8,0 % y, en el peor 20 % de los casos, más de un -9,0 %. A 60 sesiones gana de media +23,0 %; con un stop al −10 % (al cierre) daría +21,8 % y con uno al −15 %, +21,5 %. Aguantar de la sesión 20 a la 60 mejoró el resultado en el 100 % de los casos."
+   "e5": 0.07,
+   "e20": 3.59,
+   "e60": 13.65,
+   "hit20": 62,
+   "hit60": 81,
+   "mae_med": -5.5,
+   "mae_p80": -9.2,
+   "stop10": 10.87,
+   "stop15": 12.81,
+   "mejor60": 81,
+   "rec10": 33,
+   "n_hondo": 3,
+   "nota": "en precio, no frente al índice. Por el camino cae de mediana un -5,5 % y, en el peor 20 % de los casos, más de un -9,2 %. A 60 sesiones gana de media +13,7 %; con un stop al −10 % (al cierre) daría +10,9 % y con uno al −15 %, +12,8 %. Aguantar de la sesión 20 a la 60 mejoró el resultado en el 81 % de los casos."
   },
   {
    "grupo": "Salidas · cuánto cae por el camino y cuándo salir",
@@ -12577,35 +12724,35 @@
    "grupo": "Horizontes · cuándo se cobra cada idea",
    "nombre": "Sector castigado por una norma → comprar el castigo (casos con nombre)",
    "logica": "Como la idea del veto de chips.",
-   "n": 7,
+   "n": 16,
    "d0": null,
-   "e5": -1.02,
-   "e20": 3.39,
-   "e60": 16.39,
-   "t5": -0.4,
-   "t20": 0.8,
-   "t60": 2.3,
+   "e5": 0.77,
+   "e20": 2.2,
+   "e60": 8.47,
+   "t5": 0.4,
+   "t20": 1.1,
+   "t60": 2.1,
    "curva": {
-    "5": -1.02,
-    "10": -0.02,
-    "20": 3.39,
-    "40": 8.88,
-    "60": 16.39,
-    "90": 21.47,
-    "120": 28.55
+    "5": 0.77,
+    "10": 0.2,
+    "20": 2.2,
+    "40": 4.01,
+    "60": 8.47,
+    "90": 12.63,
+    "120": 17.03
    },
    "tcurva": {
-    "5": -0.4,
-    "10": -0.0,
-    "20": 0.8,
-    "40": 2.1,
-    "60": 2.3,
-    "90": 1.8,
-    "120": 1.6
+    "5": 0.4,
+    "10": 0.1,
+    "20": 1.1,
+    "40": 1.5,
+    "60": 2.1,
+    "90": 2.1,
+    "120": 1.8
    },
    "mejor_h": 120,
    "mejor_t_h": 60,
-   "nota": "Exceso sobre el SPY. 5 s: -1,0 % (t -0,4) · 10 s: -0,0 % (t -0,0) · 20 s: +3,4 % (t 0,8) · 40 s: +8,9 % (t 2,1) · 60 s: +16,4 % (t 2,3) · 90 s: +21,5 % (t 1,8) · 120 s: +28,6 % (t 1,6). Máximo a las 120 sesiones; donde más se distingue del azar, a las 60. Ritmo por sesión: -0,2 % en la primera semana, +0,2 % hasta la 20, +0,3 % hasta la 60"
+   "nota": "Exceso sobre el SPY. 5 s: +0,8 % (t 0,4) · 10 s: +0,2 % (t 0,1) · 20 s: +2,2 % (t 1,1) · 40 s: +4,0 % (t 1,5) · 60 s: +8,5 % (t 2,1) · 90 s: +12,6 % (t 2,1) · 120 s: +17,0 % (t 1,8). Máximo a las 120 sesiones; donde más se distingue del azar, a las 60. Ritmo por sesión: +0,2 % en la primera semana, +0,1 % hasta la 20, +0,1 % hasta la 60"
   },
   {
    "grupo": "Horizontes · cuándo se cobra cada idea",
@@ -13369,49 +13516,49 @@
    "grupo": "Revisión del diseño · umbrales, ventanas y sectores",
    "nombre": "Sector castigado por una norma (casos con nombre) → el castigo, comprando 0 sesiones después",
    "logica": "¿Se llega tarde a la norma?",
-   "n": 7,
-   "d0": -5.24,
-   "e5": -1.31,
-   "t5": -0.5,
-   "hit5": 43,
-   "e20": 2.17,
-   "t20": 0.6,
-   "hit20": 57,
-   "e60": 12.53,
-   "t60": 1.9,
-   "hit60": 86
+   "n": 16,
+   "d0": -7.44,
+   "e5": 0.64,
+   "t5": 0.4,
+   "hit5": 56,
+   "e20": 1.41,
+   "t20": 0.8,
+   "hit20": 56,
+   "e60": 5.96,
+   "t60": 1.6,
+   "hit60": 69
   },
   {
    "grupo": "Revisión del diseño · umbrales, ventanas y sectores",
    "nombre": "Sector castigado por una norma (casos con nombre) → el castigo, comprando 5 sesiones después",
    "logica": "¿Se llega tarde a la norma?",
-   "n": 7,
-   "d0": -5.24,
-   "e5": 1.34,
-   "t5": 1.3,
-   "hit5": 71,
-   "e20": 6.77,
-   "t20": 1.4,
-   "hit20": 71,
-   "e60": 16.48,
-   "t60": 2.8,
-   "hit60": 86
+   "n": 16,
+   "d0": -7.44,
+   "e5": -0.45,
+   "t5": -0.4,
+   "hit5": 56,
+   "e20": 2.73,
+   "t20": 1.2,
+   "hit20": 56,
+   "e60": 6.0,
+   "t60": 1.4,
+   "hit60": 69
   },
   {
    "grupo": "Revisión del diseño · umbrales, ventanas y sectores",
    "nombre": "Sector castigado por una norma (casos con nombre) → el castigo, comprando 10 sesiones después",
    "logica": "¿Se llega tarde a la norma?",
-   "n": 7,
-   "d0": -5.24,
-   "e5": 0.69,
-   "t5": 0.3,
-   "hit5": 71,
-   "e20": 7.14,
-   "t20": 3.0,
-   "hit20": 86,
-   "e60": 15.73,
-   "t60": 1.9,
-   "hit60": 86
+   "n": 16,
+   "d0": -7.44,
+   "e5": 1.46,
+   "t5": 1.3,
+   "hit5": 75,
+   "e20": 3.68,
+   "t20": 2.7,
+   "hit20": 69,
+   "e60": 7.9,
+   "t60": 1.4,
+   "hit60": 62
   },
   {
    "grupo": "Revisión del diseño · umbrales, ventanas y sectores",
@@ -13444,6 +13591,966 @@
    "e60": -0.06,
    "t60": -0.0,
    "hit60": 50
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → comercio minorista (XRT)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.03,
+   "t5": 1.7,
+   "hit5": 70,
+   "e20": 3.79,
+   "t20": 1.6,
+   "hit20": 65,
+   "e60": 10.63,
+   "t60": 3.2,
+   "hit60": 75,
+   "mitad1": {
+    "n": 23,
+    "e20": 1.17,
+    "e60": 6.83,
+    "t60": 1.6
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 7.33,
+    "e60": 15.78,
+    "t60": 3.1
+   },
+   "robusta": true,
+   "nota": "2000–2013: +6.8 % a 60 sesiones (23 casos) · 2014–2026: +15.8 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → constructoras (XHB)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.79,
+   "t5": 1.9,
+   "hit5": 72,
+   "e20": 3.48,
+   "t20": 1.4,
+   "hit20": 65,
+   "e60": 9.6,
+   "t60": 2.7,
+   "hit60": 68,
+   "mitad1": {
+    "n": 23,
+    "e20": 0.58,
+    "e60": 4.44,
+    "t60": 0.9
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 7.41,
+    "e60": 16.59,
+    "t60": 3.3
+   },
+   "robusta": true,
+   "nota": "2000–2013: +4.4 % a 60 sesiones (23 casos) · 2014–2026: +16.6 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → biotecnología grande (IBB)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 55,
+   "d0": -3.13,
+   "e5": 1.22,
+   "t5": 1.5,
+   "hit5": 60,
+   "e20": 4.08,
+   "t20": 3.2,
+   "hit20": 69,
+   "e60": 7.71,
+   "t60": 4.2,
+   "hit60": 73,
+   "mitad1": {
+    "n": 38,
+    "e20": 2.81,
+    "e60": 6.6,
+    "t60": 2.8
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.91,
+    "e60": 10.19,
+    "t60": 3.8
+   },
+   "robusta": true,
+   "nota": "2000–2013: +6.6 % a 60 sesiones (38 casos) · 2014–2026: +10.2 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → biotecnología (XBI)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.17,
+   "t5": 2.1,
+   "hit5": 65,
+   "e20": 3.1,
+   "t20": 1.7,
+   "hit20": 60,
+   "e60": 5.9,
+   "t60": 2.1,
+   "hit60": 62,
+   "mitad1": {
+    "n": 23,
+    "e20": -1.02,
+    "e60": -0.5,
+    "t60": -0.2
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 8.66,
+    "e60": 14.57,
+    "t60": 2.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.5 % a 60 sesiones (23 casos) · 2014–2026: +14.6 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → materiales (XLB)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.55,
+   "t5": 1.9,
+   "hit5": 61,
+   "e20": 2.72,
+   "t20": 1.9,
+   "hit20": 65,
+   "e60": 5.57,
+   "t60": 2.8,
+   "hit60": 72,
+   "mitad1": {
+    "n": 40,
+    "e20": 1.01,
+    "e60": 2.68,
+    "t60": 1.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.73,
+    "e60": 12.35,
+    "t60": 4.5
+   },
+   "robusta": true,
+   "nota": "2000–2013: +2.7 % a 60 sesiones (40 casos) · 2014–2026: +12.3 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → consumo discrecional (XLY)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.51,
+   "t5": 1.7,
+   "hit5": 68,
+   "e20": 3.19,
+   "t20": 2.1,
+   "hit20": 61,
+   "e60": 5.59,
+   "t60": 2.9,
+   "hit60": 63,
+   "mitad1": {
+    "n": 40,
+    "e20": 1.6,
+    "e60": 3.54,
+    "t60": 1.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.94,
+    "e60": 10.42,
+    "t60": 3.0
+   },
+   "robusta": true,
+   "nota": "2000–2013: +3.5 % a 60 sesiones (40 casos) · 2014–2026: +10.4 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → industria (XLI)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.39,
+   "t5": 1.8,
+   "hit5": 68,
+   "e20": 3.06,
+   "t20": 2.2,
+   "hit20": 68,
+   "e60": 5.2,
+   "t60": 2.8,
+   "hit60": 70,
+   "mitad1": {
+    "n": 40,
+    "e20": 1.62,
+    "e60": 2.46,
+    "t60": 1.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.45,
+    "e60": 11.64,
+    "t60": 4.3
+   },
+   "robusta": true,
+   "nota": "2000–2013: +2.5 % a 60 sesiones (40 casos) · 2014–2026: +11.6 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → defensa (ITA)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.39,
+   "t5": 2.3,
+   "hit5": 75,
+   "e20": 2.96,
+   "t20": 1.4,
+   "hit20": 62,
+   "e60": 5.77,
+   "t60": 2.1,
+   "hit60": 72,
+   "mitad1": {
+    "n": 23,
+    "e20": 0.03,
+    "e60": 1.46,
+    "t60": 0.4
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.91,
+    "e60": 11.6,
+    "t60": 3.0
+   },
+   "robusta": true,
+   "nota": "2000–2013: +1.5 % a 60 sesiones (23 casos) · 2014–2026: +11.6 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → bancos (XLF)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.58,
+   "t5": 1.3,
+   "hit5": 58,
+   "e20": 3.47,
+   "t20": 1.9,
+   "hit20": 67,
+   "e60": 5.36,
+   "t60": 1.8,
+   "hit60": 72,
+   "mitad1": {
+    "n": 40,
+    "e20": 2.37,
+    "e60": 3.88,
+    "t60": 1.0
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.05,
+    "e60": 8.84,
+    "t60": 3.3
+   },
+   "robusta": false,
+   "nota": "2000–2013: +3.9 % a 60 sesiones (40 casos) · 2014–2026: +8.8 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → bancos regionales (KRE)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 1.23,
+   "t5": 0.9,
+   "hit5": 65,
+   "e20": 2.67,
+   "t20": 1.2,
+   "hit20": 62,
+   "e60": 2.11,
+   "t60": 0.7,
+   "hit60": 52,
+   "mitad1": {
+    "n": 23,
+    "e20": 0.07,
+    "e60": -4.5,
+    "t60": -1.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.19,
+    "e60": 11.05,
+    "t60": 2.8
+   },
+   "robusta": false,
+   "nota": "2000–2013: -4.5 % a 60 sesiones (23 casos) · 2014–2026: +11.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → transporte (IYT)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 1.56,
+   "t5": 1.7,
+   "hit5": 68,
+   "e20": 2.82,
+   "t20": 1.5,
+   "hit20": 68,
+   "e60": 4.69,
+   "t60": 1.7,
+   "hit60": 68,
+   "mitad1": {
+    "n": 23,
+    "e20": 0.38,
+    "e60": -0.31,
+    "t60": -0.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.13,
+    "e60": 11.46,
+    "t60": 3.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.3 % a 60 sesiones (23 casos) · 2014–2026: +11.5 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → energía (XLE)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.23,
+   "t5": 1.1,
+   "hit5": 63,
+   "e20": 2.76,
+   "t20": 1.5,
+   "hit20": 60,
+   "e60": 3.84,
+   "t60": 1.9,
+   "hit60": 61,
+   "mitad1": {
+    "n": 40,
+    "e20": 0.16,
+    "e60": -0.39,
+    "t60": -0.2
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 8.88,
+    "e60": 13.78,
+    "t60": 2.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.4 % a 60 sesiones (40 casos) · 2014–2026: +13.8 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → petroleras (XOP)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 1.73,
+   "t5": 0.9,
+   "hit5": 68,
+   "e20": 4.66,
+   "t20": 1.4,
+   "hit20": 65,
+   "e60": 8.75,
+   "t60": 2.4,
+   "hit60": 65,
+   "mitad1": {
+    "n": 23,
+    "e20": -1.08,
+    "e60": 0.69,
+    "t60": 0.2
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 12.43,
+    "e60": 19.66,
+    "t60": 3.1
+   },
+   "robusta": true,
+   "nota": "2000–2013: +0.7 % a 60 sesiones (23 casos) · 2014–2026: +19.7 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → mineras de oro (GDX)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.36,
+   "t5": 1.3,
+   "hit5": 52,
+   "e20": 1.91,
+   "t20": 0.6,
+   "hit20": 42,
+   "e60": 9.6,
+   "t60": 2.4,
+   "hit60": 65,
+   "mitad1": {
+    "n": 23,
+    "e20": 1.04,
+    "e60": 12.37,
+    "t60": 2.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 3.09,
+    "e60": 5.85,
+    "t60": 1.0
+   },
+   "robusta": true,
+   "nota": "2000–2013: +12.4 % a 60 sesiones (23 casos) · 2014–2026: +5.8 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → inmobiliario (VNQ)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 40,
+   "d0": -3.31,
+   "e5": 2.2,
+   "t5": 1.5,
+   "hit5": 70,
+   "e20": 1.77,
+   "t20": 0.7,
+   "hit20": 65,
+   "e60": 4.35,
+   "t60": 1.4,
+   "hit60": 70,
+   "mitad1": {
+    "n": 23,
+    "e20": 0.15,
+    "e60": 2.99,
+    "t60": 0.6
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 3.96,
+    "e60": 6.2,
+    "t60": 2.4
+   },
+   "robusta": false,
+   "nota": "2000–2013: +3.0 % a 60 sesiones (23 casos) · 2014–2026: +6.2 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → salud (XLV)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.13,
+   "t5": 1.8,
+   "hit5": 60,
+   "e20": 2.36,
+   "t20": 2.4,
+   "hit20": 67,
+   "e60": 3.62,
+   "t60": 3.3,
+   "hit60": 70,
+   "mitad1": {
+    "n": 40,
+    "e20": 1.59,
+    "e60": 3.11,
+    "t60": 2.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 4.16,
+    "e60": 4.81,
+    "t60": 3.5
+   },
+   "robusta": true,
+   "nota": "2000–2013: +3.1 % a 60 sesiones (40 casos) · 2014–2026: +4.8 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → eléctricas (XLU)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 0.21,
+   "t5": 0.3,
+   "hit5": 58,
+   "e20": 1.21,
+   "t20": 1.1,
+   "hit20": 61,
+   "e60": 1.56,
+   "t60": 1.2,
+   "hit60": 58,
+   "mitad1": {
+    "n": 40,
+    "e20": 0.93,
+    "e60": 0.81,
+    "t60": 0.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 1.85,
+    "e60": 3.32,
+    "t60": 2.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: +0.8 % a 60 sesiones (40 casos) · 2014–2026: +3.3 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → básicos (XLP)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 0.14,
+   "t5": 0.2,
+   "hit5": 58,
+   "e20": 0.99,
+   "t20": 1.2,
+   "hit20": 60,
+   "e60": 0.84,
+   "t60": 0.8,
+   "hit60": 61,
+   "mitad1": {
+    "n": 40,
+    "e20": 0.48,
+    "e60": -0.13,
+    "t60": -0.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 2.2,
+    "e60": 3.11,
+    "t60": 2.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.1 % a 60 sesiones (40 casos) · 2014–2026: +3.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → pequeñas (Russell 2000) (IWM)",
+   "logica": "El rebote del pánico fuera del Nasdaq.",
+   "n": 55,
+   "d0": -3.13,
+   "e5": 1.17,
+   "t5": 1.3,
+   "hit5": 64,
+   "e20": 2.86,
+   "t20": 1.9,
+   "hit20": 67,
+   "e60": 6.25,
+   "t60": 3.0,
+   "hit60": 71,
+   "mitad1": {
+    "n": 38,
+    "e20": 0.89,
+    "e60": 3.37,
+    "t60": 1.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 7.27,
+    "e60": 12.69,
+    "t60": 3.7
+   },
+   "robusta": true,
+   "nota": "2000–2013: +3.4 % a 60 sesiones (38 casos) · 2014–2026: +12.7 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → el sector más castigado del último mes (sin tecnología)",
+   "logica": "Comprar lo que más ha caído, no siempre el Nasdaq.",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.44,
+   "t5": 0.9,
+   "hit5": 65,
+   "e20": 4.73,
+   "t20": 1.9,
+   "hit20": 54,
+   "e60": 10.92,
+   "t60": 3.5,
+   "hit60": 67,
+   "mitad1": {
+    "n": 40,
+    "e20": 2.69,
+    "e60": 8.12,
+    "t60": 2.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 9.55,
+    "e60": 17.5,
+    "t60": 2.9
+   },
+   "robusta": true,
+   "nota": "2000–2013: +8.1 % a 60 sesiones (40 casos) · 2014–2026: +17.5 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una grande NO tecnológica cae ≥ 10 % con el miedo alto → comprar la caída",
+   "logica": "¿La lección más fuerte vale fuera de la tecnología?",
+   "n": 455,
+   "d0": -13.98,
+   "e5": 3.56,
+   "t5": 3.1,
+   "hit5": 53,
+   "e20": 4.66,
+   "t20": 3.0,
+   "hit20": 51,
+   "e60": 19.66,
+   "t60": 6.0,
+   "hit60": 58,
+   "mitad1": {
+    "n": 395,
+    "e20": 4.97,
+    "e60": 21.52,
+    "t60": 5.8
+   },
+   "mitad2": {
+    "n": 60,
+    "e20": 2.58,
+    "e60": 7.39,
+    "t60": 1.6
+   },
+   "robusta": true,
+   "nota": "2000–2013: +21.5 % a 60 sesiones (395 casos) · 2014–2026: +7.4 % (60 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una grande tecnológica cae ≥ 10 % con el miedo alto → comprar la caída",
+   "logica": "Para comparar.",
+   "n": 182,
+   "d0": -13.71,
+   "e5": 3.04,
+   "t5": 2.9,
+   "hit5": 61,
+   "e20": 14.48,
+   "t20": 6.8,
+   "hit20": 64,
+   "e60": 15.82,
+   "t60": 4.5,
+   "hit60": 61,
+   "mitad1": {
+    "n": 168,
+    "e20": 14.01,
+    "e60": 14.37,
+    "t60": 3.9
+   },
+   "mitad2": {
+    "n": 14,
+    "e20": 20.04,
+    "e60": 33.17,
+    "t60": 3.5
+   },
+   "robusta": true,
+   "nota": "2000–2013: +14.4 % a 60 sesiones (168 casos) · 2014–2026: +33.2 % (14 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Tropiezo de una NO tecnológica con competidoras subiendo ≥ 2 % → sus competidoras",
+   "logica": "¿El trasvase vale fuera de la tecnología?",
+   "n": 64,
+   "d0": 3.31,
+   "e5": 2.17,
+   "t5": 2.6,
+   "hit5": 64,
+   "e20": 2.86,
+   "t20": 2.1,
+   "hit20": 59,
+   "e60": 6.2,
+   "t60": 2.6,
+   "hit60": 62,
+   "mitad1": {
+    "n": 44,
+    "e20": 4.0,
+    "e60": 6.83,
+    "t60": 2.2
+   },
+   "mitad2": {
+    "n": 20,
+    "e20": 0.33,
+    "e60": 4.82,
+    "t60": 1.4
+   },
+   "robusta": true,
+   "nota": "2000–2013: +6.8 % a 60 sesiones (44 casos) · 2014–2026: +4.8 % (20 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Tropiezo de una tecnológica con competidoras subiendo ≥ 2 % → sus competidoras",
+   "logica": "Para comparar.",
+   "n": 45,
+   "d0": 3.54,
+   "e5": 0.39,
+   "t5": 0.3,
+   "hit5": 53,
+   "e20": 2.51,
+   "t20": 1.1,
+   "hit20": 56,
+   "e60": -0.13,
+   "t60": -0.0,
+   "hit60": 53,
+   "mitad1": {
+    "n": 38,
+    "e20": 3.21,
+    "e60": -1.05,
+    "t60": -0.2
+   },
+   "mitad2": {
+    "n": 7,
+    "e20": -1.28,
+    "e60": 4.88,
+    "t60": 0.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -1.1 % a 60 sesiones (38 casos) · 2014–2026: +4.9 % (7 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Un sector sube ≥ 3 % frente al S&P 500 en un día, en calma → seguir comprando su fondo",
+   "logica": "¿El salto de un sector anuncia más subida?",
+   "n": 597,
+   "d0": 4.06,
+   "e5": -0.19,
+   "t5": -1.1,
+   "hit5": 49,
+   "e20": -0.51,
+   "t20": -1.5,
+   "hit20": 45,
+   "e60": -1.05,
+   "t60": -1.7,
+   "hit60": 43,
+   "mitad1": {
+    "n": 133,
+    "e20": -0.93,
+    "e60": -3.16,
+    "t60": -2.2
+   },
+   "mitad2": {
+    "n": 464,
+    "e20": -0.4,
+    "e60": -0.44,
+    "t60": -0.7
+   },
+   "robusta": false,
+   "nota": "2000–2013: -3.2 % a 60 sesiones (133 casos) · 2014–2026: -0.4 % (464 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Un sector lleva +8 % sobre el S&P 500 en 20 sesiones → seguir comprando su fondo",
+   "logica": "¿La fuerza de un sector continúa?",
+   "n": 894,
+   "d0": 1.87,
+   "e5": -0.3,
+   "t5": -2.3,
+   "hit5": 45,
+   "e20": -0.35,
+   "t20": -1.3,
+   "hit20": 45,
+   "e60": -0.69,
+   "t60": -1.5,
+   "hit60": 45,
+   "mitad1": {
+    "n": 377,
+    "e20": -0.48,
+    "e60": -1.33,
+    "t60": -2.1
+   },
+   "mitad2": {
+    "n": 517,
+    "e20": -0.25,
+    "e60": -0.22,
+    "t60": -0.3
+   },
+   "robusta": false,
+   "nota": "2000–2013: -1.3 % a 60 sesiones (377 casos) · 2014–2026: -0.2 % (517 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Un sector lleva −10 % frente al S&P 500 en 20 sesiones, en calma o con nervios → comprar su fondo",
+   "logica": "¿El sector castigado del mes rebota?",
+   "n": 449,
+   "d0": -1.98,
+   "e5": -0.09,
+   "t5": -0.4,
+   "hit5": 49,
+   "e20": 0.03,
+   "t20": 0.1,
+   "hit20": 47,
+   "e60": -0.33,
+   "t60": -0.5,
+   "hit60": 47,
+   "mitad1": {
+    "n": 151,
+    "e20": 0.01,
+    "e60": -0.7,
+    "t60": -0.5
+   },
+   "mitad2": {
+    "n": 298,
+    "e20": 0.04,
+    "e60": -0.15,
+    "t60": -0.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.7 % a 60 sesiones (151 casos) · 2014–2026: -0.1 % (298 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Un sector lleva −10 % frente al S&P 500 en 20 sesiones, con el miedo alto → comprar su fondo",
+   "logica": "El mismo castigo en plena tormenta.",
+   "n": 161,
+   "d0": -1.82,
+   "e5": 0.63,
+   "t5": 1.1,
+   "hit5": 54,
+   "e20": 0.8,
+   "t20": 0.8,
+   "hit20": 48,
+   "e60": 2.9,
+   "t60": 2.1,
+   "hit60": 55,
+   "mitad1": {
+    "n": 93,
+    "e20": 0.91,
+    "e60": 3.65,
+    "t60": 2.0
+   },
+   "mitad2": {
+    "n": 68,
+    "e20": 0.65,
+    "e60": 1.87,
+    "t60": 0.9
+   },
+   "robusta": true,
+   "nota": "2000–2013: +3.6 % a 60 sesiones (93 casos) · 2014–2026: +1.9 % (68 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una grande se queda −20 % frente al S&P 500 en 20 sesiones, en calma (VIX < 20) → comprarla",
+   "logica": "¿El hundimiento lento se recupera?",
+   "n": 1263,
+   "d0": -22.85,
+   "e5": -0.35,
+   "t5": -1.8,
+   "hit5": 47,
+   "e20": -0.64,
+   "t20": -1.7,
+   "hit20": 46,
+   "e60": -2.0,
+   "t60": -3.0,
+   "hit60": 45,
+   "mitad1": {
+    "n": 486,
+    "e20": -0.3,
+    "e60": -3.56,
+    "t60": -3.5
+   },
+   "mitad2": {
+    "n": 777,
+    "e20": -0.86,
+    "e60": -1.02,
+    "t60": -1.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: -3.6 % a 60 sesiones (486 casos) · 2014–2026: -1.0 % (777 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una grande se queda −20 % frente al S&P 500 en 20 sesiones, con el miedo alto → comprarla",
+   "logica": "El mismo hundimiento en plena tormenta.",
+   "n": 826,
+   "d0": -23.34,
+   "e5": 2.0,
+   "t5": 4.4,
+   "hit5": 57,
+   "e20": 2.66,
+   "t20": 3.6,
+   "hit20": 54,
+   "e60": 8.52,
+   "t60": 7.7,
+   "hit60": 58,
+   "mitad1": {
+    "n": 641,
+    "e20": 2.31,
+    "e60": 7.97,
+    "t60": 6.4
+   },
+   "mitad2": {
+    "n": 185,
+    "e20": 3.88,
+    "e60": 10.44,
+    "t60": 4.5
+   },
+   "robusta": true,
+   "nota": "2000–2013: +8.0 % a 60 sesiones (641 casos) · 2014–2026: +10.4 % (185 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una mediana (puestos 301–800) cae ≥ 10 % con el VIX entre 20 y 28 → comprar la caída (OJO: sesgo de supervivencia)",
+   "logica": "Solo están las que siguen hoy en el índice: las que quebraron o salieron no cuentan, y en las medianas eso pesa mucho. No se usa para dar ideas.",
+   "n": 2144,
+   "d0": -14.09,
+   "e5": 1.06,
+   "t5": 3.8,
+   "hit5": 51,
+   "e20": 4.53,
+   "t20": 7.2,
+   "hit20": 50,
+   "e60": 10.74,
+   "t60": 7.0,
+   "hit60": 51,
+   "mitad1": {
+    "n": 1601,
+    "e20": 4.78,
+    "e60": 9.99,
+    "t60": 6.2
+   },
+   "mitad2": {
+    "n": 543,
+    "e20": 3.82,
+    "e60": 12.93,
+    "t60": 3.4
+   },
+   "robusta": true,
+   "nota": "2000–2013: +10.0 % a 60 sesiones (1601 casos) · 2014–2026: +12.9 % (543 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Una mediana (puestos 301–800) cae ≥ 10 % con el miedo alto → comprar la caída (OJO: sesgo de supervivencia)",
+   "logica": "Lo mismo, en plena tormenta. No se usa para dar ideas.",
+   "n": 1383,
+   "d0": -13.95,
+   "e5": 1.45,
+   "t5": 3.3,
+   "hit5": 49,
+   "e20": 6.81,
+   "t20": 7.9,
+   "hit20": 55,
+   "e60": 23.36,
+   "t60": 11.5,
+   "hit60": 59,
+   "mitad1": {
+    "n": 1194,
+    "e20": 6.9,
+    "e60": 23.53,
+    "t60": 12.6
+   },
+   "mitad2": {
+    "n": 189,
+    "e20": 6.3,
+    "e60": 22.24,
+    "t60": 2.4
+   },
+   "robusta": true,
+   "nota": "2000–2013: +23.5 % a 60 sesiones (1194 casos) · 2014–2026: +22.2 % (189 casos) · funciona en las dos mitades"
   }
  ],
  "desde": 2000

@@ -1333,7 +1333,11 @@ def test_ideas_barrido():
     p = ideas.pistas([{'sector': 'bancos', 'ret': {'d1': -1.0, 'd5': -7.5, 'd20': -9.0}, 'valores': [('JPM', {'d1': -10.0, 'd5': -12.0, 'd20': -12.0})]}], b, 'Europa')
     assert any('cinco sesiones' in t for _, t in p) and any('JPM' in t and '«caido»' in t and t.startswith('Europa') for _, t in p) and p == sorted(p, key=lambda x: -x[0]), p
     p = ideas.pistas([{'sector': 'defensa', 'ret': {'d1': -1.0, 'd5': 1.0, 'd20': 12.0}, 'valores': [('LMT', {'d1': 8.0, 'd5': 9.0, 'd20': 15.0})]}], b)
-    assert any('veinte sesiones' in t and '«estructural»' in t for _, t in p) and any('LMT' in t and '«contagio»' in t for _, t in p), p
+    assert any('veinte sesiones' in t and 'no continúa' in t for _, t in p) and any('LMT' in t and '«contagio»' in t for _, t in p), p
+    p = ideas.pistas([{'sector': 'bancos', 'ret': {'d1': -4.0, 'd5': -6.0, 'd20': -12.0}, 'valores': [('BAC', {'d1': -2.0, 'd5': -10.0, 'd20': -25.0})]}], b)
+    assert not any('IDEA' in t for _, t in p) and any('no rebota' in t for _, t in p) and any('BAC' in t and 'sigue cayendo' in t for _, t in p), p
+    p = ideas.pistas([{'sector': 'bancos', 'ret': {'d1': -4.0, 'd5': -6.0, 'd20': -12.0}, 'valores': [('BAC', {'d1': -2.0, 'd5': -10.0, 'd20': -25.0})]}], b, alto=True)
+    assert any('IDEA' in t and 'bancos' in t and '+2,9 %' in t for _, t in p) and any('BAC' in t and 'IDEA' in t and '«miedo»' in t for _, t in p), p
     assert all(s != 'tecnología' for s in ideas.SECTORES_US) and len({e for e, _ in ideas.SECTORES_US.values()}) == len(ideas.SECTORES_US)
     print('ok · ideas: barrido por sectores fuera de la tecnología (pistas frente al índice, sin red)')
 
@@ -1372,6 +1376,22 @@ def test_ideas_eventos():
     assert ideas.panicos_recientes({'SPY': flat(), '^VIX': vix}) == []
     m = ideas.metricas(cl)
     assert m['panicos_recientes'] == pr and any('Ventana abierta: pánico' in x for x in ideas.reglas({**base, 'panicos_recientes': pr}, []))
+    a = ideas.reglas({**base, 'oil_1d': -0.06, 'oil_fondo': -0.004, 'trigo_1d': 0.05, 'trigo_fondo': 0.045}, [])
+    assert any('cambio de contrato' in x and 'USO' in x for x in a) and not any(x.startswith('Petróleo -6.0 %: no comprar') for x in a) and any(x.startswith('Trigo') and 'fertilizantes' in x for x in a), a
+    a = ideas.reglas({**base, 'oil_1d': -0.06, 'oil_fondo': None}, [])                # sin el fondo, como antes
+    assert any(x.startswith('Petróleo') and '«obvio»' in x for x in a) and not any('cambio de contrato' in x for x in a), a
+    cl2 = {'SPY': {'2026-12-03': 1.0, '2026-12-04': 1.0}, 'CL=F': {'2026-12-03': 60.0, '2026-12-04': 56.4}, 'USO': {'2026-12-03': 70.0, '2026-12-04': 69.7}}
+    m2 = ideas.metricas(cl2)
+    assert abs(m2['oil_1d'] + 0.06) < 1e-9 and abs(m2['oil_fondo'] + 0.3 / 70) < 1e-9 and m2['trigo_fondo'] is None, m2
+    S2 = {'SPY': {d: 100.0 for d in ds}, 'AAA': {d: (75.0 if d == ds[-1] else 100.0) for d in ds}, 'BBB': {d: 90.0 for d in ds}}
+    h = ideas.hundidas(S2, n=10)
+    assert h == [('AAA', -25.0)], h
+    assert not any('hundidas' in x for x in ideas.reglas(base, [], [], h)) and any('AAA -25 %' in x for x in ideas.reglas({**base, 'vix_prev': 30.0}, [], [], h))
+    cl3 = {'SPY': {d: 100.0 for d in ds}, 'XRT': {d: (80.0 if d == ds[-1] else 100.0) for d in ds}, 'XLU': {d: (95.0 if d == ds[-1] else 100.0) for d in ds}}
+    ps = ideas.peor_sector(cl3, n=10)
+    assert ps == ('XRT', 'comercio minorista', -20.0), ps
+    a = ideas.reglas({**base, 'spy_1d': -0.03, 'vix_prev': 30.0, 'peor_sector': ps}, [])
+    assert any('IDEA de pánico' in x and 'XRT' in x and 'Nasdaq-100' in x for x in a), a
     print('ok · ideas: grandes con sus competidoras («rival», «contagio» solo con miedo) y ventana tras un pánico (dos semanas) o un castigo con miedo alto (una semana)')
 
 ALL = [test_causality, test_candles_planted, test_breakouts_planted, test_figures_planted, test_forming_figures, test_spent_target_and_first_break, test_watchlist, test_catalog, test_plan, test_plan_rules, test_min_stop_and_forming, test_shapes_geometry,
