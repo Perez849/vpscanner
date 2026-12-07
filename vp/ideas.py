@@ -374,16 +374,18 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[t
     return out
 
 
-def reglas_europa(m: Dict, movers: List[tuple]) -> List[str]:
-    """Lo mismo para Europa y España (lección «europa»): el miedo que cuenta es el VIX del cierre de Wall Street anterior a la sesión europea. Pura: sin red."""
+def reglas_europa(m: Dict, movers: List[tuple], hund: List[tuple] = ()) -> List[str]:
+    """Lo mismo para Europa y España (lección «europa»): el miedo que cuenta es el VIX del cierre de Wall Street anterior a la sesión europea. Pura: sin red.
+    movers: (valor, % de la sesión[, % de sus competidoras del mismo sector frente al Euro Stoxx 50]). hund: (valor, % frente al Euro Stoxx 50 en 20 sesiones)."""
     out: List[str] = []
     vp_ = m.get('eu_vix_prev')
     alto = vp_ is not None and vp_ >= 28
     fe = m.get('eu_fecha') or ''
+    idx_ = ' El vehículo es el índice: en Europa, el sector más castigado del mes no ha rebotado más que el resto (−2,9 %).'
     for k, nom in (('eu_1d', 'Euro Stoxx 50'), ('ibex_1d', 'Ibex 35')):
         x = m.get(k)
         if x is not None and x <= -0.02:
-            out.append(f'Europa ({fe}): {nom} {100 * x:+.1f} % con el VIX previo en {"—" if vp_ is None else f"{vp_:.1f}"}: ' + (f'IDEA de pánico con miedo alto en Europa: comprar el {nom} (lección «europa»).' if alto else 'caída del 2 % sin miedo alto: no es idea (lección «europa»).'))
+            out.append(f'Europa ({fe}): {nom} {100 * x:+.1f} % con el VIX previo en {"—" if vp_ is None else f"{vp_:.1f}"}: ' + (f'IDEA de pánico con miedo alto en Europa: comprar el {nom} (lección «europa»).' + idx_ if alto else 'caída del 2 % sin miedo alto: no es idea (lección «europa»).'))
     for k, nom in (('eu', 'Euro Stoxx 50'), ('ibex', 'Ibex 35')):
         x3 = m.get(k + '_3d')
         if m.get(k + '_racha3') and x3 is not None and x3 <= -0.03 and (m.get(k + '_1d') or 0) > -0.02:
@@ -393,12 +395,27 @@ def reglas_europa(m: Dict, movers: List[tuple]) -> List[str]:
         out.append(f'Chips de EE. UU. {100 * cr:+.1f} % frente al S&P 500: no comprar ASML ni Infineon por contagio; en Europa siguen peor después (lección «europa»).')
     s1, us_alto = m.get('spy_1d'), m.get('vix_prev') is not None and m['vix_prev'] >= 28
     if s1 is not None and s1 <= -0.02 and us_alto:
-        out.append('Wall Street −2 % con el miedo alto: también es IDEA en Europa, comprando el Euro Stoxx 50 o el Ibex 35 en la apertura europea siguiente (lección «europa»).')
-    for sym, ch in movers:
+        out.append('Wall Street −2 % con el miedo alto: también es IDEA en Europa, comprando el Euro Stoxx 50 o el Ibex 35 en la apertura europea siguiente (lección «europa»).' + idx_)
+    grandes_eu = set(europa.EURO) | set(europa.ES)
+    for mv in movers:
+        sym, ch = mv[0], mv[1]
+        pm = mv[2] if len(mv) > 2 else None
+        comp = '' if pm is None else f' Sus competidoras, {pm:+.1f} % frente al Euro Stoxx 50 en la misma sesión.'
         if ch <= -10:
-            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: ' + ('con miedo alto, revisar como castigo excesivo si NO es un problema propio, igual que en EE. UU. (lecciones «miedo» y «europa»).' if alto else 'gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»).'))
+            t = ('con miedo alto, revisar como castigo excesivo si NO es un problema propio, igual que en EE. UU. (lecciones «miedo» y «europa»).' if alto else
+                 'gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»).')
+            if alto and sym not in grandes_eu:
+                t += ' Ojo: fuera de las grandes de la zona euro y del Ibex solo funcionó hasta 2013; desde 2014, −4,9 % a 60 sesiones (25 casos). No basta el miedo.'
+            if pm is not None and pm >= 2:
+                t += comp + ' En Europa el trasvase a las competidoras no se ha sostenido (20 casos, no aguanta desde 2014): no es idea por sí solo.'
+            elif pm is not None:
+                t += comp
+            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: ' + t)
         elif ch >= 10:
-            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»).')
+            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»).' + comp)
+    if alto and hund:                                                     # en calma, la europea hundida en un mes sigue cayendo (−1,6 %): no se avisa
+        out.append(f'Europa ({fe}): con el miedo alto, valores hundidos un 20 % o más frente al Euro Stoxx 50 en un mes: ' + ', '.join(f'{s_} {x:+.0f} %' for s_, x in hund[:12])
+                   + '. Comprarlos ha dado +4,2 % a 60 sesiones sobre las grandes europeas (533 casos, en las dos mitades; lección «europa»), salvo un problema propio grave y confirmado.')
     return out
 
 
@@ -530,6 +547,22 @@ def movers_grandes(out: str = 'data') -> Optional[tuple]:
     return mv, rec, hun
 
 
+def movers_europa() -> Optional[tuple]:
+    """(movers, hundidas) de Europa sobre las grandes de la zona euro, el Ibex y la ampliación (europa.AMPLIA), con sus competidoras del mismo sector
+    y frente al Euro Stoxx 50 (el entrenamiento mide frente a la media de las grandes europeas, que se le parece). None si no hay precios."""
+    from concurrent.futures import ThreadPoolExecutor
+    syms = list(dict.fromkeys(['^STOXX50E'] + europa.EURO + europa.ES + europa.AMPLIA))
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        S = dict(zip(syms, ex.map(_cierres, syms)))
+    S['SPY'] = S.pop('^STOXX50E')                                         # `eventos` y `hundidas` miden frente a la clave 'SPY'
+    if not S['SPY']:
+        return None
+    sec, misma = europa.SECTOR, europa.MISMA
+    comp = {s_: [p_ for p_ in S if p_ not in ('SPY', s_) and sec.get(p_) and sec.get(p_) == sec.get(s_) and misma.get(p_) != s_ and misma.get(s_) != p_] for s_ in S if s_ != 'SPY'}
+    mv, _ = eventos(S, comp, {})
+    return mv, hundidas(S)
+
+
 def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     """Alertas del día. Si Wall Street está en plena sesión (o con `vivo`), con el precio del momento: la barra de hoy entra aunque no haya cerrado, y las caídas o saltos del 10 % se
     miran ahora mismo en los valores del escaneo, no en los de la madrugada. Fuera de sesión, con el último cierre. Europa siempre con su última sesión (la de hoy si está abierta)."""
@@ -558,8 +591,14 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
         except (OSError, ValueError, KeyError):
             movers = []
     m = metricas(cl)
-    mov_eu = movers_vivos(europa.EURO + europa.ES, m.get('eu_fecha')) if m.get('eu_fecha') else []
-    al = reglas(m, movers, recientes, hund) + reglas_europa(m, mov_eu)
+    mov_eu, hun_eu = [], []
+    if m.get('eu_fecha'):
+        try:
+            me = movers_europa()
+        except Exception:                                                 # sin red: como antes, solo las grandes y sin competidoras
+            me = None
+        mov_eu, hun_eu = me if me is not None else (movers_vivos(europa.EURO + europa.ES, m.get('eu_fecha')), [])
+    al = reglas(m, movers, recientes, hund) + reglas_europa(m, mov_eu, hun_eu)
     from zoneinfo import ZoneInfo
     sp, hoy_ny = max(cl.get('SPY') or {'—': 0}), datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
     print('ALERTAS DE HOY (cada una se atiende en la edición: en una idea, un descarte o un cambio)')
@@ -608,35 +647,40 @@ def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.', 
     """Pistas (fuerza, texto) a partir de cómo se mueven los sectores y sus valores frente al índice. Pura: sin red. `alto`: el VIX está en 28 o más.
     No son ideas por sí solas: dicen dónde buscar el hecho y qué lección lo juzga, con la cifra del entrenamiento (grupo «Revisión del diseño · sectores y valores»)."""
     out: List[tuple] = []
+    eu = region != 'EE. UU.'                                              # Europa tiene cifras propias (grupo «Revisión del diseño · Europa»)
     for f in filas:
         s, r = f['sector'], f.get('ret')
         rel = {k: r[k] - bench[k] for k in ('d1', 'd5', 'd20')} if r else None
         if rel:
             if rel['d1'] <= -3:
                 out.append((abs(rel['d1']), f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Busca la causa: si es una norma o sanción concreta, «norma»; un arancel, «aranceles». '
-                            + ('Con el miedo alto, comprar el fondo del sector castigado ha dado algo (+2,5 % a 60 sesiones, en las dos mitades).' if alto else 'Sin norma detrás y sin miedo alto, un sector castigado no rebota (571 casos, −0,1 %).')))
+                            + ('En Europa, un sector castigado así no se ha recuperado por sí solo (608 casos, +0,6 % a 60 sesiones).' if eu else
+                               'Con el miedo alto, comprar el fondo del sector castigado ha dado algo (+2,5 % a 60 sesiones, en las dos mitades).' if alto else 'Sin norma detrás y sin miedo alto, un sector castigado no rebota (571 casos, −0,1 %).')))
             elif rel['d5'] <= -5:
                 out.append((abs(rel['d5']), f'{region} · {s}: {rel["d5"]:+.1f} % en cinco sesiones frente al índice. ¿Hay una norma o sanción concreta detrás («norma»)? Si no, no es idea.'))
             if rel['d20'] <= -10:
                 out.append((abs(rel['d20']) / 2, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. '
-                            + ('IDEA con el miedo alto: comprar el fondo del sector castigado del mes ha dado +2,9 % a 60 sesiones, en las dos mitades (lección «miedo»).' if alto else 'En calma no rebota por sí solo: hace falta un hecho («norma», «estructural»).')))
+                            + (('En Europa no rebota por sí solo ni con el miedo alto (+1,1 % a 60 sesiones, 129 casos, no se sostiene desde 2014): hace falta un hecho («norma», «estructural»).' if alto else 'En Europa no rebota por sí solo (+0,2 % a 60 sesiones, 277 casos): hace falta un hecho («norma», «estructural»).') if eu else
+                               'IDEA con el miedo alto: comprar el fondo del sector castigado del mes ha dado +2,9 % a 60 sesiones, en las dos mitades (lección «miedo»).' if alto else 'En calma no rebota por sí solo: hace falta un hecho («norma», «estructural»).')))
             if rel['d1'] >= 3:
-                out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Un salto así, sin más, no sigue (en calma, −1,1 % a 60 sesiones): solo cuenta si es un hecho consumado que cambia lo que ganarán («estructural»).'))
+                out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Un salto así, sin más, no sigue (en calma, −1,1 % a 60 sesiones{" en EE. UU." if eu else ""}): solo cuenta si es un hecho consumado que cambia lo que ganarán («estructural»).'))
             elif rel['d20'] >= 8:
-                out.append((rel['d20'] / 4, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. La fuerza de un sector no continúa por sí sola (894 casos, −0,7 % a 60 sesiones): ya está en el precio, salvo un hecho estructural de los dos últimos días.'))
+                out.append((rel['d20'] / 4, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. La fuerza de un sector no continúa por sí sola (894 casos de EE. UU., −0,7 % a 60 sesiones): ya está en el precio, salvo un hecho estructural de los dos últimos días.'))
         sd1 = rel['d1'] if rel else 0.0
         for v, x in f.get('valores', []):
             if not x:
                 continue
             vr = x['d1'] - bench['d1']
             if vr <= -7 and vr - sd1 <= -5:
-                out.append((abs(vr), f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión, mucho peor que su sector: ¿suben sus competidoras («rival»: fuera de la tecnología, +6,2 % a 60 sesiones, en las dos mitades)? '
+                out.append((abs(vr), f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión, mucho peor que su sector: '
+                            + ('en Europa el trasvase a las competidoras no se ha sostenido (20 casos): no es idea por sí solo. ' if eu else '¿suben sus competidoras («rival»: fuera de la tecnología, +6,2 % a 60 sesiones, en las dos mitades)? ')
                             + ('Con miedo alto, comprar la caída es IDEA salvo problema propio grave («miedo»).' if alto else 'Sin miedo alto, la caída no se compra («caido»).')))
             elif vr >= 7 and vr - sd1 >= 5:
                 out.append((vr, f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión: ¿hay un hecho duradero («estructural»)? Sus competidoras castigadas solo se compran con miedo alto («contagio»).'))
             elif x['d20'] - bench['d20'] <= -20:
                 out.append((abs(x['d20'] - bench['d20']) / 2, f'{region} · {v} ({s}) {x["d20"]:+.1f} % en veinte sesiones: '
-                            + ('IDEA con el miedo alto: una grande hundida un 20 % en un mes ha dado +8,5 % a 60 sesiones, salvo problema propio grave («miedo»).' if alto else 'en calma sigue cayendo (−2,0 % a 60 sesiones en 1.263 casos): no se compra salvo una norma concreta («norma»).')))
+                            + (('IDEA con el miedo alto: una europea hundida un 20 % en un mes ha dado +4,2 % a 60 sesiones sobre las grandes europeas (533 casos, en las dos mitades), salvo problema propio grave («miedo», «europa»).' if alto else 'en calma sigue cayendo (−1,6 % a 60 sesiones en 595 casos europeos): no se compra salvo una norma concreta («norma»).') if eu else
+                               'IDEA con el miedo alto: una grande hundida un 20 % en un mes ha dado +8,5 % a 60 sesiones, salvo problema propio grave («miedo»).' if alto else 'en calma sigue cayendo (−2,0 % a 60 sesiones en 1.263 casos): no se compra salvo una norma concreta («norma»).')))
     return sorted(out, key=lambda t: -t[0])
 
 

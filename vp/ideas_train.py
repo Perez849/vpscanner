@@ -31,10 +31,10 @@ EXTRA = ('SPY QQQ IWM CL=F GC=F NG=F HG=F ZW=F ^TNX ^VIX BTC-USD XLU KRE GDX VNQ
          'KC=F CC=F SB=F ZC=F LE=F SBUX HSY MDLZ TSN HRL CAG XYZ IEP RBLX CVNA APP HOOD EME DASH WSM JBL BLDR KKR GDDY DELL PLTR '
          'BIIB ZIM MATX LUV TXN PSX HON CRM NFLX CMG HPQ MSI CL KMB '
          'TSEM CPRI ACI NXPI WTW QCOM BRK-B NUE STLD BA CAT DE RH DECK').split()
-from .europa import EURO as EU_EURO, ES as EU_ES, IDX as EU_IDX, MACRO as EU_MACRO, SECTOR as EU_SECTOR, MISMA as EU_MISMA, is_eu        # una sola lista para el entrenamiento y las alertas
+from .europa import EURO as EU_EURO, ES as EU_ES, IDX as EU_IDX, MACRO as EU_MACRO, SECTOR as EU_SECTOR, MISMA as EU_MISMA, AMPLIA as EU_AMPLIA, is_eu        # una sola lista para el entrenamiento y las alertas
 SIN_EU = bool(os.environ.get('VP_SIN_EUROPA'))                       # solo para comprobar que Europa no cambia nada de EE. UU.: entrena sin ningún valor europeo
 if not SIN_EU:
-    EXTRA += EU_EURO + EU_ES + EU_IDX + EU_MACRO
+    EXTRA += EU_EURO + EU_ES + EU_IDX + EU_MACRO + EU_AMPLIA
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', default='data')
 ap.add_argument('--cache', default='.cache/ideas')
@@ -1304,6 +1304,23 @@ CASES = [
  ('2021-09-14', 'El Gobierno recorta los beneficios de las eléctricas → comprar el castigo', 'IBE.MC ELE.MC NTGY.MC', 'N'),
  ('2023-03-08', 'Países Bajos limitan las ventas de ASML a China → comprar ASML', 'ASML.AS', 'N'),
  ('2024-10-15', 'ASML se hunde por sus previsiones → comprar ASML', 'ASML.AS', 'C'),
+ # Europa fuera de la banca (diciembre de 2026; fecha y movimiento del primer día comprobados con precios)
+ ('2013-07-12', 'Reforma eléctrica de Soria → comprar Iberdrola y Endesa castigadas', 'IBE.MC ELE.MC', 'N'),
+ ('2020-03-30', 'El BCE pide a los bancos que no paguen dividendos → comprar los bancos castigados', 'SAN.MC BBVA.MC BNP.PA ISP.MI INGA.AS', 'N'),
+ ('2021-08-18', 'China y la «prosperidad común» → comprar el lujo europeo castigado', 'MC.PA KER.PA RMS.PA', 'N'),
+ ('2024-10-08', 'China pone aranceles al coñac europeo → comprar Pernod y Rémy castigadas', 'RI.PA RCO.PA', 'T'),
+ ('2025-03-05', 'Alemania rompe el freno a la deuda (defensa e infraestructuras) → constructoras e industria alemanas', 'HEI.DE HOT.DE SIE.DE', 'D'),
+ ('2016-02-08', 'Miedo a los bonos convertibles de Deutsche Bank → comprar Deutsche Bank', 'DBK.DE', 'C'),
+ ('2021-07-16', 'La Audiencia Nacional anula la concesión de Pontevedra → comprar Ence', 'ENC.MC', 'C'),
+ ('2022-10-21', 'Adidas recorta sus previsiones → comprar Adidas', 'ADS.DE', 'C'),
+ ('2022-11-10', 'Investigación laboral en Colombia hunde a Teleperformance → comprar Teleperformance', 'TEP.PA', 'C'),
+ ('2023-06-23', 'Fallos en las turbinas de Siemens Gamesa → comprar Siemens Energy', 'ENR.DE', 'C'),
+ ('2023-11-20', 'Bayer: fracasa su anticoagulante y pierde un juicio del glifosato → comprar Bayer', 'BAYN.DE', 'C'),
+ ('2024-03-20', 'Kering avisa de que Gucci vende mucho menos → comprar Kering', 'KER.PA', 'C'),
+ ('2024-06-25', 'Airbus rebaja sus entregas y previsiones → comprar Airbus', 'AIR.PA', 'C'),
+ ('2024-07-22', 'Ryanair avisa de billetes más baratos → comprar Ryanair', 'RYA.IR', 'C'),
+ ('2024-09-30', 'Stellantis rebaja sus previsiones → comprar Stellantis', 'STLAM.MI', 'C'),
+ ('2025-07-16', 'Renault rebaja sus previsiones → comprar Renault', 'RNO.PA', 'C'),
  # noviembre de 2026 (los que tienen menos de 60 sesiones se completan solos en los siguientes entrenamientos)
  ('2026-11-16', 'Comercio cierra el acceso remoto a chips avanzados → comprar el castigo', 'SMH AMAT LRCX', 'N'),
  ('2026-11-18', 'Medicare propone recuperar pagos a las aseguradoras → comprar el castigo', 'UNH HUM ELV CNC', 'N'),
@@ -1611,6 +1628,105 @@ def medianas_rows(lo, hi):
     return out
 combo('Una mediana (puestos 301–800) cae ≥ 10 % con el VIX entre 20 y 28 → comprar la caída (OJO: sesgo de supervivencia)', 'Solo están las que siguen hoy en el índice: las que quebraron o salieron no cuentan, y en las medianas eso pesa mucho. No se usa para dar ideas.', medianas_rows(20, 28))
 combo('Una mediana (puestos 301–800) cae ≥ 10 % con el miedo alto → comprar la caída (OJO: sesgo de supervivencia)', 'Lo mismo, en plena tormenta. No se usa para dar ideas.', medianas_rows(28, 999))
+
+
+# ── Europa (II): más valores (europa.AMPLIA), sectores y conexiones con Wall Street, siempre frente a la media de las grandes europeas ──
+if EUc and '^STOXX50E' in col and '^IBEX' in col:
+    G = 'Revisión del diseño · Europa: sectores, más valores y conexiones'
+    EUA = EUc + [s_ for s_ in EU_AMPLIA if s_ in col]
+    SECA = {}
+    for s_ in EUA:
+        if EU_SECTOR.get(s_) and EU_SECTOR[s_] != 'tecnología y chips': SECA.setdefault(EU_SECTOR[s_], []).append(s_)
+    SECA = {k: v for k, v in SECA.items() if len(v) >= 3}
+    ES_A = [s_ for s_ in EUA if s_.endswith('.MC')]
+    SECES = {}
+    for s_ in ES_A:
+        if EU_SECTOR.get(s_) and EU_SECTOR[s_] != 'tecnología y chips': SECES.setdefault(EU_SECTOR[s_], []).append(s_)
+    SECES = {k: v for k, v in SECES.items() if len(v) >= 2}
+    print('Europa ampliada:', len(EUA), 'valores;', len(SECA), 'sectores europeos y', len(SECES), 'españoles', flush=True)
+    def sec_rows(mask, vv, U=None):
+        b_ = base_eu(vv, U)
+        return [(i, day0_eu(i, vv, U), *[after_eu(i, vv, h, U) - b_[h] for h in (5, 20, 60)]) for i in thin(idx[mask]) if i + 61 < len(idx)]
+    panE = since & (rE <= -0.02) & (vixp >= 28); panI = since & (rI <= -0.02) & (vixp >= 28)
+    for sec, vv in sorted(SECA.items()):
+        combo(f'Euro Stoxx 50 −2 % con el miedo alto → {sec} (frente a las grandes europeas)', '¿Qué sector europeo rebota más que el resto tras un pánico?', sec_rows(panE, vv))
+    with np.errstate(all='ignore'):
+        lv = {sec: np.nanmean(np.log(A[vv].values / A[vv].shift(20).values), axis=1) for sec, vv in SECA.items()}     # variación media de 20 sesiones de cada sector
+        lvE = np.nanmean(np.log(A[EUc].values / A[EUc].shift(20).values), axis=1)
+        lvS = {sec: np.nanmean(np.log(A[vv].values / A[vv].shift(20).values), axis=1) for sec, vv in SECES.items()}
+        lvI = np.nanmean(np.log(A[ESc].values / A[ESc].shift(20).values), axis=1)
+    def peor_eu(mask, LV, SEC, U, ref):
+        out = []
+        for i in thin(idx[mask]):
+            if i + 61 >= len(idx): continue
+            cand = [(LV[k][i] - ref[i], k) for k in SEC if np.isfinite(LV[k][i])]
+            if not cand: continue
+            k = min(cand)[1]; vv = SEC[k]; b_ = base_eu(vv, U)
+            out.append((i, day0_eu(i, vv, U), *[after_eu(i, vv, h, U) - b_[h] for h in (5, 20, 60)]))
+        return out
+    combo('Euro Stoxx 50 −2 % con el miedo alto → el sector europeo más castigado del último mes', 'Comprar lo que más ha caído, no el índice entero.', peor_eu(panE, lv, SECA, None, lvE))
+    combo('Wall Street −2 % con el miedo alto → el sector europeo más castigado del último mes, en la apertura europea', 'El pánico de Nueva York, comprado en Europa al día siguiente.', peor_eu(pan2 & (vixp >= 28), lv, SECA, None, lvE))
+    combo('Ibex 35 −2 % con el miedo alto → el sector español más castigado del último mes (frente al Ibex)', 'Lo mismo, en España, con el Mercado Continuo.', peor_eu(panI, lvS, SECES, ESc, lvI))
+    AMP_ = [s_ for s_ in EU_AMPLIA if s_ in col]
+    am_ev = {'caida': [], 'salto': []}
+    for s_ in AMP_:
+        j = col[s_]
+        for i in np.flatnonzero(since & (np.abs(R.values[:, j]) >= 0.10)):
+            r0, r1 = R.values[i, j], R.values[i + 1, j] if i + 1 < len(idx) else np.nan
+            if i < 61 or i + 61 >= len(idx) or not abs(ewE[i]) <= 0.02: continue
+            if np.isfinite(r1) and np.sign(r1) != np.sign(r0) and abs(r1) >= 0.8 * abs(r0): continue
+            am_ev['caida' if r0 < 0 else 'salto'].append((i, s_, EUc, r0, ewE[i]))
+    combo('Una europea de la ampliación cae ≥ 10 % con el miedo alto → comprar la caída', '¿La lección más fuerte vale fuera de las 50 grandes?', eu_rows([e for e in am_ev['caida'] if vxe(e) >= 28]))
+    combo('Una europea de la ampliación cae ≥ 10 % en calma (VIX < 20) → comprar la caída', 'El mismo castigo en calma.', eu_rows([e for e in am_ev['caida'] if vxe(e) < 20]))
+    def hund_eu(lo, hi):
+        out = []
+        with np.errstate(all='ignore'):
+            ew20 = np.nanmean(A[EUc].values / A[EUc].shift(20).values - 1, axis=1)
+        for s_ in EUA:
+            j = col[s_]
+            with np.errstate(all='ignore'):
+                r20 = A[s_].values / A[s_].shift(20).values - 1 - ew20
+            last = -999
+            for i in np.flatnonzero(since & (r20 <= -0.20)):
+                if i - last < 40 or i < 61 or i + 61 >= len(idx): continue
+                last = i
+                if lo <= vixp[i] < hi:
+                    out.append((i, r20[i], *[after_eu(i, [s_], h) for h in (5, 20, 60)]))
+        return out
+    combo('Una europea se queda −20 % frente a las grandes en 20 sesiones, en calma (VIX < 20) → comprarla', '¿El hundimiento lento se recupera en Europa?', hund_eu(0, 20))
+    combo('Una europea se queda −20 % frente a las grandes en 20 sesiones, con el miedo alto → comprarla', 'El mismo hundimiento en plena tormenta.', hund_eu(28, 999))
+    def sec20_rows(lo, hi, thr=-0.10):
+        out = []
+        for sec, vv in SECA.items():
+            r20 = np.exp(lv[sec] - lvE) - 1
+            for i in thin(idx[since & np.isfinite(r20) & (r20 <= thr) & (vixp >= lo) & (vixp < hi)], 20):
+                if i + 61 >= len(idx): continue
+                b_ = base_eu(vv)
+                out.append((i, r20[i], *[after_eu(i, vv, h) - b_[h] for h in (5, 20, 60)]))
+        return out
+    combo('Un sector europeo se queda −10 % frente a las grandes en 20 sesiones, en calma o con nervios → comprarlo', '¿El sector castigado del mes rebota en Europa?', sec20_rows(0, 28))
+    combo('Un sector europeo se queda −10 % frente a las grandes en 20 sesiones, con el miedo alto → comprarlo', 'El mismo castigo en plena tormenta.', sec20_rows(28, 999))
+    peersA = lambda s_: [p_ for p_ in EUA if p_ != s_ and EU_SECTOR.get(p_) == EU_SECTOR.get(s_) and EU_MISMA.get(p_) != s_ and EU_MISMA.get(s_) != p_]
+    pa = []
+    for e in ce + am_ev['caida']:
+        i, s_ = e[0], e[1]; pp = peersA(s_)
+        if len(pp) < 2: continue
+        with np.errstate(all='ignore'):
+            pmv = np.nanmean(R.values[i, [col[p_] for p_ in pp]]) - ewE[i]
+        if np.isfinite(pmv): pa.append((i, s_, pp, e[3], pmv))
+    combo('Una europea cae ≥ 10 % y sus competidoras (lista ampliada) suben ≥ 2 % ese día → sus competidoras', 'Trasvase de negocio con más competidoras (lección «rival»).', [(i, pmv, *[after_eu(i, pp, h) for h in (5, 20, 60)]) for i, s_, pp, r, pmv in pa if pmv >= 0.02])
+    combo('Una europea cae ≥ 10 % con el miedo alto y sus competidoras caen con ella (≥ 1 %) → sus competidoras', 'Contagio del sector en plena tormenta.', [(i, pmv, *[after_eu(i, pp, h) for h in (5, 20, 60)]) for i, s_, pp, r, pmv in pa if pmv <= -0.01 and vixp[i] >= 28])
+    PUENTE = {'XLF': 'banca', 'XLV': 'farmacia y química', 'XLE': 'petróleo', 'XLB': 'materiales', 'XLI': 'industria', 'XLU': 'eléctricas y gas', 'ITA': 'defensa', 'JETS': 'turismo y viajes', 'XHB': 'construcción e infraestructuras'}
+    for sgn, nom_, thr in ((-1, 'cae', -0.03), (1, 'sube', 0.03)):
+        rows = []
+        for etf, sec in PUENTE.items():
+            if etf not in col or sec not in SECA: continue
+            vv = SECA[sec]; b_ = base_eu(vv)
+            with np.errstate(all='ignore'):
+                rel = R[etf].values - R['SPY'].values
+            for i in thin(idx[since & np.isfinite(rel) & ((rel <= thr) if sgn < 0 else (rel >= thr))]):
+                if i + 61 < len(idx): rows.append((i, rel[i], *[after_eu(i, vv, h) - b_[h] for h in (5, 20, 60)]))
+        combo(f'Un sector de EE. UU. {nom_} ≥ 3 % frente al S&P 500 → el mismo sector en Europa, en la apertura siguiente', '¿Se contagia (o se exagera) en Europa lo que pasa en el mismo sector de Wall Street?', rows)
 
 for o in OUT:
     o['nombre'] = '↳ ' + o['nombre'].strip() if o['nombre'].startswith('   ') else o['nombre'].strip()

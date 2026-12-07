@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-07",
- "resumen": "He simulado 253 tipos de idea sobre más de 72.000 hechos pasados desde 2000, incluidas la burbuja puntocom y la crisis de 2008, en EE. UU. y también en Europa y España, y 425 episodios con nombre propio de 23 familias. Lo que paga: los hechos consumados que cambian el mundo, comprar el miedo solo cuando ya es alto (también en el Euro Stoxx 50 y el Ibex), y entonces no solo tecnología: los sectores cíclicos más castigados rebotan igual o más, el sector castigado por una norma y, al cruzar lecciones, los castigos que llegan en plena tormenta. Lo que no: lo evidente, los sustos de un día, las decisiones anunciadas, el gigante que cae desde máximos, las buenas noticias de la propia empresa y, por sí solos, los aranceles, las multas de Bruselas, las fusiones rotas y las recompras. Y cómo se sale: por un hecho o por el horizonte, no con un stop ajustado.",
+ "resumen": "He simulado 253 tipos de idea sobre más de 72.000 hechos pasados desde 2000, incluidas la burbuja puntocom y la crisis de 2008, en EE. UU. y también en Europa y España, y 441 episodios con nombre propio de 23 familias. Lo que paga: los hechos consumados que cambian el mundo, comprar el miedo solo cuando ya es alto (también en el Euro Stoxx 50 y el Ibex), y entonces no solo tecnología: los sectores cíclicos más castigados rebotan igual o más, el sector castigado por una norma y, al cruzar lecciones, los castigos que llegan en plena tormenta. Lo que no: lo evidente, los sustos de un día, las decisiones anunciadas, el gigante que cae desde máximos, las buenas noticias de la propia empresa y, por sí solos, los aranceles, las multas de Bruselas, las fusiones rotas y las recompras. Y cómo se sale: por un hecho o por el horizonte, no con un stop ajustado.",
  "metodo": "Para cada tipo de idea he buscado todos los días desde 2000 en que ocurrió el hecho (por ejemplo, el petróleo cayendo un 4 % o más) y he simulado comprar los valores «lógicos» en la apertura del día siguiente, que es cuando de verdad podrías actuar. Se mide lo que ganan de más sobre el S&P 500 y se resta lo que ese grupo hace en un día cualquiera. Los valores europeos se miden igual, pero frente a la media de las grandes europeas (o del Ibex), que cotizan en su mismo horario. Y en «Salidas» se sigue cada idea día a día durante sus 60 sesiones, para ver cuánto cae por el camino y qué habría hecho un stop. De ahí salen estas lecciones, que son el filtro de cada lectura.",
  "cautelas": "Cautelas: las acciones son las que hoy siguen en el S&P 1500, así que faltan las que quebraron o fueron excluidas; eso infla «comprar la caída» en valores ya hundidos, y pesa más en 2000–2008, cuando muchas de las empresas que se hundieron con la burbuja ya no están en los índices. Los casos con nombre están elegidos y clasificados a mano, a toro pasado, y varios tipos tienen menos de diez. Al revisar los «no» he probado unas cuarenta variantes: por puro azar, alguna tenía que salir bien, así que las excepciones encontradas son pistas a vigilar con los casos propios, no certezas. Y un promedio histórico no garantiza el caso siguiente. Las combinaciones se han validado en dos mitades del periodo para no quedarse con casualidades, pero las de acciones sueltas en pleno pánico son las más expuestas al sesgo de supervivencia: muchas de las que se hundieron en 2000–2002 y 2008 y no se recuperaron ya no están en los índices. En Europa, la lista es la de las grandes actuales de la zona euro y del Ibex (con el mismo sesgo de supervivencia), el Euro Stoxx 50 solo tiene datos desde 2007, los sectores se han puesto a mano y el calendario es el de Nueva York (un festivo europeo no cuenta como sesión). Los precios europeos de Yahoo traen errores que se limpian antes de usarlos (ajustes por dividendo rotos, splits sin aplicar, precios congelados, picos de un día); lo que no se ha podido limpiar con seguridad se deja fuera. Y detrás de cada regla de pánico hay menos crisis distintas que casos: unas 12 a 16, con mucho peso de 2008.",
  "lecciones": [
@@ -29,7 +29,7 @@
    "id": "panico",
    "veredicto": "dar",
    "titulo": "El pánico se compra solo cuando el miedo ya es alto",
-   "texto": "Al incluir la burbuja puntocom y la crisis de 2008, la regla general desaparece: comprar el Nasdaq tras un día de −2 % da lo mismo que un tramo cualquiera. Lo que sí funciona, y con más fuerza que antes, es comprar cuando el mercado ya venía asustado (índice del miedo de 28 o más), tras un día de −2 % o tras una racha de tres días que sume −3 %. Sin ese miedo no hay ventaja, ni viniendo de calma ni en plena tendencia bajista; con él, funciona también en tendencia bajista. Comprar al cierre o en la apertura siguiente da lo mismo. Y dentro del pánico con miedo alto, lo que más se castiga es lo que más rebota: los semiconductores han ganado más que el Nasdaq entero, en las dos mitades del periodo. Y no hace falta comprar siempre tecnología: en un pánico con miedo alto rebotan con fuerza casi todos los sectores cíclicos, y comprar el fondo del sector (sin contar la tecnología) que más haya caído en el último mes ha dado incluso más que el Nasdaq, en las dos mitades del periodo. Lo que apenas rebota son los refugios: básicos, eléctricas y salud.",
+   "texto": "Al incluir la burbuja puntocom y la crisis de 2008, la regla general desaparece: comprar el Nasdaq tras un día de −2 % da lo mismo que un tramo cualquiera. Lo que sí funciona, y con más fuerza que antes, es comprar cuando el mercado ya venía asustado (índice del miedo de 28 o más), tras un día de −2 % o tras una racha de tres días que sume −3 %. Sin ese miedo no hay ventaja, ni viniendo de calma ni en plena tendencia bajista; con él, funciona también en tendencia bajista. Comprar al cierre o en la apertura siguiente da lo mismo. Y dentro del pánico con miedo alto, lo que más se castiga es lo que más rebota: los semiconductores han ganado más que el Nasdaq entero, en las dos mitades del periodo. Y no hace falta comprar siempre tecnología: en un pánico con miedo alto rebotan con fuerza casi todos los sectores cíclicos, y comprar el fondo del sector (sin contar la tecnología) que más haya caído en el último mes ha dado incluso más que el Nasdaq, en las dos mitades del periodo. Lo que apenas rebota son los refugios: básicos, eléctricas y salud. En Europa, en cambio, el sector más castigado no rebota más que el resto: allí el vehículo es el índice (lección «europa»).",
    "cifra": "Día de −2 % con el VIX previo ≥ 28: +10,7 % en precio en 60 sesiones (57 casos, gana el 77 %, t 5,9). Racha de tres días con miedo alto: +8,0 % (44 casos). Cualquier día de −2 %: +2,3 %; viniendo de calma: +0,7 %; en tendencia bajista: +1,3 %. Un tramo cualquiera de 60 sesiones da +2,6 %. Con miedo alto, semiconductores: +10,4 % (+8,0 % en 2000–2013 y +15,8 % en 2014–2026); hueco de apertura ≥ 1,5 % a la baja: +6,6 % comprando al cierre. Midiendo más lejos, y restando lo que hace el Nasdaq en un tramo cualquiera: +8,2 % a 60 sesiones y +11,4 % a 90 (lección «salidas»). Por sectores, sobre lo normal a 60 sesiones y en las dos mitades: el sector no tecnológico más castigado del último mes +10,9 % (t 3,5); comercio minorista (XRT) +10,6 %; constructoras (XHB) +9,6 %; mineras de oro +9,6 %; petroleras (XOP) +8,8 %; biotecnología grande (IBB) +7,7 % (t 4,2); pequeñas +6,3 %; defensa +5,8 %; materiales y consumo +5,6 %; industria +5,2 %. Sin sostenerse en las dos mitades: bancos +5,4 %, transporte +4,7 %, energía +3,8 %, bancos regionales +2,1 %. Refugios: salud +3,6 %, eléctricas +1,6 %, básicos +0,8 %."
   },
   {
@@ -37,14 +37,14 @@
    "veredicto": "esperar",
    "titulo": "El miedo alto convierte castigos normales en oportunidades",
    "texto": "Al cruzar las lecciones sale un hilo común: muchas ideas que por sí solas son un «no» funcionan cuando llegan en plena tormenta (índice del miedo de 28 o más). En calma, si una acción grande se hunde un 10 % es porque tiene un problema y suele seguir cayendo. En pánico, la misma caída es en buena parte venta indiscriminada, y se ha recuperado con creces. Lo mismo pasa con las competidoras castigadas cuando el líder se dispara, o con el castigado de un susto. Cada combinación se ha comprobado por separado en 2000–2013 y en 2014–2026. La condición que no se puede saltar: que la caída no sea por un problema propio, porque los escándalos y los malos resultados famosos no rebotaron ni en plena tormenta. Dos matices de la revisión de diciembre. El primero, de calibración: casi toda la media la ponen las crisis de verdad; con el VIX entre 28 y 35 la ventaja es real pero menor, y por debajo de 28 desaparece (el umbral está bien puesto). El segundo, de método: la cifra no filtra por motivo, así que no encontrar por qué ha caído una acción no es un problema propio; solo lo es uno grave y confirmado (escándalo, fraude, investigación, quiebra, unos resultados que hunden el negocio). Y no hace falta llegar el primer día: entrar hasta una semana después ha dado casi lo mismo (lección «ventana»). Y funciona mejor fuera de la tecnología que dentro, también cuando la caída es lenta: una grande que se queda un 20 % por detrás del mercado en un mes, con miedo alto, se ha recuperado; en calma ha seguido cayendo. (Con los valores medianos sale todavía más, pero no me fío: solo están las empresas que siguen hoy en el índice, y las que se hundieron y quebraron no cuentan.)",
-   "cifra": "Una grande cae ≥ 10 % con VIX ≥ 28 (635 casos): +18,6 % en 60 sesiones (t 7,3; +19,5 % en 2000–2013 y +12,3 % en 2014–2026). La misma caída en calma (VIX < 18): −1,3 %. Competidoras castigadas cuando el líder se dispara, con miedo alto: +8,9 % (126 casos). Castigado de un susto con miedo alto: +4,8 % (16 casos), frente a +1,9 % en calma (15). Caídas famosas por un problema propio con miedo alto: −7,7 % en 20 sesiones. En Europa se repite: +18,0 % (87 casos; lección «europa»). Ojo, por el camino: la grande castigada en plena tormenta cae de mediana otro 18 % antes de recuperarse (lección «salidas»). A 90 sesiones, la grande castigada con miedo alto llega a +21,1 % (t 8,0). Por tramos del VIX previo (60 sesiones): entre 25 y 28, +2,6 % (444 casos, t 1,3; no se sostiene); entre 28 y 35, +8,4 % (276; t 3,3; en las dos mitades); 35 o más, +26,3 % (361; t 6,6). Grande no tecnológica que cae ≥ 10 % con miedo alto (455 casos): +19,7 % en 60 sesiones (t 6,0); tecnológica (182): +15,8 %. Grande −20 % frente al S&P 500 en 20 sesiones: con miedo alto (826), +8,5 % (t 7,7, en las dos mitades); en calma (1.263), −2,0 % (t −3,0). Sector −10 % en 20 sesiones con miedo alto (161): +2,9 %."
+   "cifra": "Una grande cae ≥ 10 % con VIX ≥ 28 (635 casos): +18,6 % en 60 sesiones (t 7,3; +19,5 % en 2000–2013 y +12,3 % en 2014–2026). La misma caída en calma (VIX < 18): −1,3 %. Competidoras castigadas cuando el líder se dispara, con miedo alto: +8,9 % (126 casos). Castigado de un susto con miedo alto: +4,8 % (16 casos), frente a +1,9 % en calma (15). Caídas famosas por un problema propio con miedo alto: −7,7 % en 20 sesiones. En Europa se repite: +18,0 % (87 casos; lección «europa»), y la europea hundida −20 % en un mes con miedo alto da +4,2 % (533 casos, en las dos mitades). Ojo, por el camino: la grande castigada en plena tormenta cae de mediana otro 18 % antes de recuperarse (lección «salidas»). A 90 sesiones, la grande castigada con miedo alto llega a +21,1 % (t 8,0). Por tramos del VIX previo (60 sesiones): entre 25 y 28, +2,6 % (444 casos, t 1,3; no se sostiene); entre 28 y 35, +8,4 % (276; t 3,3; en las dos mitades); 35 o más, +26,3 % (361; t 6,6). Grande no tecnológica que cae ≥ 10 % con miedo alto (455 casos): +19,7 % en 60 sesiones (t 6,0); tecnológica (182): +15,8 %. Grande −20 % frente al S&P 500 en 20 sesiones: con miedo alto (826), +8,5 % (t 7,7, en las dos mitades); en calma (1.263), −2,0 % (t −3,0). Sector −10 % en 20 sesiones con miedo alto (161): +2,9 %."
   },
   {
    "id": "europa",
    "veredicto": "dar",
    "titulo": "Europa y España: el mismo pánico, la misma regla",
-   "texto": "He repetido en Europa las mismas preguntas que en EE. UU., con las grandes de la zona euro y las del Ibex. Cada valor se mide frente a la media de su grupo, que cotiza en su mismo horario, y los índices frente a lo que hacen en un tramo cualquiera. Antes he limpiado los precios: Yahoo trae errores en los europeos (cierres ajustados negativos, splits sin aplicar, meses de precio congelado antes de empezar a cotizar). El resultado se parece mucho al de EE. UU. Funciona comprar el índice (Euro Stoxx 50 o Ibex 35) tras un día de −2 % o una racha de tres días que sume −3 % cuando el miedo ya es alto, y también tras un −2 % de Wall Street, comprando en la apertura europea siguiente. Funciona comprar a la grande europea que se hunde un 10 % en plena tormenta, si no es por un problema propio. Y funcionan los hechos consumados: tras la invasión de Ucrania, la defensa europea ganó un 50 % más que el resto en un mes. No funciona lo mismo que tampoco funciona allí: el castigo en calma, los sustos de un día (Brexit, Grecia, Italia, las elecciones de Macron), el gigante caído (Bayer, Adyen), el informe de un bajista (Grifols) y lo evidente (petróleo → aerolíneas o petroleras, gas → BASF o eléctricas, euro → exportadoras). Tampoco se cumplen las competidoras, el contagio ni el sector castigado. Y el contagio desde Wall Street no se compra: cuando los chips de EE. UU. se hunden, ASML e Infineon siguen peor que el resto de Europa durante meses. Comprar a la europea que cae cerca de máximos sale mal, como allí; la que ya venía hundida rebota, pero esa cifra está inflada por las que quebraron y ya no están (Popular, Bankia, Wirecard). Dos pistas propias de Europa, con muy pocos casos: las decisiones de rescate de los bancos centrales y de Bruselas dieron más que en EE. UU., y los impuestos a la banca (España 2022, Italia 2023) se recuperaron con creces. Cuántos casos hay de verdad: detrás de los 43 pánicos del Euro Stoxx hay unas 12 crisis distintas, y 16 detrás de los 55 del Ibex. La de 2008 pesa mucho, pero sin 2008–2009 la regla aguanta igual.",
-   "cifra": "Euro Stoxx 50 −2 % con el VIX previo ≥ 28 (43 casos, desde 2007): +5,6 % en 60 sesiones sobre lo normal (t 3,3; +4,8 % en 2007–2013 y +6,9 % en 2014–2026). Ibex 35 (55 casos): +5,1 % (t 3,2; +5,3 % y +4,4 %). Racha de tres días −3 % con miedo alto: Euro Stoxx +6,4 % (34), Ibex +5,0 % (45), en las dos mitades. Tras un −2 % de Wall Street con miedo alto: Euro Stoxx +5,4 %, Ibex +4,6 %. Viniendo de calma: −0,7 % y −0,8 %. Grande europea que cae ≥ 10 % con miedo alto (87 casos): +18,0 % (t 2,4; +20,8 % hasta 2013 y +6,1 % después, con 16 casos); en calma (131): −2,2 % en 20 sesiones; cerca de máximos (89): −3,0 % en 60 (t −2,4); ya hundida −30 % (158): +10,9 % (inflado por la supervivencia). Chips de EE. UU. −4 % frente al S&P 500 → ASML e Infineon: −6,6 % en 60 sesiones (t −2,8); bancos de EE. UU. → bancos europeos: nada. Casos con nombre, frente a las grandes europeas, a 60 sesiones: hechos consumados (4) +16 %; decisiones (9) +6,8 % (suben 7 de 9); normas e impuestos (6) +7,1 %; sustos (7) −0,4 %; gigantes caídos (5) −13 % a 20 sesiones (Volkswagen tras el diésel −28 %); Grifols tras Gotham −23 %. Lo evidente: petróleo −4 % → aerolíneas europeas −0,3 %; petróleo +4 % → petroleras +0,9 %; gas → BASF y eléctricas, nada; euro +1 % → exportadoras +0,1 %. Competidoras con trasvase claro: 10 casos, +1,7 %; sector castigado ≥ 3 % (608): +0,6 %. Bancos españoles en el pánico: +4,0 % hasta 2013 y −0,3 % después. Horizontes: el Ibex cobra a 60 sesiones (+4,7 %, t 2,9) y después devuelve algo; el Euro Stoxx da su parte más fiable la primera semana (+2,4 %, t 3,6) y sigue subiendo despacio hasta las 90–120."
+   "texto": "He repetido en Europa las mismas preguntas que en EE. UU., con las grandes de la zona euro y las del Ibex. Cada valor se mide frente a la media de su grupo, que cotiza en su mismo horario, y los índices frente a lo que hacen en un tramo cualquiera. Antes he limpiado los precios: Yahoo trae errores en los europeos (cierres ajustados negativos, splits sin aplicar, meses de precio congelado antes de empezar a cotizar). El resultado se parece mucho al de EE. UU. Funciona comprar el índice (Euro Stoxx 50 o Ibex 35) tras un día de −2 % o una racha de tres días que sume −3 % cuando el miedo ya es alto, y también tras un −2 % de Wall Street, comprando en la apertura europea siguiente. Funciona comprar a la grande europea que se hunde un 10 % en plena tormenta, si no es por un problema propio. Y funcionan los hechos consumados: tras la invasión de Ucrania, la defensa europea ganó un 50 % más que el resto en un mes. No funciona lo mismo que tampoco funciona allí: el castigo en calma, los sustos de un día (Brexit, Grecia, Italia, las elecciones de Macron), el gigante caído (Bayer, Adyen), el informe de un bajista (Grifols) y lo evidente (petróleo → aerolíneas o petroleras, gas → BASF o eléctricas, euro → exportadoras). Tampoco se cumplen las competidoras, el contagio ni el sector castigado. Y el contagio desde Wall Street no se compra: cuando los chips de EE. UU. se hunden, ASML e Infineon siguen peor que el resto de Europa durante meses. Comprar a la europea que cae cerca de máximos sale mal, como allí; la que ya venía hundida rebota, pero esa cifra está inflada por las que quebraron y ya no están (Popular, Bankia, Wirecard). Dos pistas propias de Europa, con muy pocos casos: las decisiones de rescate de los bancos centrales y de Bruselas dieron más que en EE. UU., y los impuestos a la banca (España 2022, Italia 2023) se recuperaron con creces. Cuántos casos hay de verdad: detrás de los 43 pánicos del Euro Stoxx hay unas 12 crisis distintas, y 16 detrás de los 55 del Ibex. La de 2008 pesa mucho, pero sin 2008–2009 la regla aguanta igual. La revisión de diciembre amplió Europa a 234 valores (133 más, medianos incluidos, de todos los sectores y de toda la zona euro) y repitió las preguntas sector por sector. Se confirma una pieza: la europea que se queda un 20 % por detrás de las grandes en un mes se recupera si llega con el miedo alto, en las dos mitades; en calma sigue cayendo, igual que en EE. UU. Y no se trasladan otras: tras un pánico, el sector europeo más castigado del mes no rebota más que el resto, ni lo hace de forma fiable ningún sector concreto (los seguros, por poco), así que en Europa el vehículo es el índice. Fuera de las grandes, comprar a la que se hunde un 10 % con miedo alto solo funcionó hasta 2013. Lo que le pasa a un sector en Wall Street no se repite al día siguiente en el mismo sector europeo. Y los 16 casos con nombre nuevos fuera de la banca (el lujo y China, el coñac, Siemens Energy, Kering, Ryanair, Renault, Ence, la reforma eléctrica de 2013…) confirman lo que ya se sabía: el gigante caído no rebota y el arancel tampoco.",
+   "cifra": "Euro Stoxx 50 −2 % con el VIX previo ≥ 28 (43 casos, desde 2007): +5,6 % en 60 sesiones sobre lo normal (t 3,3; +4,8 % en 2007–2013 y +6,9 % en 2014–2026). Ibex 35 (55 casos): +5,1 % (t 3,2; +5,3 % y +4,4 %). Racha de tres días −3 % con miedo alto: Euro Stoxx +6,4 % (34), Ibex +5,0 % (45), en las dos mitades. Tras un −2 % de Wall Street con miedo alto: Euro Stoxx +5,4 %, Ibex +4,6 %. Viniendo de calma: −0,7 % y −0,8 %. Grande europea que cae ≥ 10 % con miedo alto (87 casos): +18,0 % (t 2,4; +20,8 % hasta 2013 y +6,1 % después, con 16 casos); en calma (131): −2,2 % en 20 sesiones; cerca de máximos (89): −3,0 % en 60 (t −2,4); ya hundida −30 % (158): +10,9 % (inflado por la supervivencia). Chips de EE. UU. −4 % frente al S&P 500 → ASML e Infineon: −6,6 % en 60 sesiones (t −2,8); bancos de EE. UU. → bancos europeos: nada. Casos con nombre, frente a las grandes europeas, a 60 sesiones: hechos consumados (4) +16 %; decisiones (10) +5,2 % (suben 7 de 10); normas e impuestos (9) +4,7 %; sustos (7) −0,4 %; gigantes caídos (16) −3,4 % a 20 sesiones y +0,8 % a 60 (suben 6 de 15; Volkswagen tras el diésel −28 % a 20, Ence −24 % a 60); aranceles (3) −7,1 %; Grifols tras Gotham −23 %. Lo evidente: petróleo −4 % → aerolíneas europeas −0,3 %; petróleo +4 % → petroleras +0,9 %; gas → BASF y eléctricas, nada; euro +1 % → exportadoras +0,1 %. Competidoras con trasvase claro: 10 casos, +1,7 %; sector castigado ≥ 3 % (608): +0,6 %. Bancos españoles en el pánico: +4,0 % hasta 2013 y −0,3 % después. Horizontes: el Ibex cobra a 60 sesiones (+4,7 %, t 2,9) y después devuelve algo; el Euro Stoxx da su parte más fiable la primera semana (+2,4 %, t 3,6) y sigue subiendo despacio hasta las 90–120. Con 234 valores: europea −20 % frente a las grandes en 20 sesiones con miedo alto (533 casos), +4,2 % a 60 sesiones (t 3,6; +4,9 % hasta 2013 y +1,8 % después); en calma (595), −1,6 % (t −1,9). Europea de la ampliación que cae ≥ 10 % con miedo alto (122): +12,8 %, pero +17,1 % hasta 2013 y −4,9 % después (25 casos); en calma (324): −4,3 % (t −3,8). Pánico del Euro Stoxx con miedo alto → el sector europeo más castigado del mes: −2,9 %; tras un pánico de Wall Street: +1,3 %; en el Ibex, el sector español más castigado: −0,8 %. Por sectores tras el pánico, solo los seguros aguantan en las dos mitades (+2,1 %, t 2,4); las eléctricas se quedan atrás (−2,0 %) y el inmobiliario se hunde (−17,5 %, casi todo Colonial en 2008–2013). Sector europeo −10 % en un mes: +0,2 % en calma (277), +1,1 % con miedo alto (129, no se sostiene desde 2014). Trasvase a las competidoras con la lista ampliada: 20 casos, +3,7 %, no se sostiene desde 2014; contagio con miedo alto (83): +1,1 %. Un sector de Wall Street ±3 % frente al S&P 500 → el mismo sector en Europa en la apertura siguiente: −0,3 % y +0,7 %."
   },
   {
    "id": "norma",
@@ -5302,14 +5302,14 @@
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
    "nombre": "Decisión anunciada (banco central, ley firmada, plan de empresa)",
-   "logica": "9 casos europeos elegidos a mano",
-   "n": 9,
-   "d0": 4.38,
-   "e5": -2.8,
-   "e20": -1.74,
-   "e60": 6.82,
-   "hit20": 44,
-   "hit60": 78
+   "logica": "10 casos europeos elegidos a mano",
+   "n": 10,
+   "d0": 5.13,
+   "e5": -2.79,
+   "e20": -2.18,
+   "e60": 5.24,
+   "hit20": 40,
+   "hit60": 70
   },
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
@@ -5326,13 +5326,13 @@
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
    "nombre": "Sector castigado por una norma o sanción → comprar el castigo",
-   "logica": "6 casos europeos elegidos a mano",
-   "n": 6,
-   "d0": -3.18,
-   "e5": -0.08,
-   "e20": 0.57,
-   "e60": 7.12,
-   "hit20": 50,
+   "logica": "9 casos europeos elegidos a mano",
+   "n": 9,
+   "d0": -3.59,
+   "e5": -0.76,
+   "e20": -0.32,
+   "e60": 4.74,
+   "hit20": 44,
    "hit60": 67
   },
   {
@@ -5350,14 +5350,14 @@
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
    "nombre": "Comprar al gigante caído",
-   "logica": "5 casos europeos elegidos a mano",
-   "n": 5,
-   "d0": -17.95,
-   "e5": -8.71,
-   "e20": -13.07,
-   "e60": 6.02,
-   "hit20": 40,
-   "hit60": 60
+   "logica": "16 casos europeos elegidos a mano",
+   "n": 16,
+   "d0": -17.1,
+   "e5": -2.6,
+   "e20": -3.35,
+   "e60": 0.78,
+   "hit20": 50,
+   "hit60": 40
   },
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
@@ -5386,13 +5386,13 @@
   {
    "grupo": "Europa · casos con nombre por tipo (frente a la media de las grandes europeas)",
    "nombre": "Aranceles anunciados → comprar a los castigados",
-   "logica": "2 casos europeos elegidos a mano",
-   "n": 2,
-   "d0": -0.34,
-   "e5": 0.59,
-   "e20": -3.25,
-   "e60": -4.42,
-   "hit20": 50,
+   "logica": "3 casos europeos elegidos a mano",
+   "n": 3,
+   "d0": -1.91,
+   "e5": -0.51,
+   "e20": -5.01,
+   "e60": -7.05,
+   "hit20": 33,
    "hit60": 0
   },
   {
@@ -6735,6 +6735,25 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Alemania rompe el freno a la deuda (defensa e infraestructuras) → constructoras e industria alemanas",
+   "logica": "Decisión anunciada",
+   "n": 1,
+   "d0": 11.85,
+   "e5": -2.7,
+   "e20": -6.16,
+   "e60": -8.95,
+   "valores": [
+    "HEI.DE",
+    "HOT.DE",
+    "SIE.DE"
+   ],
+   "fecha": "2025-03-05",
+   "tipo": "D",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Desplome del Nasdaq (abril de 2000) → comprar el Nasdaq",
    "logica": "Susto o anuncio de un día",
    "n": 1,
@@ -7971,6 +7990,24 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Reforma eléctrica de Soria → comprar Iberdrola y Endesa castigadas",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -2.95,
+   "e5": 0.01,
+   "e20": 2.95,
+   "e60": 2.35,
+   "valores": [
+    "IBE.MC",
+    "ELE.MC"
+   ],
+   "fecha": "2013-07-12",
+   "tipo": "N",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Clinton amenaza los precios de los fármacos → comprar biotecnología",
    "logica": "Sector castigado por una norma o sanción → comprar el castigo",
    "n": 1,
@@ -8085,6 +8122,27 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "El BCE pide a los bancos que no paguen dividendos → comprar los bancos castigados",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -5.56,
+   "e5": -2.27,
+   "e20": -5.36,
+   "e60": -2.87,
+   "valores": [
+    "SAN.MC",
+    "BBVA.MC",
+    "BNP.PA",
+    "ISP.MI",
+    "INGA.AS"
+   ],
+   "fecha": "2020-03-30",
+   "tipo": "N",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Biden ordena dejar las cárceles privadas → comprar GEO y CoreCivic",
    "logica": "Sector castigado por una norma o sanción → comprar el castigo",
    "n": 1,
@@ -8115,6 +8173,25 @@
    ],
    "fecha": "2021-07-26",
    "tipo": "N"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "China y la «prosperidad común» → comprar el lujo europeo castigado",
+   "logica": "Sector castigado por una norma o sanción → comprar el castigo",
+   "n": 1,
+   "d0": -4.7,
+   "e5": -3.42,
+   "e20": -3.86,
+   "e60": 0.49,
+   "valores": [
+    "MC.PA",
+    "KER.PA",
+    "RMS.PA"
+   ],
+   "fecha": "2021-08-18",
+   "tipo": "N",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -9503,6 +9580,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Miedo a los bonos convertibles de Deutsche Bank → comprar Deutsche Bank",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -5.51,
+   "e5": 6.74,
+   "e20": 13.96,
+   "e60": -4.43,
+   "valores": [
+    "DBK.DE"
+   ],
+   "fecha": "2016-02-08",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Cuentas falsas de Wells Fargo → comprar Wells Fargo",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -9762,6 +9856,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "La Audiencia Nacional anula la concesión de Pontevedra → comprar Ence",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -8.71,
+   "e5": -5.47,
+   "e20": -13.94,
+   "e60": -23.56,
+   "valores": [
+    "ENC.MC"
+   ],
+   "fecha": "2021-07-16",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Zillow abandona la compra de casas → comprar Zillow",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -9897,6 +10008,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Adidas recorta sus previsiones → comprar Adidas",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -8.66,
+   "e5": -6.73,
+   "e20": 15.74,
+   "e60": 22.89,
+   "valores": [
+    "ADS.DE"
+   ],
+   "fecha": "2022-10-21",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Meta se hunde un 25 % (otoño de 2022) → comprar Meta",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -9924,6 +10052,23 @@
    ],
    "fecha": "2022-11-09",
    "tipo": "C"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Investigación laboral en Colombia hunde a Teleperformance → comprar Teleperformance",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -36.17,
+   "e5": 8.78,
+   "e20": 11.12,
+   "e60": 23.59,
+   "valores": [
+    "TEP.PA"
+   ],
+   "fecha": "2022-11-10",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -9972,6 +10117,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Fallos en las turbinas de Siemens Gamesa → comprar Siemens Energy",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -36.47,
+   "e5": 7.35,
+   "e20": 2.03,
+   "e60": -16.63,
+   "valores": [
+    "ENR.DE"
+   ],
+   "fecha": "2023-06-23",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Adyen se hunde un 39 % tras resultados → comprar Adyen",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -9983,6 +10145,23 @@
     "ADYEN.AS"
    ],
    "fecha": "2023-08-17",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Bayer: fracasa su anticoagulante y pierde un juicio del glifosato → comprar Bayer",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -18.15,
+   "e5": -10.66,
+   "e20": -9.0,
+   "e60": -20.17,
+   "valores": [
+    "BAYN.DE"
+   ],
+   "fecha": "2023-11-20",
    "tipo": "C",
    "nota": "frente a la media de las grandes europeas",
    "region": "Europa"
@@ -10034,6 +10213,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Kering avisa de que Gucci vende mucho menos → comprar Kering",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -11.91,
+   "e5": -4.28,
+   "e20": -9.47,
+   "e60": -19.11,
+   "valores": [
+    "KER.PA"
+   ],
+   "fecha": "2024-03-20",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Meta cae un 10 % por su gasto en IA → comprar Meta",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -10061,6 +10257,23 @@
    ],
    "fecha": "2024-05-01",
    "tipo": "C"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Airbus rebaja sus entregas y previsiones → comprar Airbus",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -8.66,
+   "e5": -0.76,
+   "e20": -3.11,
+   "e60": -3.79,
+   "valores": [
+    "AIR.PA"
+   ],
+   "fecha": "2024-06-25",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -10094,6 +10307,23 @@
   },
   {
    "grupo": "Casos con nombre",
+   "nombre": "Ryanair avisa de billetes más baratos → comprar Ryanair",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -18.11,
+   "e5": 9.45,
+   "e20": 9.46,
+   "e60": 25.49,
+   "valores": [
+    "RYA.IR"
+   ],
+   "fecha": "2024-07-22",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
+  },
+  {
+   "grupo": "Casos con nombre",
    "nombre": "Intel se hunde un 26 % → comprar Intel",
    "logica": "Comprar al gigante caído",
    "n": 1,
@@ -10106,6 +10336,23 @@
    ],
    "fecha": "2024-08-02",
    "tipo": "C"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Stellantis rebaja sus previsiones → comprar Stellantis",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -13.47,
+   "e5": -1.27,
+   "e20": 1.98,
+   "e60": null,
+   "valores": [
+    "STLAM.MI"
+   ],
+   "fecha": "2024-09-30",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -10168,6 +10415,23 @@
    ],
    "fecha": "2025-05-13",
    "tipo": "C"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "Renault rebaja sus previsiones → comprar Renault",
+   "logica": "Comprar al gigante caído",
+   "n": 1,
+   "d0": -18.07,
+   "e5": -1.21,
+   "e20": -7.06,
+   "e60": -2.64,
+   "valores": [
+    "RNO.PA"
+   ],
+   "fecha": "2025-07-16",
+   "tipo": "C",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -11987,6 +12251,24 @@
    ],
    "fecha": "2019-08-01",
    "tipo": "T"
+  },
+  {
+   "grupo": "Casos con nombre",
+   "nombre": "China pone aranceles al coñac europeo → comprar Pernod y Rémy castigadas",
+   "logica": "Aranceles anunciados → comprar a los castigados",
+   "n": 1,
+   "d0": -5.05,
+   "e5": -2.72,
+   "e20": -8.52,
+   "e60": -12.3,
+   "valores": [
+    "RI.PA",
+    "RCO.PA"
+   ],
+   "fecha": "2024-10-08",
+   "tipo": "T",
+   "nota": "frente a la media de las grandes europeas",
+   "region": "Europa"
   },
   {
    "grupo": "Casos con nombre",
@@ -14551,6 +14833,966 @@
    },
    "robusta": true,
    "nota": "2000–2013: +23.5 % a 60 sesiones (1194 casos) · 2014–2026: +22.2 % (189 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → alimentación y bebidas (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 1.37,
+   "e5": -0.64,
+   "t5": -1.2,
+   "hit5": 48,
+   "e20": 0.0,
+   "t20": 0.0,
+   "hit20": 54,
+   "e60": -0.26,
+   "t60": -0.2,
+   "hit60": 49,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.38,
+    "e60": 1.06,
+    "t60": 0.7
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -2.34,
+    "e60": -2.42,
+    "t60": -1.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.1 % a 60 sesiones (29 casos) · 2014–2026: -2.4 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → automóvil (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.63,
+   "e5": 0.38,
+   "t5": 0.6,
+   "hit5": 61,
+   "e20": 0.19,
+   "t20": 0.2,
+   "hit20": 50,
+   "e60": 2.3,
+   "t60": 1.3,
+   "hit60": 56,
+   "mitad1": {
+    "n": 29,
+    "e20": 0.62,
+    "e60": 3.42,
+    "t60": 1.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.54,
+    "e60": 0.45,
+    "t60": 0.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: +3.4 % a 60 sesiones (29 casos) · 2014–2026: +0.5 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → banca (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.99,
+   "e5": -0.01,
+   "t5": -0.0,
+   "hit5": 54,
+   "e20": 0.03,
+   "t20": 0.0,
+   "hit20": 48,
+   "e60": 0.51,
+   "t60": 0.2,
+   "hit60": 44,
+   "mitad1": {
+    "n": 29,
+    "e20": -0.77,
+    "e60": 0.96,
+    "t60": 0.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 1.4,
+    "e60": -0.24,
+    "t60": -0.1
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.0 % a 60 sesiones (29 casos) · 2014–2026: -0.2 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → construcción e infraestructuras (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.27,
+   "e5": 0.59,
+   "t5": 1.8,
+   "hit5": 52,
+   "e20": 0.3,
+   "t20": 0.6,
+   "hit20": 57,
+   "e60": 0.15,
+   "t60": 0.2,
+   "hit60": 53,
+   "mitad1": {
+    "n": 29,
+    "e20": 0.45,
+    "e60": 0.83,
+    "t60": 0.8
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 0.04,
+    "e60": -0.96,
+    "t60": -1.0
+   },
+   "robusta": false,
+   "nota": "2000–2013: +0.8 % a 60 sesiones (29 casos) · 2014–2026: -1.0 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → defensa (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.68,
+   "e5": 0.74,
+   "t5": 0.9,
+   "hit5": 41,
+   "e20": 0.22,
+   "t20": 0.2,
+   "hit20": 41,
+   "e60": -1.47,
+   "t60": -0.6,
+   "hit60": 33,
+   "mitad1": {
+    "n": 29,
+    "e20": -1.73,
+    "e60": -4.84,
+    "t60": -1.9
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 3.53,
+    "e60": 4.07,
+    "t60": 0.7
+   },
+   "robusta": false,
+   "nota": "2000–2013: -4.8 % a 60 sesiones (29 casos) · 2014–2026: +4.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → distribución (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 1.09,
+   "e5": -0.39,
+   "t5": -0.7,
+   "hit5": 39,
+   "e20": -0.38,
+   "t20": -0.3,
+   "hit20": 50,
+   "e60": -1.31,
+   "t60": -1.0,
+   "hit60": 49,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.44,
+    "e60": 0.95,
+    "t60": 0.6
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -3.49,
+    "e60": -5.03,
+    "t60": -2.1
+   },
+   "robusta": false,
+   "nota": "2000–2013: +0.9 % a 60 sesiones (29 casos) · 2014–2026: -5.0 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → eléctricas y gas (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.8,
+   "e5": -0.89,
+   "t5": -2.2,
+   "hit5": 37,
+   "e20": -1.39,
+   "t20": -1.9,
+   "hit20": 41,
+   "e60": -2.04,
+   "t60": -1.8,
+   "hit60": 33,
+   "mitad1": {
+    "n": 29,
+    "e20": -1.27,
+    "e60": -3.62,
+    "t60": -2.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -1.6,
+    "e60": 0.58,
+    "t60": 0.4
+   },
+   "robusta": false,
+   "nota": "2000–2013: -3.6 % a 60 sesiones (29 casos) · 2014–2026: +0.6 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → farmacia y química (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 1.12,
+   "e5": -0.32,
+   "t5": -0.8,
+   "hit5": 48,
+   "e20": -0.37,
+   "t20": -0.5,
+   "hit20": 59,
+   "e60": -0.41,
+   "t60": -0.5,
+   "hit60": 47,
+   "mitad1": {
+    "n": 29,
+    "e20": -0.18,
+    "e60": -0.24,
+    "t60": -0.3
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.69,
+    "e60": -0.69,
+    "t60": -0.4
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.2 % a 60 sesiones (29 casos) · 2014–2026: -0.7 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → industria (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.18,
+   "e5": 0.59,
+   "t5": 1.8,
+   "hit5": 61,
+   "e20": 0.51,
+   "t20": 0.9,
+   "hit20": 59,
+   "e60": 1.33,
+   "t60": 1.4,
+   "hit60": 58,
+   "mitad1": {
+    "n": 29,
+    "e20": 0.9,
+    "e60": 1.43,
+    "t60": 1.4
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.16,
+    "e60": 1.15,
+    "t60": 0.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.4 % a 60 sesiones (29 casos) · 2014–2026: +1.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → inmobiliario (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.41,
+   "e5": -2.13,
+   "t5": -2.1,
+   "hit5": 36,
+   "e20": -4.32,
+   "t20": -3.5,
+   "hit20": 29,
+   "e60": -17.51,
+   "t60": -5.5,
+   "hit60": 16,
+   "mitad1": {
+    "n": 29,
+    "e20": -7.48,
+    "e60": -34.75,
+    "t60": -11.9
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -1.72,
+    "e60": -3.32,
+    "t60": -3.5
+   },
+   "robusta": false,
+   "nota": "2000–2013: -34.8 % a 60 sesiones (29 casos) · 2014–2026: -3.3 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → lujo y moda (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.56,
+   "e5": 0.44,
+   "t5": 1.2,
+   "hit5": 52,
+   "e20": 0.46,
+   "t20": 0.6,
+   "hit20": 57,
+   "e60": 0.49,
+   "t60": 0.4,
+   "hit60": 60,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.28,
+    "e60": 1.47,
+    "t60": 1.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.94,
+    "e60": -1.12,
+    "t60": -0.5
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.5 % a 60 sesiones (29 casos) · 2014–2026: -1.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → materiales (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.2,
+   "e5": 0.4,
+   "t5": 0.9,
+   "hit5": 57,
+   "e20": -0.45,
+   "t20": -0.6,
+   "hit20": 50,
+   "e60": -0.03,
+   "t60": -0.0,
+   "hit60": 49,
+   "mitad1": {
+    "n": 29,
+    "e20": -1.2,
+    "e60": -1.72,
+    "t60": -1.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 0.82,
+    "e60": 2.74,
+    "t60": 1.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -1.7 % a 60 sesiones (29 casos) · 2014–2026: +2.7 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → medios (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.55,
+   "e5": 0.33,
+   "t5": 0.7,
+   "hit5": 46,
+   "e20": 1.4,
+   "t20": 1.6,
+   "hit20": 67,
+   "e60": 2.45,
+   "t60": 1.7,
+   "hit60": 67,
+   "mitad1": {
+    "n": 29,
+    "e20": 2.51,
+    "e60": 5.85,
+    "t60": 3.4
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.49,
+    "e60": -3.16,
+    "t60": -1.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: +5.8 % a 60 sesiones (29 casos) · 2014–2026: -3.2 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → petróleo (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.4,
+   "e5": 0.43,
+   "t5": 0.8,
+   "hit5": 59,
+   "e20": 1.3,
+   "t20": 1.4,
+   "hit20": 59,
+   "e60": 1.02,
+   "t60": 0.7,
+   "hit60": 47,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.11,
+    "e60": 1.33,
+    "t60": 0.7
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 1.63,
+    "e60": 0.49,
+    "t60": 0.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.3 % a 60 sesiones (29 casos) · 2014–2026: +0.5 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → seguros (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.4,
+   "e5": 0.36,
+   "t5": 0.9,
+   "hit5": 54,
+   "e20": 1.23,
+   "t20": 1.7,
+   "hit20": 59,
+   "e60": 2.1,
+   "t60": 2.4,
+   "hit60": 58,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.58,
+    "e60": 3.22,
+    "t60": 2.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 0.62,
+    "e60": 0.26,
+    "t60": 0.3
+   },
+   "robusta": true,
+   "nota": "2000–2013: +3.2 % a 60 sesiones (29 casos) · 2014–2026: +0.3 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → servicios (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.72,
+   "e5": -0.27,
+   "t5": -0.6,
+   "hit5": 54,
+   "e20": 0.11,
+   "t20": 0.1,
+   "hit20": 43,
+   "e60": 0.79,
+   "t60": 0.6,
+   "hit60": 42,
+   "mitad1": {
+    "n": 29,
+    "e20": 1.1,
+    "e60": 2.77,
+    "t60": 1.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -1.58,
+    "e60": -2.48,
+    "t60": -1.7
+   },
+   "robusta": false,
+   "nota": "2000–2013: +2.8 % a 60 sesiones (29 casos) · 2014–2026: -2.5 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → sociedades de cartera (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 0.55,
+   "e5": 0.08,
+   "t5": 0.2,
+   "hit5": 50,
+   "e20": 0.2,
+   "t20": 0.2,
+   "hit20": 50,
+   "e60": -1.45,
+   "t60": -1.5,
+   "hit60": 38,
+   "mitad1": {
+    "n": 29,
+    "e20": 0.36,
+    "e60": -1.62,
+    "t60": -1.2
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.09,
+    "e60": -1.18,
+    "t60": -0.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: -1.6 % a 60 sesiones (29 casos) · 2014–2026: -1.2 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → telecomunicaciones (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": 1.03,
+   "e5": -0.59,
+   "t5": -1.0,
+   "hit5": 52,
+   "e20": -0.04,
+   "t20": -0.0,
+   "hit20": 48,
+   "e60": -1.86,
+   "t60": -1.2,
+   "hit60": 47,
+   "mitad1": {
+    "n": 29,
+    "e20": 0.25,
+    "e60": -2.44,
+    "t60": -1.1
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -0.51,
+    "e60": -0.9,
+    "t60": -0.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -2.4 % a 60 sesiones (29 casos) · 2014–2026: -0.9 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → turismo y viajes (frente a las grandes europeas)",
+   "logica": "¿Qué sector europeo rebota más que el resto tras un pánico?",
+   "n": 46,
+   "d0": -0.4,
+   "e5": -0.23,
+   "t5": -0.4,
+   "hit5": 57,
+   "e20": -0.22,
+   "t20": -0.2,
+   "hit20": 37,
+   "e60": -2.03,
+   "t60": -1.5,
+   "hit60": 38,
+   "mitad1": {
+    "n": 29,
+    "e20": -1.35,
+    "e60": -0.76,
+    "t60": -0.5
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 1.71,
+    "e60": -4.12,
+    "t60": -1.5
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.8 % a 60 sesiones (29 casos) · 2014–2026: -4.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Euro Stoxx 50 −2 % con el miedo alto → el sector europeo más castigado del último mes",
+   "logica": "Comprar lo que más ha caído, no el índice entero.",
+   "n": 46,
+   "d0": -1.35,
+   "e5": -0.27,
+   "t5": -0.3,
+   "hit5": 50,
+   "e20": -1.42,
+   "t20": -1.1,
+   "hit20": 40,
+   "e60": -2.91,
+   "t60": -1.0,
+   "hit60": 47,
+   "mitad1": {
+    "n": 29,
+    "e20": -0.82,
+    "e60": -4.06,
+    "t60": -0.8
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": -2.41,
+    "e60": -1.15,
+    "t60": -0.5
+   },
+   "robusta": false,
+   "nota": "2000–2013: -4.1 % a 60 sesiones (29 casos) · 2014–2026: -1.1 % (17 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Wall Street −2 % con el miedo alto → el sector europeo más castigado del último mes, en la apertura europea",
+   "logica": "El pánico de Nueva York, comprado en Europa al día siguiente.",
+   "n": 56,
+   "d0": -1.23,
+   "e5": 0.03,
+   "t5": 0.0,
+   "hit5": 50,
+   "e20": 0.72,
+   "t20": 0.5,
+   "hit20": 50,
+   "e60": 1.25,
+   "t60": 0.6,
+   "hit60": 49,
+   "mitad1": {
+    "n": 40,
+    "e20": 1.39,
+    "e60": 1.33,
+    "t60": 0.5
+   },
+   "mitad2": {
+    "n": 16,
+    "e20": -0.78,
+    "e60": 1.07,
+    "t60": 0.5
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.3 % a 60 sesiones (40 casos) · 2014–2026: +1.1 % (16 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Ibex 35 −2 % con el miedo alto → el sector español más castigado del último mes (frente al Ibex)",
+   "logica": "Lo mismo, en España, con el Mercado Continuo.",
+   "n": 59,
+   "d0": -1.22,
+   "e5": -0.92,
+   "t5": -0.9,
+   "hit5": 53,
+   "e20": -0.52,
+   "t20": -0.3,
+   "hit20": 45,
+   "e60": -0.84,
+   "t60": -0.3,
+   "hit60": 47,
+   "mitad1": {
+    "n": 45,
+    "e20": -0.51,
+    "e60": -0.5,
+    "t60": -0.1
+   },
+   "mitad2": {
+    "n": 14,
+    "e20": -0.56,
+    "e60": -1.77,
+    "t60": -0.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.5 % a 60 sesiones (45 casos) · 2014–2026: -1.8 % (14 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea de la ampliación cae ≥ 10 % con el miedo alto → comprar la caída",
+   "logica": "¿La lección más fuerte vale fuera de las 50 grandes?",
+   "n": 122,
+   "d0": -13.83,
+   "e5": 0.37,
+   "t5": 0.2,
+   "hit5": 43,
+   "e20": -0.14,
+   "t20": -0.1,
+   "hit20": 42,
+   "e60": 12.8,
+   "t60": 2.5,
+   "hit60": 53,
+   "mitad1": {
+    "n": 97,
+    "e20": 0.87,
+    "e60": 17.13,
+    "t60": 2.9
+   },
+   "mitad2": {
+    "n": 25,
+    "e20": -3.93,
+    "e60": -4.91,
+    "t60": -0.7
+   },
+   "robusta": false,
+   "nota": "2000–2013: +17.1 % a 60 sesiones (97 casos) · 2014–2026: -4.9 % (25 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea de la ampliación cae ≥ 10 % en calma (VIX < 20) → comprar la caída",
+   "logica": "El mismo castigo en calma.",
+   "n": 324,
+   "d0": -14.36,
+   "e5": -0.51,
+   "t5": -1.1,
+   "hit5": 47,
+   "e20": -2.98,
+   "t20": -4.3,
+   "hit20": 39,
+   "e60": -4.31,
+   "t60": -3.8,
+   "hit60": 39,
+   "mitad1": {
+    "n": 88,
+    "e20": -4.81,
+    "e60": -9.44,
+    "t60": -4.4
+   },
+   "mitad2": {
+    "n": 236,
+    "e20": -2.32,
+    "e60": -2.45,
+    "t60": -1.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: -9.4 % a 60 sesiones (88 casos) · 2014–2026: -2.5 % (236 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea se queda −20 % frente a las grandes en 20 sesiones, en calma (VIX < 20) → comprarla",
+   "logica": "¿El hundimiento lento se recupera en Europa?",
+   "n": 595,
+   "d0": -22.53,
+   "e5": -0.31,
+   "t5": -1.2,
+   "hit5": 48,
+   "e20": -0.96,
+   "t20": -2.0,
+   "hit20": 46,
+   "e60": -1.58,
+   "t60": -1.9,
+   "hit60": 45,
+   "mitad1": {
+    "n": 198,
+    "e20": -1.75,
+    "e60": -1.52,
+    "t60": -0.9
+   },
+   "mitad2": {
+    "n": 397,
+    "e20": -0.57,
+    "e60": -1.6,
+    "t60": -1.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: -1.5 % a 60 sesiones (198 casos) · 2014–2026: -1.6 % (397 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea se queda −20 % frente a las grandes en 20 sesiones, con el miedo alto → comprarla",
+   "logica": "El mismo hundimiento en plena tormenta.",
+   "n": 533,
+   "d0": -22.61,
+   "e5": 0.94,
+   "t5": 2.0,
+   "hit5": 52,
+   "e20": 1.6,
+   "t20": 2.1,
+   "hit20": 51,
+   "e60": 4.2,
+   "t60": 3.6,
+   "hit60": 52,
+   "mitad1": {
+    "n": 416,
+    "e20": 1.14,
+    "e60": 4.87,
+    "t60": 3.5
+   },
+   "mitad2": {
+    "n": 117,
+    "e20": 3.18,
+    "e60": 1.83,
+    "t60": 0.9
+   },
+   "robusta": true,
+   "nota": "2000–2013: +4.9 % a 60 sesiones (416 casos) · 2014–2026: +1.8 % (117 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Un sector europeo se queda −10 % frente a las grandes en 20 sesiones, en calma o con nervios → comprarlo",
+   "logica": "¿El sector castigado del mes rebota en Europa?",
+   "n": 277,
+   "d0": -12.44,
+   "e5": 0.18,
+   "t5": 0.7,
+   "hit5": 53,
+   "e20": 0.37,
+   "t20": 0.6,
+   "hit20": 49,
+   "e60": 0.2,
+   "t60": 0.2,
+   "hit60": 52,
+   "mitad1": {
+    "n": 178,
+    "e20": 0.17,
+    "e60": -0.13,
+    "t60": -0.1
+   },
+   "mitad2": {
+    "n": 99,
+    "e20": 0.7,
+    "e60": 0.74,
+    "t60": 0.8
+   },
+   "robusta": false,
+   "nota": "2000–2013: -0.1 % a 60 sesiones (178 casos) · 2014–2026: +0.7 % (99 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Un sector europeo se queda −10 % frente a las grandes en 20 sesiones, con el miedo alto → comprarlo",
+   "logica": "El mismo castigo en plena tormenta.",
+   "n": 129,
+   "d0": -12.91,
+   "e5": 0.77,
+   "t5": 1.6,
+   "hit5": 56,
+   "e20": 0.99,
+   "t20": 1.2,
+   "hit20": 54,
+   "e60": 1.06,
+   "t60": 0.7,
+   "hit60": 53,
+   "mitad1": {
+    "n": 104,
+    "e20": 0.89,
+    "e60": 1.45,
+    "t60": 0.8
+   },
+   "mitad2": {
+    "n": 25,
+    "e20": 1.38,
+    "e60": -0.45,
+    "t60": -0.2
+   },
+   "robusta": false,
+   "nota": "2000–2013: +1.4 % a 60 sesiones (104 casos) · 2014–2026: -0.5 % (25 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea cae ≥ 10 % y sus competidoras (lista ampliada) suben ≥ 2 % ese día → sus competidoras",
+   "logica": "Trasvase de negocio con más competidoras (lección «rival»).",
+   "n": 20,
+   "d0": 2.9,
+   "e5": 1.79,
+   "t5": 2.0,
+   "hit5": 55,
+   "e20": 1.28,
+   "t20": 0.7,
+   "hit20": 39,
+   "e60": 3.73,
+   "t60": 1.0,
+   "hit60": 50,
+   "mitad1": {
+    "n": 16,
+    "e20": 1.36,
+    "e60": 5.61,
+    "t60": 1.2
+   },
+   "mitad2": {
+    "n": 4,
+    "e20": 0.98,
+    "e60": -3.76,
+    "t60": -0.6
+   },
+   "robusta": false,
+   "nota": "2000–2013: +5.6 % a 60 sesiones (16 casos) · 2014–2026: -3.8 % (4 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Una europea cae ≥ 10 % con el miedo alto y sus competidoras caen con ella (≥ 1 %) → sus competidoras",
+   "logica": "Contagio del sector en plena tormenta.",
+   "n": 83,
+   "d0": -2.09,
+   "e5": -0.17,
+   "t5": -0.4,
+   "hit5": 43,
+   "e20": -0.46,
+   "t20": -0.5,
+   "hit20": 40,
+   "e60": 1.05,
+   "t60": 0.7,
+   "hit60": 55,
+   "mitad1": {
+    "n": 69,
+    "e20": -0.06,
+    "e60": 2.09,
+    "t60": 1.3
+   },
+   "mitad2": {
+    "n": 14,
+    "e20": -2.47,
+    "e60": -4.09,
+    "t60": -1.9
+   },
+   "robusta": false,
+   "nota": "2000–2013: +2.1 % a 60 sesiones (69 casos) · 2014–2026: -4.1 % (14 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Un sector de EE. UU. cae ≥ 3 % frente al S&P 500 → el mismo sector en Europa, en la apertura siguiente",
+   "logica": "¿Se contagia (o se exagera) en Europa lo que pasa en el mismo sector de Wall Street?",
+   "n": 326,
+   "d0": -3.81,
+   "e5": -0.32,
+   "t5": -1.8,
+   "hit5": 45,
+   "e20": -0.3,
+   "t20": -0.8,
+   "hit20": 46,
+   "e60": -0.33,
+   "t60": -0.6,
+   "hit60": 49,
+   "mitad1": {
+    "n": 178,
+    "e20": -0.07,
+    "e60": 0.05,
+    "t60": 0.1
+   },
+   "mitad2": {
+    "n": 148,
+    "e20": -0.57,
+    "e60": -0.78,
+    "t60": -1.0
+   },
+   "robusta": false,
+   "nota": "2000–2013: +0.1 % a 60 sesiones (178 casos) · 2014–2026: -0.8 % (148 casos)"
+  },
+  {
+   "grupo": "Revisión del diseño · Europa: sectores, más valores y conexiones",
+   "nombre": "Un sector de EE. UU. sube ≥ 3 % frente al S&P 500 → el mismo sector en Europa, en la apertura siguiente",
+   "logica": "¿Se contagia (o se exagera) en Europa lo que pasa en el mismo sector de Wall Street?",
+   "n": 363,
+   "d0": 4.18,
+   "e5": 0.15,
+   "t5": 0.8,
+   "hit5": 51,
+   "e20": 0.17,
+   "t20": 0.6,
+   "hit20": 53,
+   "e60": 0.68,
+   "t60": 1.2,
+   "hit60": 50,
+   "mitad1": {
+    "n": 178,
+    "e20": -0.09,
+    "e60": 0.75,
+    "t60": 0.9
+   },
+   "mitad2": {
+    "n": 185,
+    "e20": 0.44,
+    "e60": 0.61,
+    "t60": 0.8
+   },
+   "robusta": false,
+   "nota": "2000–2013: +0.8 % a 60 sesiones (178 casos) · 2014–2026: +0.6 % (185 casos)"
   }
  ],
  "desde": 2000
