@@ -205,7 +205,30 @@ def caducadas(D: Dict, hoy: str) -> List[str]:
 
 
 # ── alertas: qué lecciones se activan con las condiciones de hoy ──
-WATCH = ('SPY', 'QQQ', 'SMH', '^VIX', '^TNX', 'CL=F', 'ZW=F', 'ZC=F', 'GC=F')
+WATCH = ('SPY', 'QQQ', 'SMH', '^VIX', '^TNX', 'CL=F', 'ZW=F', 'ZC=F', 'GC=F', 'USO', 'WEAT', 'CORN', 'GLD')
+FONDO_FUT = {'oil_1d': 'USO', 'trigo_1d': 'WEAT', 'maiz_1d': 'CORN', 'oro_1d': 'GLD'}               # fondo cotizado que confirma cada futuro: el continuo de Yahoo salta al cambiar de contrato y el fondo no
+
+
+FONDOS_SECTOR = {'XRT': 'comercio minorista', 'XHB': 'constructoras', 'IBB': 'biotecnología grande', 'XBI': 'biotecnología', 'XLB': 'materiales', 'XLY': 'consumo discrecional',
+                 'XLI': 'industria', 'ITA': 'defensa', 'XLF': 'bancos', 'KRE': 'bancos regionales', 'IYT': 'transporte', 'XLE': 'energía', 'XOP': 'petroleras', 'GDX': 'mineras de oro',
+                 'VNQ': 'inmobiliario', 'XLV': 'salud', 'XLU': 'eléctricas', 'XLP': 'básicos'}      # los mismos que el entrenamiento («Pánico con miedo alto → el sector más castigado del último mes»)
+
+
+def peor_sector(cl: Dict[str, Dict[str, float]], n: int = 20) -> Optional[tuple]:
+    """El fondo de sector (sin tecnología) que más ha caído frente al S&P 500 en las últimas n sesiones: (fondo, nombre, %). Pura."""
+    sp = cl.get('SPY') or {}
+    ds = sorted(sp)
+    if len(ds) <= n:
+        return None
+    a, z = ds[-1 - n], ds[-1]
+    best = None
+    for f, nom in FONDOS_SECTOR.items():
+        c = cl.get(f) or {}
+        if a in c and z in c and c[a]:
+            x = 100 * (c[z] / c[a] - sp[z] / sp[a])
+            if best is None or x < best[2]:
+                best = (f, nom, round(x, 1))
+    return best
 
 
 VENTANA_PANICO, VENTANA_CAIDA = 10, 5                                    # sesiones durante las que un pánico y una grande castigada con miedo alto siguen comprándose (lección «ventana»)
@@ -240,6 +263,7 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     m: Dict[str, Optional[float]] = {'spy_1d': r(spy), 'spy_3d': r(spy, 3), 'vix': vix[-1] if vix else None, 'vix_prev': vix[-2] if len(vix) > 1 else None,
                                      'tnx_1d': (tnx[-1] - tnx[-2]) if len(tnx) > 1 else None, 'tnx_10d': (tnx[-1] - tnx[-11]) if len(tnx) > 10 else None}
     m['panicos_recientes'] = panicos_recientes(cl)
+    m['peor_sector'] = peor_sector(cl)
     m['racha'] = sum(1 for k in range(1, min(len(spy), 6)) if spy[-k] < spy[-k - 1]) if len(spy) > 6 else None
     if m['racha'] is not None:                                            # días seguidos a la baja contando desde el último
         n = 0
@@ -249,6 +273,9 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
         m['racha'] = n
     for s, k in (('CL=F', 'oil_1d'), ('ZW=F', 'trigo_1d'), ('ZC=F', 'maiz_1d'), ('GC=F', 'oro_1d')):
         m[k] = r(serie(s))
+        f = cl.get(FONDO_FUT[k], {})                                    # el fondo, en la misma sesión que el futuro
+        fs = [f[x] for x in sorted(f) if x <= max(cl.get(s) or {'': 0})]
+        m[k.replace('_1d', '_fondo')] = (fs[-1] / fs[-2] - 1) if len(fs) > 1 and max(f) == max(cl.get(s) or {'': 0}) else None
     sm = cl.get('SMH', {})
     sms = [sm[k] for k in sorted(sm) if k <= sd]
     m['chips_rel'] = (r(sms) - m['spy_1d']) if len(sms) > 1 and m['spy_1d'] is not None and max(sm) == sd else None     # chips de EE. UU. frente al S&P 500, misma sesión
@@ -269,7 +296,7 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     return m
 
 
-def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[tuple] = ()) -> List[str]:
+def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[tuple] = (), hund: List[tuple] = ()) -> List[str]:
     """Traduce las condiciones del día a las lecciones de data/ideas_playbook.json que hay que tener en cuenta. Pura: sin red.
     movers: (valor, % de hoy[, % de sus competidoras frente al S&P 500 en la misma sesión]). recientes: caídas ≥ 10 % con miedo alto de las últimas sesiones (ver `eventos`)."""
     out: List[str] = []
@@ -277,27 +304,39 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[t
     alto = vp_ is not None and vp_ >= 28
     if v is not None and v >= 28:
         out.append(f'Miedo alto (VIX {v:.1f}): revisa los descartes de «comprar la caída», «comprar al castigado» y «competidoras castigadas» de hoy y de la última semana (lecciones «miedo» y «ventana»). Sigue siendo «no» si la caída es por un problema propio grave y confirmado.')
+    ps = m.get('peor_sector')
+    veh = ('IDEA de pánico con miedo alto: comprar ' + (f'el sector no tecnológico más castigado del mes, {ps[1]} ({ps[0]}, {ps[2]:+.1f} % frente al S&P 500 en 20 sesiones: +10,9 % sobre lo normal a 60 sesiones), ' if ps else '')
+           + 'el Nasdaq-100 (+8,2 %) o los semiconductores')
     s1 = m.get('spy_1d')
     if s1 is not None and s1 <= -0.02:
-        out.append(f'S&P 500 {100 * s1:+.1f} % con el VIX previo en {vp_:.1f}: ' + ('IDEA de pánico con miedo alto → Nasdaq-100 y, mejor aún, semiconductores (lección «panico»).' if alto else 'caída del 2 % sin miedo alto: no es idea (lección «panico»).'))
+        out.append(f'S&P 500 {100 * s1:+.1f} % con el VIX previo en {vp_:.1f}: ' + (veh + ' (lección «panico»).' if alto else 'caída del 2 % sin miedo alto: no es idea (lección «panico»).'))
     s3, ra = m.get('spy_3d'), m.get('racha')
     if s3 is not None and ra is not None and ra >= 3 and s3 <= -0.03:
-        out.append(f'Racha de {ra} días a la baja ({100 * s3:+.1f} % en tres sesiones) con el VIX previo en {vp_:.1f}: ' + ('IDEA de pánico con miedo alto (lección «panico»).' if alto else 'sin miedo alto la ventaja es pequeña (lección «panico»).'))
+        out.append(f'Racha de {ra} días a la baja ({100 * s3:+.1f} % en tres sesiones) con el VIX previo en {vp_:.1f}: ' + (veh + ' (lección «panico»).' if alto else 'sin miedo alto la ventaja es pequeña (lección «panico»).'))
     t1, t10 = m.get('tnx_1d'), m.get('tnx_10d')
     if t1 is not None and abs(t1) >= 0.12:
         out.append(f'Bono a 10 años {t1 * 100:+.0f} pb en un día: el beneficiario evidente (bancos, constructoras) ya lo ha recogido (lección «obvio»).')
     if t10 is not None and t10 <= -0.30:
         out.append(f'Bono a 10 años {t10 * 100:+.0f} pb en diez sesiones: pista de constructoras a 60 sesiones (lección «segundo»).')
+    roll = []
+    def real(k, nom):
+        """¿El movimiento del futuro es real? Si su fondo cotizado se mueve menos de la mitad, es un cambio de contrato del continuo de Yahoo."""
+        x, f = m.get(k), m.get(k.replace('_1d', '_fondo'))
+        if x is None or f is None or abs(f) >= abs(x) / 2:
+            return True
+        roll.append(f'{nom} {100 * x:+.1f} % en el futuro continuo, pero su fondo ({FONDO_FUT[k]}) solo {100 * f:+.1f} %: probable cambio de contrato, no un movimiento real. No se atiende.')
+        return False
     o = m.get('oil_1d')
-    if o is not None and abs(o) >= 0.04:
+    if o is not None and abs(o) >= 0.04 and real('oil_1d', 'Petróleo'):
         out.append(f'Petróleo {100 * o:+.1f} %: no comprar aerolíneas ni petroleras por el movimiento en sí (lección «obvio»); solo cuenta si hay un hecho duradero detrás (lección «estructural»).')
     for k, nom in (('trigo_1d', 'Trigo'), ('maiz_1d', 'Maíz')):
         x = m.get(k)
-        if x is not None and x >= 0.04:
+        if x is not None and x >= 0.04 and real(k, nom):
             out.append(f'{nom} {100 * x:+.1f} %: pista de fertilizantes (lección «segundo»).')
     g = m.get('oro_1d')
-    if g is not None and abs(g) >= 0.02:
+    if g is not None and abs(g) >= 0.02 and real('oro_1d', 'Oro'):
         out.append(f'Oro {100 * g:+.1f} %: las mineras lo recogen el mismo día (lección «obvio»).')
+    out += roll
     for mv in movers:
         sym, ch = mv[0], mv[1]
         pm = mv[2] if len(mv) > 2 else None
@@ -326,9 +365,12 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[t
     for sym, f, ch, vx, k in recientes:
         out.append(f'Ventana abierta: {sym} cayó un {abs(ch):.1f} % el {f} con el VIX previo en {vx:.1f} (hace {k} sesiones). Aún es IDEA de castigo con miedo alto salvo un problema propio grave '
                    '(lecciones «miedo» y «ventana»): entrar hasta una semana tarde no le ha quitado la ventaja.')
+    if alto and hund:                                                     # en calma, una grande hundida en un mes sigue cayendo («caido»): no se avisa
+        out.append('Con el miedo alto, grandes hundidas un 20 % o más frente al S&P 500 en un mes: ' + ', '.join(f'{s_} {x:+.0f} %' for s_, x in hund[:12])
+                   + '. Comprarlas ha dado +8,5 % a 60 sesiones (lección «miedo»), salvo un problema propio grave y confirmado: mira cuáles NO son tecnológicas.')
     for f, r, vx, k in m.get('panicos_recientes') or []:
-        out.append(f'Ventana abierta: pánico con miedo alto el {f} (S&P 500 {r:+.1f} %, VIX previo {vx:.1f}, hace {k} sesiones). Comprar el Nasdaq-100 aún es IDEA '
-                   '(lecciones «panico» y «ventana»); si ya hay una idea de pánico abierta, no se repite.')
+        out.append(f'Ventana abierta: pánico con miedo alto el {f} (S&P 500 {r:+.1f} %, VIX previo {vx:.1f}, hace {k} sesiones). Aún es IDEA (lecciones «panico» y «ventana»): '
+                   + (f'el sector no tecnológico más castigado del mes es {ps[1]} ({ps[0]}, {ps[2]:+.1f} %), o el Nasdaq-100. ' if ps else 'el Nasdaq-100. ') + 'Si ya hay una idea de pánico abierta con ese mismo vehículo, no se repite.')
     return out
 
 
@@ -436,16 +478,32 @@ def eventos(S: Dict[str, Dict[str, float]], comp: Dict[str, List[str]], vix: Dic
     return sorted(movers, key=lambda t: t[1]), sorted(recientes, key=lambda t: t[4])
 
 
+def hundidas(S: Dict[str, Dict[str, float]], n: int = 20, umbral: float = -20.0) -> List[tuple]:
+    """Pura. Valores que se han quedado `umbral` % o más por detrás del S&P 500 en las últimas n sesiones: (valor, % frente al S&P 500)."""
+    ds = sorted(S.get('SPY') or {})
+    if len(ds) <= n:
+        return []
+    a, z = ds[-1 - n], ds[-1]
+    sp = S['SPY'][z] / S['SPY'][a] - 1
+    out = []
+    for sym, c in S.items():
+        if sym != 'SPY' and a in c and z in c and c[a]:
+            x = 100 * (c[z] / c[a] - 1 - sp)
+            if x <= umbral:
+                out.append((sym, round(x, 1)))
+    return sorted(out, key=lambda t: t[1])
+
+
 def _cierres(sym: str) -> Dict[str, float]:
-    """Cierres de un mes, con la barra de hoy si Wall Street está abierto."""
-    b = _raw(sym, '1mo')
+    """Cierres de tres meses, con la barra de hoy si Wall Street está abierto."""
+    b = _raw(sym, '3mo')
     if b is None:
         return {}
     return {datetime.fromtimestamp(int(t), timezone.utc).strftime('%Y-%m-%d'): float(c) for t, c in zip(b['t'], b['c'])}
 
 
 def movers_grandes(out: str = 'data') -> Optional[tuple]:
-    """(movers, recientes) de EE. UU. sobre las grandes del entrenamiento y la lista del escaneo, con sus competidoras. None si no hay precios."""
+    """(movers, recientes, hundidas) de EE. UU. sobre las grandes del entrenamiento y la lista del escaneo, con sus competidoras. None si no hay precios."""
     from concurrent.futures import ThreadPoolExecutor
     try:
         G = json.load(open(f'{out}/ideas_grandes.json', encoding='utf-8'))['valores']
@@ -462,13 +520,14 @@ def movers_grandes(out: str = 'data') -> Optional[tuple]:
         return None
     vix = S.pop('^VIX', {})
     comp = {s_: g['competidoras'] for s_, g in G.items()}
+    hun = hundidas({k: v for k, v in S.items() if k == 'SPY' or k in G})
     mv, rec = eventos(S, comp, vix)
     falta = sorted({p_ for m_ in mv for p_ in comp.get(m_[0], []) if p_ not in S})      # competidoras fuera de la lista: se piden solo si hace falta
     if falta:
         with ThreadPoolExecutor(max_workers=8) as ex:
             S.update(dict(zip(falta, ex.map(_cierres, falta))))
         mv, rec = eventos(S, comp, vix)
-    return mv, rec
+    return mv, rec, hun
 
 
 def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
@@ -477,13 +536,17 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     vivo = sesion_abierta() if vivo is None else vivo
     cl = {s: closes(s, vivo) for s in WATCH}
     cl.update({s: closes(s, True) for s in europa.IDX})
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as ex:                         # fondos de sector, para el vehículo del pánico (lección «panico»)
+        cl.update(dict(zip(FONDOS_SECTOR, ex.map(_cierres, FONDOS_SECTOR))))
     recientes: List[tuple] = []
+    hund: List[tuple] = []
     try:
         mg = movers_grandes(out)
     except Exception:                                                     # sin la lista de grandes o sin red: como antes, solo con la lista del escaneo
         mg = None
     if mg is not None:
-        movers, recientes = mg
+        movers, recientes, hund = mg
     else:
         try:
             uni = [x['sym'] for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols']]
@@ -496,7 +559,7 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
             movers = []
     m = metricas(cl)
     mov_eu = movers_vivos(europa.EURO + europa.ES, m.get('eu_fecha')) if m.get('eu_fecha') else []
-    al = reglas(m, movers, recientes) + reglas_europa(m, mov_eu)
+    al = reglas(m, movers, recientes, hund) + reglas_europa(m, mov_eu)
     from zoneinfo import ZoneInfo
     sp, hoy_ny = max(cl.get('SPY') or {'—': 0}), datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
     print('ALERTAS DE HOY (cada una se atiende en la edición: en una idea, un descarte o un cambio)')
@@ -541,33 +604,39 @@ def _rets(sym: str) -> Optional[Dict[str, float]]:
     return {'d1': 100 * (c[-1] / c[-2] - 1), 'd5': 100 * (c[-1] / c[-6] - 1), 'd20': 100 * (c[-1] / c[-21] - 1)}
 
 
-def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.') -> List[tuple]:
-    """Pistas (fuerza, texto) a partir de cómo se mueven los sectores y sus valores frente al índice. Pura: sin red.
-    No son ideas: dicen dónde buscar el hecho y qué lección lo juzga."""
+def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.', alto: bool = False) -> List[tuple]:
+    """Pistas (fuerza, texto) a partir de cómo se mueven los sectores y sus valores frente al índice. Pura: sin red. `alto`: el VIX está en 28 o más.
+    No son ideas por sí solas: dicen dónde buscar el hecho y qué lección lo juzga, con la cifra del entrenamiento (grupo «Revisión del diseño · sectores y valores»)."""
     out: List[tuple] = []
     for f in filas:
         s, r = f['sector'], f.get('ret')
         rel = {k: r[k] - bench[k] for k in ('d1', 'd5', 'd20')} if r else None
         if rel:
             if rel['d1'] <= -3:
-                out.append((abs(rel['d1']), f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Busca la causa: una norma o un arancel («norma», «aranceles»), el miedo general («miedo») o un contagio («contagio»).'))
+                out.append((abs(rel['d1']), f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Busca la causa: si es una norma o sanción concreta, «norma»; un arancel, «aranceles». '
+                            + ('Con el miedo alto, comprar el fondo del sector castigado ha dado algo (+2,5 % a 60 sesiones, en las dos mitades).' if alto else 'Sin norma detrás y sin miedo alto, un sector castigado no rebota (571 casos, −0,1 %).')))
             elif rel['d5'] <= -5:
-                out.append((abs(rel['d5']), f'{region} · {s}: {rel["d5"]:+.1f} % en cinco sesiones frente al índice. ¿Hay un hecho detrás (una norma, un dato, un competidor)? Si es un castigo a todo el sector por una norma, es la lección «norma».'))
+                out.append((abs(rel['d5']), f'{region} · {s}: {rel["d5"]:+.1f} % en cinco sesiones frente al índice. ¿Hay una norma o sanción concreta detrás («norma»)? Si no, no es idea.'))
+            if rel['d20'] <= -10:
+                out.append((abs(rel['d20']) / 2, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. '
+                            + ('IDEA con el miedo alto: comprar el fondo del sector castigado del mes ha dado +2,9 % a 60 sesiones, en las dos mitades (lección «miedo»).' if alto else 'En calma no rebota por sí solo: hace falta un hecho («norma», «estructural»).')))
             if rel['d1'] >= 3:
-                out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. ¿Es un hecho consumado que cambia lo que ganarán durante trimestres («estructural»)? Si solo es una materia prima o un dato, «obvio».'))
+                out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Un salto así, sin más, no sigue (en calma, −1,1 % a 60 sesiones): solo cuenta si es un hecho consumado que cambia lo que ganarán («estructural»).'))
             elif rel['d20'] >= 8:
-                out.append((rel['d20'] / 2, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. Si hay un hecho estructural detrás, aún puede durar («estructural»); si no, ya está en el precio.'))
+                out.append((rel['d20'] / 4, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. La fuerza de un sector no continúa por sí sola (894 casos, −0,7 % a 60 sesiones): ya está en el precio, salvo un hecho estructural de los dos últimos días.'))
         sd1 = rel['d1'] if rel else 0.0
         for v, x in f.get('valores', []):
             if not x:
                 continue
             vr = x['d1'] - bench['d1']
             if vr <= -7 and vr - sd1 <= -5:
-                out.append((abs(vr), f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión, mucho peor que su sector: ¿problema propio («caido»)? ¿Suben sus competidoras («rival»)?'))
+                out.append((abs(vr), f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión, mucho peor que su sector: ¿suben sus competidoras («rival»: fuera de la tecnología, +6,2 % a 60 sesiones, en las dos mitades)? '
+                            + ('Con miedo alto, comprar la caída es IDEA salvo problema propio grave («miedo»).' if alto else 'Sin miedo alto, la caída no se compra («caido»).')))
             elif vr >= 7 and vr - sd1 >= 5:
-                out.append((vr, f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión: ¿caen sus competidoras sin motivo propio («contagio»)? ¿Hay un hecho duradero («estructural»)?'))
+                out.append((vr, f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión: ¿hay un hecho duradero («estructural»)? Sus competidoras castigadas solo se compran con miedo alto («contagio»).'))
             elif x['d20'] - bench['d20'] <= -20:
-                out.append((abs(x['d20'] - bench['d20']) / 2, f'{region} · {v} ({s}) {x["d20"]:+.1f} % en veinte sesiones: si el castigo es por un hecho pasajero o por el sector y no por la empresa, mira «miedo» y «norma»; si es suyo, «caido».'))
+                out.append((abs(x['d20'] - bench['d20']) / 2, f'{region} · {v} ({s}) {x["d20"]:+.1f} % en veinte sesiones: '
+                            + ('IDEA con el miedo alto: una grande hundida un 20 % en un mes ha dado +8,5 % a 60 sesiones, salvo problema propio grave («miedo»).' if alto else 'en calma sigue cayendo (−2,0 % a 60 sesiones en 1.263 casos): no se compra salvo una norma concreta («norma»).')))
     return sorted(out, key=lambda t: -t[0])
 
 
@@ -588,9 +657,11 @@ def barrido(n: int = 15) -> List[str]:
         ok = [R[v] for v in vs if R.get(v)]
         avg = {k: sum(x[k] for x in ok) / len(ok) for k in ('d1', 'd5', 'd20')} if ok else None    # Europa: media de los valores del sector (no hay un fondo por sector en la lista)
         filas_eu.append({'sector': s, 'ret': avg, 'valores': [(v, R.get(v)) for v in vs]})
-    P = (pistas(filas_us, R['SPY'], 'EE. UU.') if R.get('SPY') else []) + (pistas(filas_eu, R['^STOXX50E'], 'Europa') if R.get('^STOXX50E') else [])
+    vx = closes('^VIX')
+    alto = bool(vx) and vx[max(vx)] >= 28                                 # el miedo con el que se abrirá la próxima sesión
+    P = (pistas(filas_us, R['SPY'], 'EE. UU.', alto) if R.get('SPY') else []) + (pistas(filas_eu, R['^STOXX50E'], 'Europa', alto) if R.get('^STOXX50E') else [])
     P.sort(key=lambda t: -t[0])
-    print('BARRIDO FUERA DE LA TECNOLOGÍA (pistas, no ideas: cada una se atiende con un hecho o se dice que no lo hay)')
+    print('BARRIDO FUERA DE LA TECNOLOGÍA (pistas, no ideas: cada una se atiende con un hecho o se dice que no lo hay) · VIX ' + (f'{vx[max(vx)]:.1f}' if vx else '—') + (' · MIEDO ALTO' if alto else ''))
     print('   sectores de EE. UU. frente al S&P 500 (1 / 5 / 20 sesiones): ' + ' · '.join(f'{s} {R[e]["d1"] - R["SPY"]["d1"]:+.1f}/{R[e]["d5"] - R["SPY"]["d5"]:+.1f}/{R[e]["d20"] - R["SPY"]["d20"]:+.1f}' for s, (e, _) in SECTORES_US.items() if R.get(e) and R.get('SPY')))
     for _, t in P[:n] or [(0, 'Ningún sector ni valor se sale de lo normal hoy.')]:
         print(' · ' + t)

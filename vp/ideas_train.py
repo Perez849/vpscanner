@@ -984,6 +984,15 @@ CASES = [
  ('2022-10-07', 'Primer veto de chips avanzados a China → comprar chips', 'NVDA AMD LRCX AMAT', 'N'),
  ('2023-10-17', 'Segundo veto de chips a China → comprar chips', 'NVDA AMD', 'N'),
  ('2025-04-16', 'Veto al chip H20 de Nvidia para China → comprar chips', 'NVDA AMD', 'N'),
+ ('2010-01-21', 'Obama anuncia la regla Volcker contra la banca → comprar los bancos castigados', 'JPM GS MS BAC C', 'N'),
+ ('2016-08-18', 'Justicia abandona las cárceles privadas → comprar GEO y CoreCivic', 'GEO CXW', 'N'),
+ ('2017-01-11', 'Trump: las farmacéuticas «se están saliendo con la suya» → comprar biotecnología', 'IBB XBI', 'N'),
+ ('2017-07-28', 'La FDA quiere recortar la nicotina → comprar tabaqueras', 'MO PM', 'N'),
+ ('2018-11-15', 'La FDA planea prohibir el mentol → comprar Altria', 'MO', 'N'),
+ ('2021-01-26', 'Biden ordena dejar las cárceles privadas → comprar GEO y CoreCivic', 'GEO CXW', 'N'),
+ ('2022-06-22', 'La FDA prepara un tope de nicotina → comprar Altria', 'MO', 'N'),
+ ('2023-02-02', 'Medicare anuncia tarifas de 2024 peores de lo esperado → comprar aseguradoras', 'UNH HUM', 'N'),
+ ('2024-04-02', 'Medicare fija tarifas de 2025 muy por debajo de lo esperado → comprar aseguradoras', 'HUM UNH CVS ELV', 'N'),
  ('2017-06-16', 'Amazon compra Whole Foods → comprar los supermercados castigados', 'KR COST WMT TGT', 'V'),
  ('2018-06-28', 'Amazon compra PillPack → comprar las farmacias castigadas', 'CVS WBA', 'V'),
  ('2023-10-11', 'El fármaco de la obesidad protege el riñón → comprar diálisis castigada', 'DVA BAX', 'V'),
@@ -1517,6 +1526,91 @@ for lg in (0, 5, 10):
     add(G, f'Sector castigado por una norma (casos con nombre) → el castigo, comprando {lg} sesiones después', '¿Se llega tarde a la norma?', case_rows('N', lg))
 for lg in (0, 5):
     add(G, f'Ataque informático (casos con nombre) → ciberseguridad, comprando {lg} sesiones después', '¿Se llega tarde al ataque?', case_rows('A', lg))
+
+
+# ── revisión del diseño (II): ¿dónde más, fuera de la tecnología, funcionan las lecciones que dan? ──
+G = 'Revisión del diseño · sectores y valores'
+TECHW = ('Semiconductor', 'Software', 'Technology', 'Internet', 'Interactive', 'Electronic', 'Communications Equipment', 'IT ', 'Data Processing')
+es_tec = lambda s_: any(w in (uni.get(s_, {}).get('sub') or '') for w in TECHW)
+FONDOS = {'XRT': 'comercio minorista', 'XHB': 'constructoras', 'IBB': 'biotecnología grande', 'XBI': 'biotecnología', 'XLB': 'materiales', 'XLY': 'consumo discrecional', 'XLI': 'industria',
+          'ITA': 'defensa', 'XLF': 'bancos', 'KRE': 'bancos regionales', 'IYT': 'transporte', 'XLE': 'energía', 'XOP': 'petroleras', 'GDX': 'mineras de oro', 'VNQ': 'inmobiliario',
+          'XLV': 'salud', 'XLU': 'eléctricas', 'XLP': 'básicos', 'IWM': 'pequeñas (Russell 2000)'}
+for s_, nom_ in FONDOS.items():
+    if s_ in col:
+        combo(f'Pánico con miedo alto → {nom_} ({s_})', 'El rebote del pánico fuera del Nasdaq.', idx_rows(pan2 & (vixp >= 28), s_))
+NT_ = [s_ for s_ in FONDOS if s_ in col and s_ != 'IWM']
+def peor_rows(mask):
+    """Pánico con miedo alto → el fondo de sector (sin tecnología) que más ha caído en las 20 sesiones anteriores."""
+    out = []
+    for i in thin(idx[mask]):
+        if i + 61 >= len(idx) or i < 21: continue
+        r20 = sorted((Av[i, col[s_]] / Av[i - 20, col[s_]] - 1, s_) for s_ in NT_ if np.isfinite(Av[i, col[s_]]) and np.isfinite(Av[i - 20, col[s_]]) and np.isfinite(Ov[i + 1, col[s_]]))
+        if not r20: continue
+        s_ = r20[0][1]; hf = 0 if i < CUT else 1; j = col[s_]
+        out.append((i, rs[i], *[Av[i + h, j] / Ov[i + 1, j] - 1 - qbase(s_, h, hf) for h in (5, 20, 60)]))
+    return out
+combo('Pánico con miedo alto → el sector más castigado del último mes (sin tecnología)', 'Comprar lo que más ha caído, no siempre el Nasdaq.', peor_rows(pan2 & (vixp >= 28)))
+combo('Una grande NO tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', '¿La lección más fuerte vale fuera de la tecnología?', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and not es_tec(e[1])], 'self'))
+combo('Una grande tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', 'Para comparar.', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and es_tec(e[1])], 'self'))
+combo('Tropiezo de una NO tecnológica con competidoras subiendo ≥ 2 % → sus competidoras', '¿El trasvase vale fuera de la tecnología?', stock_rows([e for e in evs['caida'] if e[4] >= 0.02 and not es_tec(e[1])], 'peers'))
+combo('Tropiezo de una tecnológica con competidoras subiendo ≥ 2 % → sus competidoras', 'Para comparar.', stock_rows([e for e in evs['caida'] if e[4] >= 0.02 and es_tec(e[1])], 'peers'))
+def sect_rows2(cond, lo, hi, gap=20):
+    """Fondo de sector (sin el Nasdaq ni las pequeñas) según su movimiento frente al S&P 500 de 1 o 20 sesiones, con el VIX previo en [lo, hi)."""
+    out = []
+    for s_ in SECT:
+        j = col[s_]
+        with np.errstate(all='ignore'):
+            r1 = Av[:, j] / np.r_[np.nan, Av[:-1, j]] - 1 - rs
+            r20 = np.r_[[np.nan] * 20, Av[20:, j] / Av[:-20, j] - 1] - np.r_[[np.nan] * 20, Av[20:, col['SPY']] / Av[:-20, col['SPY']] - 1]
+        for i in thin(idx[since & cond(r1, r20) & (vixp >= lo) & (vixp < hi)], gap):
+            if i + 61 >= len(idx): continue
+            b_ = base([s_])
+            out.append((i, r1[i], *[after(i, [s_], h) - b_[h] for h in (5, 20, 60)]))
+    return out
+with np.errstate(all='ignore'):
+    combo('Un sector sube ≥ 3 % frente al S&P 500 en un día, en calma → seguir comprando su fondo', '¿El salto de un sector anuncia más subida?', sect_rows2(lambda a, b: a >= 0.03, 0, 20, 10))
+    combo('Un sector lleva +8 % sobre el S&P 500 en 20 sesiones → seguir comprando su fondo', '¿La fuerza de un sector continúa?', sect_rows2(lambda a, b: b >= 0.08, 0, 999))
+    combo('Un sector lleva −10 % frente al S&P 500 en 20 sesiones, en calma o con nervios → comprar su fondo', '¿El sector castigado del mes rebota?', sect_rows2(lambda a, b: b <= -0.10, 0, 28))
+    combo('Un sector lleva −10 % frente al S&P 500 en 20 sesiones, con el miedo alto → comprar su fondo', 'El mismo castigo en plena tormenta.', sect_rows2(lambda a, b: b <= -0.10, 28, 999))
+def hundida_rows(lo, hi):
+    """Una grande que se queda −20 % frente al S&P 500 en 20 sesiones (sin exigir un día de −10 %), con el VIX previo en [lo, hi); una vez cada 40 sesiones por valor."""
+    out = []
+    for s_ in uni:
+        if s_ not in col: continue
+        j = col[s_]
+        with np.errstate(all='ignore'):
+            r20 = np.r_[[np.nan] * 20, Av[20:, j] / Av[:-20, j] - 1] - np.r_[[np.nan] * 20, Av[20:, col['SPY']] / Av[:-20, col['SPY']] - 1]
+        last = -999
+        for i in np.flatnonzero(since & (r20 <= -0.20)):
+            if i - last < 40 or i < 61 or not rk[i - 1, j] <= 300 or i + 61 >= len(idx): continue
+            last = i
+            if lo <= vixp[i] < hi:
+                out.append((i, r20[i], *[after(i, [s_], h) - ubase(h) for h in (5, 20, 60)]))
+    return out
+combo('Una grande se queda −20 % frente al S&P 500 en 20 sesiones, en calma (VIX < 20) → comprarla', '¿El hundimiento lento se recupera?', hundida_rows(0, 20))
+combo('Una grande se queda −20 % frente al S&P 500 en 20 sesiones, con el miedo alto → comprarla', 'El mismo hundimiento en plena tormenta.', hundida_rows(28, 999))
+_mb = {}
+def mbase(h):
+    """Lo que gana de más sobre el SPY un valor de los puestos 301–800 cualquiera en h sesiones."""
+    if h not in _mb:
+        ii = np.arange(int(np.argmax(since)) + 61, len(idx) - 62, 5); v = []
+        for i in ii:
+            c_ = np.flatnonzero((rk[i - 1] > 300) & (rk[i - 1] <= 800))
+            with np.errstate(all='ignore'):
+                v.append(np.nanmean(Av[i + h, c_] / Ov[i + 1, c_] - 1) - (Av[i + h, col['SPY']] / Ov[i + 1, col['SPY']] - 1))
+        _mb[h] = float(np.nanmean(v))
+    return _mb[h]
+def medianas_rows(lo, hi):
+    out = []
+    for s_ in uni:
+        if s_ not in col or not uni[s_].get('sub'): continue
+        j = col[s_]
+        for i in np.flatnonzero(since & (Rv[:, j] <= -0.10)):
+            if i < 61 or i + 61 >= len(idx) or not (300 < rk[i - 1, j] <= 800) or abs(spy[i]) > 0.02 or not (lo <= vixp[i] < hi): continue
+            out.append((i, Rv[i, j] - spy[i], *[after(i, [s_], h) - mbase(h) for h in (5, 20, 60)]))
+    return out
+combo('Una mediana (puestos 301–800) cae ≥ 10 % con el VIX entre 20 y 28 → comprar la caída (OJO: sesgo de supervivencia)', 'Solo están las que siguen hoy en el índice: las que quebraron o salieron no cuentan, y en las medianas eso pesa mucho. No se usa para dar ideas.', medianas_rows(20, 28))
+combo('Una mediana (puestos 301–800) cae ≥ 10 % con el miedo alto → comprar la caída (OJO: sesgo de supervivencia)', 'Lo mismo, en plena tormenta. No se usa para dar ideas.', medianas_rows(28, 999))
 
 for o in OUT:
     o['nombre'] = '↳ ' + o['nombre'].strip() if o['nombre'].startswith('   ') else o['nombre'].strip()
