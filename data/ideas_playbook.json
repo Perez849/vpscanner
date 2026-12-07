@@ -169,8 +169,8 @@
    "id": "ventana",
    "veredicto": "dar",
    "titulo": "No hace falta llegar el primer día",
-   "texto": "El protocolo pedía que cada idea saliera de un hecho de las últimas una o dos sesiones. Al medir qué pasa si se compra más tarde, resulta que eso solo vale para los hechos consumados, que dan casi todo en las primeras semanas y pierden la mitad de la ventaja en cuanto se llega una semana tarde. Con el pánico y con las grandes castigadas en plena tormenta pasa lo contrario: la ventaja dura. Comprar el Nasdaq una o dos semanas después de un pánico con miedo alto ha dado casi lo mismo que comprarlo al día siguiente, en las dos mitades del periodo. Con la grande castigada, entrar una semana tarde también aguanta; a las dos semanas, desde 2014 se queda en poco. Así que el pánico se puede comprar hasta dos semanas después, la grande castigada con miedo alto hasta una semana después, y el hecho consumado solo en los dos primeros días.",
-   "cifra": "Pánico con miedo alto → Nasdaq-100 (57 casos), a 60 sesiones: al día siguiente +8,2 %; 5 sesiones después +7,5 % (t 4,5); 10 después +7,8 % (t 4,8; +7,4 % desde 2014). Grande castigada con miedo alto (637): al día siguiente +18,5 %; 5 después +16,5 % (t 7,9; +9,2 % desde 2014); 10 después +19,5 %, pero solo +3,0 % desde 2014. Hechos consumados (30): al día siguiente +4,5 % en 20 sesiones; 5 después +1,7 %; 10 después +1,1 %. Competidoras con trasvase, 10 sesiones después: +2,6 % en 60 (sin la confirmación de las dos mitades). Pánico con miedo alto → el sector no tecnológico más castigado del mes, elegido el día del pánico: comprado 5 sesiones después, +11,0 % a 60 sesiones (t 3,7); 10 después, +11,0 % (t 3,7; +9,1 % hasta 2013 y +15,4 % después), lo mismo que al día siguiente (+10,9 %)."
+   "texto": "El protocolo pedía que cada idea saliera de un hecho de las últimas una o dos sesiones. Al medir qué pasa si se compra más tarde, resulta que eso solo vale para los hechos consumados, que dan casi todo en las primeras semanas y pierden la mitad de la ventaja en cuanto se llega una semana tarde. Con el pánico y con las grandes castigadas en plena tormenta pasa lo contrario: la ventaja dura. Comprar el Nasdaq una o dos semanas después de un pánico con miedo alto ha dado casi lo mismo que comprarlo al día siguiente, en las dos mitades del periodo. Con la grande castigada, entrar una semana tarde también aguanta; a las dos semanas, desde 2014 se queda en poco. Así que el pánico se puede comprar hasta dos semanas después, la grande castigada con miedo alto hasta una semana después, y el hecho consumado solo en los dos primeros días. El plazo no es un corte brusco: en el sector más castigado tras un pánico, la ventaja se reduce poco a poco con el retraso (+11,0 % a 10 sesiones, +8,0 % a 20, +6,1 % a 30). Las dos semanas son una norma prudente, no el momento en que la ventaja desaparece.",
+   "cifra": "Pánico con miedo alto → Nasdaq-100 (57 casos), a 60 sesiones: al día siguiente +8,2 %; 5 sesiones después +7,5 % (t 4,5); 10 después +7,8 % (t 4,8; +7,4 % desde 2014). Grande castigada con miedo alto (637): al día siguiente +18,5 %; 5 después +16,5 % (t 7,9; +9,2 % desde 2014); 10 después +19,5 %, pero solo +3,0 % desde 2014. Hechos consumados (30): al día siguiente +4,5 % en 20 sesiones; 5 después +1,7 %; 10 después +1,1 %. Competidoras con trasvase, 10 sesiones después: +2,6 % en 60 (sin la confirmación de las dos mitades). Pánico con miedo alto → el sector no tecnológico más castigado del mes, elegido el día del pánico: comprado 5 sesiones después, +11,0 % a 60 sesiones (t 3,7); 10 después, +11,0 % (t 3,7; +9,1 % hasta 2013 y +15,4 % después), lo mismo que al día siguiente (+10,9 %); 15 después, +9,5 % (t 4,1); 20 después, +8,0 % (t 3,1); 30 después, +6,1 % (t 2,8; +5,3 % hasta 2013 y +8,1 % después)."
   },
   {
    "id": "salidas",
@@ -14934,6 +14934,96 @@
    },
    "robusta": true,
    "nota": "2000–2013: +9.1 % a 60 sesiones (40 casos) · 2014–2026: +15.4 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → el sector más castigado del mes (elegido el día del pánico), comprando 15 sesiones después",
+   "logica": "¿Se llega tarde al sector castigado?",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.32,
+   "t5": 1.4,
+   "hit5": 63,
+   "e20": 5.52,
+   "t20": 3.5,
+   "hit20": 70,
+   "e60": 9.49,
+   "t60": 4.1,
+   "hit60": 74,
+   "mitad1": {
+    "n": 40,
+    "e20": 5.41,
+    "e60": 8.79,
+    "t60": 3.6
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 5.77,
+    "e60": 11.14,
+    "t60": 2.1
+   },
+   "robusta": true,
+   "nota": "2000–2013: +8.8 % a 60 sesiones (40 casos) · 2014–2026: +11.1 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → el sector más castigado del mes (elegido el día del pánico), comprando 20 sesiones después",
+   "logica": "¿Se llega tarde al sector castigado?",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.61,
+   "t5": 1.4,
+   "hit5": 49,
+   "e20": 4.44,
+   "t20": 2.1,
+   "hit20": 65,
+   "e60": 7.98,
+   "t60": 3.1,
+   "hit60": 63,
+   "mitad1": {
+    "n": 40,
+    "e20": 3.49,
+    "e60": 7.27,
+    "t60": 2.4
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 6.67,
+    "e60": 9.66,
+    "t60": 1.9
+   },
+   "robusta": true,
+   "nota": "2000–2013: +7.3 % a 60 sesiones (40 casos) · 2014–2026: +9.7 % (17 casos) · funciona en las dos mitades"
+  },
+  {
+   "grupo": "Revisión del diseño · sectores y valores",
+   "nombre": "Pánico con miedo alto → el sector más castigado del mes (elegido el día del pánico), comprando 30 sesiones después",
+   "logica": "¿Se llega tarde al sector castigado?",
+   "n": 57,
+   "d0": -3.17,
+   "e5": 1.99,
+   "t5": 2.0,
+   "hit5": 63,
+   "e20": 4.85,
+   "t20": 3.4,
+   "hit20": 65,
+   "e60": 6.13,
+   "t60": 2.8,
+   "hit60": 63,
+   "mitad1": {
+    "n": 40,
+    "e20": 5.27,
+    "e60": 5.31,
+    "t60": 2.2
+   },
+   "mitad2": {
+    "n": 17,
+    "e20": 3.87,
+    "e60": 8.05,
+    "t60": 1.7
+   },
+   "robusta": true,
+   "nota": "2000–2013: +5.3 % a 60 sesiones (40 casos) · 2014–2026: +8.1 % (17 casos) · funciona en las dos mitades"
   },
   {
    "grupo": "Revisión del diseño · sectores y valores",
