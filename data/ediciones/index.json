@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-07-2015",
+  "cuando": "2026-12-07T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Tesla se hunde al romper con SpaceX; hoy no hay nada que comprar al cierre",
+  "hoy": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 1,1 % y el VIX sube a 24, pero el miedo previo (21,7) queda lejos del 28 que convierte una caída en un pánico comprable. Las grandes caídas del día (Tesla, SanDisk, Bloom Energy y, en Europa, Vestas) son problemas propios en calma, y en calma no se compran. La ventana del pánico del 20-nov se cierra hoy, ya atendida con el Nasdaq y las petroleras. Las tres ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 3
+ },
+ {
   "id": "2026-12-07-1250",
   "cuando": "2026-12-07T12:50:00Z",
   "tipo": "preapertura",
