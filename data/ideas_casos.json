@@ -696,7 +696,7 @@
     "NTR"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.85,
    "e20": null,
    "e60": null
   },
@@ -710,7 +710,7 @@
     "000660.KS"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 15.07,
    "e20": null,
    "e60": null
   },
@@ -740,7 +740,7 @@
     "^IBEX"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -0.74,
    "e20": null,
    "e60": null
   },
@@ -903,5 +903,5 @@
    }
   }
  },
- "generado": 1796415049
+ "generado": 1796629308
 }
