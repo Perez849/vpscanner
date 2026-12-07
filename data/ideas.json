@@ -1,54 +1,60 @@
 {
- "actualizado": "2026-12-07T12:50:00Z",
+ "actualizado": "2026-12-07T20:15:00Z",
  "sesion": {
-  "cuando": "2026-12-07T12:50:00Z",
-  "tipo": "preapertura",
-  "titular": "Última sesión del plazo del pánico de noviembre: se compran *las petroleras*",
+  "cuando": "2026-12-07T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Tesla se hunde al romper con SpaceX; *hoy no hay nada que comprar* al cierre",
   "hoy": {
-   "accion": "comprar",
-   "texto": "Comprar el fondo de petroleras de EE. UU. (XOP) en la apertura de hoy. Es la segunda compra del pánico del 20 de noviembre, con el sector que más se había castigado ese día, y se hace en la décima sesión desde entonces: la última del plazo de dos semanas que el protocolo da a los pánicos. Nada más. El Nasdaq va +6,8 % y los chips −6,8 % desde la entrada; Nvidia cae otro 5 % por su problema propio."
+   "accion": "nada",
+   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 1,1 % y el VIX sube a 24, pero el miedo previo (21,7) queda lejos del 28 que convierte una caída en un pánico comprable. Las grandes caídas del día (Tesla, SanDisk, Bloom Energy y, en Europa, Vestas) son problemas propios en calma, y en calma no se compran. La ventana del pánico del 20-nov se cierra hoy, ya atendida con el Nasdaq y las petroleras. Las tres ideas abiertas siguen igual."
   },
   "cambios": [
-   "Idea nueva: petroleras (XOP), segunda compra del pánico del 20-nov (lecciones «panico» y «ventana»). Se compra en la décima sesión desde el pánico, la última del plazo. El retraso está medido: comprar el sector más castigado del día del pánico 5 o 10 sesiones después ha dado +11,0 % sobre lo normal a 60 sesiones, lo mismo que al día siguiente (+10,9 %); con 15, 20 y 30 sesiones de retraso, +9,5 %, +8,0 % y +6,1 %. La ventaja se reduce de forma gradual y no desaparece al cumplirse el plazo.",
-   "Corrección posterior a la publicación: el titular decía que la ventana del pánico «sigue abierta», sin precisar que hoy es su último día. La idea no cambia; se corrige la explicación y se amplía el estudio del retraso en el entrenamiento.",
-   "Fallo de diseño corregido: la alerta de la ventana proponía esta mañana los bancos regionales, porque elegía el sector más castigado de hoy y no el del día del pánico, que es lo que se midió. Ese día eran las petroleras. Los bancos regionales han caído después, en calma y sin un hecho detrás, y no se compran.",
-   "Barrido: Grenergy, la renovable española, −25 % en un mes sin un hecho propio; sin miedo alto no se compra (descarte). Commerzbank ya se descartó esta mañana. Las demás pistas (salud, biotecnología, defensa) no cambian desde la mañana.",
-   "Alertas: las caídas del 10 % del viernes (MARA, CleanSpark, TTM, Fabrinet, Arm) ya se atendieron; sin miedo alto no se compran, ni ellas ni sus competidoras europeas. Chips −4,5 % frente al mercado: no se compran ASML ni Infineon por contagio.",
-   "Nasdaq (abierta): QQQ en 649,7 $ antes de abrir, +6,8 %. Chips (abierta): SMH en 428,1 $, −6,8 %, dentro de lo normal por el camino."
+   "Alertas: Tesla (−10,2 %), SanDisk (−11,7 %) y Bloom Energy (−10,1 %), grandes caídas sin miedo alto: descartadas (lecciones «caido» y «fusion_rota»). Tampoco se compran sus competidoras de EE. UU. ni las europeas.",
+   "Ventana del pánico del 20-nov: hoy era su décima y última sesión. Ya está atendida con las ideas del Nasdaq (QQQ) y de las petroleras (XOP); desde mañana deja de estar abierta.",
+   "Barrido: medios y telecos suben un 3,2 % frente al índice por Meta (+4,0 %, tras lanzar su agente de inteligencia artificial Muse en la UE) y Alphabet (+1,1 %). Son buenas noticias de las propias empresas, que no siguen («empresa»): no es idea. Bancos regionales, −7,0 % en un mes en calma y sin un hecho detrás: no. Grenergy y Commerzbank ya se descartaron hoy.",
+   "Europa: Vestas −18,5 % por el incidente de una pala en un parque eólico marino; sin miedo alto no se compra (descarte). Lo de Wall Street no es pánico, así que mañana no hay compra en la apertura europea.",
+   "Ideas abiertas: petroleras (XOP) en 170,3 $, −1,1 % desde la apertura de hoy (SPY −0,6 %). Nasdaq (QQQ) en 643,0 $, +5,7 % desde la entrada (SPY +4,4 %). Chips (SMH) en 422,7 $, −8,0 % desde la entrada, dentro de la caída normal por el camino. Ninguna invalidación."
   ],
-  "pulso": "Antes de abrir, el futuro del S&P 500 cae un 0,2 % (SPY 727,0 $) y el del Nasdaq un 0,7 % (QQQ 649,7 $). Los chips caen un 2,9 % (SMH 428,1 $) y Nvidia un 5,0 % (131,9 $). El VIX sube a 22,4. Europa, tranquila: Euro Stoxx 50 plano (6.202 puntos) e Ibex +0,5 % (19.554), con media España de puente. El WTI ronda los 83 $.",
+  "pulso": "A media hora del cierre, el S&P 500 cae un 1,1 % (SPY 720,2 $) y el Nasdaq-100 un 1,7 % (QQQ 643,0 $). Los chips caen un 4,1 % (SMH 422,7 $) y Nvidia un 6,3 % (130,1 $). El VIX sube a 24,0. Europa cerró casi plana: Euro Stoxx 50 −0,2 % (6.188 puntos) e Ibex +0,2 % (19.498). El WTI cae un 2,2 %, a 81,3 $.",
   "hechos": [
    {
-    "titulo": "Nvidia cae otro 5 % antes de abrir",
-    "detalle": "Sigue pesando el retraso de sus cuentas y las debilidades en su control contable que comunicó el viernes; tiene hasta el miércoles para presentarlas. Cerró el viernes en 138,81 $ (−7,8 %) y antes de abrir está en 131,9 $.",
-    "efecto": "Es un problema propio: no se compra («caido»). Arrastra al Nasdaq y a los chips, las dos ideas abiertas, pero no es la norma de exportación que rompería la de los chips.",
+    "titulo": "Tesla cae un 10 % al romper la fusión con SpaceX",
+    "detalle": "Las dos empresas de Elon Musk han dado por terminadas sus conversaciones de fusión, sin acuerdo sobre la valoración y otras condiciones. Baird rebaja la acción a neutral y recorta su precio objetivo de 475 $ a 375 $. Tesla cae un 10,2 %, hasta 368,9 $.",
+    "efecto": "Una fusión rota no deja un patrón aprovechable («fusion_rota») y el gigante caído sin miedo alto no se compra («caido»): descartado.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "El jefe de Anthropic vuelve a pedir frenar el desarrollo de la inteligencia artificial",
-    "detalle": "Dario Amodei dice que solo tendría sentido una pausa global y verificable que incluya a China, que ve muy improbable, y propone frenar con controles de seguridad y de exportación. Las acciones de Anthropic caen cerca de un 2,5 % antes de abrir y la prensa lo cita entre las causas de la debilidad de los futuros. Aviso: este periódico lo escribe Claude, un modelo de Anthropic.",
-    "efecto": "No damos ideas sobre Anthropic. Por sí solo no es idea: suma a la venta de la inteligencia artificial que ya castiga a los chips.",
+    "titulo": "Bernstein avisa de que la memoria puede tocar techo",
+    "detalle": "El banco rebaja Micron y prevé que los precios de la memoria NAND y DRAM toquen techo en 6 a 12 meses y se normalicen hacia 2028. SanDisk cae un 11,7 % y Western Digital un 6,0 %.",
+    "efecto": "Es un cambio de expectativas del ciclo, no una norma: descartado («caido»). También pesa en Applied Materials y Lam, de la idea de los chips, sin ser su invalidación.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Las petroleras, la otra compra del pánico de noviembre",
-    "detalle": "El 20-nov eran el sector no tecnológico más castigado del mes (−7,4 % frente al S&P 500), con el petróleo cerca de un 20 % por debajo de su máximo de octubre por las esperanzas de paz con Irán. Desde entonces han rebotado la mitad que el mercado.",
-    "efecto": "Idea nueva: comprar el XOP (lecciones «panico» y «ventana»).",
+    "titulo": "Nvidia cae otro 6 %",
+    "detalle": "Sigue pesando el retraso de sus cuentas trimestrales por las debilidades en su control contable que comunicó el viernes. Pasa de 138,81 $ a 130,1 $, y arrastra a los chips (−4,1 %) y al Nasdaq.",
+    "efecto": "Problema propio de una empresa, no se compra («caido»). No es la invalidación de la idea de los chips.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Vestas se hunde un 18,5 % por el incidente de una pala",
+    "detalle": "El fabricante danés de aerogeneradores sufre su mayor caída en un día desde 2017 tras el incidente de una pala en el parque eólico marino Hollandse Kust West. El Euro Stoxx 50 cierra −0,2 % y el Ibex +0,2 %, con Puig, Endesa, Cellnex y Naturgy al frente.",
+    "efecto": "Sin miedo alto, la europea hundida no se compra («europa»): descartado.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Meta sube un 4 % y tira de medios y telecos",
+    "detalle": "Lanza en la UE su agente de inteligencia artificial Muse. Alphabet sube un 1,1 %. El sector de medios y telecos gana un 3,2 % frente al S&P 500.",
+    "efecto": "Buena noticia de la propia empresa, que no sigue («empresa»): no es idea.",
     "tono": "positivo",
     "nuevo": true
    },
    {
-    "titulo": "Grenergy, −25 % en un mes",
-    "detalle": "La renovable española cae cerca de un 3 % hoy. No hay una noticia propia que lo explique; la empresa habla de la presión de los tipos altos sobre el sector.",
-    "efecto": "Sin miedo alto, la europea hundida sigue cayendo: descartado («europa»).",
-    "tono": "neutro",
-    "nuevo": true
-   },
-   {
     "titulo": "La Reserva Federal decide el miércoles",
-    "detalle": "El mercado da por hecha una subida de tipos de al menos un cuarto de punto en la reunión del 8 y 9 de diciembre, pese al mal dato de empleo del viernes.",
+    "detalle": "El mercado da por hecha una subida de tipos de al menos un cuarto de punto en la reunión del 8 y 9 de diciembre.",
     "efecto": "Una decisión esperada no es idea («decision»).",
     "tono": "neutro"
    }
@@ -107,14 +113,18 @@
     {
      "fecha": "2026-12-07",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Se da hoy. Antes de abrir, el XOP está en 172,3 $ (+0,4 %) y el SPY en 727,0 $ (−0,2 %). Se compra en la apertura."
     },
     {
      "fecha": "2026-12-07",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Corrección posterior a la publicación: hoy es la décima sesión desde el pánico, la última del plazo de dos semanas, y no una ventana que «sigue abierta». El entrenamiento, ampliado con retrasos de 15, 20 y 30 sesiones, muestra que la ventaja disminuye de forma gradual (+11,0 %, +9,5 %, +8,0 % y +6,1 % a 60 sesiones). La idea se mantiene sin cambios."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Primer día: el XOP abrió en 172,23 $ y a media hora del cierre está en 170,3 $ (−1,1 % desde la apertura), con el petróleo −2,2 % (WTI 81,3 $); el SPY, −0,6 % desde la apertura. Normal en el primer día de una idea de pánico. Sin noticias de un acuerdo con Irán, que sería la invalidación. Sin cambios."
     }
    ],
    "fuentes": [
@@ -128,8 +138,7 @@
     }
    ],
    "entrada": "2026-12-07",
-   "camino": "No está medida la caída por el camino de este vehículo. Las petroleras se mueven más que el índice; en los pánicos, el Nasdaq ha caído de mediana un 4 % antes de subir, y aquí cabe esperar más. Una caída así no rompe la idea. No hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 90 sesiones, hacia mediados de abril.",
-   "nuevo": true
+   "camino": "No está medida la caída por el camino de este vehículo. Las petroleras se mueven más que el índice; en los pánicos, el Nasdaq ha caído de mediana un 4 % antes de subir, y aquí cabe esperar más. Una caída así no rompe la idea. No hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 90 sesiones, hacia mediados de abril."
   },
   {
    "id": "2026-11-25-panico-europa",
@@ -476,8 +485,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 649,7 $ (−0,7 %): +6,8 % sobre la entrada (608,45 $). Casi toda la caída de hoy es Nvidia (−5 %), que pesa cerca de una décima parte del índice: sigue siendo un problema propio de una empresa, no de todo el índice. Sin cambios. Hoy se suma una segunda idea del mismo pánico, con otro vehículo (petroleras)."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A media hora del cierre, el QQQ está en 643,0 $ (−1,7 % hoy): +5,7 % sobre la entrada (608,45 $), con el SPY +4,4 %. Lo que pesa hoy es Nvidia (−6,3 %) y Tesla (−10,2 %), dos problemas propios. Sin cambios."
     }
    ],
    "fuentes": [
@@ -779,8 +793,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 428,1 $ (−2,9 %): −6,8 % desde la entrada (459,54 $). Sigue dentro de la caída normal por el camino de la lección «norma» (mediana −5,6 %; una de cada cinco veces, más de −9,3 %). Lo que tira hoy es Nvidia (−5 %) y la venta de la inteligencia artificial, no la norma de exportación, que sería la invalidación. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A media hora del cierre, el SMH está en 422,7 $ (−4,1 % hoy): −8,0 % desde la entrada (459,54 $). Applied Materials −11,4 % y Lam −9,7 % desde la entrada, golpeadas hoy también por el aviso de Bernstein de que los precios de la memoria pueden tocar techo en 6 a 12 meses (los fabricantes de memoria son clientes de sus máquinas). Sigue dentro de la caída normal por el camino de una idea de «norma» (mediana −8 %). No es la invalidación: ni Comercio amplía la norma ni Nvidia recorta previsiones por ella. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1038,14 +1057,57 @@
  "descartes": [
   {
    "fecha": "2026-12-07",
+   "titulo": "Comprar Tesla tras caer un 10 % al romper la fusión con SpaceX",
+   "por_que": "Tesla y SpaceX han dado por terminadas sus conversaciones de fusión, sin acuerdo sobre la valoración y otras condiciones, y Baird rebaja la acción a neutral (precio objetivo de 475 $ a 375 $). Cae un 10,2 %, hasta 368,9 $. Es una gran empresa que cae por un problema propio con el VIX en 22, sin miedo alto; y una fusión rota no ha dejado un patrón aprovechable. Sus competidoras suben un 0,9 % frente al S&P 500: tampoco hay trasvase.",
+   "leccion": "«fusion_rota», «caido» y «rival».",
+   "tipo": "fusion_rota",
+   "valores": [
+    "TSLA"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Comprar SanDisk tras caer un 12 % por el aviso de Bernstein sobre la memoria",
+   "por_que": "Bernstein rebaja Micron y avisa de que los precios de la memoria (NAND y DRAM) pueden tocar techo en 6 a 12 meses. SanDisk, que depende de la NAND, cae un 11,7 % (90,4 $), y su subsector cae un 3,3 % frente al S&P 500. Es un cambio de expectativas del ciclo, no una norma ni una sanción, y sin miedo alto el gigante caído no se compra.",
+   "leccion": "«caido» y «norma» (solo cuenta si el castigo viene de una norma).",
+   "tipo": "caido",
+   "valores": [
+    "SNDK"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Bloom Energy tras caer un 10 % después de subir un 32 % en cinco días",
+   "por_que": "Cae un 10,1 % (193,7 $) sin una noticia propia que lo explique: la prensa habla de recogida de beneficios tras subir cerca de un 32 % en cinco sesiones, y de que el permiso ligado a SpaceX aún no es un contrato firmado. Sus competidoras caen un 2,9 % frente al mercado, con la venta de la infraestructura de inteligencia artificial. Sin miedo alto no se compra.",
+   "leccion": "«caido».",
+   "tipo": "caido",
+   "valores": [
+    "BE"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Vestas tras caer un 18,5 % por el incidente de una pala",
+   "por_que": "El fabricante danés de aerogeneradores cae un 18,5 % (151,8 coronas), su mayor caída en un día desde 2017, tras el incidente de una pala en el parque eólico marino Hollandse Kust West; acumula −27 % en un mes. Arrastra poco a sus competidoras (Siemens Energy −2,6 %, NKT −2,0 %, Ørsted −1,6 %). Sin miedo alto, la europea hundida sigue cayendo (−1,6 % a 60 sesiones) y el contagio a las competidoras solo cuenta con el miedo alto.",
+   "leccion": "«europa», «caido» y «contagio».",
+   "tipo": "europa",
+   "valores": [
+    "VWS.CO"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-07",
    "titulo": "Comprar Grenergy tras caer un 25 % en un mes",
    "por_que": "La renovable española lleva −25 % en 20 sesiones frente al Euro Stoxx 50 y hoy cae otro 3 %. No he encontrado un hecho propio detrás; la empresa atribuye la presión a los tipos altos. Con el VIX en 22, sin miedo alto, la europea hundida en un mes ha seguido cayendo (−1,6 % a 60 sesiones, 595 casos).",
    "leccion": "«europa» (la hundida solo se compra con el miedo alto) y «caido».",
    "tipo": "europa",
    "valores": [
     "GRE.MC"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1763,6 +1825,10 @@
   {
    "cuando": "2026-12-07T12:50:00Z",
    "resumen": "Preapertura del 7-dic. Idea nueva: petroleras (XOP), segunda compra del pánico del 20-nov por la ventana. Corregido el fallo de la alerta que proponía bancos regionales. Descarte: Grenergy. Nvidia −5 % antes de abrir."
+  },
+  {
+   "cuando": "2026-12-07T20:15:00Z",
+   "resumen": "Cierre del 7-dic. Sin ideas nuevas: nada que comprar al cierre. Tesla −10 % al romper con SpaceX, SanDisk −12 % por el aviso de Bernstein sobre la memoria, Bloom Energy −10 % y Vestas −18,5 %: descartes. Se cierra la ventana del pánico del 20-nov."
   }
  ]
 }

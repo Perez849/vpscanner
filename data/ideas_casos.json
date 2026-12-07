@@ -889,6 +889,19 @@
    "e60": null
   },
   {
+   "id": "2026-12-07-comprar-bloom-energy-tras-caer-un-10-despues-de-",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Bloom Energy tras caer un 10 % después de subir un 32 % en cinco días",
+   "tipo": "caido",
+   "valores": [
+    "BE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-07-comprar-commerzbank-tras-caer-un-22-en-un-mes",
    "fecha": "2026-12-07",
    "titulo": "Comprar Commerzbank tras caer un 22 % en un mes",
@@ -908,6 +921,45 @@
    "tipo": "europa",
    "valores": [
     "GRE.MC"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-sandisk-tras-caer-un-12-por-el-aviso-de-",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar SanDisk tras caer un 12 % por el aviso de Bernstein sobre la memoria",
+   "tipo": "caido",
+   "valores": [
+    "SNDK"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-tesla-tras-caer-un-10-al-romper-la-fusio",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Tesla tras caer un 10 % al romper la fusión con SpaceX",
+   "tipo": "fusion_rota",
+   "valores": [
+    "TSLA"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-vestas-tras-caer-un-18-5-por-el-incident",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Vestas tras caer un 18,5 % por el incidente de una pala",
+   "tipo": "europa",
+   "valores": [
+    "VWS.CO"
    ],
    "dada": false,
    "e5": null,
@@ -970,5 +1022,5 @@
    }
   }
  },
- "generado": 1796648157
+ "generado": 1796674378
 }
