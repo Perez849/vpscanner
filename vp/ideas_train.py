@@ -1603,7 +1603,7 @@ def peor_lag(mask, lag):
         s_ = r20[0][1]; hf = 0 if i < CUT else 1; j = col[s_]
         out.append((i, rs[i], *[Av[k + h, j] / Ov[k + 1, j] - 1 - qbase(s_, h, hf) for h in (5, 20, 60)]))
     return out
-for lg in (5, 10):
+for lg in (5, 10, 15, 20, 30):
     combo(f'Pánico con miedo alto → el sector más castigado del mes (elegido el día del pánico), comprando {lg} sesiones después', '¿Se llega tarde al sector castigado?', peor_lag(pan2 & (vixp >= 28), lg))
 combo('Una grande NO tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', '¿La lección más fuerte vale fuera de la tecnología?', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and not es_tec(e[1])], 'self'))
 combo('Una grande tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', 'Para comparar.', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and es_tec(e[1])], 'self'))

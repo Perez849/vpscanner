@@ -3,13 +3,14 @@
  "sesion": {
   "cuando": "2026-12-07T12:50:00Z",
   "tipo": "preapertura",
-  "titular": "La ventana del pánico sigue abierta: se compran *las petroleras*",
+  "titular": "Última sesión del plazo del pánico de noviembre: se compran *las petroleras*",
   "hoy": {
    "accion": "comprar",
-   "texto": "Comprar el fondo de petroleras de EE. UU. (XOP) en la apertura de hoy: es la segunda compra del pánico del 20 de noviembre, con el sector que más se había castigado ese día. Nada más. El Nasdaq va +6,8 % y los chips −6,8 % desde la entrada; Nvidia cae otro 5 % por su problema propio."
+   "texto": "Comprar el fondo de petroleras de EE. UU. (XOP) en la apertura de hoy. Es la segunda compra del pánico del 20 de noviembre, con el sector que más se había castigado ese día, y se hace en la décima sesión desde entonces: la última del plazo de dos semanas que el protocolo da a los pánicos. Nada más. El Nasdaq va +6,8 % y los chips −6,8 % desde la entrada; Nvidia cae otro 5 % por su problema propio."
   },
   "cambios": [
-   "Idea nueva: petroleras (XOP), por la ventana del pánico del 20-nov (lecciones «panico» y «ventana»). He comprobado con el histórico que comprar el sector más castigado del día del pánico 9 o 10 sesiones después sigue dando lo mismo (+10,5 % y +11,0 % a 60 sesiones, en las dos mitades).",
+   "Idea nueva: petroleras (XOP), segunda compra del pánico del 20-nov (lecciones «panico» y «ventana»). Se compra en la décima sesión desde el pánico, la última del plazo. El retraso está medido: comprar el sector más castigado del día del pánico 5 o 10 sesiones después ha dado +11,0 % sobre lo normal a 60 sesiones, lo mismo que al día siguiente (+10,9 %); con 15, 20 y 30 sesiones de retraso, +9,5 %, +8,0 % y +6,1 %. La ventaja se reduce de forma gradual y no desaparece al cumplirse el plazo.",
+   "Corrección posterior a la publicación: el titular decía que la ventana del pánico «sigue abierta», sin precisar que hoy es su último día. La idea no cambia; se corrige la explicación y se amplía el estudio del retraso en el entrenamiento.",
    "Fallo de diseño corregido: la alerta de la ventana proponía esta mañana los bancos regionales, porque elegía el sector más castigado de hoy y no el del día del pánico, que es lo que se midió. Ese día eran las petroleras. Los bancos regionales han caído después, en calma y sin un hecho detrás, y no se compran.",
    "Barrido: Grenergy, la renovable española, −25 % en un mes sin un hecho propio; sin miedo alto no se compra (descarte). Commerzbank ya se descartó esta mañana. Las demás pistas (salud, biotecnología, defensa) no cambian desde la mañana.",
    "Alertas: las caídas del 10 % del viernes (MARA, CleanSpark, TTM, Fabrinet, Arm) ya se atendieron; sin miedo alto no se compran, ni ellas ni sus competidoras europeas. Chips −4,5 % frente al mercado: no se compran ASML ni Infineon por contagio.",
@@ -62,12 +63,12 @@
    "tipo": "panico",
    "caduca": "2026-12-08",
    "titulo": "La otra compra del pánico de noviembre: las petroleras",
-   "resumen": "El pánico del 20 de noviembre todavía se puede comprar. En el entrenamiento, el vehículo que más ha dado no es el Nasdaq sino el sector no tecnológico más castigado del mes, y ese día eran las petroleras (XOP). Desde entonces apenas han rebotado.",
-   "hecho": "El 20 de noviembre el S&P 500 cayó un 3,6 % con el VIX previo en 28,4: un pánico con miedo alto. Ese día, el fondo de petroleras de EE. UU. (XOP) llevaba un 7,4 % menos que el S&P 500 en las 20 sesiones anteriores, el peor de 18 sectores fuera de la tecnología, porque el petróleo había caído cerca de un 20 % desde su máximo de octubre con las esperanzas de paz con Irán. Desde el cierre del pánico, el XOP sube un 2,1 % y el SPY un 5,6 %. Hoy se cumplen nueve sesiones.",
+   "resumen": "Segunda compra del pánico del 20 de noviembre, en la última sesión del plazo de dos semanas. En el entrenamiento, el vehículo que más ha dado tras un pánico no es el Nasdaq sino el sector no tecnológico más castigado del mes, y ese día eran las petroleras (XOP). Desde entonces apenas han rebotado.",
+   "hecho": "El 20 de noviembre el S&P 500 cayó un 3,6 % con el VIX previo en 28,4: un pánico con miedo alto. Ese día, el fondo de petroleras de EE. UU. (XOP) llevaba un 7,4 % menos que el S&P 500 en las 20 sesiones anteriores, el peor de 18 sectores fuera de la tecnología, porque el petróleo había caído cerca de un 20 % desde su máximo de octubre con las esperanzas de paz con Irán. Desde el cierre del pánico, el XOP sube un 2,1 % y el SPY un 5,6 %. Han pasado nueve sesiones completas; la compra en la apertura de hoy se hace en la décima, la última del plazo de dos semanas.",
    "cadena": [
     "Un pánico con miedo alto es venta indiscriminada: lo que más se había castigado antes es lo que más rebota después.",
     "En el entrenamiento, comprar el fondo del sector no tecnológico más castigado del mes ha dado +10,9 % sobre lo normal a 60 sesiones, más que el Nasdaq (+8,2 %), en 2000–2013 y en 2014–2026.",
-    "He comprobado hoy si se llega tarde: eligiendo el sector el día del pánico y comprándolo 10 sesiones después, +11,0 % (t 3,7; +9,1 % hasta 2013 y +15,4 % después). Nueve o diez sesiones de retraso no le quitan la ventaja.",
+    "El retraso está medido: eligiendo el sector el día del pánico y comprándolo 5 o 10 sesiones después, +11,0 % a 60 sesiones (t 3,7; positivo en 2000–2013 y en 2014–2026), lo mismo que al día siguiente. La ventaja se reduce despacio: +9,5 % con 15 sesiones de retraso, +8,0 % con 20 y +6,1 % con 30. La compra de hoy, en la décima sesión, queda dentro de lo medido.",
     "El pánico del 20-nov ya está en la idea abierta del Nasdaq. Esta usa otro vehículo, como pide el protocolo, y es el que más ha dado."
    ],
    "valores": [
@@ -82,8 +83,8 @@
    "disparador": "Ninguno: se compra en la apertura de hoy. El marcador cuenta desde el cierre de hoy.",
    "invalidacion": "Un acuerdo de paz entre EE. UU. e Irán que reabra Ormuz y hunda el petróleo: eso es un cambio duradero en contra del sector, no venta indiscriminada.",
    "no_hacer": "Cambiar el XOP por las grandes petroleras (Exxon, Chevron): lo que se midió es el fondo del sector. Tampoco comprar los bancos regionales, que son hoy el sector más castigado del mes: ese castigo ha llegado después del pánico y en calma, y en calma no se recupera.",
-   "horizonte": "90 sesiones desde la entrada (hacia mediados de abril), lo que marca «Cuándo salir» para las ideas de pánico. Comprado así, el sector más castigado ha dado +11,0 % sobre lo normal a 60 sesiones y +10,5 % a 90 (t 3,7; positivo en las dos mitades de la historia).",
-   "en_contra": "El castigo de las petroleras tiene un motivo de fondo: el petróleo ha caído cerca de un 20 % desde octubre con las esperanzas de paz con Irán, y un acuerdo lo hundiría más. La cifra del entrenamiento no filtra por motivo, pero aquí el motivo existe y puede seguir pesando. Además, es la segunda idea del mismo pánico: si el mercado vuelve a caer con fuerza, el Nasdaq y las petroleras perderán a la vez. La prueba del retraso la hice hoy, sobre la marcha, y aunque sale bien en las dos mitades y con varios retrasos (5, 9 y 10 sesiones), es una comprobación nueva. Por eso la convicción es 2.",
+   "horizonte": "90 sesiones desde la entrada (hacia mediados de abril), lo que marca «Cuándo salir» para las ideas de pánico. Comprado con este retraso, el sector más castigado ha dado +11,0 % sobre lo normal a 60 sesiones en el entrenamiento y +10,5 % a 90 en una medición complementaria (t 3,7; positivo en las dos mitades de la historia).",
+   "en_contra": "El castigo de las petroleras tiene un motivo de fondo: el petróleo ha caído cerca de un 20 % desde octubre con las esperanzas de paz con Irán, y un acuerdo lo hundiría más. La cifra del entrenamiento no filtra por motivo, pero aquí el motivo existe y puede seguir pesando. Además, es la segunda idea del mismo pánico: si el mercado vuelve a caer con fuerza, el Nasdaq y las petroleras perderán a la vez. El estudio del retraso se añadió al entrenamiento en esta misma edición, después de identificar la operación. Es consistente en las dos mitades y con todos los retrasos medidos (de 5 a 30 sesiones), pero no tiene el recorrido de las lecciones anteriores. Por eso la convicción es 2.",
    "precedentes": [
     {
      "caso": "Pánico con miedo alto → el sector no tecnológico más castigado del mes",
@@ -108,6 +109,12 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Se da hoy. Antes de abrir, el XOP está en 172,3 $ (+0,4 %) y el SPY en 727,0 $ (−0,2 %). Se compra en la apertura."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Corrección posterior a la publicación: hoy es la décima sesión desde el pánico, la última del plazo de dos semanas, y no una ventana que «sigue abierta». El entrenamiento, ampliado con retrasos de 15, 20 y 30 sesiones, muestra que la ventaja disminuye de forma gradual (+11,0 %, +9,5 %, +8,0 % y +6,1 % a 60 sesiones). La idea se mantiene sin cambios."
     }
    ],
    "fuentes": [
