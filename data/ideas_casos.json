@@ -874,6 +874,32 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-biotecnologicas-tras-la-compra-de-insmed",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar biotecnológicas tras la compra de Insmed por Sanofi",
+   "tipo": "opa",
+   "valores": [
+    "XBI"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-commerzbank-tras-caer-un-22-en-un-mes",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Commerzbank tras caer un 22 % en un mes",
+   "tipo": "caido",
+   "valores": [
+    "CBK.DE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -903,5 +929,5 @@
    }
   }
  },
- "generado": 1796629308
+ "generado": 1796632452
 }
