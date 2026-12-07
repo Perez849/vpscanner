@@ -208,6 +208,26 @@ def caducadas(D: Dict, hoy: str) -> List[str]:
 WATCH = ('SPY', 'QQQ', 'SMH', '^VIX', '^TNX', 'CL=F', 'ZW=F', 'ZC=F', 'GC=F')
 
 
+VENTANA_PANICO, VENTANA_CAIDA = 10, 5                                    # sesiones durante las que un pánico y una grande castigada con miedo alto siguen comprándose (lección «ventana»)
+
+
+def panicos_recientes(cl: Dict[str, Dict[str, float]], n: int = VENTANA_PANICO) -> List[tuple]:
+    """Pánicos con miedo alto (S&P 500 −2 % o peor con el VIX previo ≥ 28) de las n sesiones ANTERIORES a la última: (fecha, % del S&P, VIX previo, sesiones desde entonces). Pura."""
+    sp, vx = cl.get('SPY') or {}, cl.get('^VIX') or {}
+    ds = sorted(sp)
+    out = []
+    for k in range(1, n + 1):
+        j = len(ds) - 1 - k
+        if j < 1:
+            break
+        r = sp[ds[j]] / sp[ds[j - 1]] - 1
+        prev = [x for x in sorted(vx) if x < ds[j]]
+        v = vx[prev[-1]] if prev else None
+        if r <= -0.02 and v is not None and v >= 28:
+            out.append((ds[j], round(100 * r, 1), v, k))
+    return out
+
+
 def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     """De los cierres diarios: último movimiento del S&P 500, racha, VIX de hoy y de ayer, bono, petróleo, trigo, maíz y oro."""
     def serie(s):
@@ -219,6 +239,7 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     vix = [vx[k] for k in sorted(vx) if k <= sd]                          # el VIX se empareja por fecha con la última sesión del SPY: el previo es siempre el del día anterior a esa sesión
     m: Dict[str, Optional[float]] = {'spy_1d': r(spy), 'spy_3d': r(spy, 3), 'vix': vix[-1] if vix else None, 'vix_prev': vix[-2] if len(vix) > 1 else None,
                                      'tnx_1d': (tnx[-1] - tnx[-2]) if len(tnx) > 1 else None, 'tnx_10d': (tnx[-1] - tnx[-11]) if len(tnx) > 10 else None}
+    m['panicos_recientes'] = panicos_recientes(cl)
     m['racha'] = sum(1 for k in range(1, min(len(spy), 6)) if spy[-k] < spy[-k - 1]) if len(spy) > 6 else None
     if m['racha'] is not None:                                            # días seguidos a la baja contando desde el último
         n = 0
@@ -248,13 +269,14 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     return m
 
 
-def reglas(m: Dict[str, Optional[float]], movers: List[tuple]) -> List[str]:
-    """Traduce las condiciones del día a las lecciones de data/ideas_playbook.json que hay que tener en cuenta. Pura: sin red."""
+def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[tuple] = ()) -> List[str]:
+    """Traduce las condiciones del día a las lecciones de data/ideas_playbook.json que hay que tener en cuenta. Pura: sin red.
+    movers: (valor, % de hoy[, % de sus competidoras frente al S&P 500 en la misma sesión]). recientes: caídas ≥ 10 % con miedo alto de las últimas sesiones (ver `eventos`)."""
     out: List[str] = []
     v, vp_ = m.get('vix'), m.get('vix_prev')
     alto = vp_ is not None and vp_ >= 28
     if v is not None and v >= 28:
-        out.append(f'Miedo alto (VIX {v:.1f}): revisa los descartes de «comprar la caída», «comprar al castigado» y «competidoras castigadas» (lección «miedo»). Sigue siendo «no» si la caída es por un problema propio.')
+        out.append(f'Miedo alto (VIX {v:.1f}): revisa los descartes de «comprar la caída», «comprar al castigado» y «competidoras castigadas» de hoy y de la última semana (lecciones «miedo» y «ventana»). Sigue siendo «no» si la caída es por un problema propio grave y confirmado.')
     s1 = m.get('spy_1d')
     if s1 is not None and s1 <= -0.02:
         out.append(f'S&P 500 {100 * s1:+.1f} % con el VIX previo en {vp_:.1f}: ' + ('IDEA de pánico con miedo alto → Nasdaq-100 y, mejor aún, semiconductores (lección «panico»).' if alto else 'caída del 2 % sin miedo alto: no es idea (lección «panico»).'))
@@ -276,11 +298,37 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple]) -> List[str]:
     g = m.get('oro_1d')
     if g is not None and abs(g) >= 0.02:
         out.append(f'Oro {100 * g:+.1f} %: las mineras lo recogen el mismo día (lección «obvio»).')
-    for sym, ch in movers:
+    for mv in movers:
+        sym, ch = mv[0], mv[1]
+        pm = mv[2] if len(mv) > 2 else None
+        comp = '' if pm is None else f' Sus competidoras, {pm:+.1f} % frente al S&P 500 en la misma sesión.'
         if ch <= -10:
-            out.append(f'{sym} {ch:+.1f} %: ' + ('con miedo alto, revisar como castigo excesivo si NO es un problema propio (lección «miedo»); mira también si sus competidoras suben ≥ 2 % hoy (lección «rival»).' if alto else 'gigante caído: no se compra (lección «caido»); mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).'))
+            t = ('IDEA de castigo con miedo alto (lección «miedo»): comprar la caída salvo un problema propio grave y confirmado (escándalo, fraude, investigación, quiebra). '
+                 'No encontrar el motivo NO es un problema propio: la cifra no filtra por motivo.' if alto else
+                 'gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»).')
+            if pm is None:
+                t += ' Mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).'
+            elif pm >= 2:
+                t += comp + ' IDEA de trasvase de negocio (lección «rival»): comprar las competidoras, a 90 sesiones.'
+            elif pm <= -3 and not alto:
+                t += comp + ' Cae todo el subsector: solo si el motivo es una norma o una sanción hay pista («norma», pocos casos); un sector castigado en calma, sin más, no se recupera.'
+            else:
+                t += comp
+            out.append(f'{sym} {ch:+.1f} %: ' + t)
         elif ch >= 10:
-            out.append(f'{sym} {ch:+.1f} %: si sus competidoras caen hoy, posible castigo excesivo (lección «contagio»); no comprarlas por contagio si están quietas.')
+            if pm is None:
+                t = 'si sus competidoras caen hoy ≥ 1 %, ' + ('IDEA: comprarlas (lecciones «contagio» y «miedo»).' if alto else 'sin miedo alto no es idea (lección «contagio»).') + ' Si están quietas, no se compran por contagio.'
+            elif pm <= -1:
+                t = comp.strip() + (' IDEA: competidoras castigadas con miedo alto, comprarlas (lecciones «contagio» y «miedo»).' if alto else ' Castigo a las competidoras sin miedo alto: no es idea (lección «contagio»).')
+            else:
+                t = comp.strip() + ' No se compran por contagio (lección «contagio»).'
+            out.append(f'{sym} {ch:+.1f} %: ' + t)
+    for sym, f, ch, vx, k in recientes:
+        out.append(f'Ventana abierta: {sym} cayó un {abs(ch):.1f} % el {f} con el VIX previo en {vx:.1f} (hace {k} sesiones). Aún es IDEA de castigo con miedo alto salvo un problema propio grave '
+                   '(lecciones «miedo» y «ventana»): entrar hasta una semana tarde no le ha quitado la ventaja.')
+    for f, r, vx, k in m.get('panicos_recientes') or []:
+        out.append(f'Ventana abierta: pánico con miedo alto el {f} (S&P 500 {r:+.1f} %, VIX previo {vx:.1f}, hace {k} sesiones). Comprar el Nasdaq-100 aún es IDEA '
+                   '(lecciones «panico» y «ventana»); si ya hay una idea de pánico abierta, no se repite.')
     return out
 
 
@@ -308,7 +356,7 @@ def reglas_europa(m: Dict, movers: List[tuple]) -> List[str]:
         if ch <= -10:
             out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: ' + ('con miedo alto, revisar como castigo excesivo si NO es un problema propio, igual que en EE. UU. (lecciones «miedo» y «europa»).' if alto else 'gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»).'))
         elif ch >= 10:
-            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: no se persigue el salto (lección «europa»); mira si sus competidoras caen hoy (lección «contagio»).')
+            out.append(f'Europa ({fe}): {sym} {ch:+.1f} %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»).')
     return out
 
 
@@ -328,24 +376,127 @@ def movers_vivos(syms: List[str], fecha: Optional[str] = None, umbral: float = 1
     return [(s, round(x[1], 1)) for s, x in zip(syms, res) if x and (fecha is None or x[0] == fecha) and abs(x[1]) >= umbral]
 
 
+def grandes(cache: str = '.cache/ideas', out: str = 'data', n: int = 300, k: int = 8) -> Dict:
+    """Las grandes de EE. UU. que vigila el entrenamiento (las n con más dinero negociado, mediana de 60 sesiones) y, para cada una, hasta k competidoras de su misma
+    subindustria, de más a menos negociadas. Sale de la caché del entrenamiento; se rehace con él (python -m vp.ideas grandes). Las alertas la usan para ver caídas
+    y saltos del 10 % fuera de la lista del escaneo y para medir solas a las competidoras («rival», «contagio»)."""
+    uni = json.load(open(os.path.join(cache, 'universe.json'), encoding='utf-8'))
+    dv: Dict[str, float] = {}
+    for s_, u in uni.items():
+        p_ = os.path.join(cache, 'px', s_ + '.json')
+        if not u.get('sub') or not os.path.exists(p_):
+            continue
+        j = json.load(open(p_))
+        x = sorted(c * v for c, v in zip(j['c'][-60:], j['v'][-60:]) if c and v)
+        if len(x) >= 30:
+            dv[s_] = x[len(x) // 2]
+    orden = sorted(dv, key=lambda s_: -dv[s_])
+    subs: Dict[str, List[str]] = {}
+    for s_ in orden:
+        subs.setdefault(uni[s_]['sub'], []).append(s_)
+    G = {'generado': datetime.now(timezone.utc).strftime('%Y-%m-%d'), 'nota': f'Las {n} grandes de EE. UU. por dinero negociado y sus competidoras de la misma subindustria.',
+         'valores': {s_: {'sub': uni[s_]['sub'], 'competidoras': [p_ for p_ in subs[uni[s_]['sub']] if p_ != s_][:k]} for s_ in orden[:n]}}
+    json.dump(G, open(os.path.join(out, 'ideas_grandes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f"grandes: {len(G['valores'])} valores con competidoras · data/ideas_grandes.json")
+    return G
+
+
+def eventos(S: Dict[str, Dict[str, float]], comp: Dict[str, List[str]], vix: Dict[str, float], umbral: float = 10.0, n: int = VENTANA_CAIDA) -> tuple:
+    """Pura. S: cierres por fecha de cada valor y del SPY (la última sesión del SPY es «hoy»). comp: competidoras de cada valor.
+    Devuelve (movers, recientes):
+      movers: (valor, % de hoy, % medio de sus competidoras frente al S&P 500 hoy, o None) para |%| ≥ umbral;
+      recientes: (valor, fecha, %, VIX previo, sesiones desde entonces) para las caídas ≥ umbral de las n sesiones anteriores con el VIX previo ≥ 28 y el S&P 500
+      sin caer un 2 % ese día (como en el entrenamiento: ese día manda «panico»)."""
+    ds = sorted(S.get('SPY') or {})
+    if len(ds) < 2:
+        return [], []
+    def ch(sym, j):
+        c = S.get(sym) or {}
+        return 100 * (c[ds[j]] / c[ds[j - 1]] - 1) if ds[j] in c and ds[j - 1] in c and c[ds[j - 1]] else None
+    def vprev(j):
+        pv = [x for x in sorted(vix) if x < ds[j]]
+        return vix[pv[-1]] if pv else None
+    hoy, sp = len(ds) - 1, ch('SPY', len(ds) - 1)
+    movers, recientes = [], []
+    for sym in S:
+        if sym == 'SPY':
+            continue
+        x = ch(sym, hoy)
+        if x is not None and abs(x) >= umbral:
+            ps = [y for y in (ch(p_, hoy) for p_ in comp.get(sym, [])) if y is not None]
+            movers.append((sym, round(x, 1), round(sum(ps) / len(ps) - sp, 1) if len(ps) >= 2 and sp is not None else None))
+        for k in range(1, n + 1):
+            j = hoy - k
+            if j < 1:
+                break
+            x, v, s0 = ch(sym, j), vprev(j), ch('SPY', j)
+            if x is not None and x <= -umbral and v is not None and v >= 28 and s0 is not None and s0 > -2:
+                recientes.append((sym, ds[j], round(x, 1), v, k))
+                break
+    return sorted(movers, key=lambda t: t[1]), sorted(recientes, key=lambda t: t[4])
+
+
+def _cierres(sym: str) -> Dict[str, float]:
+    """Cierres de un mes, con la barra de hoy si Wall Street está abierto."""
+    b = _raw(sym, '1mo')
+    if b is None:
+        return {}
+    return {datetime.fromtimestamp(int(t), timezone.utc).strftime('%Y-%m-%d'): float(c) for t, c in zip(b['t'], b['c'])}
+
+
+def movers_grandes(out: str = 'data') -> Optional[tuple]:
+    """(movers, recientes) de EE. UU. sobre las grandes del entrenamiento y la lista del escaneo, con sus competidoras. None si no hay precios."""
+    from concurrent.futures import ThreadPoolExecutor
+    try:
+        G = json.load(open(f'{out}/ideas_grandes.json', encoding='utf-8'))['valores']
+    except (OSError, ValueError, KeyError):
+        G = {}
+    try:
+        esc = [x['sym'] for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols']]
+    except (OSError, ValueError, KeyError):
+        esc = []
+    syms = list(dict.fromkeys(['SPY', '^VIX'] + list(G) + esc))
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        S = dict(zip(syms, ex.map(_cierres, syms)))
+    if not S.get('SPY'):
+        return None
+    vix = S.pop('^VIX', {})
+    comp = {s_: g['competidoras'] for s_, g in G.items()}
+    mv, rec = eventos(S, comp, vix)
+    falta = sorted({p_ for m_ in mv for p_ in comp.get(m_[0], []) if p_ not in S})      # competidoras fuera de la lista: se piden solo si hace falta
+    if falta:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            S.update(dict(zip(falta, ex.map(_cierres, falta))))
+        mv, rec = eventos(S, comp, vix)
+    return mv, rec
+
+
 def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     """Alertas del día. Si Wall Street está en plena sesión (o con `vivo`), con el precio del momento: la barra de hoy entra aunque no haya cerrado, y las caídas o saltos del 10 % se
     miran ahora mismo en los valores del escaneo, no en los de la madrugada. Fuera de sesión, con el último cierre. Europa siempre con su última sesión (la de hoy si está abierta)."""
     vivo = sesion_abierta() if vivo is None else vivo
     cl = {s: closes(s, vivo) for s in WATCH}
     cl.update({s: closes(s, True) for s in europa.IDX})
+    recientes: List[tuple] = []
     try:
-        uni = [x['sym'] for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols']]
-        if vivo:
-            hoy = max(cl.get('SPY') or {'': 0})
-            movers = movers_vivos(uni, hoy)
-        else:
-            movers = [(x['sym'], float(x['chg'])) for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols'] if x.get('chg') is not None and abs(float(x['chg'])) >= 10]
-    except (OSError, ValueError, KeyError):
-        movers = []
+        mg = movers_grandes(out)
+    except Exception:                                                     # sin la lista de grandes o sin red: como antes, solo con la lista del escaneo
+        mg = None
+    if mg is not None:
+        movers, recientes = mg
+    else:
+        try:
+            uni = [x['sym'] for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols']]
+            if vivo:
+                hoy = max(cl.get('SPY') or {'': 0})
+                movers = movers_vivos(uni, hoy)
+            else:
+                movers = [(x['sym'], float(x['chg'])) for x in json.load(open(f'{out}/index.json', encoding='utf-8'))['symbols'] if x.get('chg') is not None and abs(float(x['chg'])) >= 10]
+        except (OSError, ValueError, KeyError):
+            movers = []
     m = metricas(cl)
     mov_eu = movers_vivos(europa.EURO + europa.ES, m.get('eu_fecha')) if m.get('eu_fecha') else []
-    al = reglas(m, movers) + reglas_europa(m, mov_eu)
+    al = reglas(m, movers, recientes) + reglas_europa(m, mov_eu)
     from zoneinfo import ZoneInfo
     sp, hoy_ny = max(cl.get('SPY') or {'—': 0}), datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
     print('ALERTAS DE HOY (cada una se atiende en la edición: en una idea, un descarte o un cambio)')
@@ -479,6 +630,8 @@ def main(out: str = 'data') -> None:
 if __name__ == '__main__':
     if sys.argv[1:2] == ['barrido']:                                         # python -m vp.ideas barrido
         barrido()
+    elif sys.argv[1:2] == ['grandes']:                                       # python -m vp.ideas grandes (tras reentrenar)
+        grandes()
     elif sys.argv[1:2] == ['alertas']:                                       # python -m vp.ideas alertas [vivo|cierre] [carpeta]
         a_ = sys.argv[2:]
         alertas(next((x for x in a_ if x not in ('vivo', 'cierre')), 'data'), True if 'vivo' in a_ else False if 'cierre' in a_ else None)

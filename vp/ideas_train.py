@@ -1457,6 +1457,67 @@ if EUc and '^STOXX50E' in col and '^IBEX' in col:
     horiz('Europa · Ibex 35 −2 % con el miedo alto → Ibex 35', 'El pánico en España.', [(i,) for i in thin(idx[since & (rI <= -0.02) & (vixp >= 28)])], idx_m('^IBEX'), 'Rendimiento del índice menos lo que hace en un tramo cualquiera')
     horiz('Europa · una grande cae ≥ 10 % con el miedo alto → comprar la caída', 'El castigo en plena tormenta, en Europa.', [e for e in eu_ev['caida'] if vixp[e[0]] >= 28], lambda e, h: after_eu(e[0], [e[1]], h, e[2]), 'Exceso sobre la media de su grupo europeo')
 
+
+# ── revisión del diseño (diciembre de 2026): ¿hay reglas del protocolo que dejan fuera ideas buenas (o dejan pasar malas)? ──
+G = 'Revisión del diseño · umbrales, ventanas y sectores'
+off = lambda e: OFF[e[0], col[e[1]]]
+def lag_rows(sel, who, lag):
+    """Como stock_rows, pero comprando `lag` sesiones DESPUÉS del hecho (en la apertura siguiente a ese día): ¿se llega tarde?"""
+    out = []
+    for i, s_, peers, r, pm in sel:
+        if i + lag + 61 >= len(idx): continue
+        b_ = peers if who == 'peers' else [s_]
+        out.append((i, pm if who == 'peers' else r - spy[i], *[after(i + lag, b_, h) - ubase(h) for h in (5, 20, 60)]))
+    return out
+hiF = [e for e in evs['caida'] if vxs(e) >= 28]
+combo('Una grande cae ≥ 10 % con el VIX entre 25 y 28 → comprar la caída', '¿El umbral de 28 deja fuera casos que también funcionan?', stock_rows([e for e in evs['caida'] if 25 <= vxs(e) < 28], 'self'))
+combo('Una grande cae ≥ 10 % con el VIX entre 28 y 35 → comprar la caída', 'Miedo alto, sin llegar a crisis.', stock_rows([e for e in evs['caida'] if 28 <= vxs(e) < 35], 'self'))
+combo('Una grande cae ≥ 10 % con el VIX en 35 o más → comprar la caída', 'Crisis de verdad (2008, 2020…).', stock_rows([e for e in evs['caida'] if vxs(e) >= 35], 'self'))
+combo('Pánico con el VIX previo entre 24 y 28 → Nasdaq-100', '¿El umbral de 28 deja fuera pánicos que también funcionan?', idx_rows(pan2 & (vixp >= 24) & (vixp < 28), 'QQQ'))
+for lg in (5, 10):
+    combo(f'Una grande cae ≥ 10 % con el miedo alto → comprarla {lg} sesiones después', '¿Se llega tarde si el hecho fue hace dos semanas?', lag_rows(hiF, 'self', lg))
+for lg in (5, 10):
+    m_ = np.zeros(len(idx), dtype=bool); m_[lg:] = (pan2 & (vixp >= 28))[:-lg]
+    combo(f'Pánico con miedo alto → Nasdaq-100, comprando {lg} sesiones después', '¿Se llega tarde al pánico?', idx_rows(m_, 'QQQ'))
+combo('Competidoras con trasvase (suben ≥ 2 % ese día) → comprarlas 10 sesiones después', '¿Se llega tarde al trasvase?', lag_rows([e for e in evs['caida'] if e[4] >= 0.02], 'peers', 10))
+combo('El líder sube ≥ 10 % y castigan a sus competidoras, en calma (VIX < 20) → las competidoras', '¿El contagio al revés funciona sin miedo?', stock_rows([e for e in evs['salto'] if e[4] <= -0.01 and vxs(e) < 20], 'peers'))
+combo('El líder sube ≥ 10 % y castigan a sus competidoras, con el VIX entre 20 y 28 → las competidoras', 'Con nervios, sin tormenta.', stock_rows([e for e in evs['salto'] if e[4] <= -0.01 and 20 <= vxs(e) < 28], 'peers'))
+combo('Una grande cae ≥ 10 % lejos de máximos (−25 % o más), en calma (VIX < 20) → comprar la caída', '¿«caido» vale también para las que ya venían castigadas?', stock_rows([e for e in evs['caida'] if np.isfinite(off(e)) and off(e) <= -0.25 and vxs(e) < 20], 'self'))
+combo('Una grande cae ≥ 10 % lejos de máximos (−25 % o más), con el VIX entre 20 y 28 → comprar la caída', 'Lo mismo, con nervios.', stock_rows([e for e in evs['caida'] if np.isfinite(off(e)) and off(e) <= -0.25 and 20 <= vxs(e) < 28], 'self'))
+combo('Una grande cae ≥ 10 % y su subsector cae ≥ 3 % con ella, en calma (VIX < 20) → comprar la caída', 'Golpe a todo el subsector sin miedo general.', stock_rows([e for e in evs['caida'] if e[4] <= -0.03 and vxs(e) < 20], 'self'))
+combo('Una grande cae ≥ 10 % sola (su subsector, plano), con el VIX por debajo de 28 → comprar la caída', '¿Que caiga sola cambia algo?', stock_rows([e for e in evs['caida'] if -0.03 < e[4] < 0.005 and vxs(e) < 28], 'self'))
+SECT = [s_ for s_ in 'XLV XBI IBB XLE XOP XLF KRE ITA JETS IYT XLY XRT XLP XLU XLB GDX XHB XLRE VNQ XLC TAN SMH XLK'.split() if s_ in col]
+def sect_rows(lo, hi, lag=0):
+    """Un sector entero (su fondo) cae ≥ 3 % frente al S&P 500 en un día con el VIX previo en [lo, hi) → comprar el fondo `lag` sesiones después."""
+    out = []
+    for s_ in SECT:
+        j = col[s_]
+        with np.errstate(all='ignore'):
+            rel = Av[:, j] / np.r_[np.nan, Av[:-1, j]] - 1 - rs
+        for i in thin(idx[since & np.isfinite(rel) & (rel <= -0.03) & (vixp >= lo) & (vixp < hi)]):
+            if i + lag + 61 >= len(idx): continue
+            b_ = base([s_])
+            out.append((i, rel[i], *[after(i + lag, [s_], h) - b_[h] for h in (5, 20, 60)]))
+    return out
+combo('Un sector entero cae ≥ 3 % frente al S&P 500 en un día, en calma (VIX < 20) → comprar su fondo', '¿El castigo a un sector entero se recupera sin miedo? (la base de la lección «norma» son solo 7 casos)', sect_rows(0, 20))
+combo('Un sector entero cae ≥ 3 % frente al S&P 500 en un día, con el VIX entre 20 y 28 → comprar su fondo', 'Lo mismo, con nervios.', sect_rows(20, 28))
+combo('Un sector entero cae ≥ 3 % frente al S&P 500 en un día, con el miedo alto (VIX ≥ 28) → comprar su fondo', 'Lo mismo, en plena tormenta.', sect_rows(28, 999))
+def case_rows(tp, lag):
+    out = []
+    for c_ in done:
+        if c_['tipo'] != tp or not US_(c_) or pd.Timestamp(c_['fecha']) not in pos: continue
+        i = pos[pd.Timestamp(c_['fecha'])]
+        if i + lag + 61 >= len(idx): continue
+        b_ = base(c_['valores'])
+        out.append((day0(i, c_['valores']), *[after(i + lag, c_['valores'], h) - b_[h] for h in (5, 20, 60)]))
+    return summ(out)
+for lg in (0, 5, 10):
+    add(G, f'Hechos consumados (casos con nombre) → el beneficiario, comprando {lg} sesiones después', '¿Se llega tarde a un cambio duradero?', case_rows('E', lg))
+for lg in (0, 5, 10):
+    add(G, f'Sector castigado por una norma (casos con nombre) → el castigo, comprando {lg} sesiones después', '¿Se llega tarde a la norma?', case_rows('N', lg))
+for lg in (0, 5):
+    add(G, f'Ataque informático (casos con nombre) → ciberseguridad, comprando {lg} sesiones después', '¿Se llega tarde al ataque?', case_rows('A', lg))
+
 for o in OUT:
     o['nombre'] = '↳ ' + o['nombre'].strip() if o['nombre'].startswith('   ') else o['nombre'].strip()
 pb = os.path.join(ARGS.out, 'ideas_playbook.json')

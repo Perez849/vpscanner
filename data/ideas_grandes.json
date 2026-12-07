@@ -1,0 +1,3601 @@
+{
+ "generado": "2026-12-07",
+ "nota": "Las 300 grandes de EE. UU. por dinero negociado y sus competidoras de la misma subindustria.",
+ "valores": {
+  "NVDA": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "MU": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "AMD": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "AAPL": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "TSLA": {
+   "sub": "Automobile Manufacturers",
+   "competidoras": [
+    "GM",
+    "F",
+    "WGO"
+   ]
+  },
+  "SNDK": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "META": {
+   "sub": "Interactive Media & Services",
+   "competidoras": [
+    "GOOGL",
+    "GOOG",
+    "RDDT",
+    "MTCH",
+    "PPLI",
+    "CARG",
+    "TRIP",
+    "YELP"
+   ]
+  },
+  "MSFT": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "CRWD",
+    "PANW",
+    "NOW",
+    "FTNT",
+    "TWLO",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "INTC": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "AMZN": {
+   "sub": "Broadline Retail",
+   "competidoras": [
+    "EBAY",
+    "ETSY",
+    "OLLI",
+    "M",
+    "KSS"
+   ]
+  },
+  "GOOGL": {
+   "sub": "Interactive Media & Services",
+   "competidoras": [
+    "META",
+    "GOOG",
+    "RDDT",
+    "MTCH",
+    "PPLI",
+    "CARG",
+    "TRIP",
+    "YELP"
+   ]
+  },
+  "AVGO": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "GOOG": {
+   "sub": "Interactive Media & Services",
+   "competidoras": [
+    "META",
+    "GOOGL",
+    "RDDT",
+    "MTCH",
+    "PPLI",
+    "CARG",
+    "TRIP",
+    "YELP"
+   ]
+  },
+  "MRVL": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "ORCL": {
+   "sub": "Application Software",
+   "competidoras": [
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "PLTR": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "LITE": {
+   "sub": "Communications Equipment",
+   "competidoras": [
+    "CSCO",
+    "ANET",
+    "CIEN",
+    "MSI",
+    "FFIV",
+    "VIAV",
+    "VSAT",
+    "IDCC"
+   ]
+  },
+  "BE": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "VRT",
+    "ETN",
+    "EMR",
+    "ROK",
+    "AME",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "DELL": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "STX": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "WDC": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "SMCI",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "AMAT": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "LRCX",
+    "KLAC",
+    "TER",
+    "ENTG",
+    "MKSI",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "LLY": {
+   "sub": "Pharmaceuticals",
+   "competidoras": [
+    "JNJ",
+    "MRK",
+    "PFE",
+    "BMY",
+    "ZTS",
+    "JAZZ",
+    "VTRS",
+    "ELAN"
+   ]
+  },
+  "MRNA": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "ABBV",
+    "AMGN",
+    "GILD",
+    "VRTX",
+    "REGN",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "LRCX": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "AMAT",
+    "KLAC",
+    "TER",
+    "ENTG",
+    "MKSI",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "GEV": {
+   "sub": "Heavy Electrical Equipment",
+   "competidoras": [
+    "GNRC",
+    "AZZ"
+   ]
+  },
+  "NFLX": {
+   "sub": "Movies & Entertainment",
+   "competidoras": [
+    "DIS",
+    "LYV",
+    "TKO",
+    "SKYD",
+    "MSGK",
+    "SPHR",
+    "CNK",
+    "WMG"
+   ]
+  },
+  "BRK-B": {
+   "sub": "Multi-Sector Holdings",
+   "competidoras": [
+    "JEF",
+    "VOYA"
+   ]
+  },
+  "WMT": {
+   "sub": "Consumer Staples Merchandise Retail",
+   "competidoras": [
+    "COST",
+    "TGT",
+    "DG",
+    "DLTR",
+    "BJ",
+    "PSMT"
+   ]
+  },
+  "V": {
+   "sub": "Transaction & Payment Processing Services",
+   "competidoras": [
+    "MA",
+    "PYPL",
+    "XYZ",
+    "FISV",
+    "TOST",
+    "FIS",
+    "GPN",
+    "CPAY"
+   ]
+  },
+  "JPM": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "BAC",
+    "C",
+    "WFC",
+    "PNC",
+    "USB",
+    "TFC"
+   ]
+  },
+  "CRWD": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "PANW",
+    "NOW",
+    "FTNT",
+    "TWLO",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "COST": {
+   "sub": "Consumer Staples Merchandise Retail",
+   "competidoras": [
+    "WMT",
+    "TGT",
+    "DG",
+    "DLTR",
+    "BJ",
+    "PSMT"
+   ]
+  },
+  "QCOM": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "TXN",
+    "ADI"
+   ]
+  },
+  "XOM": {
+   "sub": "Integrated Oil & Gas",
+   "competidoras": [
+    "CVX"
+   ]
+  },
+  "UNH": {
+   "sub": "Managed Health Care",
+   "competidoras": [
+    "HUM",
+    "ELV",
+    "CNC",
+    "MOH",
+    "HQY"
+   ]
+  },
+  "PANW": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "CRWD",
+    "NOW",
+    "FTNT",
+    "TWLO",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "CAT": {
+   "sub": "Construction Machinery & Heavy Transportation Equipment",
+   "competidoras": [
+    "CMI",
+    "PCAR",
+    "WAB",
+    "ALSN",
+    "OSK",
+    "TEX",
+    "FSS",
+    "GATX"
+   ]
+  },
+  "COHR": {
+   "sub": "Electronic Components",
+   "competidoras": [
+    "GLW",
+    "APH",
+    "VSH",
+    "LFUS",
+    "BDC",
+    "ROG",
+    "KN"
+   ]
+  },
+  "GS": {
+   "sub": "Investment Banking & Brokerage",
+   "competidoras": [
+    "HOOD",
+    "MS",
+    "SCHW",
+    "IBKR",
+    "RJF",
+    "EVR",
+    "HLI",
+    "SF"
+   ]
+  },
+  "TXN": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "ADI"
+   ]
+  },
+  "CSCO": {
+   "sub": "Communications Equipment",
+   "competidoras": [
+    "LITE",
+    "ANET",
+    "CIEN",
+    "MSI",
+    "FFIV",
+    "VIAV",
+    "VSAT",
+    "IDCC"
+   ]
+  },
+  "BAC": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "C",
+    "WFC",
+    "PNC",
+    "USB",
+    "TFC"
+   ]
+  },
+  "KLAC": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "AMAT",
+    "LRCX",
+    "TER",
+    "ENTG",
+    "MKSI",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "CRM": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "HOOD": {
+   "sub": "Investment Banking & Brokerage",
+   "competidoras": [
+    "GS",
+    "MS",
+    "SCHW",
+    "IBKR",
+    "RJF",
+    "EVR",
+    "HLI",
+    "SF"
+   ]
+  },
+  "JNJ": {
+   "sub": "Pharmaceuticals",
+   "competidoras": [
+    "LLY",
+    "MRK",
+    "PFE",
+    "BMY",
+    "ZTS",
+    "JAZZ",
+    "VTRS",
+    "ELAN"
+   ]
+  },
+  "CVX": {
+   "sub": "Integrated Oil & Gas",
+   "competidoras": [
+    "XOM"
+   ]
+  },
+  "MA": {
+   "sub": "Transaction & Payment Processing Services",
+   "competidoras": [
+    "V",
+    "PYPL",
+    "XYZ",
+    "FISV",
+    "TOST",
+    "FIS",
+    "GPN",
+    "CPAY"
+   ]
+  },
+  "NOW": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "CRWD",
+    "PANW",
+    "FTNT",
+    "TWLO",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "KO": {
+   "sub": "Soft Drinks & Non-alcoholic Beverages",
+   "competidoras": [
+    "PEP",
+    "MNST",
+    "KDP",
+    "CELH",
+    "COKE",
+    "COCO",
+    "FIZZ"
+   ]
+  },
+  "HD": {
+   "sub": "Home Improvement Retail",
+   "competidoras": [
+    "LOW",
+    "FND"
+   ]
+  },
+  "PG": {
+   "sub": "Personal Care Products",
+   "competidoras": [
+    "EL",
+    "ELF",
+    "COTY"
+   ]
+  },
+  "TMO": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "DHR",
+    "ILMN",
+    "WAT",
+    "A",
+    "IQV",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "GE": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "ADI": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "ABBV": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "MRNA",
+    "AMGN",
+    "GILD",
+    "VRTX",
+    "REGN",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "VRT": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "ETN",
+    "EMR",
+    "ROK",
+    "AME",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "MCD": {
+   "sub": "Restaurants",
+   "competidoras": [
+    "SBUX",
+    "CMG",
+    "YUM",
+    "DRI",
+    "EAT",
+    "DPZ",
+    "TXRH",
+    "CAVA"
+   ]
+  },
+  "MRK": {
+   "sub": "Pharmaceuticals",
+   "competidoras": [
+    "LLY",
+    "JNJ",
+    "PFE",
+    "BMY",
+    "ZTS",
+    "JAZZ",
+    "VTRS",
+    "ELAN"
+   ]
+  },
+  "COIN": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "SPGI",
+    "CME",
+    "ICE",
+    "MCO",
+    "CBOE",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "BA": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "APP": {
+   "sub": "Advertising",
+   "competidoras": [
+    "OMC",
+    "ZD"
+   ]
+  },
+  "PEP": {
+   "sub": "Soft Drinks & Non-alcoholic Beverages",
+   "competidoras": [
+    "KO",
+    "MNST",
+    "KDP",
+    "CELH",
+    "COKE",
+    "COCO",
+    "FIZZ"
+   ]
+  },
+  "SMCI": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "HPE",
+    "P",
+    "HPQ"
+   ]
+  },
+  "UBER": {
+   "sub": "Passenger Ground Transportation",
+   "competidoras": [
+    "LYFT",
+    "CAR"
+   ]
+  },
+  "ANET": {
+   "sub": "Communications Equipment",
+   "competidoras": [
+    "LITE",
+    "CSCO",
+    "CIEN",
+    "MSI",
+    "FFIV",
+    "VIAV",
+    "VSAT",
+    "IDCC"
+   ]
+  },
+  "C": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "BAC",
+    "WFC",
+    "PNC",
+    "USB",
+    "TFC"
+   ]
+  },
+  "GLW": {
+   "sub": "Electronic Components",
+   "competidoras": [
+    "COHR",
+    "APH",
+    "VSH",
+    "LFUS",
+    "BDC",
+    "ROG",
+    "KN"
+   ]
+  },
+  "AMGN": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "MRNA",
+    "ABBV",
+    "GILD",
+    "VRTX",
+    "REGN",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "ACN": {
+   "sub": "IT Consulting & Other Services",
+   "competidoras": [
+    "IBM",
+    "CTSH",
+    "IT",
+    "EPAM",
+    "TDC",
+    "KD",
+    "DXC",
+    "ADEA"
+   ]
+  },
+  "IBM": {
+   "sub": "IT Consulting & Other Services",
+   "competidoras": [
+    "ACN",
+    "CTSH",
+    "IT",
+    "EPAM",
+    "TDC",
+    "KD",
+    "DXC",
+    "ADEA"
+   ]
+  },
+  "BKNG": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "ABNB",
+    "RCL",
+    "MAR",
+    "HLT",
+    "CCL",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "VLO": {
+   "sub": "Oil & Gas Refining & Marketing",
+   "competidoras": [
+    "MPC",
+    "PSX",
+    "DINO",
+    "PBF",
+    "PARR",
+    "CVI",
+    "WKC",
+    "REX"
+   ]
+  },
+  "NKE": {
+   "sub": "Apparel, Accessories & Luxury Goods",
+   "competidoras": [
+    "LULU",
+    "TPR",
+    "RL",
+    "VFC",
+    "WRBY",
+    "PVH",
+    "KTB",
+    "UAA"
+   ]
+  },
+  "TJX": {
+   "sub": "Apparel Retail",
+   "competidoras": [
+    "ROST",
+    "BURL",
+    "ANF",
+    "VSXY",
+    "GAP",
+    "BOOT",
+    "AEO",
+    "URBN"
+   ]
+  },
+  "HPE": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "P",
+    "HPQ"
+   ]
+  },
+  "MS": {
+   "sub": "Investment Banking & Brokerage",
+   "competidoras": [
+    "GS",
+    "HOOD",
+    "SCHW",
+    "IBKR",
+    "RJF",
+    "EVR",
+    "HLI",
+    "SF"
+   ]
+  },
+  "MPWR": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "WFC": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "BAC",
+    "C",
+    "PNC",
+    "USB",
+    "TFC"
+   ]
+  },
+  "INTU": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "LIN": {
+   "sub": "Industrial Gases",
+   "competidoras": [
+    "APD"
+   ]
+  },
+  "VZ": {
+   "sub": "Integrated Telecommunication Services",
+   "competidoras": [
+    "T",
+    "TDS"
+   ]
+  },
+  "NXPI": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "T": {
+   "sub": "Integrated Telecommunication Services",
+   "competidoras": [
+    "VZ",
+    "TDS"
+   ]
+  },
+  "ADBE": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "SNPS",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "CIEN": {
+   "sub": "Communications Equipment",
+   "competidoras": [
+    "LITE",
+    "CSCO",
+    "ANET",
+    "MSI",
+    "FFIV",
+    "VIAV",
+    "VSAT",
+    "IDCC"
+   ]
+  },
+  "APH": {
+   "sub": "Electronic Components",
+   "competidoras": [
+    "COHR",
+    "GLW",
+    "VSH",
+    "LFUS",
+    "BDC",
+    "ROG",
+    "KN"
+   ]
+  },
+  "NEE": {
+   "sub": "Multi-Utilities",
+   "competidoras": [
+    "XEL",
+    "PCG",
+    "D",
+    "SRE",
+    "CNP",
+    "ED",
+    "CMS",
+    "NI"
+   ]
+  },
+  "ETN": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "VRT",
+    "EMR",
+    "ROK",
+    "AME",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "MDT": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "ISRG",
+    "ABT",
+    "SYK",
+    "BSX",
+    "EW",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "TER": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "ENTG",
+    "MKSI",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "MPC": {
+   "sub": "Oil & Gas Refining & Marketing",
+   "competidoras": [
+    "VLO",
+    "PSX",
+    "DINO",
+    "PBF",
+    "PARR",
+    "CVI",
+    "WKC",
+    "REX"
+   ]
+  },
+  "AXP": {
+   "sub": "Consumer Finance",
+   "competidoras": [
+    "COF",
+    "SYF",
+    "ALLY",
+    "DAVE",
+    "FCFS",
+    "ENVA",
+    "BFH",
+    "SLM"
+   ]
+  },
+  "PM": {
+   "sub": "Tobacco",
+   "competidoras": [
+    "MO",
+    "UVV"
+   ]
+  },
+  "ISRG": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ABT",
+    "SYK",
+    "BSX",
+    "EW",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "CEG": {
+   "sub": "Electric Utilities",
+   "competidoras": [
+    "VST",
+    "SO",
+    "DUK",
+    "AEP",
+    "WEC",
+    "ETR",
+    "EXC",
+    "PPL"
+   ]
+  },
+  "DIS": {
+   "sub": "Movies & Entertainment",
+   "competidoras": [
+    "NFLX",
+    "LYV",
+    "TKO",
+    "SKYD",
+    "MSGK",
+    "SPHR",
+    "CNK",
+    "WMG"
+   ]
+  },
+  "PFE": {
+   "sub": "Pharmaceuticals",
+   "competidoras": [
+    "LLY",
+    "JNJ",
+    "MRK",
+    "BMY",
+    "ZTS",
+    "JAZZ",
+    "VTRS",
+    "ELAN"
+   ]
+  },
+  "TMUS": {
+   "sub": "Wireless Telecommunication Services",
+   "competidoras": [
+    "ECHO",
+    "SHEN"
+   ]
+  },
+  "GILD": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "MRNA",
+    "ABBV",
+    "AMGN",
+    "VRTX",
+    "REGN",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "RTX": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "ABT": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ISRG",
+    "SYK",
+    "BSX",
+    "EW",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "SNPS": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "DDOG",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "DHR": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "TMO",
+    "ILMN",
+    "WAT",
+    "A",
+    "IQV",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "AAL": {
+   "sub": "Passenger Airlines",
+   "competidoras": [
+    "DAL",
+    "UAL",
+    "LUV",
+    "ALK",
+    "JBLU",
+    "ALGT",
+    "SKYW"
+   ]
+  },
+  "COP": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "OXY",
+    "DVN",
+    "EOG",
+    "FANG",
+    "EQT",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "DASH": {
+   "sub": "Specialized Consumer Services",
+   "competidoras": [
+    "SCI",
+    "HRB",
+    "BFAM",
+    "ADT",
+    "FTDR",
+    "MATW"
+   ]
+  },
+  "SYK": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ISRG",
+    "ABT",
+    "BSX",
+    "EW",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "DE": {
+   "sub": "Agricultural & Farm Machinery",
+   "competidoras": [
+    "CNH",
+    "AGCO",
+    "TTC",
+    "LNN"
+   ]
+  },
+  "CVS": {
+   "sub": "Health Care Services",
+   "competidoras": [
+    "CI",
+    "HIMS",
+    "DGX",
+    "LH",
+    "BTSG",
+    "DVA",
+    "CHE",
+    "VCYT"
+   ]
+  },
+  "ON": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "SCHW": {
+   "sub": "Investment Banking & Brokerage",
+   "competidoras": [
+    "GS",
+    "HOOD",
+    "MS",
+    "IBKR",
+    "RJF",
+    "EVR",
+    "HLI",
+    "SF"
+   ]
+  },
+  "PSX": {
+   "sub": "Oil & Gas Refining & Marketing",
+   "competidoras": [
+    "VLO",
+    "MPC",
+    "DINO",
+    "PBF",
+    "PARR",
+    "CVI",
+    "WKC",
+    "REX"
+   ]
+  },
+  "COF": {
+   "sub": "Consumer Finance",
+   "competidoras": [
+    "AXP",
+    "SYF",
+    "ALLY",
+    "DAVE",
+    "FCFS",
+    "ENVA",
+    "BFH",
+    "SLM"
+   ]
+  },
+  "DDOG": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "CDNS",
+    "OKTA"
+   ]
+  },
+  "FCX": {
+   "sub": "Copper",
+   "competidoras": []
+  },
+  "MCHP": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "HWM": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "BSX": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ISRG",
+    "ABT",
+    "SYK",
+    "EW",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "SBUX": {
+   "sub": "Restaurants",
+   "competidoras": [
+    "MCD",
+    "CMG",
+    "YUM",
+    "DRI",
+    "EAT",
+    "DPZ",
+    "TXRH",
+    "CAVA"
+   ]
+  },
+  "NEM": {
+   "sub": "Gold",
+   "competidoras": [
+    "CDE",
+    "RGLD"
+   ]
+  },
+  "UNP": {
+   "sub": "Rail Transportation",
+   "competidoras": [
+    "CSX",
+    "NSC"
+   ]
+  },
+  "MCK": {
+   "sub": "Health Care Distributors",
+   "competidoras": [
+    "CAH",
+    "COR",
+    "HSIC"
+   ]
+  },
+  "CDNS": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "OKTA"
+   ]
+  },
+  "LMT": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "HONA",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "VST": {
+   "sub": "Electric Utilities",
+   "competidoras": [
+    "CEG",
+    "SO",
+    "DUK",
+    "AEP",
+    "WEC",
+    "ETR",
+    "EXC",
+    "PPL"
+   ]
+  },
+  "OKTA": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS"
+   ]
+  },
+  "CMCSA": {
+   "sub": "Cable & Satellite",
+   "competidoras": [
+    "CHTR",
+    "VSNT"
+   ]
+  },
+  "SPGI": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "CME",
+    "ICE",
+    "MCO",
+    "CBOE",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "LOW": {
+   "sub": "Home Improvement Retail",
+   "competidoras": [
+    "HD",
+    "FND"
+   ]
+  },
+  "PWR": {
+   "sub": "Construction & Engineering",
+   "competidoras": [
+    "FIX",
+    "EME",
+    "MTZ",
+    "STRL",
+    "DY",
+    "APG",
+    "J",
+    "AGX"
+   ]
+  },
+  "ABNB": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "RCL",
+    "MAR",
+    "HLT",
+    "CCL",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "FTNT": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "CRWD",
+    "PANW",
+    "NOW",
+    "TWLO",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "BMY": {
+   "sub": "Pharmaceuticals",
+   "competidoras": [
+    "LLY",
+    "JNJ",
+    "MRK",
+    "PFE",
+    "ZTS",
+    "JAZZ",
+    "VTRS",
+    "ELAN"
+   ]
+  },
+  "CMI": {
+   "sub": "Construction Machinery & Heavy Transportation Equipment",
+   "competidoras": [
+    "CAT",
+    "PCAR",
+    "WAB",
+    "ALSN",
+    "OSK",
+    "TEX",
+    "FSS",
+    "GATX"
+   ]
+  },
+  "FIX": {
+   "sub": "Construction & Engineering",
+   "competidoras": [
+    "PWR",
+    "EME",
+    "MTZ",
+    "STRL",
+    "DY",
+    "APG",
+    "J",
+    "AGX"
+   ]
+  },
+  "VRTX": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "MRNA",
+    "ABBV",
+    "AMGN",
+    "GILD",
+    "REGN",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "BLK": {
+   "sub": "Asset Management & Custody Banks",
+   "competidoras": [
+    "BX",
+    "BNY",
+    "KKR",
+    "APO",
+    "STT",
+    "AMP",
+    "ARES",
+    "TROW"
+   ]
+  },
+  "ADP": {
+   "sub": "Human Resource & Employment Services",
+   "competidoras": [
+    "PAYX",
+    "PAYC",
+    "PCTY",
+    "RHI",
+    "MAN",
+    "FA",
+    "KFY",
+    "UPWK"
+   ]
+  },
+  "AZO": {
+   "sub": "Automotive Retail",
+   "competidoras": [
+    "ORLY",
+    "CVNA",
+    "KMX",
+    "MUSA",
+    "VVV",
+    "AN",
+    "LAD",
+    "PAG"
+   ]
+  },
+  "WELL": {
+   "sub": "Health Care REITs",
+   "competidoras": [
+    "VTR",
+    "AHR",
+    "DOC",
+    "OHI",
+    "HR",
+    "CTRE",
+    "SBRA",
+    "MPT"
+   ]
+  },
+  "RDDT": {
+   "sub": "Interactive Media & Services",
+   "competidoras": [
+    "META",
+    "GOOGL",
+    "GOOG",
+    "MTCH",
+    "PPLI",
+    "CARG",
+    "TRIP",
+    "YELP"
+   ]
+  },
+  "BX": {
+   "sub": "Asset Management & Custody Banks",
+   "competidoras": [
+    "BLK",
+    "BNY",
+    "KKR",
+    "APO",
+    "STT",
+    "AMP",
+    "ARES",
+    "TROW"
+   ]
+  },
+  "RCL": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "ABNB",
+    "MAR",
+    "HLT",
+    "CCL",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "SLB": {
+   "sub": "Oil & Gas Equipment & Services",
+   "competidoras": [
+    "BKR",
+    "HAL",
+    "FTI",
+    "SEI",
+    "KGS",
+    "WFRD",
+    "LBRT",
+    "NOV"
+   ]
+  },
+  "SHW": {
+   "sub": "Specialty Chemicals",
+   "competidoras": [
+    "ECL",
+    "ALB",
+    "LYB",
+    "IFF",
+    "PPG",
+    "ESI",
+    "SOLS",
+    "RPM"
+   ]
+  },
+  "HUM": {
+   "sub": "Managed Health Care",
+   "competidoras": [
+    "UNH",
+    "ELV",
+    "CNC",
+    "MOH",
+    "HQY"
+   ]
+  },
+  "EQIX": {
+   "sub": "Data Center REITs",
+   "competidoras": [
+    "DLR"
+   ]
+  },
+  "REGN": {
+   "sub": "Biotechnology",
+   "competidoras": [
+    "MRNA",
+    "ABBV",
+    "AMGN",
+    "GILD",
+    "VRTX",
+    "UTHR",
+    "BIIB",
+    "ROIV"
+   ]
+  },
+  "TGT": {
+   "sub": "Consumer Staples Merchandise Retail",
+   "competidoras": [
+    "WMT",
+    "COST",
+    "DG",
+    "DLTR",
+    "BJ",
+    "PSMT"
+   ]
+  },
+  "MAR": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "ABNB",
+    "RCL",
+    "HLT",
+    "CCL",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "KMB": {
+   "sub": "Household Products",
+   "competidoras": [
+    "CL",
+    "CLX",
+    "CHD",
+    "REYN",
+    "WDFC",
+    "IPAR",
+    "ENR",
+    "EPC"
+   ]
+  },
+  "GM": {
+   "sub": "Automobile Manufacturers",
+   "competidoras": [
+    "TSLA",
+    "F",
+    "WGO"
+   ]
+  },
+  "PH": {
+   "sub": "Industrial Machinery & Supplies & Components",
+   "competidoras": [
+    "GWW",
+    "IR",
+    "ITW",
+    "OTIS",
+    "CRS",
+    "XYL",
+    "HUBB",
+    "DOV"
+   ]
+  },
+  "HON": {
+   "sub": "Industrial Conglomerates",
+   "competidoras": [
+    "MMM",
+    "CSL",
+    "DD",
+    "CSW"
+   ]
+  },
+  "HLT": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "ABNB",
+    "RCL",
+    "MAR",
+    "CCL",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "JCI": {
+   "sub": "Building Products",
+   "competidoras": [
+    "TT",
+    "CARR",
+    "LII",
+    "ALLE",
+    "MAS",
+    "OC",
+    "WMS",
+    "FBIN"
+   ]
+  },
+  "F": {
+   "sub": "Automobile Manufacturers",
+   "competidoras": [
+    "TSLA",
+    "GM",
+    "WGO"
+   ]
+  },
+  "PYPL": {
+   "sub": "Transaction & Payment Processing Services",
+   "competidoras": [
+    "V",
+    "MA",
+    "XYZ",
+    "FISV",
+    "TOST",
+    "FIS",
+    "GPN",
+    "CPAY"
+   ]
+  },
+  "SO": {
+   "sub": "Electric Utilities",
+   "competidoras": [
+    "CEG",
+    "VST",
+    "DUK",
+    "AEP",
+    "WEC",
+    "ETR",
+    "EXC",
+    "PPL"
+   ]
+  },
+  "MO": {
+   "sub": "Tobacco",
+   "competidoras": [
+    "PM",
+    "UVV"
+   ]
+  },
+  "MMM": {
+   "sub": "Industrial Conglomerates",
+   "competidoras": [
+    "HON",
+    "CSL",
+    "DD",
+    "CSW"
+   ]
+  },
+  "TWLO": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "CRWD",
+    "PANW",
+    "NOW",
+    "FTNT",
+    "PATH",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "TTWO": {
+   "sub": "Interactive Home Entertainment",
+   "competidoras": [
+    "PINS"
+   ]
+  },
+  "TT": {
+   "sub": "Building Products",
+   "competidoras": [
+    "JCI",
+    "CARR",
+    "LII",
+    "ALLE",
+    "MAS",
+    "OC",
+    "WMS",
+    "FBIN"
+   ]
+  },
+  "CME": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "SPGI",
+    "ICE",
+    "MCO",
+    "CBOE",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "HCA": {
+   "sub": "Health Care Facilities",
+   "competidoras": [
+    "THC",
+    "EHC",
+    "UHS",
+    "OPCH",
+    "ENSG",
+    "ACHC",
+    "NHC",
+    "USPH"
+   ]
+  },
+  "WMB": {
+   "sub": "Oil & Gas Storage & Transportation",
+   "competidoras": [
+    "KMI",
+    "TRGP",
+    "OKE",
+    "DTM",
+    "VNOM",
+    "INSW",
+    "KNTK",
+    "AM"
+   ]
+  },
+  "TRV": {
+   "sub": "Property & Casualty Insurance",
+   "competidoras": [
+    "CB",
+    "PGR",
+    "ALL",
+    "ACGL",
+    "HIG",
+    "WRB",
+    "FNF",
+    "CINF"
+   ]
+  },
+  "CDE": {
+   "sub": "Gold",
+   "competidoras": [
+    "NEM",
+    "RGLD"
+   ]
+  },
+  "CB": {
+   "sub": "Property & Casualty Insurance",
+   "competidoras": [
+    "TRV",
+    "PGR",
+    "ALL",
+    "ACGL",
+    "HIG",
+    "WRB",
+    "FNF",
+    "CINF"
+   ]
+  },
+  "ILMN": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "TMO",
+    "DHR",
+    "WAT",
+    "A",
+    "IQV",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "DAL": {
+   "sub": "Passenger Airlines",
+   "competidoras": [
+    "AAL",
+    "UAL",
+    "LUV",
+    "ALK",
+    "JBLU",
+    "ALGT",
+    "SKYW"
+   ]
+  },
+  "OXY": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "COP",
+    "DVN",
+    "EOG",
+    "FANG",
+    "EQT",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "CMG": {
+   "sub": "Restaurants",
+   "competidoras": [
+    "MCD",
+    "SBUX",
+    "YUM",
+    "DRI",
+    "EAT",
+    "DPZ",
+    "TXRH",
+    "CAVA"
+   ]
+  },
+  "URI": {
+   "sub": "Trading Companies & Distributors",
+   "competidoras": [
+    "FAST",
+    "FERG",
+    "WCC",
+    "WSO",
+    "MSM",
+    "CNM",
+    "AIT",
+    "DNOW"
+   ]
+  },
+  "PGR": {
+   "sub": "Property & Casualty Insurance",
+   "competidoras": [
+    "TRV",
+    "CB",
+    "ALL",
+    "ACGL",
+    "HIG",
+    "WRB",
+    "FNF",
+    "CINF"
+   ]
+  },
+  "ORLY": {
+   "sub": "Automotive Retail",
+   "competidoras": [
+    "AZO",
+    "CVNA",
+    "KMX",
+    "MUSA",
+    "VVV",
+    "AN",
+    "LAD",
+    "PAG"
+   ]
+  },
+  "ELV": {
+   "sub": "Managed Health Care",
+   "competidoras": [
+    "UNH",
+    "HUM",
+    "CNC",
+    "MOH",
+    "HQY"
+   ]
+  },
+  "CVNA": {
+   "sub": "Automotive Retail",
+   "competidoras": [
+    "AZO",
+    "ORLY",
+    "KMX",
+    "MUSA",
+    "VVV",
+    "AN",
+    "LAD",
+    "PAG"
+   ]
+  },
+  "UAL": {
+   "sub": "Passenger Airlines",
+   "competidoras": [
+    "AAL",
+    "DAL",
+    "LUV",
+    "ALK",
+    "JBLU",
+    "ALGT",
+    "SKYW"
+   ]
+  },
+  "AMT": {
+   "sub": "Telecom Tower REITs",
+   "competidoras": [
+    "CCI",
+    "SBAC"
+   ]
+  },
+  "DVN": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "COP",
+    "OXY",
+    "EOG",
+    "FANG",
+    "EQT",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "AON": {
+   "sub": "Insurance Brokers",
+   "competidoras": [
+    "MRSH",
+    "AJG",
+    "WTW",
+    "BRO",
+    "RYAN",
+    "ERIE",
+    "GSHD"
+   ]
+  },
+  "CSX": {
+   "sub": "Rail Transportation",
+   "competidoras": [
+    "UNP",
+    "NSC"
+   ]
+  },
+  "XEL": {
+   "sub": "Multi-Utilities",
+   "competidoras": [
+    "NEE",
+    "PCG",
+    "D",
+    "SRE",
+    "CNP",
+    "ED",
+    "CMS",
+    "NI"
+   ]
+  },
+  "DUK": {
+   "sub": "Electric Utilities",
+   "competidoras": [
+    "CEG",
+    "VST",
+    "SO",
+    "AEP",
+    "WEC",
+    "ETR",
+    "EXC",
+    "PPL"
+   ]
+  },
+  "CCL": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "ABNB",
+    "RCL",
+    "MAR",
+    "HLT",
+    "EXPE",
+    "NCLH",
+    "H"
+   ]
+  },
+  "AKAM": {
+   "sub": "Internet Services & Infrastructure",
+   "competidoras": [
+    "MARA",
+    "DOCN",
+    "VRSN",
+    "GDDY",
+    "CLSK"
+   ]
+  },
+  "BNY": {
+   "sub": "Asset Management & Custody Banks",
+   "competidoras": [
+    "BLK",
+    "BX",
+    "KKR",
+    "APO",
+    "STT",
+    "AMP",
+    "ARES",
+    "TROW"
+   ]
+  },
+  "WM": {
+   "sub": "Environmental & Facilities Services",
+   "competidoras": [
+    "RSG",
+    "ROL",
+    "VLTO",
+    "CLH",
+    "GEO",
+    "CWST",
+    "ABM",
+    "HCSG"
+   ]
+  },
+  "MDLZ": {
+   "sub": "Packaged Foods & Meats",
+   "competidoras": [
+    "KHC",
+    "GIS",
+    "HSY",
+    "TSN",
+    "MKC",
+    "CAG",
+    "SJM",
+    "CPB"
+   ]
+  },
+  "HONA": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "NOC",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "UPS": {
+   "sub": "Air Freight & Logistics",
+   "competidoras": [
+    "FDX",
+    "EXPD",
+    "CHRW",
+    "GXO",
+    "HUBG"
+   ]
+  },
+  "ICE": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "SPGI",
+    "CME",
+    "MCO",
+    "CBOE",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "EXPE": {
+   "sub": "Hotels, Resorts & Cruise Lines",
+   "competidoras": [
+    "BKNG",
+    "ABNB",
+    "RCL",
+    "MAR",
+    "HLT",
+    "CCL",
+    "NCLH",
+    "H"
+   ]
+  },
+  "CL": {
+   "sub": "Household Products",
+   "competidoras": [
+    "KMB",
+    "CLX",
+    "CHD",
+    "REYN",
+    "WDFC",
+    "IPAR",
+    "ENR",
+    "EPC"
+   ]
+  },
+  "ROST": {
+   "sub": "Apparel Retail",
+   "competidoras": [
+    "TJX",
+    "BURL",
+    "ANF",
+    "VSXY",
+    "GAP",
+    "BOOT",
+    "AEO",
+    "URBN"
+   ]
+  },
+  "FICO": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS"
+   ]
+  },
+  "NOC": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "TDG",
+    "AXON"
+   ]
+  },
+  "MRSH": {
+   "sub": "Insurance Brokers",
+   "competidoras": [
+    "AON",
+    "AJG",
+    "WTW",
+    "BRO",
+    "RYAN",
+    "ERIE",
+    "GSHD"
+   ]
+  },
+  "PLD": {
+   "sub": "Industrial REITs",
+   "competidoras": [
+    "EGP",
+    "CUBE",
+    "REXR",
+    "FR",
+    "TRNO",
+    "STAG",
+    "BNL",
+    "IIPR"
+   ]
+  },
+  "EBAY": {
+   "sub": "Broadline Retail",
+   "competidoras": [
+    "AMZN",
+    "ETSY",
+    "OLLI",
+    "M",
+    "KSS"
+   ]
+  },
+  "HL": {
+   "sub": "Silver",
+   "competidoras": []
+  },
+  "CI": {
+   "sub": "Health Care Services",
+   "competidoras": [
+    "CVS",
+    "HIMS",
+    "DGX",
+    "LH",
+    "BTSG",
+    "DVA",
+    "CHE",
+    "VCYT"
+   ]
+  },
+  "AEP": {
+   "sub": "Electric Utilities",
+   "competidoras": [
+    "CEG",
+    "VST",
+    "SO",
+    "DUK",
+    "WEC",
+    "ETR",
+    "EXC",
+    "PPL"
+   ]
+  },
+  "MNST": {
+   "sub": "Soft Drinks & Non-alcoholic Beverages",
+   "competidoras": [
+    "KO",
+    "PEP",
+    "KDP",
+    "CELH",
+    "COKE",
+    "COCO",
+    "FIZZ"
+   ]
+  },
+  "EOG": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "COP",
+    "OXY",
+    "DVN",
+    "FANG",
+    "EQT",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "ADSK": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS"
+   ]
+  },
+  "KDP": {
+   "sub": "Soft Drinks & Non-alcoholic Beverages",
+   "competidoras": [
+    "KO",
+    "PEP",
+    "MNST",
+    "CELH",
+    "COKE",
+    "COCO",
+    "FIZZ"
+   ]
+  },
+  "KR": {
+   "sub": "Food Retail",
+   "competidoras": [
+    "CASY",
+    "CART",
+    "SFM",
+    "ACI",
+    "UNFI",
+    "GO"
+   ]
+  },
+  "SMTC": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "TDG": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "AXON"
+   ]
+  },
+  "BKR": {
+   "sub": "Oil & Gas Equipment & Services",
+   "competidoras": [
+    "SLB",
+    "HAL",
+    "FTI",
+    "SEI",
+    "KGS",
+    "WFRD",
+    "LBRT",
+    "NOV"
+   ]
+  },
+  "KKR": {
+   "sub": "Asset Management & Custody Banks",
+   "competidoras": [
+    "BLK",
+    "BX",
+    "BNY",
+    "APO",
+    "STT",
+    "AMP",
+    "ARES",
+    "TROW"
+   ]
+  },
+  "KEYS": {
+   "sub": "Electronic Equipment & Instruments",
+   "competidoras": [
+    "ROP",
+    "ZBRA",
+    "TDY",
+    "CGNX",
+    "RAL",
+    "PI",
+    "MIR",
+    "BMI"
+   ]
+  },
+  "FSLR": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "CAH": {
+   "sub": "Health Care Distributors",
+   "competidoras": [
+    "MCK",
+    "COR",
+    "HSIC"
+   ]
+  },
+  "MSI": {
+   "sub": "Communications Equipment",
+   "competidoras": [
+    "LITE",
+    "CSCO",
+    "ANET",
+    "CIEN",
+    "FFIV",
+    "VIAV",
+    "VSAT",
+    "IDCC"
+   ]
+  },
+  "AXON": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG"
+   ]
+  },
+  "GD": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG"
+   ]
+  },
+  "EMR": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "VRT",
+    "ETN",
+    "ROK",
+    "AME",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "MLM": {
+   "sub": "Construction Materials",
+   "competidoras": [
+    "CRH",
+    "VMC",
+    "JHX",
+    "EXP",
+    "KNF",
+    "USLM"
+   ]
+  },
+  "DHI": {
+   "sub": "Homebuilding",
+   "competidoras": [
+    "LEN",
+    "NVR",
+    "PHM",
+    "TOL",
+    "IBP",
+    "KBH",
+    "MTH",
+    "CVCO"
+   ]
+  },
+  "CRH": {
+   "sub": "Construction Materials",
+   "competidoras": [
+    "MLM",
+    "VMC",
+    "JHX",
+    "EXP",
+    "KNF",
+    "USLM"
+   ]
+  },
+  "PNC": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "BAC",
+    "C",
+    "WFC",
+    "USB",
+    "TFC"
+   ]
+  },
+  "USB": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "BAC",
+    "C",
+    "WFC",
+    "PNC",
+    "TFC"
+   ]
+  },
+  "O": {
+   "sub": "Retail REITs",
+   "competidoras": [
+    "SPG",
+    "KIM",
+    "ADC",
+    "NNN",
+    "REG",
+    "FRT",
+    "BRX",
+    "MAC"
+   ]
+  },
+  "P": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "HPQ"
+   ]
+  },
+  "WDAY": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS"
+   ]
+  },
+  "HPQ": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P"
+   ]
+  },
+  "FANG": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "COP",
+    "OXY",
+    "DVN",
+    "EOG",
+    "EQT",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "LULU": {
+   "sub": "Apparel, Accessories & Luxury Goods",
+   "competidoras": [
+    "NKE",
+    "TPR",
+    "RL",
+    "VFC",
+    "WRBY",
+    "PVH",
+    "KTB",
+    "UAA"
+   ]
+  },
+  "ALL": {
+   "sub": "Property & Casualty Insurance",
+   "competidoras": [
+    "TRV",
+    "CB",
+    "PGR",
+    "ACGL",
+    "HIG",
+    "WRB",
+    "FNF",
+    "CINF"
+   ]
+  },
+  "FLEX": {
+   "sub": "Electronic Manufacturing Services",
+   "competidoras": [
+    "TEL",
+    "FN",
+    "JBL",
+    "TTMI",
+    "SANM",
+    "PLXS",
+    "BHE",
+    "IPGP"
+   ]
+  },
+  "PCG": {
+   "sub": "Multi-Utilities",
+   "competidoras": [
+    "NEE",
+    "XEL",
+    "D",
+    "SRE",
+    "CNP",
+    "ED",
+    "CMS",
+    "NI"
+   ]
+  },
+  "WAT": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "TMO",
+    "DHR",
+    "ILMN",
+    "A",
+    "IQV",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "AJG": {
+   "sub": "Insurance Brokers",
+   "competidoras": [
+    "AON",
+    "MRSH",
+    "WTW",
+    "BRO",
+    "RYAN",
+    "ERIE",
+    "GSHD"
+   ]
+  },
+  "MTSI": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "SWKS": {
+   "sub": "Semiconductors",
+   "competidoras": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "INTC",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN"
+   ]
+  },
+  "KMI": {
+   "sub": "Oil & Gas Storage & Transportation",
+   "competidoras": [
+    "WMB",
+    "TRGP",
+    "OKE",
+    "DTM",
+    "VNOM",
+    "INSW",
+    "KNTK",
+    "AM"
+   ]
+  },
+  "COR": {
+   "sub": "Health Care Distributors",
+   "competidoras": [
+    "MCK",
+    "CAH",
+    "HSIC"
+   ]
+  },
+  "FDX": {
+   "sub": "Air Freight & Logistics",
+   "competidoras": [
+    "UPS",
+    "EXPD",
+    "CHRW",
+    "GXO",
+    "HUBG"
+   ]
+  },
+  "VEEV": {
+   "sub": "Health Care Technology",
+   "competidoras": [
+    "SOLV",
+    "DOCS",
+    "WAY",
+    "CERT",
+    "OMCL",
+    "HSTM"
+   ]
+  },
+  "TEL": {
+   "sub": "Electronic Manufacturing Services",
+   "competidoras": [
+    "FLEX",
+    "FN",
+    "JBL",
+    "TTMI",
+    "SANM",
+    "PLXS",
+    "BHE",
+    "IPGP"
+   ]
+  },
+  "CTAS": {
+   "sub": "Diversified Support Services",
+   "competidoras": [
+    "CPRT",
+    "CACI",
+    "RBA",
+    "LDOS",
+    "UNF",
+    "CXW",
+    "SAIC",
+    "KBR"
+   ]
+  },
+  "APO": {
+   "sub": "Asset Management & Custody Banks",
+   "competidoras": [
+    "BLK",
+    "BX",
+    "BNY",
+    "KKR",
+    "STT",
+    "AMP",
+    "ARES",
+    "TROW"
+   ]
+  },
+  "EQT": {
+   "sub": "Oil & Gas Exploration & Production",
+   "competidoras": [
+    "COP",
+    "OXY",
+    "DVN",
+    "EOG",
+    "FANG",
+    "EXE",
+    "APA",
+    "PR"
+   ]
+  },
+  "NTAP": {
+   "sub": "Technology Hardware, Storage & Peripherals",
+   "competidoras": [
+    "AAPL",
+    "SNDK",
+    "DELL",
+    "STX",
+    "WDC",
+    "SMCI",
+    "HPE",
+    "P"
+   ]
+  },
+  "ENTG": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "TER",
+    "MKSI",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "LHX": {
+   "sub": "Aerospace & Defense",
+   "competidoras": [
+    "GE",
+    "BA",
+    "RTX",
+    "HWM",
+    "LMT",
+    "HONA",
+    "NOC",
+    "TDG"
+   ]
+  },
+  "A": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "TMO",
+    "DHR",
+    "ILMN",
+    "WAT",
+    "IQV",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "PATH": {
+   "sub": "Systems Software",
+   "competidoras": [
+    "MSFT",
+    "CRWD",
+    "PANW",
+    "NOW",
+    "FTNT",
+    "TWLO",
+    "GEN",
+    "NTNX"
+   ]
+  },
+  "XYZ": {
+   "sub": "Transaction & Payment Processing Services",
+   "competidoras": [
+    "V",
+    "MA",
+    "PYPL",
+    "FISV",
+    "TOST",
+    "FIS",
+    "GPN",
+    "CPAY"
+   ]
+  },
+  "ECL": {
+   "sub": "Specialty Chemicals",
+   "competidoras": [
+    "SHW",
+    "ALB",
+    "LYB",
+    "IFF",
+    "PPG",
+    "ESI",
+    "SOLS",
+    "RPM"
+   ]
+  },
+  "PCAR": {
+   "sub": "Construction Machinery & Heavy Transportation Equipment",
+   "competidoras": [
+    "CAT",
+    "CMI",
+    "WAB",
+    "ALSN",
+    "OSK",
+    "TEX",
+    "FSS",
+    "GATX"
+   ]
+  },
+  "DT": {
+   "sub": "Application Software",
+   "competidoras": [
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "INTU",
+    "ADBE",
+    "SNPS",
+    "DDOG",
+    "CDNS"
+   ]
+  },
+  "MCO": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "SPGI",
+    "CME",
+    "ICE",
+    "CBOE",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "TFC": {
+   "sub": "Diversified Banks",
+   "competidoras": [
+    "JPM",
+    "BAC",
+    "C",
+    "WFC",
+    "PNC",
+    "USB"
+   ]
+  },
+  "CTSH": {
+   "sub": "IT Consulting & Other Services",
+   "competidoras": [
+    "ACN",
+    "IBM",
+    "IT",
+    "EPAM",
+    "TDC",
+    "KD",
+    "DXC",
+    "ADEA"
+   ]
+  },
+  "IQV": {
+   "sub": "Life Sciences Tools & Services",
+   "competidoras": [
+    "TMO",
+    "DHR",
+    "ILMN",
+    "WAT",
+    "A",
+    "CRL",
+    "MTD",
+    "TECH"
+   ]
+  },
+  "CBOE": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "SPGI",
+    "CME",
+    "ICE",
+    "MCO",
+    "MSCI",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "DLR": {
+   "sub": "Data Center REITs",
+   "competidoras": [
+    "EQIX"
+   ]
+  },
+  "HBAN": {
+   "sub": "Regional Banks",
+   "competidoras": [
+    "FITB",
+    "KEY",
+    "RF",
+    "CFG",
+    "MTB",
+    "FHN",
+    "PNFP",
+    "ONB"
+   ]
+  },
+  "TSCO": {
+   "sub": "Other Specialty Retail",
+   "competidoras": [
+    "DKS",
+    "ULTA",
+    "FIVE",
+    "CHWY",
+    "BBWI",
+    "SIG",
+    "ASO",
+    "HZO"
+   ]
+  },
+  "KHC": {
+   "sub": "Packaged Foods & Meats",
+   "competidoras": [
+    "MDLZ",
+    "GIS",
+    "HSY",
+    "TSN",
+    "MKC",
+    "CAG",
+    "SJM",
+    "CPB"
+   ]
+  },
+  "ECHO": {
+   "sub": "Wireless Telecommunication Services",
+   "competidoras": [
+    "TMUS",
+    "SHEN"
+   ]
+  },
+  "LYV": {
+   "sub": "Movies & Entertainment",
+   "competidoras": [
+    "NFLX",
+    "DIS",
+    "TKO",
+    "SKYD",
+    "MSGK",
+    "SPHR",
+    "CNK",
+    "WMG"
+   ]
+  },
+  "IBKR": {
+   "sub": "Investment Banking & Brokerage",
+   "competidoras": [
+    "GS",
+    "HOOD",
+    "MS",
+    "SCHW",
+    "RJF",
+    "EVR",
+    "HLI",
+    "SF"
+   ]
+  },
+  "GWW": {
+   "sub": "Industrial Machinery & Supplies & Components",
+   "competidoras": [
+    "PH",
+    "IR",
+    "ITW",
+    "OTIS",
+    "CRS",
+    "XYL",
+    "HUBB",
+    "DOV"
+   ]
+  },
+  "ROK": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "VRT",
+    "ETN",
+    "EMR",
+    "AME",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "LEN": {
+   "sub": "Homebuilding",
+   "competidoras": [
+    "DHI",
+    "NVR",
+    "PHM",
+    "TOL",
+    "IBP",
+    "KBH",
+    "MTH",
+    "CVCO"
+   ]
+  },
+  "FISV": {
+   "sub": "Transaction & Payment Processing Services",
+   "competidoras": [
+    "V",
+    "MA",
+    "PYPL",
+    "XYZ",
+    "TOST",
+    "FIS",
+    "GPN",
+    "CPAY"
+   ]
+  },
+  "CARR": {
+   "sub": "Building Products",
+   "competidoras": [
+    "JCI",
+    "TT",
+    "LII",
+    "ALLE",
+    "MAS",
+    "OC",
+    "WMS",
+    "FBIN"
+   ]
+  },
+  "YUM": {
+   "sub": "Restaurants",
+   "competidoras": [
+    "MCD",
+    "SBUX",
+    "CMG",
+    "DRI",
+    "EAT",
+    "DPZ",
+    "TXRH",
+    "CAVA"
+   ]
+  },
+  "TRGP": {
+   "sub": "Oil & Gas Storage & Transportation",
+   "competidoras": [
+    "WMB",
+    "KMI",
+    "OKE",
+    "DTM",
+    "VNOM",
+    "INSW",
+    "KNTK",
+    "AM"
+   ]
+  },
+  "AME": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "VRT",
+    "ETN",
+    "EMR",
+    "ROK",
+    "NVT",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "CHTR": {
+   "sub": "Cable & Satellite",
+   "competidoras": [
+    "CMCSA",
+    "VSNT"
+   ]
+  },
+  "FAST": {
+   "sub": "Trading Companies & Distributors",
+   "competidoras": [
+    "URI",
+    "FERG",
+    "WCC",
+    "WSO",
+    "MSM",
+    "CNM",
+    "AIT",
+    "DNOW"
+   ]
+  },
+  "TLN": {
+   "sub": "Independent Power Producers & Energy Traders",
+   "competidoras": [
+    "NRG",
+    "AES"
+   ]
+  },
+  "IR": {
+   "sub": "Industrial Machinery & Supplies & Components",
+   "competidoras": [
+    "PH",
+    "GWW",
+    "ITW",
+    "OTIS",
+    "CRS",
+    "XYL",
+    "HUBB",
+    "DOV"
+   ]
+  },
+  "AIG": {
+   "sub": "Multi-line Insurance",
+   "competidoras": [
+    "AIZ",
+    "L",
+    "LNC",
+    "AFG",
+    "GNW",
+    "KMPR",
+    "HMN"
+   ]
+  },
+  "RSG": {
+   "sub": "Environmental & Facilities Services",
+   "competidoras": [
+    "WM",
+    "ROL",
+    "VLTO",
+    "CLH",
+    "GEO",
+    "CWST",
+    "ABM",
+    "HCSG"
+   ]
+  },
+  "EW": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ISRG",
+    "ABT",
+    "SYK",
+    "BSX",
+    "BDX",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "BURL": {
+   "sub": "Apparel Retail",
+   "competidoras": [
+    "TJX",
+    "ROST",
+    "ANF",
+    "VSXY",
+    "GAP",
+    "BOOT",
+    "AEO",
+    "URBN"
+   ]
+  },
+  "FN": {
+   "sub": "Electronic Manufacturing Services",
+   "competidoras": [
+    "FLEX",
+    "TEL",
+    "JBL",
+    "TTMI",
+    "SANM",
+    "PLXS",
+    "BHE",
+    "IPGP"
+   ]
+  },
+  "CASY": {
+   "sub": "Food Retail",
+   "competidoras": [
+    "KR",
+    "CART",
+    "SFM",
+    "ACI",
+    "UNFI",
+    "GO"
+   ]
+  },
+  "MSCI": {
+   "sub": "Financial Exchanges & Data",
+   "competidoras": [
+    "COIN",
+    "SPGI",
+    "CME",
+    "ICE",
+    "MCO",
+    "CBOE",
+    "NDAQ",
+    "FDS"
+   ]
+  },
+  "NVT": {
+   "sub": "Electrical Components & Equipment",
+   "competidoras": [
+    "BE",
+    "VRT",
+    "ETN",
+    "EMR",
+    "ROK",
+    "AME",
+    "WWD",
+    "NXT"
+   ]
+  },
+  "BDX": {
+   "sub": "Health Care Equipment",
+   "competidoras": [
+    "MDT",
+    "ISRG",
+    "ABT",
+    "SYK",
+    "BSX",
+    "EW",
+    "DXCM",
+    "IDXX"
+   ]
+  },
+  "TPR": {
+   "sub": "Apparel, Accessories & Luxury Goods",
+   "competidoras": [
+    "NKE",
+    "LULU",
+    "RL",
+    "VFC",
+    "WRBY",
+    "PVH",
+    "KTB",
+    "UAA"
+   ]
+  },
+  "FITB": {
+   "sub": "Regional Banks",
+   "competidoras": [
+    "HBAN",
+    "KEY",
+    "RF",
+    "CFG",
+    "MTB",
+    "FHN",
+    "PNFP",
+    "ONB"
+   ]
+  },
+  "FOXA": {
+   "sub": "Broadcasting",
+   "competidoras": [
+    "SIRI",
+    "NXST",
+    "FOX"
+   ]
+  },
+  "ITW": {
+   "sub": "Industrial Machinery & Supplies & Components",
+   "competidoras": [
+    "PH",
+    "GWW",
+    "IR",
+    "OTIS",
+    "CRS",
+    "XYL",
+    "HUBB",
+    "DOV"
+   ]
+  },
+  "MKSI": {
+   "sub": "Semiconductor Materials & Equipment",
+   "competidoras": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "TER",
+    "ENTG",
+    "ONTO",
+    "Q",
+    "ENPH"
+   ]
+  },
+  "MARA": {
+   "sub": "Internet Services & Infrastructure",
+   "competidoras": [
+    "AKAM",
+    "DOCN",
+    "VRSN",
+    "GDDY",
+    "CLSK"
+   ]
+  },
+  "PAYX": {
+   "sub": "Human Resource & Employment Services",
+   "competidoras": [
+    "ADP",
+    "PAYC",
+    "PCTY",
+    "RHI",
+    "MAN",
+    "FA",
+    "KFY",
+    "UPWK"
+   ]
+  },
+  "KEY": {
+   "sub": "Regional Banks",
+   "competidoras": [
+    "HBAN",
+    "FITB",
+    "RF",
+    "CFG",
+    "MTB",
+    "FHN",
+    "PNFP",
+    "ONB"
+   ]
+  },
+  "ODFL": {
+   "sub": "Cargo Ground Transportation",
+   "competidoras": [
+    "JBHT",
+    "KNX",
+    "XPO",
+    "FDXF",
+    "SAIA",
+    "RXO",
+    "R",
+    "LSTR"
+   ]
+  }
+ }
+}

@@ -1338,8 +1338,44 @@ def test_ideas_barrido():
     print('ok · ideas: barrido por sectores fuera de la tecnología (pistas frente al índice, sin red)')
 
 
+
+def test_ideas_eventos():
+    """Grandes y competidoras: una caída del 10 % con las competidoras subiendo es «rival»; con miedo alto y competidoras castigadas tras un salto, «contagio»;
+    sin miedo, el contagio no es idea; una caída con miedo alto de hace unos días sigue abierta (lección «ventana»), pero no la de un día de pánico ni la vieja."""
+    from vp import ideas
+    ds = ['2026-11-%02d' % d for d in range(2, 21)]                                # 19 sesiones
+    flat = lambda v=100.0: {d: v for d in ds}
+    S = {'SPY': flat(), 'AAA': flat(), 'P1': flat(), 'P2': flat(), 'BBB': flat(), 'Q1': flat(), 'Q2': flat(), 'CCC': flat(), 'DDD': flat(), 'EEE': flat()}
+    S['AAA'][ds[-1]] = 88.0; S['P1'][ds[-1]] = 103.0; S['P2'][ds[-1]] = 102.0       # hoy: AAA −12 %, competidoras +2,5 %
+    S['BBB'][ds[-1]] = 112.0; S['Q1'][ds[-1]] = 98.0; S['Q2'][ds[-1]] = 98.5          # hoy: BBB +12 %, competidoras −1,75 %
+    for d in ds[-5:]: S['CCC'][d] = 85.0                                             # CCC −15 % hace 4 sesiones (VIX previo 31), sin pánico ese día
+    for d in ds[-4:]: S['DDD'][d] = 85.0; S['SPY'][d] = 97.0                         # DDD −15 % el día del pánico (S&P −3 %): manda «panico»
+    for d in ds[-14:]: S['EEE'][d] = 85.0                                            # EEE −15 % hace 14 sesiones: fuera de la ventana
+    vix = {d: 18.0 for d in ds}; vix[ds[-7]] = 30.0; vix[ds[-6]] = 31.0; vix[ds[-16]] = 33.0
+    comp = {'AAA': ['P1', 'P2'], 'BBB': ['Q1', 'Q2']}
+    mv, rec = ideas.eventos(S, comp, vix)
+    d = {m[0]: m for m in mv}
+    assert set(d) == {'AAA', 'BBB'} and d['AAA'][1] == -12.0 and d['AAA'][2] == 2.5 and d['BBB'][2] == -1.8, mv
+    assert [r[0] for r in rec] == ['CCC'] and rec[0][1] == ds[-5] and rec[0][4] == 4 and rec[0][3] == 31.0, rec
+    base = {'spy_1d': 0.001, 'spy_3d': 0.0, 'racha': 0, 'vix': 18.0, 'vix_prev': 17.0, 'tnx_1d': 0.0, 'tnx_10d': 0.0, 'oil_1d': 0.0, 'trigo_1d': 0.0, 'maiz_1d': 0.0, 'oro_1d': 0.0}
+    a = ideas.reglas(base, mv, rec)
+    assert any(x.startswith('AAA') and '«caido»' in x and 'IDEA de trasvase' in x and '«rival»' in x for x in a), a
+    assert any(x.startswith('BBB') and 'no es idea' in x and '«contagio»' in x for x in a) and not any(x.startswith('BBB') and 'IDEA' in x for x in a), a
+    assert any(x.startswith('Ventana abierta: CCC') and '«ventana»' in x for x in a), a
+    a = ideas.reglas({**base, 'vix_prev': 30.0}, mv, [])
+    assert any(x.startswith('BBB') and 'IDEA' in x for x in a) and any(x.startswith('AAA') and '«miedo»' in x and 'No encontrar el motivo' in x for x in a), a
+    a = ideas.reglas(base, [('FFF', -11.0, -4.0)])
+    assert any('Cae todo el subsector' in x for x in a), a
+    cl = {'SPY': {d: (97.0 if d >= ds[-4] else 100.0) for d in ds}, '^VIX': vix | {ds[-5]: 29.0}}
+    pr = ideas.panicos_recientes(cl)
+    assert pr == [(ds[-4], -3.0, 29.0, 3)], pr
+    assert ideas.panicos_recientes({'SPY': flat(), '^VIX': vix}) == []
+    m = ideas.metricas(cl)
+    assert m['panicos_recientes'] == pr and any('Ventana abierta: pánico' in x for x in ideas.reglas({**base, 'panicos_recientes': pr}, []))
+    print('ok · ideas: grandes con sus competidoras («rival», «contagio» solo con miedo) y ventana tras un pánico (dos semanas) o un castigo con miedo alto (una semana)')
+
 ALL = [test_causality, test_candles_planted, test_breakouts_planted, test_figures_planted, test_forming_figures, test_spent_target_and_first_break, test_watchlist, test_catalog, test_plan, test_plan_rules, test_min_stop_and_forming, test_shapes_geometry,
-       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas, test_ideas_barrido]
+       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas, test_ideas_barrido, test_ideas_eventos]
 
 if __name__ == '__main__':
     only = sys.argv[1:]                                                      # python tests/test_vp.py screen → solo las pruebas cuyo nombre contiene «screen»
