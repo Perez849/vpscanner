@@ -344,7 +344,7 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[t
         if ch <= -10:
             t = ('IDEA de castigo con miedo alto (lección «miedo»): comprar la caída salvo un problema propio grave y confirmado (escándalo, fraude, investigación, quiebra). '
                  'No encontrar el motivo NO es un problema propio: la cifra no filtra por motivo.' if alto else
-                 'gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»).')
+                 'gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»); tampoco sus competidoras europeas, que en calma siguen peor (−1,3 % a 60 sesiones, lección «europa»).')
             if pm is None:
                 t += ' Mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).'
             elif pm >= 2:

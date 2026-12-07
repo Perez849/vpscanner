@@ -1321,6 +1321,31 @@ CASES = [
  ('2024-07-22', 'Ryanair avisa de billetes más baratos → comprar Ryanair', 'RYA.IR', 'C'),
  ('2024-09-30', 'Stellantis rebaja sus previsiones → comprar Stellantis', 'STLAM.MI', 'C'),
  ('2025-07-16', 'Renault rebaja sus previsiones → comprar Renault', 'RNO.PA', 'C'),
+ ('2020-11-09', 'Vacuna de Pfizer (2020) → aerolíneas, hoteles y turoperadores europeos', 'LHA.DE AF.PA AC.PA TUI1.DE', 'E'),
+ ('2022-02-28', 'Alemania aprueba 100.000 millones para su ejército → defensa europea', 'RHM.DE HO.PA LDO.MI', 'D'),
+ ('2022-07-21', 'Cae el Gobierno de Draghi → comprar los bancos italianos castigados', 'ISP.MI UCG.MI', 'S'),
+ ('2022-12-27', 'China levanta la cuarentena → lujo europeo', 'MC.PA KER.PA RMS.PA', 'E'),
+ ('2024-01-08', 'Boeing pierde una puerta en vuelo → Airbus', 'AIR.PA', 'R'),
+ ('2025-06-25', 'La OTAN acuerda gastar el 5 % del PIB en defensa → defensa europea', 'RHM.DE LDO.MI HO.PA', 'D'),
+ # EE. UU. fuera de la tecnología (diciembre de 2026; fecha y movimiento del primer día comprobados con precios)
+ ('2009-05-08', 'Resultados de las pruebas de resistencia de la banca → bancos', 'JPM BAC C WFC', 'D'),
+ ('2010-03-22', 'La Cámara aprueba la reforma sanitaria de Obama → hospitales', 'THC UHS', 'D'),
+ ('2010-05-14', 'El Senado aprueba recortar las comisiones de las tarjetas → comprar Visa y Mastercard', 'V MA', 'N'),
+ ('2012-06-28', 'El Supremo mantiene la reforma sanitaria de Obama → hospitales', 'HCA THC UHS', 'E'),
+ ('2013-02-19', 'Medicare propone tarifas de 2014 a la baja → comprar las aseguradoras castigadas', 'HUM UNH', 'N'),
+ ('2014-09-02', 'Robo de tarjetas en Home Depot → ciberseguridad', 'PANW FTNT CHKP', 'A'),
+ ('2015-10-21', 'Informe de Citron contra Valeant → comprar el castigo', 'BHC', 'X'),
+ ('2017-10-04', 'Informe de Citron contra Shopify → comprar el castigo', 'SHOP', 'X'),
+ ('2018-05-14', 'El Supremo legaliza las apuestas deportivas → casinos', 'PENN', 'E'),
+ ('2019-09-16', 'Empieza la huelga de los trabajadores de GM → comprar GM', 'GM', 'H'),
+ ('2021-01-21', 'Biden congela los permisos de petróleo y gas en tierras federales → comprar las petroleras castigadas', 'EOG DVN OXY COP', 'N'),
+ ('2021-02-16', 'La helada de Texas deja sin luz a millones → generadores', 'GNRC', 'A'),
+ ('2021-07-06', 'Ciberataque a Kaseya → ciberseguridad', 'CRWD PANW FTNT', 'A'),
+ ('2021-11-08', 'La Cámara aprueba la ley de infraestructuras → áridos y maquinaria', 'VMC MLM CAT', 'D'),
+ ('2023-06-06', 'La SEC demanda a Coinbase → comprar Coinbase', 'COIN', 'L'),
+ ('2025-03-27', 'Aranceles del 25 % a los coches importados → comprar GM y Ford castigadas', 'GM F', 'T'),
+ ('2025-03-27', 'Informe de Muddy Waters contra AppLovin → comprar el castigo', 'APP', 'X'),
+ ('2025-05-12', 'Tregua arancelaria con China en Ginebra → Apple y Nike', 'AAPL NKE', 'D'),
  # noviembre de 2026 (los que tienen menos de 60 sesiones se completan solos en los siguientes entrenamientos)
  ('2026-11-16', 'Comercio cierra el acceso remoto a chips avanzados → comprar el castigo', 'SMH AMAT LRCX', 'N'),
  ('2026-11-18', 'Medicare propone recuperar pagos a las aseguradoras → comprar el castigo', 'UNH HUM ELV CNC', 'N'),
@@ -1727,6 +1752,76 @@ if EUc and '^STOXX50E' in col and '^IBEX' in col:
             for i in thin(idx[since & np.isfinite(rel) & ((rel <= thr) if sgn < 0 else (rel >= thr))]):
                 if i + 61 < len(idx): rows.append((i, rel[i], *[after_eu(i, vv, h) - b_[h] for h in (5, 20, 60)]))
         combo(f'Un sector de EE. UU. {nom_} ≥ 3 % frente al S&P 500 → el mismo sector en Europa, en la apertura siguiente', '¿Se contagia (o se exagera) en Europa lo que pasa en el mismo sector de Wall Street?', rows)
+
+
+# ── conexiones entre las dos orillas: lo que le pasa a una grande de un lado, ¿qué hace después con sus competidoras del otro? ──
+if EUc and '^STOXX50E' in col and '^IBEX' in col:
+    G = 'Revisión del diseño · conexiones entre EE. UU. y Europa'
+    US2EU = {'banca': ('Diversified Banks', 'Investment Banking & Brokerage'),
+             'seguros': ('Life & Health Insurance', 'Multi-line Insurance', 'Property & Casualty Insurance', 'Reinsurance', 'Insurance Brokers'),
+             'eléctricas y gas': ('Electric Utilities', 'Multi-Utilities', 'Gas Utilities', 'Renewable Electricity', 'Independent Power Producers & Energy Traders'),
+             'petróleo': ('Integrated Oil & Gas', 'Oil & Gas Exploration & Production', 'Oil & Gas Refining & Marketing', 'Oil & Gas Equipment & Services'),
+             'automóvil': ('Automobile Manufacturers', 'Automotive Parts & Equipment', 'Tires & Rubber'),
+             'lujo y moda': ('Apparel, Accessories & Luxury Goods', 'Footwear', 'Apparel Retail', 'Personal Care Products'),
+             'telecomunicaciones': ('Integrated Telecommunication Services', 'Wireless Telecommunication Services', 'Telecom Tower REITs'),
+             'tecnología y chips': ('Semiconductors', 'Semiconductor Materials & Equipment', 'Application Software', 'Systems Software', 'Transaction & Payment Processing Services'),
+             'industria': ('Industrial Machinery & Supplies & Components', 'Electrical Components & Equipment', 'Heavy Electrical Equipment', 'Industrial Conglomerates', 'Air Freight & Logistics'),
+             'defensa': ('Aerospace & Defense',),
+             'construcción e infraestructuras': ('Construction & Engineering', 'Building Products'),
+             'materiales': ('Construction Materials', 'Paper Products', 'Paper & Plastic Packaging Products & Materials', 'Diversified Metals & Mining'),
+             'farmacia y química': ('Pharmaceuticals', 'Biotechnology', 'Diversified Chemicals', 'Specialty Chemicals', 'Commodity Chemicals', 'Industrial Gases', 'Health Care Equipment', 'Life Sciences Tools & Services'),
+             'alimentación y bebidas': ('Packaged Foods & Meats', 'Soft Drinks & Non-alcoholic Beverages', 'Distillers & Vintners'),
+             'turismo y viajes': ('Passenger Airlines', 'Hotels, Resorts & Cruise Lines'),
+             'acero': ('Steel',),
+             'distribución': ('Food Retail', 'Consumer Staples Merchandise Retail'),
+             'bolsas': ('Financial Exchanges & Data',),
+             'medios': ('Advertising', 'Movies & Entertainment', 'Broadcasting'),
+             'servicios': ('Data Processing & Outsourced Services', 'Human Resource & Employment Services', 'Diversified Support Services')}
+    SUB2EU = {sb: sec for sec, sbs in US2EU.items() for sb in sbs}
+    EUsec = {}
+    for s_ in EUA: EUsec.setdefault(EU_SECTOR.get(s_), []).append(s_)
+    def x_eu(sel):
+        """Caída o salto de una grande de EE. UU. (evs) → sus competidoras europeas del mismo sector, compradas en la apertura europea siguiente."""
+        out = []
+        for i, s_, peers, r, pm in sel:
+            sec = SUB2EU.get(uni.get(s_, {}).get('sub'))
+            vv = [p_ for p_ in EUsec.get(sec, []) if np.isfinite(Ov[i + 1, col[p_]]) and np.isfinite(R.values[i, col[p_]])] if sec and i + 61 < len(idx) else []
+            if len(vv) < 2: continue
+            with np.errstate(all='ignore'):
+                pmv = float(np.nanmean(R.values[i, [col[p_] for p_ in vv]]) - ewE[i])
+            b_ = base_eu(vv)
+            out.append((i, pmv, *[after_eu(i, vv, h) - b_[h] for h in (5, 20, 60)]))
+        return out
+    usc, uss = evs['caida'], evs['salto']
+    combo('Una grande de EE. UU. cae ≥ 10 % → sus competidoras europeas del mismo sector', '¿Lo que pierde una americana lo ganan (o lo pierden) las europeas?', x_eu(usc))
+    combo('Una grande de EE. UU. cae ≥ 10 % en calma (VIX < 20) → sus competidoras europeas', 'Sin tormenta: un problema de la americana.', x_eu([e for e in usc if vxs(e) < 20]))
+    combo('Una grande de EE. UU. cae ≥ 10 % con el miedo alto → sus competidoras europeas', 'En plena tormenta.', x_eu([e for e in usc if vxs(e) >= 28]))
+    xr = x_eu(usc)
+    combo('Una grande de EE. UU. cae ≥ 10 % y sus competidoras europeas caen ≥ 1 % ese día → comprarlas', 'Contagio al otro lado del Atlántico: ¿exagera Europa?', [r for r in xr if r[1] <= -0.01])
+    combo('Una grande de EE. UU. cae ≥ 10 % y sus competidoras europeas caen ≥ 1 % ese día, con el miedo alto → comprarlas', 'El mismo contagio en plena tormenta.', [r for r in x_eu([e for e in usc if vxs(e) >= 28]) if r[1] <= -0.01])
+    combo('Una grande de EE. UU. cae ≥ 10 % y sus competidoras europeas suben ≥ 1 % ese día → comprarlas', 'Trasvase de negocio al otro lado del Atlántico (lección «rival»).', [r for r in xr if r[1] >= 0.01])
+    combo('Una grande de EE. UU. sube ≥ 10 % → sus competidoras europeas del mismo sector', '¿La buena noticia americana vale para las europeas?', x_eu(uss))
+    combo('Una grande de EE. UU. sube ≥ 10 % y sus competidoras europeas caen ≥ 1 % ese día → comprarlas', 'Europa castiga a las rivales del líder americano (lección «contagio»).', [r for r in x_eu(uss) if r[1] <= -0.01])
+    def x_us(sel):
+        """Caída o salto de una europea → sus competidoras de EE. UU. (las 300 grandes del día anterior de las subindustrias equivalentes)."""
+        out = []
+        for e in sel:
+            i, s_, r = e[0], e[1], e[3]
+            sbs = US2EU.get(EU_SECTOR.get(s_))
+            if not sbs or i + 61 >= len(idx): continue
+            pp = [u_ for u_ in uni if u_ in col and uni[u_].get('sub') in sbs and rk[i - 1, col[u_]] <= 300 and np.isfinite(Ov[i + 1, col[u_]])]
+            if len(pp) < 2: continue
+            with np.errstate(all='ignore'):
+                pmv = float(np.nanmean(R.values[i, [col[p_] for p_ in pp]]) - spy[i])
+            out.append((i, pmv, *[after(i, pp, h) - ubase(h) for h in (5, 20, 60)]))
+        return out
+    euc = ce + am_ev['caida']
+    combo('Una europea cae ≥ 10 % → sus competidoras de EE. UU.', '¿Lo que pierde una europea lo ganan las americanas?', x_us(euc))
+    combo('Una europea cae ≥ 10 % con el miedo alto → sus competidoras de EE. UU.', 'En plena tormenta.', x_us([e for e in euc if vxe(e) >= 28]))
+    xu = x_us(euc)
+    combo('Una europea cae ≥ 10 % y sus competidoras de EE. UU. suben ≥ 1 % ese día → comprarlas', 'Trasvase de negocio hacia EE. UU.', [r for r in xu if r[1] >= 0.01])
+    combo('Una europea cae ≥ 10 % y sus competidoras de EE. UU. caen ≥ 1 % ese día → comprarlas', 'Contagio hacia EE. UU.', [r for r in xu if r[1] <= -0.01])
+    combo('Una europea sube ≥ 10 % → sus competidoras de EE. UU.', '¿La buena noticia europea vale para las americanas?', x_us(se))
 
 for o in OUT:
     o['nombre'] = '↳ ' + o['nombre'].strip() if o['nombre'].startswith('   ') else o['nombre'].strip()

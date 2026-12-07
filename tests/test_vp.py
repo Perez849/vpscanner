@@ -1300,7 +1300,7 @@ def test_ideas_alertas():
     a = ideas.reglas({**base, 'spy_1d': -0.025, 'vix_prev': 22.0}, [])
     assert any('no es idea' in x for x in a) and not any('IDEA' in x for x in a), a
     a = ideas.reglas({**base, 'spy_3d': -0.032, 'racha': 3, 'vix_prev': 25.0}, [('XYZ', -12.0), ('ABC', 11.0)])
-    assert any('Racha de 3' in x and 'ventaja es pequeña' in x for x in a) and any('XYZ' in x and '«caido»' in x for x in a) and any('ABC' in x and '«contagio»' in x for x in a), a
+    assert any('Racha de 3' in x and 'ventaja es pequeña' in x for x in a) and any('XYZ' in x and '«caido»' in x and 'competidoras europeas' in x for x in a) and any('ABC' in x and '«contagio»' in x for x in a), a
     a = ideas.reglas({**base, 'vix_prev': 29.0}, [('XYZ', -12.0)])
     assert any('XYZ' in x and '«miedo»' in x for x in a), a
     eu = {**base, 'eu_fecha': '2026-11-24', 'eu_1d': -0.025, 'ibex_1d': -0.005, 'eu_vix_prev': 30.0}
