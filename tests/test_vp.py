@@ -1309,6 +1309,10 @@ def test_ideas_alertas():
     a = ideas.reglas_europa({**eu, 'eu_vix_prev': 20.0}, [('SAN.MC', -11.0)])
     assert not any('IDEA' in x for x in a) and any('no es idea' in x for x in a) and any('no se compra' in x for x in a), a
     assert any('también es IDEA en Europa' in x for x in ideas.reglas_europa({**base, 'spy_1d': -0.03, 'vix_prev': 29.0}, [])) and ideas.reglas_europa(base, []) == []
+    a = ideas.reglas_europa(eu, [('SAN.MC', -11.0, 0.5), ('ENR.DE', -12.0, 2.5)], [('PUM.DE', -24.0)])          # ampliación, competidoras y hundidas
+    assert any('SAN.MC' in x and 'castigo excesivo' in x and 'hasta 2013' not in x for x in a) and any('ENR.DE' in x and 'hasta 2013' in x and 'trasvase' in x for x in a), a
+    assert any('PUM.DE -24 %' in x and '+4,2 %' in x for x in a) and any('Euro Stoxx 50' in x and 'el sector más castigado' in x for x in a), a
+    assert not any('PUM.DE' in x for x in ideas.reglas_europa({**eu, 'eu_vix_prev': 20.0}, [], [('PUM.DE', -24.0)]))      # en calma, la hundida no se avisa
     a = ideas.reglas_europa({**eu, 'eu_1d': -0.012, 'eu_3d': -0.035, 'eu_racha3': True, 'chips_rel': -0.05}, [])
     assert any('tres días seguidos' in x and 'IDEA' in x for x in a) and any('ASML' in x for x in a), a
     cl = {'SPY': {'2026-11-20': 100.0, '2026-11-23': 104.0}, '^VIX': {'2026-11-19': 28.4, '2026-11-20': 35.9, '2026-11-23': 26.6, '2026-11-24': 27.8},       # el VIX de hoy (madrugada) no se empareja con la sesión de ayer
@@ -1338,6 +1342,8 @@ def test_ideas_barrido():
     assert not any('IDEA' in t for _, t in p) and any('no rebota' in t for _, t in p) and any('BAC' in t and 'sigue cayendo' in t for _, t in p), p
     p = ideas.pistas([{'sector': 'bancos', 'ret': {'d1': -4.0, 'd5': -6.0, 'd20': -12.0}, 'valores': [('BAC', {'d1': -2.0, 'd5': -10.0, 'd20': -25.0})]}], b, alto=True)
     assert any('IDEA' in t and 'bancos' in t and '+2,9 %' in t for _, t in p) and any('BAC' in t and 'IDEA' in t and '«miedo»' in t for _, t in p), p
+    p = ideas.pistas([{'sector': 'banca', 'ret': {'d1': -4.0, 'd5': -6.0, 'd20': -12.0}, 'valores': [('CBK.DE', {'d1': -2.0, 'd5': -10.0, 'd20': -25.0})]}], b, 'Europa', alto=True)
+    assert any('banca' in t and 'ni con el miedo alto' in t and 'IDEA' not in t for _, t in p) and any('CBK.DE' in t and '+4,2 %' in t for _, t in p), p     # Europa, con sus propias cifras
     assert all(s != 'tecnología' for s in ideas.SECTORES_US) and len({e for e, _ in ideas.SECTORES_US.values()}) == len(ideas.SECTORES_US)
     print('ok · ideas: barrido por sectores fuera de la tecnología (pistas frente al índice, sin red)')
 
