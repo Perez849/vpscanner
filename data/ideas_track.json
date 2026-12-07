@@ -1,5 +1,5 @@
 {
- "generado": 1796415033,
+ "generado": 1796629296,
  "ideas": {
   "2026-11-25-panico-europa": {
    "estado": "cerrada",
@@ -152,14 +152,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-03",
+   "hasta": "2026-12-04",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 672.16,
-     "pct": 10.47,
+     "ahora": 654.41,
+     "pct": 7.55,
      "serie": [
-      708.69,
       714.88,
       709.18,
       704.54,
@@ -218,13 +217,14 @@
       658.15,
       670.01,
       666.26,
-      672.16
+      672.16,
+      654.41
      ],
-     "i0": 51
+     "i0": 50
     }
    },
-   "media": 10.47,
-   "spy": 7.16,
+   "media": 7.55,
+   "spy": 5.55,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -232,14 +232,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-03",
+   "hasta": "2026-12-04",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 469.17,
-     "pct": 2.1,
+     "ahora": 440.79,
+     "pct": -4.08,
      "serie": [
-      560.28,
       568.53,
       541.5,
       542.11,
@@ -298,16 +297,16 @@
       449.22,
       467.13,
       455.42,
-      469.17
+      469.17,
+      440.79
      ],
-     "i0": 49
+     "i0": 48
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 344.08,
-     "pct": -2.33,
+     "ahora": 321.6,
+     "pct": -8.71,
      "serie": [
-      454.01,
       456.49,
       424.21,
       421.17,
@@ -366,16 +365,16 @@
       331.63,
       345.56,
       331.23,
-      344.08
+      344.08,
+      321.6
      ],
-     "i0": 49
+     "i0": 48
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 210.94,
-     "pct": -0.34,
+     "ahora": 196.5,
+     "pct": -7.17,
      "serie": [
-      298.01,
       298.22,
       273.49,
       270.87,
@@ -434,13 +433,14 @@
       198.08,
       207.14,
       199.11,
-      210.94
+      210.94,
+      196.5
      ],
-     "i0": 49
+     "i0": 48
     }
    },
-   "media": -0.19,
-   "spy": 1.23,
+   "media": -6.65,
+   "spy": -0.29,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -812,6 +812,6 @@
  },
  "alertas": [
   "ARM -10.2 %: gigante caído: no se compra (lección «caido»); mira si sus competidoras suben ≥ 2 % hoy (lección «rival»).",
-  "Chips de EE. UU. -4.1 % frente al S&P 500: no comprar ASML ni Infineon por contagio; en Europa siguen peor después (lección «europa»)."
+  "Chips de EE. UU. -4.5 % frente al S&P 500: no comprar ASML ni Infineon por contagio; en Europa siguen peor después (lección «europa»)."
  ]
 }

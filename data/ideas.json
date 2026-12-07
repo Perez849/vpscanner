@@ -1,41 +1,33 @@
 {
- "actualizado": "2026-12-04T20:10:31Z",
+ "actualizado": "2026-12-07T07:41:34Z",
  "sesion": {
-  "cuando": "2026-12-04T20:10:31Z",
-  "tipo": "cierre",
-  "titular": "Nvidia se hunde un 8 % por el retraso de sus cuentas y el empleo cae: sin miedo alto, no se compra",
+  "cuando": "2026-12-07T07:41:34Z",
+  "tipo": "mañana",
+  "titular": "Nvidia reconoce fallos en su control contable; semana de la Reserva Federal",
   "hoy": {
    "accion": "nada",
-   "texto": "Al cierre de hoy no se compra nada. El S&P 500 cae un 1,6 % y el Nasdaq-100 un 2,6 %, pero el VIX solo sube a 20,3: lejos del miedo alto que pide la lección «pánico». El empleo de noviembre cae por sorpresa (−6.000 puestos) y Nvidia se hunde un 8,4 % porque, según la prensa, no presentará a tiempo sus cuentas trimestrales. Comprar a Nvidia, Oracle o Arm por la caída es comprar un problema propio. Ideas abiertas: Nasdaq +7,6 % y chips −3,7 % desde la entrada."
+   "texto": "Hoy no se compra nada. Wall Street cerró el viernes con el S&P 500 −1,5 % y los chips −6 %, y el VIX en 21,7: más miedo, pero lejos del nivel alto. Los futuros apenas bajan (S&P −0,1 %, Nasdaq −0,3 %). Nvidia, según la prensa, ha reconocido debilidades importantes en su control contable y tiene hasta el miércoles para presentar sus cuentas; la Reserva Federal decide el miércoles. Ideas abiertas: Nasdaq +7,6 % y chips −4,1 % desde la entrada. Revisión del lunes: a 5 sesiones, los descartes van algo por encima del mercado (mediana +0,2 %); aún no hay casos con 20 sesiones."
   },
   "cambios": [
-   "Alerta: Arm −10,2 %. Sus competidoras no suben (los chips caen un 5,7 %), así que no hay rival que comprar, y comprar a la grande que cae no funciona sin miedo alto («caido»).",
-   "Alerta: los chips de EE. UU. caen un 4,1 % más que el S&P 500. No se compran ASML ni Infineon mañana por contagio: en Europa siguen peor después («europa»).",
-   "Nuevo descarte: comprar Nvidia, Oracle o Arm tras caer un 8–10 %. Son problemas propios (el retraso de las cuentas de Nvidia, la dependencia de Oracle de OpenAI), con el VIX en 20.",
-   "Nasdaq (abierta): a las 21:10, QQQ en 654,6 $ (−2,6 %), +7,6 % sobre la entrada. Ojo: parte de la caída de hoy es un problema propio de Nvidia, no solo venta general; si eso pasa a ser lo que mueve al índice, se cumpliría la invalidación. De momento, no.",
-   "Chips (abierta): SMH en 442,6 $ (−5,7 %), −3,7 % desde la entrada. El retraso de Nvidia no es lo que invalida la idea (ampliar la norma o recortar previsiones por ella), pero pesa en contra. Dentro de lo normal del camino (mediana −8 %)."
+   "Revisión del lunes: 45 descartes tienen ya 5 sesiones. Mediana +0,2 % frente al mercado y media +1,2 %; 26 de 45 lo batieron. La media la suben los castigos de chips del 24 de noviembre, que rebotaron con todo el sector (Micron +20 %, AMD y Broadcom +19 %), y la ciberseguridad (+10 %). En contra, los descartes de Nvidia (−8 %) y AMD tras el informe bajista (−12 %) acertaron. Por tipos, «caido» va en contra a corto plazo (11 casos, +2,7 % a 5 sesiones), pero sus estudios miden a 20 y 60 sesiones; ninguno de nuestros casos llega aún a 20. No cambia ninguna lección: 5 sesiones es demasiado pronto para juzgarlas.",
+   "Calibración de la convicción: dos ideas compradas con convicción 3, ninguna con 20 sesiones todavía.",
+   "Alertas del viernes (Arm −10 %, chips −4,5 % frente al mercado): atendidas en la edición del cierre; ninguna es idea.",
+   "Nasdaq (abierta): QQQ cerró el viernes en 654,4 $, +7,6 % sobre la entrada. Chips (abierta): SMH en 440,8 $, −4,1 %."
   ],
-  "pulso": "A las 21:10, el S&P 500 cae un 1,6 % (SPY 727,7 $), el Nasdaq-100 un 2,6 % y el Russell 2000 un 0,4 %. La inteligencia artificial se hunde: Oracle −9,5 %, Nvidia −8,4 %, Broadcom −8,1 %, AMD −7,9 %, Arm −10,2 %, Applied Materials −6,2 %, Lam Research −6,1 % (SMH −5,7 %), Microsoft −3,8 %. El VIX sube a 20,3. El bitcoin cae otro 8,5 % (48.300 $). El bono a diez años baja al 5,03 % tras el empleo; el oro sube un 1 % y el WTI cae un 1,5 % (83,1 $). Europa cerró a la baja: Euro Stoxx 50 −0,3 %, Ibex −0,6 %.",
+  "pulso": "Wall Street cerró el viernes a la baja: S&P 500 −1,5 % (SPY 728,1 $), Nasdaq-100 −2,6 %, chips −6,0 % (SMH), Nvidia −7,8 %. El VIX cerró en 21,7. Esta mañana los futuros apenas bajan: S&P −0,1 %, Nasdaq −0,3 %. En Asia, Nikkei −0,5 %, Kospi −0,3 % y Hong Kong +0,3 %. Europa cerró el viernes a la baja (Euro Stoxx 50 −0,3 %, Ibex −0,6 %). El bitcoin, tras tocar los 43.000 $ el viernes, vuelve a 48.100 $. El oro sube un 0,3 % (3.794 $), el WTI un 1,5 % (84,4 $) y el bono a diez años está en el 5,02 %.",
   "hechos": [
    {
-    "titulo": "El empleo cae por sorpresa en noviembre",
-    "detalle": "EE. UU. perdió 6.000 empleos en noviembre, frente a una subida de unos 85.000–90.000 que se esperaba. El paro baja al 4,0 % y los salarios suben solo un 0,2 %, lo menos en cinco años. El mercado sigue esperando una subida de tipos el 9 de diciembre.",
-    "efecto": "Un dato no es idea. Baja la rentabilidad del bono, pero no hay pánico (VIX 20).",
+    "titulo": "Nvidia reconoce debilidades en su control contable y retrasa sus cuentas",
+    "detalle": "Según Reuters, Nvidia ha retrasado su informe trimestral tras una investigación de su consejo sobre Huang y ha comunicado debilidades importantes en su control financiero. Es el primer retraso desde 2006. Se espera que lo presente antes del miércoles 9. El fiscal general dijo el domingo que no tienen pruebas de delito de Nvidia ni de Huang, aunque Justicia sigue revisando sus negocios. Huang vuelve a declarar el jueves ante la Cámara de Representantes.",
+    "efecto": "Es un problema propio de Nvidia, no la norma de exportación que invalidaría la idea de los chips, pero pesa en contra de las dos ideas abiertas. No hay castigo que comprar: comprar a la grande que cae por un problema suyo no funciona («caido»).",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Nvidia no presentará a tiempo sus cuentas trimestrales, según la prensa",
-    "detalle": "Según Semafor, Nvidia no presentará su informe trimestral (10-Q) antes del plazo de hoy. Su directora financiera dice que necesitan más tiempo para describir los riesgos; un analista de UBS dice que Nvidia le explicó que se trata de añadir riesgos por la investigación a Huang. La prensa recuerda que el mes pasado se informó de que la SEC revisa posibles problemas contables. Nvidia cae un 8,4 %.",
-    "efecto": "Es un problema propio de Nvidia: comprar a la grande que cae por un problema suyo no ha funcionado («caido»). Pesa sobre las dos ideas abiertas.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "El informe sobre los ingresos de OpenAI arrastra a Oracle",
-    "detalle": "Según The Wall Street Journal, el crecimiento de los ingresos de OpenAI se ha frenado. Oracle, socio importante de OpenAI, cae por debajo de 100 $, su mínimo desde mayo de 2023.",
-    "efecto": "Problema propio de Oracle por su dependencia de un cliente: no se compra.",
-    "tono": "negativo",
+    "titulo": "La Reserva Federal decide el miércoles",
+    "detalle": "El mercado da por hecha una subida de tipos de un cuarto de punto en la reunión del 8 y 9 de diciembre, pese al mal dato de empleo del viernes.",
+    "efecto": "Una decisión esperada no es idea («decision»). Solo si el mercado cae con fuerza y el miedo sube mucho se mirará la lección «pánico».",
+    "tono": "neutro",
     "nuevo": true
    }
   ]
@@ -376,8 +368,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el QQQ está en 654,6 $ (−2,6 %): +7,6 % sobre la entrada. Parte de la caída es un problema propio de Nvidia; se vigila si eso pasa a ser lo que mueve al índice (sería la invalidación). De momento, no."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró el viernes en 654,4 $: +7,6 % sobre la entrada. Se vigila que la caída no pase a ser por el problema propio de Nvidia. Sin cambios."
     }
    ],
    "fuentes": [
@@ -664,8 +661,13 @@
     {
      "fecha": "2026-12-04",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A las 21:10, el SMH está en 442,6 $ (−5,7 %): −3,7 % desde la entrada. Nvidia −8,4 % por el retraso de sus cuentas. No es la invalidación (ampliar la norma o recortar previsiones por ella), pero pesa en contra. Dentro de lo normal del camino."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró el viernes en 440,8 $ (−6,0 %): −4,1 % desde la entrada. Nvidia reconoce debilidades en su control contable: pesa en contra, pero no es la invalidación. Dentro de lo normal del camino (mediana −8 %)."
     }
    ],
    "fuentes": [
@@ -931,8 +933,7 @@
     "NVDA",
     "ORCL",
     "ARM"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-03",
@@ -1610,6 +1611,10 @@
   {
    "cuando": "2026-12-04T20:10:31Z",
    "resumen": "Cierre del 4-dic. Sin ideas nuevas. S&P −1,6 % con el VIX en 20: no es pánico. Empleo −6.000; Nvidia −8 % por el retraso de sus cuentas. Un descarte (Nvidia, Oracle, Arm)."
+  },
+  {
+   "cuando": "2026-12-07T07:41:34Z",
+   "resumen": "Mañana del lunes 7-dic. Sin ideas nuevas. Revisión del lunes: a 5 sesiones los descartes van +0,2 % (mediana) frente al mercado; nada cambia aún. Nvidia reconoce debilidades contables; la Reserva Federal decide el miércoles."
   }
  ]
 }
