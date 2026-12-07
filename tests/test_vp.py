@@ -1322,8 +1322,24 @@ def test_ideas_alertas():
     print('ok · ideas: alertas del día según las lecciones (pánico, miedo, rachas, caídas y saltos; Europa; VIX emparejado por fecha; sesión en vivo)')
 
 
+def test_ideas_barrido():
+    """Barrido fuera de la tecnología: un sector castigado frente al índice pide buscar una norma; un valor que cae solo, «caido»/«rival»; si todo va con el índice, no hay pistas."""
+    from vp import ideas
+    b = {'d1': -1.5, 'd5': -1.0, 'd20': 0.0}
+    plano = [{'sector': 'salud', 'ret': {'d1': -1.4, 'd5': -1.2, 'd20': 0.5}, 'valores': [('UNH', {'d1': -1.0, 'd5': -1.0, 'd20': 1.0}), ('X', None)]}]
+    assert ideas.pistas(plano, b) == []
+    p = ideas.pistas([{'sector': 'salud', 'ret': {'d1': -5.0, 'd5': -7.0, 'd20': -6.0}, 'valores': []}], b)
+    assert len(p) == 1 and '«norma»' in p[0][1] and 'salud' in p[0][1], p
+    p = ideas.pistas([{'sector': 'bancos', 'ret': {'d1': -1.0, 'd5': -7.5, 'd20': -9.0}, 'valores': [('JPM', {'d1': -10.0, 'd5': -12.0, 'd20': -12.0})]}], b, 'Europa')
+    assert any('cinco sesiones' in t for _, t in p) and any('JPM' in t and '«caido»' in t and t.startswith('Europa') for _, t in p) and p == sorted(p, key=lambda x: -x[0]), p
+    p = ideas.pistas([{'sector': 'defensa', 'ret': {'d1': -1.0, 'd5': 1.0, 'd20': 12.0}, 'valores': [('LMT', {'d1': 8.0, 'd5': 9.0, 'd20': 15.0})]}], b)
+    assert any('veinte sesiones' in t and '«estructural»' in t for _, t in p) and any('LMT' in t and '«contagio»' in t for _, t in p), p
+    assert all(s != 'tecnología' for s in ideas.SECTORES_US) and len({e for e, _ in ideas.SECTORES_US.values()}) == len(ideas.SECTORES_US)
+    print('ok · ideas: barrido por sectores fuera de la tecnología (pistas frente al índice, sin red)')
+
+
 ALL = [test_causality, test_candles_planted, test_breakouts_planted, test_figures_planted, test_forming_figures, test_spent_target_and_first_break, test_watchlist, test_catalog, test_plan, test_plan_rules, test_min_stop_and_forming, test_shapes_geometry,
-       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas]
+       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas, test_ideas_barrido]
 
 if __name__ == '__main__':
     only = sys.argv[1:]                                                      # python tests/test_vp.py screen → solo las pruebas cuyo nombre contiene «screen»
