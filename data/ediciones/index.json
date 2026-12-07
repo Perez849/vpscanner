@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-07-1250",
+  "cuando": "2026-12-07T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "La ventana del pánico sigue abierta: se compran las petroleras",
+  "hoy": "Comprar el fondo de petroleras de EE. UU. (XOP) en la apertura de hoy: es la segunda compra del pánico del 20 de noviembre, con el sector que más se había castigado ese día. Nada más. El Nasdaq va +6,8 % y los chips −6,8 % desde la entrada; Nvidia cae otro 5 % por su problema propio.",
+  "accion": "comprar",
+  "vivas": 3
+ },
+ {
   "id": "2026-12-07-0741",
   "cuando": "2026-12-07T07:41:34Z",
   "tipo": "mañana",

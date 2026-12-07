@@ -263,6 +263,7 @@ def metricas(cl: Dict[str, Dict[str, float]]) -> Dict[str, Optional[float]]:
     m: Dict[str, Optional[float]] = {'spy_1d': r(spy), 'spy_3d': r(spy, 3), 'vix': vix[-1] if vix else None, 'vix_prev': vix[-2] if len(vix) > 1 else None,
                                      'tnx_1d': (tnx[-1] - tnx[-2]) if len(tnx) > 1 else None, 'tnx_10d': (tnx[-1] - tnx[-11]) if len(tnx) > 10 else None}
     m['panicos_recientes'] = panicos_recientes(cl)
+    m['peor_panico'] = {f: peor_sector({k: {d: v for d, v in c.items() if d <= f} for k, c in cl.items()}) for f, *_ in m['panicos_recientes']}   # el sector se elige el día del pánico, como en el entrenamiento
     m['peor_sector'] = peor_sector(cl)
     m['racha'] = sum(1 for k in range(1, min(len(spy), 6)) if spy[-k] < spy[-k - 1]) if len(spy) > 6 else None
     if m['racha'] is not None:                                            # días seguidos a la baja contando desde el último
@@ -369,8 +370,9 @@ def reglas(m: Dict[str, Optional[float]], movers: List[tuple], recientes: List[t
         out.append('Con el miedo alto, grandes hundidas un 20 % o más frente al S&P 500 en un mes: ' + ', '.join(f'{s_} {x:+.0f} %' for s_, x in hund[:12])
                    + '. Comprarlas ha dado +8,5 % a 60 sesiones (lección «miedo»), salvo un problema propio grave y confirmado: mira cuáles NO son tecnológicas.')
     for f, r, vx, k in m.get('panicos_recientes') or []:
+        pp = (m.get('peor_panico') or {}).get(f)                          # el sector más castigado el DÍA DEL PÁNICO (el de hoy puede ser otro: no es lo que se midió)
         out.append(f'Ventana abierta: pánico con miedo alto el {f} (S&P 500 {r:+.1f} %, VIX previo {vx:.1f}, hace {k} sesiones). Aún es IDEA (lecciones «panico» y «ventana»): '
-                   + (f'el sector no tecnológico más castigado del mes es {ps[1]} ({ps[0]}, {ps[2]:+.1f} %), o el Nasdaq-100. ' if ps else 'el Nasdaq-100. ') + 'Si ya hay una idea de pánico abierta con ese mismo vehículo, no se repite.')
+                   + (f'el sector no tecnológico más castigado del mes ese día fue {pp[1]} ({pp[0]}, {pp[2]:+.1f} % frente al S&P 500 en 20 sesiones), que comprado hasta 10 sesiones después ha dado +11,0 % sobre lo normal a 60 sesiones; o el Nasdaq-100 (+7,8 %). ' if pp else 'el Nasdaq-100. ') + 'Si ya hay una idea de pánico abierta con ese mismo vehículo, no se repite.')
     return out
 
 

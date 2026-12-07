@@ -1592,6 +1592,19 @@ def peor_rows(mask):
         out.append((i, rs[i], *[Av[i + h, j] / Ov[i + 1, j] - 1 - qbase(s_, h, hf) for h in (5, 20, 60)]))
     return out
 combo('Pánico con miedo alto → el sector más castigado del último mes (sin tecnología)', 'Comprar lo que más ha caído, no siempre el Nasdaq.', peor_rows(pan2 & (vixp >= 28)))
+def peor_lag(mask, lag):
+    """Como peor_rows, pero el sector se elige el día del pánico y se compra `lag` sesiones después (lección «ventana»)."""
+    out = []
+    for i in thin(idx[mask]):
+        k = i + lag
+        if k + 61 >= len(idx) or i < 21: continue
+        r20 = sorted((Av[i, col[s_]] / Av[i - 20, col[s_]] - 1, s_) for s_ in NT_ if np.isfinite(Av[i, col[s_]]) and np.isfinite(Av[i - 20, col[s_]]) and np.isfinite(Ov[k + 1, col[s_]]))
+        if not r20: continue
+        s_ = r20[0][1]; hf = 0 if i < CUT else 1; j = col[s_]
+        out.append((i, rs[i], *[Av[k + h, j] / Ov[k + 1, j] - 1 - qbase(s_, h, hf) for h in (5, 20, 60)]))
+    return out
+for lg in (5, 10):
+    combo(f'Pánico con miedo alto → el sector más castigado del mes (elegido el día del pánico), comprando {lg} sesiones después', '¿Se llega tarde al sector castigado?', peor_lag(pan2 & (vixp >= 28), lg))
 combo('Una grande NO tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', '¿La lección más fuerte vale fuera de la tecnología?', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and not es_tec(e[1])], 'self'))
 combo('Una grande tecnológica cae ≥ 10 % con el miedo alto → comprar la caída', 'Para comparar.', stock_rows([e for e in evs['caida'] if vxs(e) >= 28 and es_tec(e[1])], 'self'))
 combo('Tropiezo de una NO tecnológica con competidoras subiendo ≥ 2 % → sus competidoras', '¿El trasvase vale fuera de la tecnología?', stock_rows([e for e in evs['caida'] if e[4] >= 0.02 and not es_tec(e[1])], 'peers'))
