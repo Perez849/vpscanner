@@ -900,6 +900,34 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-07-comprar-grenergy-tras-caer-un-25-en-un-mes",
+   "fecha": "2026-12-07",
+   "titulo": "Comprar Grenergy tras caer un 25 % en un mes",
+   "tipo": "europa",
+   "valores": [
+    "GRE.MC"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-07-panico-petroleras",
+   "fecha": "2026-12-07",
+   "titulo": "La otra compra del pánico de noviembre: las petroleras",
+   "tipo": "panico",
+   "valores": [
+    "XOP"
+   ],
+   "dada": true,
+   "e5": null,
+   "e20": null,
+   "e60": null,
+   "conviccion": 2,
+   "comprada": true
   }
  ],
  "resumen": {
@@ -915,6 +943,19 @@
   }
  },
  "calibracion": {
+  "2": {
+   "ideas": 1,
+   "e20": {
+    "n": 0,
+    "media": null,
+    "aciertos": 0
+   },
+   "e60": {
+    "n": 0,
+    "media": null,
+    "aciertos": 0
+   }
+  },
   "3": {
    "ideas": 2,
    "e20": {
@@ -929,5 +970,5 @@
    }
   }
  },
- "generado": 1796632785
+ "generado": 1796647429
 }

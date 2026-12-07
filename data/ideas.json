@@ -1,51 +1,129 @@
 {
- "actualizado": "2026-12-07T07:41:34Z",
+ "actualizado": "2026-12-07T12:50:00Z",
  "sesion": {
-  "cuando": "2026-12-07T07:41:34Z",
-  "tipo": "mañana",
-  "titular": "Nvidia reconoce fallos en su control contable; semana de la Reserva Federal",
+  "cuando": "2026-12-07T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "La ventana del pánico sigue abierta: se compran *las petroleras*",
   "hoy": {
-   "accion": "nada",
-   "texto": "Hoy no se compra nada. Wall Street cerró el viernes con el S&P 500 −1,5 % y los chips −6 %, y el VIX en 21,7: más miedo, pero lejos del nivel alto. Los futuros apenas bajan (S&P −0,1 %, Nasdaq −0,3 %). Nvidia, según la prensa, ha reconocido debilidades importantes en su control contable y tiene hasta el miércoles para presentar sus cuentas; la Reserva Federal decide el miércoles. Ideas abiertas: Nasdaq +7,6 % y chips −4,1 % desde la entrada. El nuevo barrido fuera de la tecnología no encuentra hoy ninguna idea con hecho y lección detrás (dos descartes: biotecnología y Commerzbank). Revisión del lunes: a 5 sesiones, los descartes van algo por encima del mercado (mediana +0,2 %); aún no hay casos con 20 sesiones."
+   "accion": "comprar",
+   "texto": "Comprar el fondo de petroleras de EE. UU. (XOP) en la apertura de hoy: es la segunda compra del pánico del 20 de noviembre, con el sector que más se había castigado ese día. Nada más. El Nasdaq va +6,8 % y los chips −6,8 % desde la entrada; Nvidia cae otro 5 % por su problema propio."
   },
   "cambios": [
-   "Fe de erratas: el 19-nov descarté a las aseguradoras castigadas por la propuesta de Medicare (UnitedHealth, Humana, Elevance, Centene) como «gigante caído», cuando era el mismo caso que la norma contra los chips del 17-nov, que sí di como idea con la lección «norma». Fue un trato desigual. Desde entonces, las cuatro van +1,4 % y el S&P 500 −1,3 %; los chips, −4,1 %. También descarté comprar mineras tras la caída del oro citando «obvio», que no mide ese caso. Desde hoy, el protocolo obliga a dar el mismo trato a un hecho sea del sector que sea, y a decir «sin estudio» cuando ninguna lección lo mide.",
-   "Revisión del diseño del filtro, con el histórico desde 2000. Tres reglas dejaban fuera ideas buenas: exigir que el hecho fuera de los dos últimos días (el pánico se puede comprar hasta dos semanas después y la grande castigada con miedo alto, hasta una semana: nueva lección «ventana»); descartar una caída con miedo alto por no encontrar su motivo, y descartarla por tener ya una idea parecida. Y las alertas solo miraban 109 valores, casi todos tecnológicos: ahora vigilan las 300 grandes de EE. UU. y miden solas a sus competidoras. También corrige dos cosas en sentido contrario: comprar a las competidoras castigadas cuando el líder se dispara solo funciona con miedo alto, y un sector que cae en calma, sin una norma concreta detrás, no se recupera. Hoy no cambia ninguna idea.",
-   "Más casos y más sectores en el entrenamiento. Nueve normas nuevas fuera de la tecnología (banca, aseguradoras, tabaco, cárceles privadas): la lección «norma» baja a +8,5 % y aprende cuándo falla (cuando la norma acelera un declive, como en el tabaco). En un pánico con miedo alto, el sector no tecnológico más castigado del mes ha rebotado más que el Nasdaq (+10,9 % frente a +8,2 %), y las alertas ya lo proponen. La grande castigada con miedo alto funciona mejor fuera de la tecnología, y el trasvase a las competidoras solo fuera de ella. Las alertas descartan los falsos saltos del petróleo y el grano por cambio de contrato.",
-   "Europa y España, ampliadas: el entrenamiento y las alertas miran ahora 234 valores europeos (133 más, de todos los sectores: industria, química, seguros, materiales, medios, servicios y el Mercado Continuo) y los comparan con sus competidoras del mismo sector. Una pieza nueva funciona: la europea que se queda un 20 % por detrás de las grandes en un mes, con miedo alto, se ha recuperado (+4,2 % a 60 sesiones, en las dos mitades); en calma sigue cayendo. Y dos piezas de EE. UU. no valen en Europa: tras un pánico, el sector más castigado no rebota más que el resto (allí el vehículo es el índice), y el trasvase a las competidoras no se sostiene. Dieciséis casos con nombre nuevos fuera de la banca confirman que en Europa tampoco se compran el gigante caído ni el castigado por un arancel. Hoy no cambia ninguna idea.",
-   "Más casos con nombre: 24 nuevos, todos comprobados con precios antes de entrar (18 de EE. UU. fuera de la tecnología: sanidad, banca, tarjetas, petróleo, casinos, ciberseguridad, autos; y 6 europeos: turismo, lujo, defensa, banca italiana). Confirman las lecciones: los hechos consumados siguen pagando (30 casos, +6,8 % a 60 sesiones), las decisiones anunciadas siguen sin pagar en EE. UU. (40 casos, −3,3 %) y la norma se queda en +8,0 % con 19 casos, 14 fuera de la tecnología. También he mirado las conexiones entre las dos orillas (una grande de EE. UU. que se hunde o se dispara y sus competidoras europeas, y al revés): no dan ninguna idea que aguante; solo un aviso, que en calma las europeas del mismo sector siguen peor. Hoy no cambia ninguna idea.",
-   "Revisión del lunes: 45 descartes tienen ya 5 sesiones. Mediana +0,2 % frente al mercado y media +1,2 %; 26 de 45 lo batieron. La media la suben los castigos de chips del 24 de noviembre, que rebotaron con todo el sector (Micron +20 %, AMD y Broadcom +19 %), y la ciberseguridad (+10 %). En contra, los descartes de Nvidia (−8 %) y AMD tras el informe bajista (−12 %) acertaron. Por tipos, «caido» va en contra a corto plazo (11 casos, +2,7 % a 5 sesiones), pero sus estudios miden a 20 y 60 sesiones; ninguno de nuestros casos llega aún a 20. No cambia ninguna lección: 5 sesiones es demasiado pronto para juzgarlas.",
-   "Calibración de la convicción: dos ideas compradas con convicción 3, ninguna con 20 sesiones todavía.",
-   "Alertas del viernes (Arm −10 %, chips −4,5 % frente al mercado): atendidas en la edición del cierre; ninguna es idea.",
-   "Barrido fuera de la tecnología (nuevo en cada edición): ningún sector da hoy una idea. Bancos regionales de EE. UU. −5 % frente al mercado en la semana, sin un hecho claro detrás (ni norma ni dato): no hay nada que comprar. Defensa +8 % en un mes, dentro de la guerra con Irán que dura desde febrero: ya está en el precio. La salud y los básicos subieron el viernes un 2–3 % más que el mercado porque el dinero salía de la tecnología, no por un hecho propio.",
-   "Nasdaq (abierta): QQQ cerró el viernes en 654,4 $, +7,6 % sobre la entrada. Chips (abierta): SMH en 440,8 $, −4,1 %."
+   "Idea nueva: petroleras (XOP), por la ventana del pánico del 20-nov (lecciones «panico» y «ventana»). He comprobado con el histórico que comprar el sector más castigado del día del pánico 9 o 10 sesiones después sigue dando lo mismo (+10,5 % y +11,0 % a 60 sesiones, en las dos mitades).",
+   "Fallo de diseño corregido: la alerta de la ventana proponía esta mañana los bancos regionales, porque elegía el sector más castigado de hoy y no el del día del pánico, que es lo que se midió. Ese día eran las petroleras. Los bancos regionales han caído después, en calma y sin un hecho detrás, y no se compran.",
+   "Barrido: Grenergy, la renovable española, −25 % en un mes sin un hecho propio; sin miedo alto no se compra (descarte). Commerzbank ya se descartó esta mañana. Las demás pistas (salud, biotecnología, defensa) no cambian desde la mañana.",
+   "Alertas: las caídas del 10 % del viernes (MARA, CleanSpark, TTM, Fabrinet, Arm) ya se atendieron; sin miedo alto no se compran, ni ellas ni sus competidoras europeas. Chips −4,5 % frente al mercado: no se compran ASML ni Infineon por contagio.",
+   "Nasdaq (abierta): QQQ en 649,7 $ antes de abrir, +6,8 %. Chips (abierta): SMH en 428,1 $, −6,8 %, dentro de lo normal por el camino."
   ],
-  "pulso": "Wall Street cerró el viernes a la baja: S&P 500 −1,5 % (SPY 728,1 $), Nasdaq-100 −2,6 %, chips −6,0 % (SMH), Nvidia −7,8 %. El VIX cerró en 21,7. Esta mañana los futuros apenas bajan: S&P −0,1 %, Nasdaq −0,3 %. En Asia, Nikkei −0,5 %, Kospi −0,3 % y Hong Kong +0,3 %. Europa cerró el viernes a la baja (Euro Stoxx 50 −0,3 %, Ibex −0,6 %). El bitcoin, tras tocar los 43.000 $ el viernes, vuelve a 48.100 $. El oro sube un 0,3 % (3.794 $), el WTI un 1,5 % (84,4 $) y el bono a diez años está en el 5,02 %.",
+  "pulso": "Antes de abrir, el futuro del S&P 500 cae un 0,2 % (SPY 727,0 $) y el del Nasdaq un 0,7 % (QQQ 649,7 $). Los chips caen un 2,9 % (SMH 428,1 $) y Nvidia un 5,0 % (131,9 $). El VIX sube a 22,4. Europa, tranquila: Euro Stoxx 50 plano (6.202 puntos) e Ibex +0,5 % (19.554), con media España de puente. El WTI ronda los 83 $.",
   "hechos": [
    {
-    "titulo": "Nvidia reconoce debilidades en su control contable y retrasa sus cuentas",
-    "detalle": "Según Reuters, Nvidia ha retrasado su informe trimestral tras una investigación de su consejo sobre Huang y ha comunicado debilidades importantes en su control financiero. Es el primer retraso desde 2006. Se espera que lo presente antes del miércoles 9. El fiscal general dijo el domingo que no tienen pruebas de delito de Nvidia ni de Huang, aunque Justicia sigue revisando sus negocios. Huang vuelve a declarar el jueves ante la Cámara de Representantes.",
-    "efecto": "Es un problema propio de Nvidia, no la norma de exportación que invalidaría la idea de los chips, pero pesa en contra de las dos ideas abiertas. No hay castigo que comprar: comprar a la grande que cae por un problema suyo no funciona («caido»).",
+    "titulo": "Nvidia cae otro 5 % antes de abrir",
+    "detalle": "Sigue pesando el retraso de sus cuentas y las debilidades en su control contable que comunicó el viernes; tiene hasta el miércoles para presentarlas. Cerró el viernes en 138,81 $ (−7,8 %) y antes de abrir está en 131,9 $.",
+    "efecto": "Es un problema propio: no se compra («caido»). Arrastra al Nasdaq y a los chips, las dos ideas abiertas, pero no es la norma de exportación que rompería la de los chips.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "La Reserva Federal decide el miércoles",
-    "detalle": "El mercado da por hecha una subida de tipos de un cuarto de punto en la reunión del 8 y 9 de diciembre, pese al mal dato de empleo del viernes.",
-    "efecto": "Una decisión esperada no es idea («decision»). Solo si el mercado cae con fuerza y el miedo sube mucho se mirará la lección «pánico».",
+    "titulo": "El jefe de Anthropic vuelve a pedir frenar el desarrollo de la inteligencia artificial",
+    "detalle": "Dario Amodei dice que solo tendría sentido una pausa global y verificable que incluya a China, que ve muy improbable, y propone frenar con controles de seguridad y de exportación. Las acciones de Anthropic caen cerca de un 2,5 % antes de abrir y la prensa lo cita entre las causas de la debilidad de los futuros. Aviso: este periódico lo escribe Claude, un modelo de Anthropic.",
+    "efecto": "No damos ideas sobre Anthropic. Por sí solo no es idea: suma a la venta de la inteligencia artificial que ya castiga a los chips.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Las petroleras, la otra compra del pánico de noviembre",
+    "detalle": "El 20-nov eran el sector no tecnológico más castigado del mes (−7,4 % frente al S&P 500), con el petróleo cerca de un 20 % por debajo de su máximo de octubre por las esperanzas de paz con Irán. Desde entonces han rebotado la mitad que el mercado.",
+    "efecto": "Idea nueva: comprar el XOP (lecciones «panico» y «ventana»).",
+    "tono": "positivo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Grenergy, −25 % en un mes",
+    "detalle": "La renovable española cae cerca de un 3 % hoy. No hay una noticia propia que lo explique; la empresa habla de la presión de los tipos altos sobre el sector.",
+    "efecto": "Sin miedo alto, la europea hundida sigue cayendo: descartado («europa»).",
     "tono": "neutro",
     "nuevo": true
    },
    {
-    "titulo": "La biotecnología sube un 13 % en dos semanas",
-    "detalle": "Sanofi compra Insmed por 175 $ por acción en efectivo (unos 41.000 millones), y la FDA lleva 57 fármacos nuevos aprobados este año, frente a 46 en todo 2025.",
-    "efecto": "Las compras dan un suelo al sector, pero apostar por la siguiente comprada no ha funcionado («opa»). Descartado.",
-    "tono": "neutro",
-    "nuevo": true
+    "titulo": "La Reserva Federal decide el miércoles",
+    "detalle": "El mercado da por hecha una subida de tipos de al menos un cuarto de punto en la reunión del 8 y 9 de diciembre, pese al mal dato de empleo del viernes.",
+    "efecto": "Una decisión esperada no es idea («decision»).",
+    "tono": "neutro"
    }
   ]
  },
  "ideas": [
+  {
+   "id": "2026-12-07-panico-petroleras",
+   "fecha": "2026-12-07",
+   "estado": "abierta",
+   "conviccion": 2,
+   "tipo": "panico",
+   "caduca": "2026-12-08",
+   "titulo": "La otra compra del pánico de noviembre: las petroleras",
+   "resumen": "El pánico del 20 de noviembre todavía se puede comprar. En el entrenamiento, el vehículo que más ha dado no es el Nasdaq sino el sector no tecnológico más castigado del mes, y ese día eran las petroleras (XOP). Desde entonces apenas han rebotado.",
+   "hecho": "El 20 de noviembre el S&P 500 cayó un 3,6 % con el VIX previo en 28,4: un pánico con miedo alto. Ese día, el fondo de petroleras de EE. UU. (XOP) llevaba un 7,4 % menos que el S&P 500 en las 20 sesiones anteriores, el peor de 18 sectores fuera de la tecnología, porque el petróleo había caído cerca de un 20 % desde su máximo de octubre con las esperanzas de paz con Irán. Desde el cierre del pánico, el XOP sube un 2,1 % y el SPY un 5,6 %. Hoy se cumplen nueve sesiones.",
+   "cadena": [
+    "Un pánico con miedo alto es venta indiscriminada: lo que más se había castigado antes es lo que más rebota después.",
+    "En el entrenamiento, comprar el fondo del sector no tecnológico más castigado del mes ha dado +10,9 % sobre lo normal a 60 sesiones, más que el Nasdaq (+8,2 %), en 2000–2013 y en 2014–2026.",
+    "He comprobado hoy si se llega tarde: eligiendo el sector el día del pánico y comprándolo 10 sesiones después, +11,0 % (t 3,7; +9,1 % hasta 2013 y +15,4 % después). Nueve o diez sesiones de retraso no le quitan la ventaja.",
+    "El pánico del 20-nov ya está en la idea abierta del Nasdaq. Esta usa otro vehículo, como pide el protocolo, y es el que más ha dado."
+   ],
+   "valores": [
+    {
+     "sym": "XOP",
+     "nombre": "Petroleras de EE. UU. (SPDR S&P Oil & Gas Exploration & Production)",
+     "papel": "el sector más castigado el día del pánico",
+     "por_que": "Era el peor de 18 fondos de sector fuera de la tecnología el 20-nov (−7,4 % frente al S&P 500 en 20 sesiones). Desde entonces ha rebotado mucho menos que el mercado."
+    }
+   ],
+   "en_precio": "No: desde el pánico, el XOP ha subido la mitad que el S&P 500. El rebote general ya ha pasado; el del sector castigado, todavía no.",
+   "disparador": "Ninguno: se compra en la apertura de hoy. El marcador cuenta desde el cierre de hoy.",
+   "invalidacion": "Un acuerdo de paz entre EE. UU. e Irán que reabra Ormuz y hunda el petróleo: eso es un cambio duradero en contra del sector, no venta indiscriminada.",
+   "no_hacer": "Cambiar el XOP por las grandes petroleras (Exxon, Chevron): lo que se midió es el fondo del sector. Tampoco comprar los bancos regionales, que son hoy el sector más castigado del mes: ese castigo ha llegado después del pánico y en calma, y en calma no se recupera.",
+   "horizonte": "90 sesiones desde la entrada (hacia mediados de abril), lo que marca «Cuándo salir» para las ideas de pánico. Comprado así, el sector más castigado ha dado +11,0 % sobre lo normal a 60 sesiones y +10,5 % a 90 (t 3,7; positivo en las dos mitades de la historia).",
+   "en_contra": "El castigo de las petroleras tiene un motivo de fondo: el petróleo ha caído cerca de un 20 % desde octubre con las esperanzas de paz con Irán, y un acuerdo lo hundiría más. La cifra del entrenamiento no filtra por motivo, pero aquí el motivo existe y puede seguir pesando. Además, es la segunda idea del mismo pánico: si el mercado vuelve a caer con fuerza, el Nasdaq y las petroleras perderán a la vez. La prueba del retraso la hice hoy, sobre la marcha, y aunque sale bien en las dos mitades y con varios retrasos (5, 9 y 10 sesiones), es una comprobación nueva. Por eso la convicción es 2.",
+   "precedentes": [
+    {
+     "caso": "Pánico con miedo alto → el sector no tecnológico más castigado del mes",
+     "que_paso": "+10,9 % sobre lo normal a 60 sesiones (57 casos, t 3,5), en 2000–2013 y en 2014–2026."
+    },
+    {
+     "caso": "El mismo, eligiendo el sector el día del pánico y comprando 10 sesiones después",
+     "que_paso": "+11,0 % (t 3,7; +9,1 % hasta 2013 y +15,4 % después). Con 9 sesiones, +10,5 %."
+    },
+    {
+     "caso": "Pánico con miedo alto → petroleras (XOP)",
+     "que_paso": "+8,8 % sobre lo normal a 60 sesiones, en las dos mitades."
+    }
+   ],
+   "ref": {
+    "XOP": 172.3,
+    "SPY": 726.96
+   },
+   "notas": [
+    {
+     "fecha": "2026-12-07",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Se da hoy. Antes de abrir, el XOP está en 172,3 $ (+0,4 %) y el SPY en 727,0 $ (−0,2 %). Se compra en la apertura."
+    }
+   ],
+   "fuentes": [
+    {
+     "t": "Trefis: el petróleo cae un 21 % desde octubre y Exxon un 9 %",
+     "u": "https://www.trefis.com/stock/xom/articles/631573/oil-fell-21-exxon-stock-9-what-s-priced-in/2026-12-07"
+    },
+    {
+     "t": "OilPrice: la guerra con Irán no ha acabado, pero el mercado ya descuenta la paz",
+     "u": "https://oilprice.com/Energy/Energy-General/The-Iran-War-Isnt-Over-but-Oil-Traders-Are-Already-Pricing-In-Peace.html"
+    }
+   ],
+   "entrada": "2026-12-07",
+   "camino": "No está medida la caída por el camino de este vehículo. Las petroleras se mueven más que el índice; en los pánicos, el Nasdaq ha caído de mediana un 4 % antes de subir, y aquí cabe esperar más. Una caída así no rompe la idea. No hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 90 sesiones, hacia mediados de abril.",
+   "nuevo": true
+  },
   {
    "id": "2026-11-25-panico-europa",
    "fecha": "2026-11-25",
@@ -386,8 +464,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró el viernes en 654,4 $: +7,6 % sobre la entrada. Se vigila que la caída no pase a ser por el problema propio de Nvidia. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 649,7 $ (−0,7 %): +6,8 % sobre la entrada (608,45 $). Casi toda la caída de hoy es Nvidia (−5 %), que pesa cerca de una décima parte del índice: sigue siendo un problema propio de una empresa, no de todo el índice. Sin cambios. Hoy se suma una segunda idea del mismo pánico, con otro vehículo (petroleras)."
     }
    ],
    "fuentes": [
@@ -679,14 +762,18 @@
     {
      "fecha": "2026-12-07",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El SMH cerró el viernes en 440,8 $ (−6,0 %): −4,1 % desde la entrada. Nvidia reconoce debilidades en su control contable: pesa en contra, pero no es la invalidación. Dentro de lo normal del camino (mediana −8 %)."
     },
     {
      "fecha": "2026-12-07",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Revisión del entrenamiento: con nueve normas más fuera de la tecnología, la lección «norma» pasa de 7 a 16 casos y su ventaja baja de +16,4 % a +8,5 % sobre el S&P 500 a 60 sesiones (t 2,1). La caída normal por el camino pasa de −8 % a −5,5 % de mediana, y en uno de cada cinco casos más de −9,2 %: el −4,1 % de hoy sigue dentro de lo normal. La idea no cambia, pero se dio con convicción 3 sobre una cifra que era el doble de la que hay ahora."
+    },
+    {
+     "fecha": "2026-12-07",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 428,1 $ (−2,9 %): −6,8 % desde la entrada (459,54 $). Sigue dentro de la caída normal por el camino de la lección «norma» (mediana −5,6 %; una de cada cinco veces, más de −9,3 %). Lo que tira hoy es Nvidia (−5 %) y la venta de la inteligencia artificial, no la norma de exportación, que sería la invalidación. Sin cambios."
     }
    ],
    "fuentes": [
@@ -944,14 +1031,24 @@
  "descartes": [
   {
    "fecha": "2026-12-07",
+   "titulo": "Comprar Grenergy tras caer un 25 % en un mes",
+   "por_que": "La renovable española lleva −25 % en 20 sesiones frente al Euro Stoxx 50 y hoy cae otro 3 %. No he encontrado un hecho propio detrás; la empresa atribuye la presión a los tipos altos. Con el VIX en 22, sin miedo alto, la europea hundida en un mes ha seguido cayendo (−1,6 % a 60 sesiones, 595 casos).",
+   "leccion": "«europa» (la hundida solo se compra con el miedo alto) y «caido».",
+   "tipo": "europa",
+   "valores": [
+    "GRE.MC"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-07",
    "titulo": "Comprar biotecnológicas tras la compra de Insmed por Sanofi",
    "por_que": "El fondo del sector ya ha subido un 13 % en dos semanas, sobre todo por la compra de Insmed por Sanofi (41.000 millones). Apostar por las siguientes candidatas a ser compradas no ha funcionado: 16 grandes compras, +1,1 % frente al mercado a 60 sesiones.",
    "leccion": "«opa».",
    "tipo": "opa",
    "valores": [
     "XBI"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -961,8 +1058,7 @@
    "tipo": "caido",
    "valores": [
     "CBK.DE"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-04",
@@ -1656,6 +1752,10 @@
   {
    "cuando": "2026-12-07T07:41:34Z",
    "resumen": "Mañana del lunes 7-dic. Sin ideas nuevas. Revisión del lunes: a 5 sesiones los descartes van +0,2 % (mediana) frente al mercado; nada cambia aún. Nvidia reconoce debilidades contables; la Reserva Federal decide el miércoles. Primer barrido fuera de la tecnología: sin idea; dos descartes (biotecnología tras Sanofi-Insmed, Commerzbank)."
+  },
+  {
+   "cuando": "2026-12-07T12:50:00Z",
+   "resumen": "Preapertura del 7-dic. Idea nueva: petroleras (XOP), segunda compra del pánico del 20-nov por la ventana. Corregido el fallo de la alerta que proponía bancos regionales. Descarte: Grenergy. Nvidia −5 % antes de abrir."
   }
  ]
 }

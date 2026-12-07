@@ -1382,6 +1382,8 @@ def test_ideas_eventos():
     assert ideas.panicos_recientes({'SPY': flat(), '^VIX': vix}) == []
     m = ideas.metricas(cl)
     assert m['panicos_recientes'] == pr and any('Ventana abierta: pánico' in x for x in ideas.reglas({**base, 'panicos_recientes': pr}, []))
+    a = ideas.reglas({**base, 'panicos_recientes': pr, 'peor_sector': ('KRE', 'bancos regionales', -7.0), 'peor_panico': {pr[0][0]: ('XOP', 'petroleras', -7.4)}}, [])
+    assert any('Ventana abierta' in x and 'XOP' in x and 'KRE' not in x for x in a), a              # el sector del día del pánico, no el de hoy
     a = ideas.reglas({**base, 'oil_1d': -0.06, 'oil_fondo': -0.004, 'trigo_1d': 0.05, 'trigo_fondo': 0.045}, [])
     assert any('cambio de contrato' in x and 'USO' in x for x in a) and not any(x.startswith('Petróleo -6.0 %: no comprar') for x in a) and any(x.startswith('Trigo') and 'fertilizantes' in x for x in a), a
     a = ideas.reglas({**base, 'oil_1d': -0.06, 'oil_fondo': None}, [])                # sin el fondo, como antes
