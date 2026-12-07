@@ -356,6 +356,96 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     return al
 
 
+# ── barrido por sectores fuera de la tecnología: pistas para buscar ideas donde no mira el titular del día ──
+SECTORES_US = {                                                           # sector: (fondo del sector, valores grandes)
+    'salud': ('XLV', 'UNH LLY JNJ MRK ABBV PFE TMO ISRG CVS HUM ELV'),
+    'biotecnología': ('XBI', 'AMGN GILD VRTX REGN BIIB MRNA'),
+    'energía': ('XLE', 'XOM CVX COP SLB EOG OXY'),
+    'bancos': ('XLF', 'JPM BAC WFC C GS MS'),
+    'bancos regionales': ('KRE', ''),
+    'seguros': ('KIE', 'PGR TRV CB ALL'),
+    'industria': ('XLI', 'CAT DE GE HON UNP'),
+    'defensa': ('ITA', 'LMT RTX NOC GD LHX'),
+    'aerolíneas y viajes': ('JETS', 'DAL UAL AAL LUV BKNG MAR'),
+    'transporte': ('IYT', 'UPS FDX CSX ODFL'),
+    'consumo': ('XLY', 'HD LOW NKE MCD SBUX TGT'),
+    'alimentación y básicos': ('XLP', 'PG KO PEP WMT COST MDLZ'),
+    'eléctricas': ('XLU', 'NEE DUK SO CEG VST'),
+    'materiales y minas': ('XLB', 'LIN FCX NEM NUE DOW'),
+    'agricultura y fertilizantes': ('MOO', 'MOS CF NTR ADM'),
+    'constructoras': ('XHB', 'DHI LEN PHM'),
+    'inmobiliario': ('XLRE', 'PLD AMT EQIX O'),
+    'medios y telecos': ('XLC', 'DIS CMCSA T VZ'),
+}
+
+
+def _rets(sym: str) -> Optional[Dict[str, float]]:
+    """Variación de 1, 5 y 20 sesiones con la barra de hoy si la hay (%)."""
+    b = _raw(sym, '3mo')
+    if b is None:
+        return None
+    c = [float(x) for x in b['c'] if x]
+    if len(c) < 22:
+        return None
+    return {'d1': 100 * (c[-1] / c[-2] - 1), 'd5': 100 * (c[-1] / c[-6] - 1), 'd20': 100 * (c[-1] / c[-21] - 1)}
+
+
+def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.') -> List[tuple]:
+    """Pistas (fuerza, texto) a partir de cómo se mueven los sectores y sus valores frente al índice. Pura: sin red.
+    No son ideas: dicen dónde buscar el hecho y qué lección lo juzga."""
+    out: List[tuple] = []
+    for f in filas:
+        s, r = f['sector'], f.get('ret')
+        rel = {k: r[k] - bench[k] for k in ('d1', 'd5', 'd20')} if r else None
+        if rel:
+            if rel['d1'] <= -3:
+                out.append((abs(rel['d1']), f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Busca la causa: una norma o un arancel («norma», «aranceles»), el miedo general («miedo») o un contagio («contagio»).'))
+            elif rel['d5'] <= -5:
+                out.append((abs(rel['d5']), f'{region} · {s}: {rel["d5"]:+.1f} % en cinco sesiones frente al índice. ¿Hay un hecho detrás (una norma, un dato, un competidor)? Si es un castigo a todo el sector por una norma, es la lección «norma».'))
+            if rel['d1'] >= 3:
+                out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. ¿Es un hecho consumado que cambia lo que ganarán durante trimestres («estructural»)? Si solo es una materia prima o un dato, «obvio».'))
+            elif rel['d20'] >= 8:
+                out.append((rel['d20'] / 2, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. Si hay un hecho estructural detrás, aún puede durar («estructural»); si no, ya está en el precio.'))
+        sd1 = rel['d1'] if rel else 0.0
+        for v, x in f.get('valores', []):
+            if not x:
+                continue
+            vr = x['d1'] - bench['d1']
+            if vr <= -7 and vr - sd1 <= -5:
+                out.append((abs(vr), f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión, mucho peor que su sector: ¿problema propio («caido»)? ¿Suben sus competidoras («rival»)?'))
+            elif vr >= 7 and vr - sd1 >= 5:
+                out.append((vr, f'{region} · {v} ({s}) {x["d1"]:+.1f} % en la última sesión: ¿caen sus competidoras sin motivo propio («contagio»)? ¿Hay un hecho duradero («estructural»)?'))
+            elif x['d20'] - bench['d20'] <= -20:
+                out.append((abs(x['d20'] - bench['d20']) / 2, f'{region} · {v} ({s}) {x["d20"]:+.1f} % en veinte sesiones: si el castigo es por un hecho pasajero o por el sector y no por la empresa, mira «miedo» y «norma»; si es suyo, «caido».'))
+    return sorted(out, key=lambda t: -t[0])
+
+
+def barrido(n: int = 15) -> List[str]:
+    """Recorre los sectores que no son tecnología, en EE. UU. y en Europa, y escribe las pistas más fuertes del día. Cada pista se atiende en la edición
+    (idea, descarte o «no hay hecho detrás») junto con las alertas."""
+    from concurrent.futures import ThreadPoolExecutor
+    eu_sec: Dict[str, List[str]] = {}
+    for sym, sec in europa.SECTOR.items():
+        if 'tecnolog' not in sec:
+            eu_sec.setdefault(sec, []).append(sym)
+    syms = ['SPY', '^STOXX50E'] + [e for e, _ in SECTORES_US.values()] + [v for _, vs in SECTORES_US.values() for v in vs.split()] + [v for vs in eu_sec.values() for v in vs]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        R = dict(zip(syms, ex.map(_rets, syms)))
+    filas_us = [{'sector': s, 'ret': R.get(e), 'valores': [(v, R.get(v)) for v in vs.split()]} for s, (e, vs) in SECTORES_US.items()]
+    filas_eu = []
+    for s, vs in eu_sec.items():
+        ok = [R[v] for v in vs if R.get(v)]
+        avg = {k: sum(x[k] for x in ok) / len(ok) for k in ('d1', 'd5', 'd20')} if ok else None    # Europa: media de los valores del sector (no hay un fondo por sector en la lista)
+        filas_eu.append({'sector': s, 'ret': avg, 'valores': [(v, R.get(v)) for v in vs]})
+    P = (pistas(filas_us, R['SPY'], 'EE. UU.') if R.get('SPY') else []) + (pistas(filas_eu, R['^STOXX50E'], 'Europa') if R.get('^STOXX50E') else [])
+    P.sort(key=lambda t: -t[0])
+    print('BARRIDO FUERA DE LA TECNOLOGÍA (pistas, no ideas: cada una se atiende con un hecho o se dice que no lo hay)')
+    print('   sectores de EE. UU. frente al S&P 500 (1 / 5 / 20 sesiones): ' + ' · '.join(f'{s} {R[e]["d1"] - R["SPY"]["d1"]:+.1f}/{R[e]["d5"] - R["SPY"]["d5"]:+.1f}/{R[e]["d20"] - R["SPY"]["d20"]:+.1f}' for s, (e, _) in SECTORES_US.items() if R.get(e) and R.get('SPY')))
+    for _, t in P[:n] or [(0, 'Ningún sector ni valor se sale de lo normal hoy.')]:
+        print(' · ' + t)
+    return [t for _, t in P[:n]]
+
+
 def main(out: str = 'data') -> None:
     ideas = json.load(open(f'{out}/ideas.json', encoding='utf-8'))['ideas']
     syms = sorted({s for i in ideas for s in symbols(i)} | {indice(i) for i in ideas} | {'SPY', '^STOXX50E'})
@@ -387,7 +477,9 @@ def main(out: str = 'data') -> None:
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['alertas']:                                         # python -m vp.ideas alertas [vivo|cierre] [carpeta]
+    if sys.argv[1:2] == ['barrido']:                                         # python -m vp.ideas barrido
+        barrido()
+    elif sys.argv[1:2] == ['alertas']:                                       # python -m vp.ideas alertas [vivo|cierre] [carpeta]
         a_ = sys.argv[2:]
         alertas(next((x for x in a_ if x not in ('vivo', 'cierre')), 'data'), True if 'vivo' in a_ else False if 'cierre' in a_ else None)
     else:

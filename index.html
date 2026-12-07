@@ -816,6 +816,8 @@ function renderIdeas() {
   if (!D) { $('#view').innerHTML = '<div class="empty">Todavía no hay ninguna lectura guardada (data/ideas.json).</div>'; return; }
   const ses = D.sesion || {}, ideas = D.ideas || [], live = ideas.filter(i => i.estado !== 'cerrada'), closed = ideas.filter(i => i.estado === 'cerrada'), facts = ses.hechos || [], disc = D.descartes || [];
   const nx = nextRun(), when = ses.cuando ? new Date(ses.cuando) : null;
+  const dia = when ? when.toLocaleDateString('sv-SE', {timeZone: 'Europe/Madrid'}) : '', discHoy = disc.filter(d => d.fecha === dia), discAnt = disc.filter(d => d.fecha !== dia);   // descartes del día de la edición; los anteriores van plegados
+  const disHtml = d => `<div class="x-dis x-rv"><h4>${d.nuevo ? NEW : ''}${esc(d.titulo)}</h4><div><p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`;
   const tick = facts.map(h => `<span style="--tc:${TONE[h.tono] || TONE.neutro}">${esc(h.titulo)}</span>`).join('');
   const sd = side(), hoy = ses.hoy || null, camb = ses.cambios || [];
   const ageH = when ? (Date.now() - when) / 36e5 : 0, wd = new Date().getUTCDay(), stale = !S.arch && when && ageH > (wd === 0 || wd === 6 || wd === 1 ? 80 : 30);
@@ -831,7 +833,7 @@ function renderIdeas() {
     <div class="x-stats">
       <div class="x-stat"><span class="x-mono">Ideas vivas</span><b data-n="${live.length}">${live.length}</b></div>
       <div class="x-stat"><span class="x-mono">Hechos en el radar</span><b data-n="${facts.length}">${facts.length}</b></div>
-      <div class="x-stat"><span class="x-mono">Descartadas hoy</span><b data-n="${disc.length}">${disc.length}</b></div>
+      <div class="x-stat"><span class="x-mono">Descartadas hoy</span><b data-n="${discHoy.length}">${discHoy.length}</b></div>
       <div class="x-stat"><span class="x-mono">Próxima edición</span><b>${nx ? madrid(nx, {hour: '2-digit', minute: '2-digit'}) : '—'}<small id="aicount">${nx ? 'en ' + untilTxt(nx) : ''}</small></b></div>
     </div></div>${sd}</section>
 
@@ -844,7 +846,8 @@ function renderIdeas() {
     <div class="x-wire">${facts.map((h, i) => `<div class="x-rad" style="--tc:${TONE[h.tono] || TONE.neutro}"><div class="ix">${{riesgo: 'Riesgo', oportunidad: 'Oportunidad', neutro: 'Contexto'}[h.tono] || 'Contexto'}${h.nuevo ? NEW : ''}</div><h4>${esc(h.titulo)}</h4><p>${esc(h.detalle)}</p><div class="ef"><span class="x-mono">Qué implica</span>${esc(h.efecto)}</div></div>`).join('')}</div></section>` : ''}
 
   ${disc.length ? `<section class="x-sec">${secHead('<b>Papelera</b> · Descartadas', 'Parecían buenas <em>y no te las doy</em>', 'Tan importante como dar una idea es saber cuál callarse. Cada descarte lleva la lección del entrenamiento que lo explica.')}
-    ${disc.map(d => `<div class="x-dis x-rv"><h4>${d.nuevo ? NEW : ''}${esc(d.titulo)}</h4><div><p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</section>` : ''}
+    ${discHoy.length ? discHoy.map(disHtml).join('') : '<p class="x-subp">Hoy no hay descartes nuevos.</p>'}
+    ${discAnt.length ? `<details class="x-dayg"><summary class="x-day"><span>Descartes de días anteriores</span><small>${discAnt.length}</small></summary>${discAnt.map(d => `<div class="x-dis x-rv"><h4><small class="x-mono">${fdate(d.fecha)}</small> ${esc(d.titulo)}</h4><div><p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</details>` : ''}</section>` : ''}
 
   <section class="x-sec">${secHead('<b>Resultados</b> · Marcador', 'Cada idea, <em>contra el S&amp;P 500</em>', 'Las ideas no se borran ni se retocan. Una idea abierta cuenta desde el cierre del día en que se compró; hasta que exista ese cierre, sale como pendiente. Las que siguen en vigilancia se miden desde el precio del día en que se dieron, solo como referencia.')}
     ${live.map(scRow).join('')}
