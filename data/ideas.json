@@ -1,56 +1,56 @@
 {
- "actualizado": "2026-12-08T12:45:00Z",
+ "actualizado": "2026-12-08T20:15:00Z",
  "sesion": {
-  "cuando": "2026-12-08T12:45:00Z",
-  "tipo": "preapertura",
-  "titular": "Cheniere y Roivant entran en el S&P 500: *se compran en la apertura*",
+  "cuando": "2026-12-08T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Comcast y Charter saltan, la Reserva Federal decide mañana: *nada que comprar* al cierre",
   "hoy": {
-   "accion": "comprar",
-   "texto": "Comprar Cheniere Energy (LNG) y Roivant Sciences (ROIV) en la apertura de hoy, a partes iguales, con convicción 1: entran en el S&P 500 el 21 de diciembre y hoy es la segunda sesión desde el anuncio, la última que permite la lección. Se sale a las 20 sesiones, hacia el 6 de enero. Nada más; las tres ideas abiertas siguen igual."
+   "accion": "nada",
+   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. Wall Street rebota (S&P 500 +0,5 %) y el VIX baja a 21,7, lejos del miedo alto. Los grandes movimientos del día (Comcast y Charter arriba, Stellantis y la biotecnología abajo) no encajan con ninguna lección que dé. Mañana, a las 20:00 hora española, decide la Reserva Federal. Las cuatro ideas abiertas siguen igual."
   },
   "cambios": [
-   "Idea nueva: Cheniere y Roivant, por su entrada en el S&P 500 (lecciones «impulso_corto» y «ventana»), con convicción 1. El anuncio llegó el viernes 4 tras el cierre y las ediciones de ayer no lo recogieron; hoy, segunda sesión desde el anuncio, aún entra en lo medido (+5,6 % en 20 sesiones, 10 casos, t 1,4).",
-   "Alertas: Tesla y SanDisk ya se descartaron ayer; la ventana del pánico del 20-nov ya tiene sus dos vehículos abiertos (QQQ y XOP). No cambia nada.",
-   "Barrido: Grenergy y Commerzbank siguen hundidas en un mes, en calma; ya se descartaron ayer. La biotecnología, sin un hecho nuevo detrás (ver la mañana).",
-   "Europa: Thyssenkrupp cae un 6,2 % tras prever un flujo de caja negativo para el ejercicio. Es una caída propia en calma: no se compra («europa», «caido»). La banca sube (BNP Paribas, Société Générale, Sabadell, BBVA) sin un hecho concreto nuevo detrás.",
-   "Rumor: Bloomberg informó el viernes 4 de que Samsung está cerca de comprar Modexus (antes Modine), fabricante de refrigeración para centros de datos, por unos 15.000 millones de dólares. Ni Samsung ni Modexus lo confirman, y la acción ya subió un 39 % el lunes. No es idea: es un rumor y ya está en el precio («opa»).",
-   "Ideas abiertas antes de abrir: Nasdaq (QQQ) 648,9 $, +6,7 % desde la entrada; chips (SMH) 430,6 $, −6,3 %; petroleras (XOP) en torno a 171,0 $. Ninguna invalidación."
+   "Alertas: Charter +10,4 %, con Comcast +8,0 % por su plan de separar NBCUniversal y Sky y una mejora de recomendación. Es un plan anunciado y buenas noticias propias: descartadas («decision», «empresa»); las competidoras no se compran por contagio sin miedo alto.",
+   "Alertas: el trigo sube un 5,1 % en el futuro continuo, pero su fondo (WEAT) no se mueve: cambio de contrato, no se atiende.",
+   "Barrido: la biotecnología cae un 3,2 % frente al índice; el golpe del día es Cogent Biosciences (−35 %), a la que la FDA exige un plan de control de riesgos por posible daño hepático. Es un problema de una empresa, no una norma para el sector: no es idea.",
+   "Barrido: Stellantis −22,5 % en un mes y en mínimos históricos (descarte). Grenergy y Commerzbank, ya descartadas. El Euro Stoxx 50 lleva tres días a la baja, pero suma solo −0,8 % y sin miedo alto: no es la racha que se compra.",
+   "Ideas abiertas: Cheniere +2,1 % y Roivant +0,1 % desde la apertura de hoy; Nasdaq (QQQ) +6,9 % desde la entrada; chips (SMH) −7,8 %; petroleras (XOP), plano hoy. Ninguna invalidación."
   ],
-  "pulso": "Antes de abrir, el SPY está en 724,5 $ (+0,5 %) y el QQQ en 648,9 $ (+0,7 %). Los chips rebotan un 1,7 % (SMH 430,6 $) y Nvidia un 1,7 % (133,1 $); Tesla cae otro 1,4 % (362,9 $). El VIX baja a 22,0. Europa sube con la banca: Euro Stoxx 50 +0,5 % (6.222 puntos), Ibex +0,4 % (19.586) y DAX +0,2 %. El WTI sube un 0,7 %, a 82,2 $.",
+  "pulso": "A media hora del cierre, el S&P 500 sube un 0,5 % (SPY 725,0 $) y el Nasdaq-100 un 0,9 % (QQQ 650,1 $). Los chips, planos (SMH 423,9 $), y Nvidia también (130,8 $). El VIX baja a 21,7. Europa cerró a la baja: Euro Stoxx 50 −0,2 % (6.174 puntos) e Ibex −0,5 % (19.400). El WTI sube un 0,5 %, a 82,0 $; el bono a 10 años de EE. UU., en el 5,00 %.",
   "hechos": [
    {
-    "titulo": "Cheniere y Roivant entrarán en el S&P 500 el 21 de diciembre",
-    "detalle": "Lo anunció S&P Dow Jones Indices el viernes 4 tras el cierre. Sustituyen a Alexandria Real Estate y Mosaic. El lunes, primer día de reacción, las dos cerraron a la baja (Cheniere −1,2 %, Roivant −2,7 %).",
-    "efecto": "Idea nueva con convicción 1: se compran en la apertura («impulso_corto»).",
+    "titulo": "Comcast sube un 8 % y Charter un 10 %",
+    "detalle": "El director financiero de Comcast detalló el plan de separar NBCUniversal y Sky en dos empresas cotizadas hacia mediados de 2027, y Wolfe Research subió la acción a «comprar». Charter sube con ella sin una noticia propia.",
+    "efecto": "Plan anunciado y buenas noticias propias, que no siguen («decision», «empresa»): descartados.",
     "tono": "positivo",
     "nuevo": true
    },
    {
-    "titulo": "Europa sube con la banca; Thyssenkrupp cae un 6 %",
-    "detalle": "El Stoxx 600 sube cerca de un 0,5 %, con BNP Paribas y Société Générale entre un 2 % y un 3 % arriba. En el Ibex lideran Sabadell (+1,7 %) y BBVA (+1,5 %). Thyssenkrupp cae un 6,2 % tras prever un flujo de caja negativo.",
-    "efecto": "Thyssenkrupp: caída propia en calma, no se compra («europa»).",
-    "tono": "positivo",
+    "titulo": "Stellantis cae por debajo de 3 euros",
+    "detalle": "Cierra en 2,97 € (−5,6 %), su mínimo desde que nació en 2021, con cerca de un −68 % en el año. Seis casas han recortado su precio objetivo desde noviembre.",
+    "efecto": "Europea hundida sin miedo alto: no se compra («europa»). Descartada.",
+    "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Rebote antes de abrir en Wall Street",
-    "detalle": "Los futuros del S&P 500 suben un 0,4 % y los del Nasdaq-100 un 0,7 %. Nvidia sube un 1,7 % y Tesla cae otro 1,4 % antes de abrir.",
-    "efecto": "Un rebote de una mañana no es idea («susto»).",
-    "tono": "positivo",
+    "titulo": "La FDA golpea a Cogent; la biotecnología cae",
+    "detalle": "Cogent Biosciences cae un 35 % porque la FDA exigirá un plan de control de riesgos para su fármaco bezuclastinib por posible daño hepático. El fondo de biotecnología (XBI) cae un 2,7 %.",
+    "efecto": "Problema de una empresa, no una norma para el sector: no es idea.",
+    "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Rumor: Samsung, cerca de comprar Modexus por 15.000 millones",
-    "detalle": "Según Bloomberg, Samsung está en conversaciones avanzadas para comprar al fabricante de refrigeración para centros de datos. No hay confirmación de ninguna de las dos empresas. La acción subió un 39 % el lunes.",
-    "efecto": "Rumor no confirmado y ya en el precio: no es idea («opa»).",
+    "titulo": "Nvidia: plazo para sus cuentas y Huang ante el Congreso",
+    "detalle": "Nvidia tiene hasta mañana para presentar sus cuentas trimestrales retrasadas. Según la prensa, Jensen Huang declarará el jueves a puerta cerrada ante el comité de Inteligencia de la Cámara de Representantes por la venta de chips a China.",
+    "efecto": "Nada que comprar. Vigilar: una norma más amplia sobre chips sería la invalidación de la idea de los chips.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "La Reserva Federal decide mañana",
+    "detalle": "El mercado da cerca de un 95 % de probabilidad a una subida de un cuarto de punto en la última reunión del año.",
+    "efecto": "Una decisión esperada no es idea («decision»).",
     "tono": "neutro",
     "nuevo": true
-   },
-   {
-    "titulo": "La Reserva Federal, reunida hasta mañana",
-    "detalle": "El mercado da por hecha una subida de tipos de al menos un cuarto de punto, que se anuncia mañana.",
-    "efecto": "Una decisión esperada no es idea («decision»).",
-    "tono": "neutro"
    }
   ]
  },
@@ -113,8 +113,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Se da hoy. Antes de abrir, Cheniere está en 319,99 $ (−0,2 %), Roivant sin cotizar (cerró en 45,93 $) y el SPY en 724,5 $ (+0,5 %). Se compra en la apertura."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Primer día: Cheniere abrió en 320,00 $ y está en 326,80 $ (+2,1 % desde la apertura); Roivant abrió en 46,09 $ y está en 46,14 $ (+0,1 %); el SPY, +0,3 % desde la apertura. Sin cambios."
     }
    ],
    "fuentes": [
@@ -128,8 +133,7 @@
     }
    ],
    "entrada": "2026-12-08",
-   "camino": "No está medida la caída por el camino de esta lección. En los diez casos, lo normal ha sido subir en la primera semana (+4,4 % de media), pero cuatro acabaron por debajo del mercado a 20 sesiones. Una caída no rompe la idea; no hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 20 sesiones, hacia el 6 de enero.",
-   "nuevo": true
+   "camino": "No está medida la caída por el camino de esta lección. En los diez casos, lo normal ha sido subir en la primera semana (+4,4 % de media), pero cuatro acabaron por debajo del mercado a 20 sesiones. Una caída no rompe la idea; no hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 20 sesiones, hacia el 6 de enero."
   },
   {
    "id": "2026-12-07-panico-petroleras",
@@ -203,8 +207,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el XOP cotiza en torno a 171,0 $ (+0,4 % sobre el cierre de ayer) y el WTI sube un 0,7 %, a 82,2 $. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A media hora del cierre, el XOP está en 170,3 $ (plano hoy), con el WTI +0,5 % (82,0 $). Sin noticias de un acuerdo con Irán. Sin cambios."
     }
    ],
    "fuentes": [
@@ -580,8 +589,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 648,9 $ (+0,7 %): +6,7 % sobre la entrada (608,45 $). Nvidia rebota un 1,7 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A media hora del cierre, el QQQ está en 650,1 $ (+0,9 % hoy): +6,9 % sobre la entrada (608,45 $), con el SPY +5,1 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -898,8 +912,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 430,6 $ (+1,7 %): −6,3 % desde la entrada (459,54 $), dentro de lo normal por el camino. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "A media hora del cierre, el SMH está en 423,9 $ (+0,1 % hoy): −7,8 % desde la entrada; con Applied Materials (−10,0 %) y Lam (−10,5 %), −9,4 % de media, con el SPY −0,7 %. La prensa recoge que Jensen Huang declarará el jueves a puerta cerrada ante el comité de Inteligencia de la Cámara por la venta de chips a China; si de ahí sale una norma más amplia, sería la invalidación. Sigue dentro de lo normal por el camino. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1155,6 +1174,39 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Comcast tras subir un 8 % por su plan de separar NBCUniversal y Sky",
+   "por_que": "Comcast sube un 8,0 % (27,17 $) después de que su director financiero detallara el plan de separar NBCUniversal y Sky en dos empresas cotizadas hacia mediados de 2027, y de que Wolfe Research la subiera a «comprar». Es un plan anunciado, no un hecho consumado, y una buena noticia de la propia empresa: en el entrenamiento, ninguna de las dos cosas sigue subiendo.",
+   "leccion": "«decision» (planes de empresa) y «empresa».",
+   "tipo": "decision",
+   "valores": [
+    "CMCSA"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Charter tras subir un 10 % con Comcast",
+   "por_que": "Charter sube un 10,4 % (176,67 $) sin una noticia propia: la prensa lo liga al salto de Comcast y a su plan de ahorro de costes, ya conocido. Subir por arrastre de una competidora no es un hecho duradero, y el contagio solo se compra con el miedo alto.",
+   "leccion": "«contagio» y «empresa».",
+   "tipo": "contagio",
+   "valores": [
+    "CHTR"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Stellantis en mínimos históricos",
+   "por_que": "Cae un 5,6 % hasta 2,97 €, su mínimo desde que nació en 2021: −22,5 % en un mes y cerca de −68 % en el año. Los inversores dudan del plan del nuevo consejero delegado y seis casas han recortado su precio objetivo desde noviembre. Sin miedo alto, la europea hundida sigue cayendo (−1,6 % a 60 sesiones, 595 casos).",
+   "leccion": "«europa» y «caido».",
+   "tipo": "europa",
+   "valores": [
+    "STLAM.MI"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-07",
    "titulo": "Comprar Tesla tras caer un 10 % al romper la fusión con SpaceX",
@@ -1933,6 +1985,10 @@
   {
    "cuando": "2026-12-08T12:45:00Z",
    "resumen": "Preapertura del 8-dic. Idea nueva: Cheniere y Roivant (entran en el S&P 500), convicción 1. Thyssenkrupp −6 % y el rumor de Samsung y Modexus, sin idea. Europa sube con la banca."
+  },
+  {
+   "cuando": "2026-12-08T20:15:00Z",
+   "resumen": "Cierre del 8-dic. Sin ideas nuevas: nada que comprar al cierre. Comcast +8 % y Charter +10 % (descartes), Stellantis en mínimos (descarte), la FDA hunde a Cogent. Mañana, la Reserva Federal y el plazo de Nvidia."
   }
  ]
 }
