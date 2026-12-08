@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-08-2015",
+  "cuando": "2026-12-08T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Comcast y Charter saltan, la Reserva Federal decide mañana: nada que comprar al cierre",
+  "hoy": "Hoy no se compra nada al cierre, ni mañana en Europa. Wall Street rebota (S&P 500 +0,5 %) y el VIX baja a 21,7, lejos del miedo alto. Los grandes movimientos del día (Comcast y Charter arriba, Stellantis y la biotecnología abajo) no encajan con ninguna lección que dé. Mañana, a las 20:00 hora española, decide la Reserva Federal. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-08-1245",
   "cuando": "2026-12-08T12:45:00Z",
   "tipo": "preapertura",

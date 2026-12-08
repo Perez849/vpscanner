@@ -982,6 +982,45 @@
    "comprada": true
   },
   {
+   "id": "2026-12-08-comprar-charter-tras-subir-un-10-con-comcast",
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Charter tras subir un 10 % con Comcast",
+   "tipo": "contagio",
+   "valores": [
+    "CHTR"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-08-comprar-comcast-tras-subir-un-8-por-su-plan-de-s",
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Comcast tras subir un 8 % por su plan de separar NBCUniversal y Sky",
+   "tipo": "decision",
+   "valores": [
+    "CMCSA"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-08-comprar-stellantis-en-minimos-historicos",
+   "fecha": "2026-12-08",
+   "titulo": "Comprar Stellantis en mínimos históricos",
+   "tipo": "europa",
+   "valores": [
+    "STLAM.MI"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-08-indice-cheniere-roivant",
    "fecha": "2026-12-08",
    "titulo": "Cheniere y Roivant entran en el S&P 500",
@@ -1051,5 +1090,5 @@
    }
   }
  },
- "generado": 1796733501
+ "generado": 1796760677
 }
