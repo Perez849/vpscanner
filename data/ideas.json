@@ -1,62 +1,56 @@
 {
- "actualizado": "2026-12-07T20:15:00Z",
+ "actualizado": "2026-12-08T07:50:00Z",
  "sesion": {
-  "cuando": "2026-12-07T20:15:00Z",
-  "tipo": "cierre",
-  "titular": "Tesla se hunde al romper con SpaceX; *hoy no hay nada que comprar* al cierre",
+  "cuando": "2026-12-08T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Rebote en Asia y en los futuros a la espera de la Reserva Federal; *hoy no se compra nada*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 1,1 % y el VIX sube a 24, pero el miedo previo (21,7) queda lejos del 28 que convierte una caída en un pánico comprable. Las grandes caídas del día (Tesla, SanDisk, Bloom Energy y, en Europa, Vestas) son problemas propios en calma, y en calma no se compran. La ventana del pánico del 20-nov se cierra hoy, ya atendida con el Nasdaq y las petroleras. Las tres ideas abiertas siguen igual."
+   "texto": "Hoy no se compra nada. La caída de ayer en Wall Street (S&P 500 −1,0 %) llegó sin miedo alto (VIX previo 21,7), así que no es un pánico, ni en EE. UU. ni en Europa. La ventana del pánico del 20-nov ya está atendida con el Nasdaq y las petroleras. Mañana decide la Reserva Federal. Las tres ideas abiertas siguen igual."
   },
   "cambios": [
-   "Alertas: Tesla (−10,2 %), SanDisk (−11,7 %) y Bloom Energy (−10,1 %), grandes caídas sin miedo alto: descartadas (lecciones «caido» y «fusion_rota»). Tampoco se compran sus competidoras de EE. UU. ni las europeas.",
-   "Ventana del pánico del 20-nov: hoy era su décima y última sesión. Ya está atendida con las ideas del Nasdaq (QQQ) y de las petroleras (XOP); desde mañana deja de estar abierta.",
-   "Barrido: medios y telecos suben un 3,2 % frente al índice por Meta (+4,0 %, tras lanzar su agente de inteligencia artificial Muse en la UE) y Alphabet (+1,1 %). Son buenas noticias de las propias empresas, que no siguen («empresa»): no es idea. Bancos regionales, −7,0 % en un mes en calma y sin un hecho detrás: no. Grenergy y Commerzbank ya se descartaron hoy.",
-   "Europa: Vestas −18,5 % por el incidente de una pala en un parque eólico marino; sin miedo alto no se compra (descarte). Lo de Wall Street no es pánico, así que mañana no hay compra en la apertura europea.",
-   "Ideas abiertas: petroleras (XOP) en 170,3 $, −1,1 % desde la apertura de hoy (SPY −0,6 %). Nasdaq (QQQ) en 643,0 $, +5,7 % desde la entrada (SPY +4,4 %). Chips (SMH) en 422,7 $, −8,0 % desde la entrada, dentro de la caída normal por el camino. Ninguna invalidación."
+   "Alertas: Tesla (−10,4 %) y SanDisk (−11,4 %), con el cierre definitivo, ya se descartaron ayer (lecciones «fusion_rota» y «caido»). No cambia nada.",
+   "Ventana del pánico del 20-nov: la alerta sigue saliendo porque la apertura de hoy aún entra en lo medido (10 sesiones después). Pero sus dos vehículos, el Nasdaq (QQQ) y las petroleras (XOP), ya son ideas abiertas, y no se repiten.",
+   "Barrido: la defensa europea sube un 11,7 % en un mes frente al índice. El último empujón fue el 2-dic, por la negociación de Safran para comprar la griega Theon. No hay un hecho consumado de los dos últimos días, y la fuerza de un sector no continúa por sí sola (−0,7 % a 60 sesiones): no es idea.",
+   "Barrido: la biotecnología de EE. UU. sube un 8,1 % en un mes frente al índice (el XBI ganó un 13 % en las dos semanas hasta el 2-dic). La prensa lo atribuye a los congresos médicos y las fechas de la FDA de diciembre y a las compras del sector. No hay un hecho consumado nuevo detrás: no es idea.",
+   "Ideas abiertas al cierre de ayer: petroleras (XOP) 170,39 $, −1,1 % desde la apertura de ayer (el marcador cuenta desde el cierre); Nasdaq (QQQ) 644,16 $, +5,9 %; chips (SMH) 423,32 $, −7,9 % (−9,8 % de media con Applied Materials y Lam), dentro de lo normal por el camino. Ninguna invalidación."
   ],
-  "pulso": "A media hora del cierre, el S&P 500 cae un 1,1 % (SPY 720,2 $) y el Nasdaq-100 un 1,7 % (QQQ 643,0 $). Los chips caen un 4,1 % (SMH 422,7 $) y Nvidia un 6,3 % (130,1 $). El VIX sube a 24,0. Europa cerró casi plana: Euro Stoxx 50 −0,2 % (6.188 puntos) e Ibex +0,2 % (19.498). El WTI cae un 2,2 %, a 81,3 $.",
+  "pulso": "Antes de abrir Europa, los futuros del S&P 500 suben un 0,4 % y los del Nasdaq-100 un 0,8 %, tras el cierre de ayer (S&P 500 −1,0 %, a 7.222,5; Nasdaq −1,5 %). Asia sube: Nikkei +0,7 %, Hang Seng +1,0 %, Kospi +2,0 % y Shanghái +1,1 %. El VIX cerró en 23,3. Europa cerró ayer casi plana (Euro Stoxx 50 en 6.188 puntos, Ibex en 19.498). El WTI está en 81,2 $, el oro en 3.808 $ y el bono a 10 años de EE. UU. en el 5,00 %.",
   "hechos": [
    {
-    "titulo": "Tesla cae un 10 % al romper la fusión con SpaceX",
-    "detalle": "Las dos empresas de Elon Musk han dado por terminadas sus conversaciones de fusión, sin acuerdo sobre la valoración y otras condiciones. Baird rebaja la acción a neutral y recorta su precio objetivo de 475 $ a 375 $. Tesla cae un 10,2 %, hasta 368,9 $.",
-    "efecto": "Una fusión rota no deja un patrón aprovechable («fusion_rota») y el gigante caído sin miedo alto no se compra («caido»): descartado.",
+    "titulo": "Wall Street cierra con el S&P 500 −1,0 %",
+    "detalle": "El S&P 500 cerró en 7.222,5 puntos (−1,0 %) y el Nasdaq −1,5 %. Nvidia cayó un 5,7 % (130,87 $) por el retraso de sus cuentas, y Tesla un 10,4 % (368,12 $) tras romper la fusión con SpaceX. El VIX cerró en 23,3.",
+    "efecto": "Caída sin miedo alto: no es un pánico («panico»). Las dos grandes caídas ya se descartaron.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Bernstein avisa de que la memoria puede tocar techo",
-    "detalle": "El banco rebaja Micron y prevé que los precios de la memoria NAND y DRAM toquen techo en 6 a 12 meses y se normalicen hacia 2028. SanDisk cae un 11,7 % y Western Digital un 6,0 %.",
-    "efecto": "Es un cambio de expectativas del ciclo, no una norma: descartado («caido»). También pesa en Applied Materials y Lam, de la idea de los chips, sin ser su invalidación.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Nvidia cae otro 6 %",
-    "detalle": "Sigue pesando el retraso de sus cuentas trimestrales por las debilidades en su control contable que comunicó el viernes. Pasa de 138,81 $ a 130,1 $, y arrastra a los chips (−4,1 %) y al Nasdaq.",
-    "efecto": "Problema propio de una empresa, no se compra («caido»). No es la invalidación de la idea de los chips.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Vestas se hunde un 18,5 % por el incidente de una pala",
-    "detalle": "El fabricante danés de aerogeneradores sufre su mayor caída en un día desde 2017 tras el incidente de una pala en el parque eólico marino Hollandse Kust West. El Euro Stoxx 50 cierra −0,2 % y el Ibex +0,2 %, con Puig, Endesa, Cellnex y Naturgy al frente.",
-    "efecto": "Sin miedo alto, la europea hundida no se compra («europa»): descartado.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Meta sube un 4 % y tira de medios y telecos",
-    "detalle": "Lanza en la UE su agente de inteligencia artificial Muse. Alphabet sube un 1,1 %. El sector de medios y telecos gana un 3,2 % frente al S&P 500.",
-    "efecto": "Buena noticia de la propia empresa, que no sigue («empresa»): no es idea.",
+    "titulo": "Asia y los futuros rebotan",
+    "detalle": "El Nikkei sube un 0,7 %, el Hang Seng un 1,0 % y el Kospi un 2,0 %, aunque Japón revisa a peor la contracción de su economía en el tercer trimestre. Los futuros del Nasdaq-100 suben un 0,8 %. El banco central de Australia decide hoy sus tipos.",
+    "efecto": "Un rebote de una noche no es idea («susto»).",
     "tono": "positivo",
     "nuevo": true
    },
    {
-    "titulo": "La Reserva Federal decide el miércoles",
-    "detalle": "El mercado da por hecha una subida de tipos de al menos un cuarto de punto en la reunión del 8 y 9 de diciembre.",
+    "titulo": "Empieza la reunión de la Reserva Federal",
+    "detalle": "La Reserva Federal se reúne hoy y mañana. El mercado da por hecha una subida de tipos de al menos un cuarto de punto, que se anuncia mañana.",
     "efecto": "Una decisión esperada no es idea («decision»).",
-    "tono": "neutro"
+    "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "La biotecnología, cerca de máximos del año",
+    "detalle": "El fondo del sector (XBI) ganó un 13 % en las dos semanas hasta el 2 de diciembre, con un calendario cargado de congresos médicos y decisiones de la FDA este mes y varias compras grandes en el sector.",
+    "efecto": "La fuerza de un sector no continúa por sí sola: no es idea.",
+    "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "La defensa europea, +11,7 % en un mes frente al índice",
+    "detalle": "El último empujón llegó el 2 de diciembre, cuando Safran confirmó que negocia la compra de la griega Theon.",
+    "efecto": "Sin un hecho consumado reciente, la subida de un sector ya está en el precio; y «la siguiente compra será…» no da nada («opa»).",
+    "tono": "neutro",
+    "nuevo": true
    }
   ]
  },
@@ -123,8 +117,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Primer día: el XOP abrió en 172,23 $ y a media hora del cierre está en 170,3 $ (−1,1 % desde la apertura), con el petróleo −2,2 % (WTI 81,3 $); el SPY, −0,6 % desde la apertura. Normal en el primer día de una idea de pánico. Sin noticias de un acuerdo con Irán, que sería la invalidación. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El XOP cerró ayer en 170,39 $: −1,1 % desde la apertura (172,23 $), con el SPY −0,5 % en el mismo tramo y el petróleo −1,9 %. Esta mañana el WTI sigue en 81,2 $. Sin noticias de un acuerdo con Irán. Sin cambios."
     }
    ],
    "fuentes": [
@@ -490,8 +489,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A media hora del cierre, el QQQ está en 643,0 $ (−1,7 % hoy): +5,7 % sobre la entrada (608,45 $), con el SPY +4,4 %. Lo que pesa hoy es Nvidia (−6,3 %) y Tesla (−10,2 %), dos problemas propios. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 644,16 $: +5,9 % sobre la entrada (608,45 $), con el SPY +4,5 %. Los futuros del Nasdaq-100 suben un 0,8 % esta mañana. Sin cambios."
     }
    ],
    "fuentes": [
@@ -798,8 +802,13 @@
     {
      "fecha": "2026-12-07",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A media hora del cierre, el SMH está en 422,7 $ (−4,1 % hoy): −8,0 % desde la entrada (459,54 $). Applied Materials −11,4 % y Lam −9,7 % desde la entrada, golpeadas hoy también por el aviso de Bernstein de que los precios de la memoria pueden tocar techo en 6 a 12 meses (los fabricantes de memoria son clientes de sus máquinas). Sigue dentro de la caída normal por el camino de una idea de «norma» (mediana −8 %). No es la invalidación: ni Comercio amplía la norma ni Nvidia recorta previsiones por ella. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-08",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró ayer en 423,32 $: −7,9 % desde la entrada (459,54 $); con Applied Materials (−11,4 %) y Lam (−10,0 %), la idea va −9,8 % de media, con el SPY −1,2 %. Sigue dentro de la caída normal por el camino. Ni Comercio ha ampliado la norma ni Nvidia ha recortado previsiones por ella. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1063,8 +1072,7 @@
    "tipo": "fusion_rota",
    "valores": [
     "TSLA"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1074,8 +1082,7 @@
    "tipo": "caido",
    "valores": [
     "SNDK"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1085,8 +1092,7 @@
    "tipo": "caido",
    "valores": [
     "BE"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1096,8 +1102,7 @@
    "tipo": "europa",
    "valores": [
     "VWS.CO"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1829,6 +1834,10 @@
   {
    "cuando": "2026-12-07T20:15:00Z",
    "resumen": "Cierre del 7-dic. Sin ideas nuevas: nada que comprar al cierre. Tesla −10 % al romper con SpaceX, SanDisk −12 % por el aviso de Bernstein sobre la memoria, Bloom Energy −10 % y Vestas −18,5 %: descartes. Se cierra la ventana del pánico del 20-nov."
+  },
+  {
+   "cuando": "2026-12-08T07:50:00Z",
+   "resumen": "Mañana del 8-dic. Sin ideas nuevas. Wall Street cerró −1,0 % sin miedo alto; Asia y los futuros rebotan. Barrido: defensa europea y biotecnología, fuerza de sector sin hecho nuevo. Mañana, la Reserva Federal."
   }
  ]
 }

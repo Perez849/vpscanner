@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-08-0750",
+  "cuando": "2026-12-08T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Rebote en Asia y en los futuros a la espera de la Reserva Federal; hoy no se compra nada",
+  "hoy": "Hoy no se compra nada. La caída de ayer en Wall Street (S&P 500 −1,0 %) llegó sin miedo alto (VIX previo 21,7), así que no es un pánico, ni en EE. UU. ni en Europa. La ventana del pánico del 20-nov ya está atendida con el Nasdaq y las petroleras. Mañana decide la Reserva Federal. Las tres ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 3
+ },
+ {
   "id": "2026-12-07-2015",
   "cuando": "2026-12-07T20:15:00Z",
   "tipo": "cierre",
