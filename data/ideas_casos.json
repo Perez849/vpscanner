@@ -980,6 +980,22 @@
    "e60": null,
    "conviccion": 2,
    "comprada": true
+  },
+  {
+   "id": "2026-12-08-indice-cheniere-roivant",
+   "fecha": "2026-12-08",
+   "titulo": "Cheniere y Roivant entran en el S&P 500",
+   "tipo": "impulso_corto",
+   "valores": [
+    "LNG",
+    "ROIV"
+   ],
+   "dada": true,
+   "e5": null,
+   "e20": null,
+   "e60": null,
+   "conviccion": 1,
+   "comprada": true
   }
  ],
  "resumen": {
@@ -995,6 +1011,19 @@
   }
  },
  "calibracion": {
+  "1": {
+   "ideas": 1,
+   "e20": {
+    "n": 0,
+    "media": null,
+    "aciertos": 0
+   },
+   "e60": {
+    "n": 0,
+    "media": null,
+    "aciertos": 0
+   }
+  },
   "2": {
    "ideas": 1,
    "e20": {
@@ -1022,5 +1051,5 @@
    }
   }
  },
- "generado": 1796715730
+ "generado": 1796733501
 }
