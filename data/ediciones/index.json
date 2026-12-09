@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-09-2015",
+  "cuando": "2026-12-09T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "La Reserva Federal sube los tipos y prevé dos subidas más en 2027; nada que comprar al cierre",
+  "hoy": "Hoy no se compra nada al cierre, ni mañana en Europa. La Reserva Federal sube los tipos un cuarto de punto, como se esperaba, y el S&P 500 cae un 0,5 % con el VIX en 21,9: sin miedo alto. Mañana se publica la inflación de noviembre en EE. UU. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-09-1245",
   "cuando": "2026-12-09T12:45:00Z",
   "tipo": "preapertura",
