@@ -771,7 +771,7 @@
     "NET"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 16.54,
    "e20": null,
    "e60": null
   },
@@ -1035,6 +1035,19 @@
    "e60": null,
    "conviccion": 1,
    "comprada": true
+  },
+  {
+   "id": "2026-12-09-comprar-applovin-tras-subir-un-11-por-una-recome",
+   "fecha": "2026-12-09",
+   "titulo": "Comprar AppLovin tras subir un 11 % por una recomendación de compra",
+   "tipo": "empresa",
+   "valores": [
+    "APP"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1090,5 +1103,5 @@
    }
   }
  },
- "generado": 1796760677
+ "generado": 1796802077
 }
