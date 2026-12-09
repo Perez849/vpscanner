@@ -1,17 +1,16 @@
 {
- "generado": 1796760652,
+ "generado": 1796802056,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
    "desde": "2026-12-08",
-   "hasta": "2026-12-07",
+   "hasta": "2026-12-08",
    "por_valor": {
     "LNG": {
-     "ref": 320.56,
-     "ahora": 320.56,
-     "pct": null,
+     "ref": 325.79,
+     "ahora": 325.79,
+     "pct": 0.0,
      "serie": [
-      274.28,
       270.98,
       267.75,
       269.85,
@@ -70,16 +69,16 @@
       326.09,
       323.51,
       324.61,
-      320.56
+      320.56,
+      325.79
      ],
      "i0": 59
     },
     "ROIV": {
-     "ref": 45.93,
-     "ahora": 45.93,
-     "pct": null,
+     "ref": 46.6,
+     "ahora": 46.6,
+     "pct": 0.0,
      "serie": [
-      41.02,
       39.5,
       39.57,
       39.98,
@@ -138,28 +137,28 @@
       46.67,
       47.19,
       47.19,
-      45.93
+      45.93,
+      46.6
      ],
      "i0": 59
     }
    },
-   "media": null,
-   "spy": null,
+   "media": 0.0,
+   "spy": 0.0,
    "indice": "SPY",
-   "pendiente": true,
+   "pendiente": false,
    "hipotetica": false
   },
   "2026-12-07-panico-petroleras": {
    "estado": "abierta",
    "desde": "2026-12-07",
-   "hasta": "2026-12-07",
+   "hasta": "2026-12-08",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 170.39,
-     "pct": 0.0,
+     "ahora": 169.66,
+     "pct": -0.43,
      "serie": [
-      193.47,
       199.7,
       191.8,
       192.59,
@@ -218,13 +217,14 @@
       175.81,
       172.1,
       171.53,
-      170.39
+      170.39,
+      169.66
      ],
-     "i0": 59
+     "i0": 58
     }
    },
-   "media": 0.0,
-   "spy": 0.0,
+   "media": -0.43,
+   "spy": 0.45,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-07",
+   "hasta": "2026-12-08",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 644.16,
-     "pct": 5.87,
+     "ahora": 649.73,
+     "pct": 6.78,
      "serie": [
-      709.18,
       704.54,
       704.72,
       716.92,
@@ -446,13 +445,14 @@
       666.26,
       672.16,
       654.41,
-      644.16
+      644.16,
+      649.73
      ],
-     "i0": 49
+     "i0": 48
     }
    },
-   "media": 5.87,
-   "spy": 4.54,
+   "media": 6.78,
+   "spy": 5.01,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-07",
+   "hasta": "2026-12-08",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 423.32,
-     "pct": -7.88,
+     "ahora": 422.91,
+     "pct": -7.97,
      "serie": [
-      541.5,
       542.11,
       545.56,
       560.61,
@@ -526,16 +525,16 @@
       455.42,
       469.17,
       440.79,
-      423.32
+      423.32,
+      422.91
      ],
-     "i0": 47
+     "i0": 46
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 312.06,
-     "pct": -11.42,
+     "ahora": 316.38,
+     "pct": -10.2,
      "serie": [
-      424.21,
       421.17,
       415.38,
       417.4,
@@ -594,16 +593,16 @@
       331.23,
       344.08,
       321.6,
-      312.06
+      312.06,
+      316.38
      ],
-     "i0": 47
+     "i0": 46
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 190.42,
-     "pct": -10.04,
+     "ahora": 188.97,
+     "pct": -10.72,
      "serie": [
-      273.49,
       270.87,
       269.23,
       269.31,
@@ -662,13 +661,14 @@
       199.11,
       210.94,
       196.5,
-      190.42
+      190.42,
+      188.97
      ],
-     "i0": 47
+     "i0": 46
     }
    },
-   "media": -9.78,
-   "spy": -1.24,
+   "media": -9.63,
+   "spy": -0.8,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1039,7 +1039,7 @@
   }
  },
  "alertas": [
-  "Trigo +5.1 % en el futuro continuo, pero su fondo (WEAT) solo +0.0 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "CHTR +10.5 %: Sus competidoras, +3.0 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
+  "APP +11.4 %: Sus competidoras, -0.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "CHTR +11.5 %: Sus competidoras, +2.8 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
  ]
 }

@@ -1,53 +1,45 @@
 {
- "actualizado": "2026-12-08T20:15:00Z",
+ "actualizado": "2026-12-09T07:50:00Z",
  "sesion": {
-  "cuando": "2026-12-08T20:15:00Z",
-  "tipo": "cierre",
-  "titular": "Comcast y Charter saltan, la Reserva Federal decide mañana: *nada que comprar* al cierre",
+  "cuando": "2026-12-09T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Día de la Reserva Federal: Asia y los futuros caen con los chips; *hoy no se compra nada*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. Wall Street rebota (S&P 500 +0,5 %) y el VIX baja a 21,7, lejos del miedo alto. Los grandes movimientos del día (Comcast y Charter arriba, Stellantis y la biotecnología abajo) no encajan con ninguna lección que dé. Mañana, a las 20:00 hora española, decide la Reserva Federal. Las cuatro ideas abiertas siguen igual."
+   "texto": "Hoy no se compra nada. Asia cae un 1 % y los futuros del Nasdaq-100 un 0,7 %, arrastrados por los chips, con el VIX en 21,8: sin miedo alto. Esta noche, a las 20:00 hora española, decide la Reserva Federal; una decisión esperada no es idea. Mañana se publica la inflación de noviembre en EE. UU. Las cuatro ideas abiertas siguen igual."
   },
   "cambios": [
-   "Alertas: Charter +10,4 %, con Comcast +8,0 % por su plan de separar NBCUniversal y Sky y una mejora de recomendación. Es un plan anunciado y buenas noticias propias: descartadas («decision», «empresa»); las competidoras no se compran por contagio sin miedo alto.",
-   "Alertas: el trigo sube un 5,1 % en el futuro continuo, pero su fondo (WEAT) no se mueve: cambio de contrato, no se atiende.",
-   "Barrido: la biotecnología cae un 3,2 % frente al índice; el golpe del día es Cogent Biosciences (−35 %), a la que la FDA exige un plan de control de riesgos por posible daño hepático. Es un problema de una empresa, no una norma para el sector: no es idea.",
-   "Barrido: Stellantis −22,5 % en un mes y en mínimos históricos (descarte). Grenergy y Commerzbank, ya descartadas. El Euro Stoxx 50 lleva tres días a la baja, pero suma solo −0,8 % y sin miedo alto: no es la racha que se compra.",
-   "Ideas abiertas: Cheniere +2,1 % y Roivant +0,1 % desde la apertura de hoy; Nasdaq (QQQ) +6,9 % desde la entrada; chips (SMH) −7,8 %; petroleras (XOP), plano hoy. Ninguna invalidación."
+   "Alertas: AppLovin +11,4 % por una recomendación de compra de Stifel, con un informe bajista de Culper Research encima: descartada («empresa», «bajista»). Charter +11,5 % y Comcast +8,5 %, con el cierre definitivo, ya se descartaron ayer.",
+   "Chips: el Departamento de Justicia acusa a un empresario chino de desviar chips de Nvidia a China (2.500 millones de dólares). Aplica la norma que ya existe; no la amplía, así que no invalida la idea de los chips. Tokyo Electron cae un 8 % en Tokio.",
+   "Barrido: Grenergy sigue hundida en un mes, en calma (ya descartada). Comcast, ya descartada. Las mineras de oro son el sector más castigado del mes (−7,1 %), pero sin pánico eso no es idea.",
+   "Ideas abiertas al cierre de ayer: Cheniere +1,8 % y Roivant +1,1 % desde la entrada; Nasdaq (QQQ) +6,8 %; chips (SMH) −8,0 %; petroleras (XOP) −0,4 % ayer. Ninguna invalidación."
   ],
-  "pulso": "A media hora del cierre, el S&P 500 sube un 0,5 % (SPY 725,0 $) y el Nasdaq-100 un 0,9 % (QQQ 650,1 $). Los chips, planos (SMH 423,9 $), y Nvidia también (130,8 $). El VIX baja a 21,7. Europa cerró a la baja: Euro Stoxx 50 −0,2 % (6.174 puntos) e Ibex −0,5 % (19.400). El WTI sube un 0,5 %, a 82,0 $; el bono a 10 años de EE. UU., en el 5,00 %.",
+  "pulso": "Antes de abrir Europa, los futuros del S&P 500 caen un 0,4 % y los del Nasdaq-100 un 0,7 %, tras un cierre de ayer al alza (SPY 724,4 $, +0,4 %; QQQ 649,7 $, +0,9 %). Asia cae con los chips: Nikkei −1,1 %, Kospi −1,3 %, Hang Seng −0,6 % y Shanghái −0,1 %; Tokyo Electron −8 %. El VIX cerró en 21,8. Europa cerró ayer a la baja (Euro Stoxx 50 −0,2 %, en 6.174 puntos; Ibex −0,5 %, en 19.400). El WTI está en 82,5 $, el oro en 3.783 $ y el bono a 10 años de EE. UU. en el 5,00 %.",
   "hechos": [
    {
-    "titulo": "Comcast sube un 8 % y Charter un 10 %",
-    "detalle": "El director financiero de Comcast detalló el plan de separar NBCUniversal y Sky en dos empresas cotizadas hacia mediados de 2027, y Wolfe Research subió la acción a «comprar». Charter sube con ella sin una noticia propia.",
-    "efecto": "Plan anunciado y buenas noticias propias, que no siguen («decision», «empresa»): descartados.",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Stellantis cae por debajo de 3 euros",
-    "detalle": "Cierra en 2,97 € (−5,6 %), su mínimo desde que nació en 2021, con cerca de un −68 % en el año. Seis casas han recortado su precio objetivo desde noviembre.",
-    "efecto": "Europea hundida sin miedo alto: no se compra («europa»). Descartada.",
+    "titulo": "EE. UU. acusa a un empresario chino de desviar chips de Nvidia",
+    "detalle": "El Departamento de Justicia acusa a Shuwei Shao y a otros dos de conspirar, en nombre de la singapurense Megaspeed, para desviar a China servidores con chips de Nvidia por valor de 2.500 millones de dólares. Nvidia dice que colabora con las autoridades. Su acción cayó ayer por quinta sesión seguida (129,86 $).",
+    "efecto": "Es la aplicación de una norma que ya existe, no una ampliación: no invalida la idea de los chips. Nada que comprar.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "La FDA golpea a Cogent; la biotecnología cae",
-    "detalle": "Cogent Biosciences cae un 35 % porque la FDA exigirá un plan de control de riesgos para su fármaco bezuclastinib por posible daño hepático. El fondo de biotecnología (XBI) cae un 2,7 %.",
-    "efecto": "Problema de una empresa, no una norma para el sector: no es idea.",
+    "titulo": "Asia cae con los chips",
+    "detalle": "El Nikkei cae un 1,1 % y el Kospi un 1,3 %; Tokyo Electron se hunde un 8 %, y Samsung y SK Hynix caen cerca de un 2 %. Pesan las dudas sobre Nvidia y el gasto en inteligencia artificial antes de la Reserva Federal.",
+    "efecto": "Sin miedo alto no es un pánico («panico»).",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Nvidia: plazo para sus cuentas y Huang ante el Congreso",
-    "detalle": "Nvidia tiene hasta mañana para presentar sus cuentas trimestrales retrasadas. Según la prensa, Jensen Huang declarará el jueves a puerta cerrada ante el comité de Inteligencia de la Cámara de Representantes por la venta de chips a China.",
-    "efecto": "Nada que comprar. Vigilar: una norma más amplia sobre chips sería la invalidación de la idea de los chips.",
-    "tono": "negativo",
+    "titulo": "AppLovin sube un 11 % pese a un informe bajista",
+    "detalle": "Stifel empezó a cubrirla con recomendación de compra. A media sesión, Culper Research anunció que está corto y acusa a la empresa de inflar su crecimiento con tiendas fraudulentas; AppLovin lo niega.",
+    "efecto": "Descartada («empresa», «bajista»).",
+    "tono": "neutro",
     "nuevo": true
    },
    {
-    "titulo": "La Reserva Federal decide mañana",
-    "detalle": "El mercado da cerca de un 95 % de probabilidad a una subida de un cuarto de punto en la última reunión del año.",
+    "titulo": "Hoy decide la Reserva Federal; mañana, la inflación",
+    "detalle": "El mercado espera una subida de tipos de un cuarto de punto, que se anuncia a las 20:00 hora española. Mañana se publica el IPC de noviembre en EE. UU.",
     "efecto": "Una decisión esperada no es idea («decision»).",
     "tono": "neutro",
     "nuevo": true
@@ -118,8 +110,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Primer día: Cheniere abrió en 320,00 $ y está en 326,80 $ (+2,1 % desde la apertura); Roivant abrió en 46,09 $ y está en 46,14 $ (+0,1 %); el SPY, +0,3 % desde la apertura. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-09",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Primer cierre: Cheniere en 325,79 $ (+1,8 % desde la apertura de 320,00 $) y Roivant en 46,60 $ (+1,1 % desde 46,09 $), con el SPY +0,2 % en el mismo tramo. Sin cambios."
     }
    ],
    "fuentes": [
@@ -212,8 +209,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A media hora del cierre, el XOP está en 170,3 $ (plano hoy), con el WTI +0,5 % (82,0 $). Sin noticias de un acuerdo con Irán. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-09",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El XOP cerró ayer en 169,66 $ (−0,4 %), con el WTI +0,9 %. Esta mañana el WTI está en 82,5 $. Sin noticias de un acuerdo con Irán. Sin cambios."
     }
    ],
    "fuentes": [
@@ -594,8 +596,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A media hora del cierre, el QQQ está en 650,1 $ (+0,9 % hoy): +6,9 % sobre la entrada (608,45 $), con el SPY +5,1 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-09",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 649,73 $: +6,8 % sobre la entrada (608,45 $), con el SPY +5,0 %. Los futuros del Nasdaq-100 caen un 0,7 % esta mañana. Sin cambios."
     }
    ],
    "fuentes": [
@@ -917,8 +924,13 @@
     {
      "fecha": "2026-12-08",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "A media hora del cierre, el SMH está en 423,9 $ (+0,1 % hoy): −7,8 % desde la entrada; con Applied Materials (−10,0 %) y Lam (−10,5 %), −9,4 % de media, con el SPY −0,7 %. La prensa recoge que Jensen Huang declarará el jueves a puerta cerrada ante el comité de Inteligencia de la Cámara por la venta de chips a China; si de ahí sale una norma más amplia, sería la invalidación. Sigue dentro de lo normal por el camino. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-09",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El SMH cerró ayer en 422,91 $: −8,0 % desde la entrada; con Applied Materials (−10,2 %) y Lam (−10,7 %), −9,6 % de media, con el SPY −0,8 %. El Departamento de Justicia acusó ayer a un empresario chino de desviar a China chips de Nvidia por valor de 2.500 millones de dólares. Es la aplicación de la norma que ya existe, no una ampliación, así que no es la invalidación; la declaración de Jensen Huang ante el Congreso, el jueves, sí puede traer cambios. Esta noche Tokyo Electron, competidora de Applied Materials y Lam, cae un 8 %. Sigue dentro de lo normal por el camino. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1175,6 +1187,17 @@
  ],
  "descartes": [
   {
+   "fecha": "2026-12-09",
+   "titulo": "Comprar AppLovin tras subir un 11 % por una recomendación de compra",
+   "por_que": "AppLovin subió ayer un 11,4 % después de que Stifel empezara a cubrirla con recomendación de compra (precio objetivo de 550 $). A media sesión, Culper Research anunció que está corto y acusa a la empresa de inflar su crecimiento en comercio electrónico con tiendas fraudulentas; AppLovin lo niega. Una opinión de analista es una buena noticia propia, que no sigue; y con un informe bajista encima, la lección pide esperar a saber si tiene razón. Sus competidoras no se movieron (−0,1 % frente al S&P 500).",
+   "leccion": "«empresa» y «bajista».",
+   "tipo": "empresa",
+   "valores": [
+    "APP"
+   ],
+   "nuevo": true
+  },
+  {
    "fecha": "2026-12-08",
    "titulo": "Comprar Comcast tras subir un 8 % por su plan de separar NBCUniversal y Sky",
    "por_que": "Comcast sube un 8,0 % (27,17 $) después de que su director financiero detallara el plan de separar NBCUniversal y Sky en dos empresas cotizadas hacia mediados de 2027, y de que Wolfe Research la subiera a «comprar». Es un plan anunciado, no un hecho consumado, y una buena noticia de la propia empresa: en el entrenamiento, ninguna de las dos cosas sigue subiendo.",
@@ -1182,8 +1205,7 @@
    "tipo": "decision",
    "valores": [
     "CMCSA"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-08",
@@ -1193,8 +1215,7 @@
    "tipo": "contagio",
    "valores": [
     "CHTR"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-08",
@@ -1204,8 +1225,7 @@
    "tipo": "europa",
    "valores": [
     "STLAM.MI"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-07",
@@ -1989,6 +2009,10 @@
   {
    "cuando": "2026-12-08T20:15:00Z",
    "resumen": "Cierre del 8-dic. Sin ideas nuevas: nada que comprar al cierre. Comcast +8 % y Charter +10 % (descartes), Stellantis en mínimos (descarte), la FDA hunde a Cogent. Mañana, la Reserva Federal y el plazo de Nvidia."
+  },
+  {
+   "cuando": "2026-12-09T07:50:00Z",
+   "resumen": "Mañana del 9-dic. Sin ideas nuevas. Asia y los futuros caen con los chips (Tokyo Electron −8 %); EE. UU. acusa a un empresario chino de desviar chips de Nvidia. Descarte: AppLovin. Hoy, la Reserva Federal."
   }
  ]
 }
