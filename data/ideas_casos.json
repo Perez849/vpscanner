@@ -1048,6 +1048,32 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-09-comprar-nexans-tras-hundirse-un-22-por-la-compra",
+   "fecha": "2026-12-09",
+   "titulo": "Comprar Nexans tras hundirse un 22 % por la compra de Viakable",
+   "tipo": "europa",
+   "valores": [
+    "NEX.PA"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-09-comprar-tui-tras-subir-un-11-por-sus-resultados-",
+   "fecha": "2026-12-09",
+   "titulo": "Comprar TUI tras subir un 11 % por sus resultados y su dividendo",
+   "tipo": "empresa",
+   "valores": [
+    "TUI1.DE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1103,5 +1129,5 @@
    }
   }
  },
- "generado": 1796802077
+ "generado": 1796819776
 }

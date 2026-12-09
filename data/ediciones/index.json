@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-09-1245",
+  "cuando": "2026-12-09T12:45:00Z",
+  "tipo": "preapertura",
+  "titular": "Nexans se hunde un 22 % por una compra cara; hoy no se compra nada antes de la Reserva Federal",
+  "hoy": "Hoy no se compra nada. Wall Street apunta a abrir a la baja (SPY −0,6 %, QQQ −0,9 %), con los chips otra vez abajo, y el VIX en 22,6: sin miedo alto. Los grandes movimientos de Europa (Nexans −22 %, TUI +11 %) son de las propias empresas y se descartan. A las 20:00, hora española, decide la Reserva Federal. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-09-0750",
   "cuando": "2026-12-09T07:50:00Z",
   "tipo": "mañana",
