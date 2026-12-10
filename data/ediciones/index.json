@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-10-2015",
+  "cuando": "2026-12-10T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "La inflación tumba a Wall Street (S&P 500 −2,7 %), pero llega sin miedo previo: hoy no se compra",
+  "hoy": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 2,7 % tras un dato de inflación firme, pero el VIX de ayer estaba en 20,7: una caída del 2 % que llega desde la calma ha dado solo +0,7 % (lección «panico»), y con el VIX previo entre 25 y 28 tampoco se sostiene. Vigilancia: el VIX está hoy en 25,5; si cerrara en 28 o más y mañana el S&P 500 volviera a caer un 2 %, sí sería un pánico comprable, en EE. UU. y en Europa. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-10-1245",
   "cuando": "2026-12-10T12:45:00Z",
   "tipo": "preapertura",

@@ -1089,6 +1089,19 @@
    "e60": null
   },
   {
+   "id": "2026-12-10-comprar-ciena-tras-caer-un-13-por-sus-resultados",
+   "fecha": "2026-12-10",
+   "titulo": "Comprar Ciena tras caer un 13 % por sus resultados",
+   "tipo": "caido",
+   "valores": [
+    "CIEN"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-10-comprar-micron-tras-subir-un-11-al-poder-recompr",
    "fecha": "2026-12-10",
    "titulo": "Comprar Micron tras subir un 11 % al poder recomprar acciones",
@@ -1168,5 +1181,5 @@
    }
   }
  },
- "generado": 1796906175
+ "generado": 1796933490
 }
