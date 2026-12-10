@@ -784,7 +784,7 @@
     "NVDA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -11.46,
    "e20": null,
    "e60": null
   },
@@ -798,7 +798,7 @@
     "XOM"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 0.59,
    "e20": null,
    "e60": null
   },
@@ -1074,6 +1074,32 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-10-comprar-broadcom-tras-batir-previsiones",
+   "fecha": "2026-12-10",
+   "titulo": "Comprar Broadcom tras batir previsiones",
+   "tipo": "empresa",
+   "valores": [
+    "AVGO"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-10-comprar-micron-tras-subir-un-11-al-poder-recompr",
+   "fecha": "2026-12-10",
+   "titulo": "Comprar Micron tras subir un 11 % al poder recomprar acciones",
+   "tipo": "recompra",
+   "valores": [
+    "MU"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1129,5 +1155,5 @@
    }
   }
  },
- "generado": 1796847072
+ "generado": 1796888483
 }

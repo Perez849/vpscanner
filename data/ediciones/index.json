@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-10-0750",
+  "cuando": "2026-12-10T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Nvidia presenta sus cuentas y Broadcom bate, pero la pausa de un centro de datos para Anthropic tumba los futuros; hoy no se compra nada",
+  "hoy": "Hoy no se compra nada. Wall Street cerró ayer plano (S&P 500 +0,1 %) tras la subida de tipos, y esta noche los futuros caen (S&P 500 −0,6 %, Nasdaq-100 −0,9 %) por la pausa de un gran centro de datos para Anthropic. El VIX cerró en 20,7: sin miedo alto. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-09-2015",
   "cuando": "2026-12-09T20:15:00Z",
   "tipo": "cierre",

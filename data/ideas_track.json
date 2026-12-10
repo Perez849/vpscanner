@@ -1,17 +1,16 @@
 {
- "generado": 1796847048,
+ "generado": 1796888462,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
    "desde": "2026-12-08",
-   "hasta": "2026-12-08",
+   "hasta": "2026-12-09",
    "por_valor": {
     "LNG": {
      "ref": 325.79,
-     "ahora": 325.79,
-     "pct": 0.0,
+     "ahora": 323.4,
+     "pct": -0.73,
      "serie": [
-      270.98,
       267.75,
       269.85,
       268.34,
@@ -70,16 +69,16 @@
       323.51,
       324.61,
       320.56,
-      325.79
+      325.79,
+      323.4
      ],
-     "i0": 59
+     "i0": 58
     },
     "ROIV": {
      "ref": 46.6,
-     "ahora": 46.6,
-     "pct": 0.0,
+     "ahora": 45.8,
+     "pct": -1.72,
      "serie": [
-      39.5,
       39.57,
       39.98,
       39.77,
@@ -138,13 +137,14 @@
       47.19,
       47.19,
       45.93,
-      46.6
+      46.6,
+      45.8
      ],
-     "i0": 59
+     "i0": 58
     }
    },
-   "media": 0.0,
-   "spy": 0.0,
+   "media": -1.23,
+   "spy": 0.05,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -152,14 +152,13 @@
   "2026-12-07-panico-petroleras": {
    "estado": "abierta",
    "desde": "2026-12-07",
-   "hasta": "2026-12-08",
+   "hasta": "2026-12-09",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 169.66,
-     "pct": -0.43,
+     "ahora": 169.98,
+     "pct": -0.24,
      "serie": [
-      199.7,
       191.8,
       192.59,
       190.61,
@@ -218,13 +217,14 @@
       172.1,
       171.53,
       170.39,
-      169.66
+      169.66,
+      169.98
      ],
-     "i0": 58
+     "i0": 57
     }
    },
-   "media": -0.43,
-   "spy": 0.45,
+   "media": -0.24,
+   "spy": 0.5,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-08",
+   "hasta": "2026-12-09",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 649.73,
-     "pct": 6.78,
+     "ahora": 653.69,
+     "pct": 7.44,
      "serie": [
-      704.54,
       704.72,
       716.92,
       721.45,
@@ -446,13 +445,14 @@
       672.16,
       654.41,
       644.16,
-      649.73
+      649.73,
+      653.69
      ],
-     "i0": 48
+     "i0": 47
     }
    },
-   "media": 6.78,
-   "spy": 5.01,
+   "media": 7.44,
+   "spy": 5.07,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-08",
+   "hasta": "2026-12-09",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 422.91,
-     "pct": -7.97,
+     "ahora": 435.76,
+     "pct": -5.17,
      "serie": [
-      542.11,
       545.56,
       560.61,
       573.0,
@@ -526,16 +525,16 @@
       469.17,
       440.79,
       423.32,
-      422.91
+      422.91,
+      435.76
      ],
-     "i0": 46
+     "i0": 45
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 316.38,
-     "pct": -10.2,
+     "ahora": 325.98,
+     "pct": -7.47,
      "serie": [
-      421.17,
       415.38,
       417.4,
       444.57,
@@ -594,16 +593,16 @@
       344.08,
       321.6,
       312.06,
-      316.38
+      316.38,
+      325.98
      ],
-     "i0": 46
+     "i0": 45
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 188.97,
-     "pct": -10.72,
+     "ahora": 191.72,
+     "pct": -9.43,
      "serie": [
-      270.87,
       269.23,
       269.31,
       288.11,
@@ -662,13 +661,14 @@
       210.94,
       196.5,
       190.42,
-      188.97
+      188.97,
+      191.72
      ],
-     "i0": 46
+     "i0": 45
     }
    },
-   "media": -9.63,
-   "spy": -0.8,
+   "media": -7.36,
+   "spy": -0.75,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1039,8 +1039,8 @@
   }
  },
  "alertas": [
-  "Maíz +4.2 % en el futuro continuo, pero su fondo (CORN) solo +0.3 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "MARA +12.8 %: Sus competidoras, +2.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
-  "Europa (2026-12-09): NEX.PA -20.6 %: gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»). Sus competidoras, +0.7 % frente al Euro Stoxx 50 en la misma sesión."
+  "MU +11.1 %: Sus competidoras, +3.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "CLSK +12.8 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio.",
+  "MARA +16.5 %: Sus competidoras, +3.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
  ]
 }
