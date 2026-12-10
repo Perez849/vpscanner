@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-10-1245",
+  "cuando": "2026-12-10T12:45:00Z",
+  "tipo": "preapertura",
+  "titular": "Wall Street apunta a abrir a la baja antes de la inflación; hoy no se compra nada",
+  "hoy": "Hoy no se compra nada. Los futuros caen (SPY −0,6 %, QQQ −0,9 %) tras la subida de tipos y la pausa de Nscale, con el VIX en 21,4: sin miedo alto. A las 14:30, hora española, se publica la inflación de noviembre en EE. UU. (se espera −0,1 % en el mes y 3,7 % en el año). En España, OHLA salta un 20 % por una venta: se descarta. Las cuatro ideas abiertas siguen igual.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-10-0750",
   "cuando": "2026-12-10T07:50:00Z",
   "tipo": "mañana",
