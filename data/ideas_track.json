@@ -1,5 +1,5 @@
 {
- "generado": 1796906152,
+ "generado": 1796933465,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
@@ -1039,9 +1039,10 @@
   }
  },
  "alertas": [
-  "MU +11.1 %: Sus competidoras, +3.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
-  "CLSK +12.8 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio.",
-  "MARA +16.5 %: Sus competidoras, +3.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
-  "Europa (2026-12-10): OHLA.MC +18.6 %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»). Sus competidoras, +0.8 % frente al Euro Stoxx 50 en la misma sesión."
+  "S&P 500 -2.7 % con el VIX previo en 20.7: caída del 2 % sin miedo alto: no es idea (lección «panico»).",
+  "Oro -2.1 %: las mineras lo recogen el mismo día (lección «obvio»).",
+  "Trigo +5.0 % en el futuro continuo, pero su fondo (WEAT) solo +0.0 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "CIEN -12.8 %: gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»); tampoco sus competidoras europeas, que en calma siguen peor (−1,3 % a 60 sesiones, lección «europa»). Sus competidoras, -0.4 % frente al S&P 500 en la misma sesión.",
+  "Europa (2026-12-10): OHLA.MC +17.6 %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»). Sus competidoras, +0.9 % frente al Euro Stoxx 50 en la misma sesión."
  ]
 }

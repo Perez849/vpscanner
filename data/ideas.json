@@ -1,48 +1,56 @@
 {
- "actualizado": "2026-12-10T12:45:00Z",
+ "actualizado": "2026-12-10T20:15:00Z",
  "sesion": {
-  "cuando": "2026-12-10T12:45:00Z",
-  "tipo": "preapertura",
-  "titular": "Wall Street apunta a abrir a la baja antes de la inflación; *hoy no se compra nada*",
+  "cuando": "2026-12-10T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "La inflación tumba a Wall Street (S&P 500 −2,7 %), pero llega sin miedo previo: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Los futuros caen (SPY −0,6 %, QQQ −0,9 %) tras la subida de tipos y la pausa de Nscale, con el VIX en 21,4: sin miedo alto. A las 14:30, hora española, se publica la inflación de noviembre en EE. UU. (se espera −0,1 % en el mes y 3,7 % en el año). En España, OHLA salta un 20 % por una venta: se descarta. Las cuatro ideas abiertas siguen igual."
+   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 2,7 % tras un dato de inflación firme, pero el VIX de ayer estaba en 20,7: una caída del 2 % que llega desde la calma ha dado solo +0,7 % (lección «panico»), y con el VIX previo entre 25 y 28 tampoco se sostiene. Vigilancia: el VIX está hoy en 25,5; si cerrara en 28 o más y mañana el S&P 500 volviera a caer un 2 %, sí sería un pánico comprable, en EE. UU. y en Europa. Las cuatro ideas abiertas siguen igual."
   },
   "cambios": [
-   "Alertas: OHLA +19,7 % por la venta de su filial checa, que le permitirá reducir más de la mitad de su deuda: buena noticia propia, ya en el precio; descartada («empresa», «europa»).",
-   "Alertas: Micron, MARA y CleanSpark ya se atendieron esta mañana. Antes de abrir, Micron cede un 1,7 % y Broadcom sube un 1,9 %.",
-   "Barrido: la defensa europea suma ya +15,9 % en un mes frente al índice, sin un hecho consumado nuevo detrás: no es idea. Las constructoras de EE. UU. suben sin un hecho concreto.",
-   "Europa: el Euro Stoxx 50 cae un 0,6 % y el Ibex un 0,4 %, sin un golpe con miedo alto: no es la caída que se compra.",
-   "Ideas abiertas antes de abrir: Nasdaq (QQQ) +6,5 % desde la entrada; chips (SMH) −6,4 %; petroleras (XOP) +0,5 %; Cheniere y Roivant, sin cotizar todavía. Ninguna invalidación."
+   "Alertas: S&P 500 −2,7 % con el VIX previo en 20,7: no es idea (lección «panico»). Queda en vigilancia por si el miedo sube a 28 o más antes de otra caída.",
+   "Alertas: Ciena −13 % por sus resultados: problema propio sin miedo alto, descartada («caido»).",
+   "Alertas: el oro cae un 2,1 %; las mineras lo recogen el mismo día («obvio»): no es idea. El trigo sube un 5,0 % en el futuro continuo, pero su fondo no se mueve: cambio de contrato.",
+   "Alertas: OHLA (+17,6 %) ya se descartó en la preapertura. Barrido: la defensa europea sube un 3,6 % hoy frente al índice (Rheinmetall +3 %) en un día de caídas; sin un hecho consumado nuevo, no sigue.",
+   "Ideas abiertas: chips (SMH) −9,0 % desde la entrada y −12,7 % de media con Applied Materials y Lam, todavía dentro de lo visto por el camino; Nasdaq (QQQ) +4,3 %; Cheniere y Roivant, −2,7 % juntas (SPY −2,4 %); petroleras (XOP), −2,1 %. Ninguna invalidación."
   ],
-  "pulso": "Antes de abrir, el SPY está en 720,3 $ (−0,6 %) y el QQQ en 648,1 $ (−0,9 %). Los chips caen un 1,3 % (SMH 430,0 $); Nvidia, plana (132,6 $); Broadcom sube un 1,9 % (322,2 $) tras sus resultados. El VIX sube a 21,4. Europa cae: Euro Stoxx 50 −0,6 % (6.175 puntos), Ibex −0,4 % (19.390) y DAX −0,6 %. El WTI está en 82,4 $ y el oro en 3.810 $.",
+  "pulso": "A media hora del cierre, el S&P 500 cae un 2,7 % (SPY 705,3 $) y el Nasdaq-100 un 2,9 % (QQQ 634,8 $). Los chips caen un 4,1 % (SMH 418,0 $) y Nvidia un 4,9 % (126,3 $); Broadcom sube un 2,7 % tras sus resultados. El VIX salta a 25,5 desde 20,7. Europa cerró a la baja: Euro Stoxx 50 −1,4 % (6.121 puntos) e Ibex −1,2 % (19.243). El oro cae un 2,1 % (3.722 $), el WTI está en 81,7 $ y el bono a 10 años de EE. UU. en el 4,93 %.",
   "hechos": [
    {
-    "titulo": "OHLA sube un 20 % al vender su filial checa",
-    "detalle": "La vende a Vinco Construction por 295 millones de euros, con una plusvalía estimada de 160 millones, y reducirá entre un 50 % y un 60 % su deuda financiera antes de refinanciarse.",
-    "efecto": "Buena noticia propia, ya en el precio: descartada («empresa»).",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Hoy, la inflación de noviembre en EE. UU.",
-    "detalle": "Se publica a las 14:30 hora española. Se espera una bajada de precios del 0,1 % en el mes, por la gasolina, y una tasa anual del 3,7 %; la subyacente, un 0,2 % en el mes.",
-    "efecto": "Un dato esperado no es idea; se mira si provoca un golpe con miedo alto.",
-    "tono": "neutro",
-    "nuevo": true
-   },
-   {
-    "titulo": "Europa y los futuros caen tras la subida de tipos",
-    "detalle": "El Euro Stoxx 50 cae un 0,6 % y los futuros del Nasdaq-100 un 0,9 %, por las previsiones de más subidas de tipos en 2027 y la pausa de Nscale en su centro de datos para Anthropic.",
-    "efecto": "Caída sin miedo alto: no es un pánico («panico»).",
+    "titulo": "La inflación de noviembre no afloja y Wall Street se hunde",
+    "detalle": "Los precios bajan un 0,1 % en el mes por la gasolina, pero la tasa anual se queda en el 3,7 % y la subyacente sube al 2,9 %. Un día después de que la Reserva Federal subiera los tipos y previera dos subidas más, el S&P 500 cae un 2,7 % y casi todas sus empresas caen.",
+    "efecto": "Caída del 2 % sin miedo previo alto: no es idea («panico»). En vigilancia.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Broadcom sube antes de abrir",
-    "detalle": "Sube un 1,9 % tras batir previsiones y elevar su dividendo.",
-    "efecto": "Buena noticia propia: ya descartada esta mañana («empresa»).",
-    "tono": "positivo"
+    "titulo": "Ciena cae un 13 %",
+    "detalle": "Su beneficio por acción del cuarto trimestre (1,89 $ ajustado) queda por debajo de lo esperado por un cargo por inventario obsoleto, aunque las ventas baten. B. Riley y Stifel recortan precios objetivo.",
+    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Los chips y Nvidia, otra vez abajo",
+    "detalle": "Nvidia cae un 4,9 % y marca mínimos desde noviembre; Applied Materials −7,4 % y Lam −5,8 %. Solo Broadcom sube (+2,7 %) tras sus resultados.",
+    "efecto": "Pesa en la idea de los chips, sin ser su invalidación.",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Europa cae; la defensa resiste",
+    "detalle": "El Euro Stoxx 50 cae un 1,4 % y el Ibex un 1,2 % al acelerarse la venta en Wall Street. Rheinmetall (+3,1 %), Leonardo y Hensoldt suben.",
+    "efecto": "Sin miedo alto, la caída europea no se compra («europa»).",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "El oro cae un 2 %",
+    "detalle": "Con la inflación firme y una Reserva Federal que sube tipos, el oro cae a 3.722 $.",
+    "efecto": "Las mineras lo recogen el mismo día: no es idea («obvio»).",
+    "tono": "negativo",
+    "nuevo": true
    }
   ]
  },
@@ -135,8 +143,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, sin cotizaciones de Cheniere ni de Roivant (cerraron en 323,40 $ y 45,80 $). Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Día de venta general: Cheniere en 320,80 $ (+0,3 % desde la entrada) y Roivant en 43,53 $ (−5,6 %); juntas, −2,7 %, con el SPY −2,4 % en el mismo tramo. Sin cambios: la inclusión sigue el 21 de diciembre."
     }
    ],
    "fuentes": [
@@ -254,8 +267,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el XOP cotiza en torno a 170,9 $ (+0,5 %), con el WTI en 82,4 $. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "El XOP cae un 1,9 % hoy (166,8 $): −2,1 % desde el cierre del 7-dic, lo mismo que el SPY (−2,2 %). El WTI, en 81,7 $. Sin noticias de un acuerdo con Irán. Sin cambios."
     }
    ],
    "fuentes": [
@@ -661,8 +679,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el QQQ está en 648,1 $ (−0,9 %): +6,5 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "El QQQ cae un 2,9 % hoy (634,8 $): +4,3 % sobre la entrada, con el SPY +2,2 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1009,8 +1032,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Antes de abrir, el SMH está en 430,0 $ (−1,3 %): −6,4 % desde la entrada; Applied Materials −9,8 % y Lam −11,5 %; −9,2 % de media. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Los chips caen con fuerza: SMH 418,0 $ (−4,1 % hoy), −9,0 % desde la entrada; Applied Materials −14,3 % y Lam −14,6 %; −12,7 % de media, con el SPY −3,4 %. Es la venta general por la inflación, no la norma: sigue dentro de lo visto por el camino en una idea de «norma» con pánico (una de cada cinco veces, más del 16 %). No hay stop de precio (lección «salidas»). La invalidación sigue siendo que Comercio amplíe la norma o que Nvidia recorte previsiones por ella. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1268,14 +1296,24 @@
  "descartes": [
   {
    "fecha": "2026-12-10",
+   "titulo": "Comprar Ciena tras caer un 13 % por sus resultados",
+   "por_que": "Ciena gana 1,89 $ por acción ajustado en su cuarto trimestre, por debajo de los 2,08 $ esperados, por un cargo por inventario obsoleto que le resta 3,4 puntos de margen; las ventas sí baten. B. Riley y Stifel recortan precios objetivo, y la acción cae un 13 %. Es un problema propio y el miedo previo estaba en 20,7, sin miedo alto: el gigante caído no se compra. Sus competidoras apenas se mueven frente al mercado (−0,4 %).",
+   "leccion": "«caido» y «miedo».",
+   "tipo": "caido",
+   "valores": [
+    "CIEN"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-10",
    "titulo": "Comprar OHLA tras subir un 20 % por vender su filial checa",
    "por_que": "La constructora española vende su negocio en la República Checa a Vinco Construction por 295 millones de euros, cerca del 60 % de lo que valía en bolsa, con una plusvalía estimada de 160 millones, y reducirá entre un 50 % y un 60 % su deuda financiera antes de refinanciarse. La acción, de unos 40 céntimos, sube cerca de un 20 %. Es una buena noticia de la propia empresa y ya está en el precio; en Europa no se persigue el salto, y sus competidoras apenas se mueven (+0,8 %).",
    "leccion": "«empresa» y «europa».",
    "tipo": "empresa",
    "valores": [
     "OHLA.MC"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-10",
@@ -2159,6 +2197,10 @@
   {
    "cuando": "2026-12-10T12:45:00Z",
    "resumen": "Preapertura del 10-dic. Sin ideas nuevas. OHLA +20 % por la venta de su filial checa: descarte. Futuros y Europa a la baja antes de la inflación de noviembre."
+  },
+  {
+   "cuando": "2026-12-10T20:15:00Z",
+   "resumen": "Cierre del 10-dic. Sin ideas nuevas: nada que comprar al cierre. La inflación firme tumba al S&P 500 (−2,7 %), pero sin miedo previo alto (VIX 20,7): en vigilancia por si el VIX llega a 28. Descarte: Ciena."
   }
  ]
 }
