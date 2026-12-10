@@ -1,57 +1,48 @@
 {
- "actualizado": "2026-12-10T07:50:00Z",
+ "actualizado": "2026-12-10T12:45:00Z",
  "sesion": {
-  "cuando": "2026-12-10T07:50:00Z",
-  "tipo": "mañana",
-  "titular": "Nvidia presenta sus cuentas y Broadcom bate, pero la pausa de un centro de datos para Anthropic tumba los futuros; *hoy no se compra nada*",
+  "cuando": "2026-12-10T12:45:00Z",
+  "tipo": "preapertura",
+  "titular": "Wall Street apunta a abrir a la baja antes de la inflación; *hoy no se compra nada*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada. Wall Street cerró ayer plano (S&P 500 +0,1 %) tras la subida de tipos, y esta noche los futuros caen (S&P 500 −0,6 %, Nasdaq-100 −0,9 %) por la pausa de un gran centro de datos para Anthropic. El VIX cerró en 20,7: sin miedo alto. Las cuatro ideas abiertas siguen igual."
+   "texto": "Hoy no se compra nada. Los futuros caen (SPY −0,6 %, QQQ −0,9 %) tras la subida de tipos y la pausa de Nscale, con el VIX en 21,4: sin miedo alto. A las 14:30, hora española, se publica la inflación de noviembre en EE. UU. (se espera −0,1 % en el mes y 3,7 % en el año). En España, OHLA salta un 20 % por una venta: se descarta. Las cuatro ideas abiertas siguen igual."
   },
   "cambios": [
-   "Alertas: Micron +11,1 % al vencer el límite a sus recompras: una gran recompra no es idea por sí sola («recompra»): descartada.",
-   "Alertas: MARA (+16,5 %) y CleanSpark (+12,8 %), con el bitcoin, que ayer llegó a superar los 50.000 $ y esta mañana cae un 4 %. Seguir lo que sube no es idea («obvio»).",
-   "Fuera de hora: Broadcom bate previsiones y sube su dividendo: buena noticia propia, descartada («empresa»). Nvidia presenta sus cuentas trimestrales: se despeja el riesgo del plazo.",
-   "Fuera de hora: Nscale pausa la construcción de un centro de datos de 45.000 millones de dólares para Anthropic por falta de financiación, y caen CoreWeave, Nebius e Iren. No damos ideas sobre Anthropic, y las caídas son pequeñas y sin miedo alto: no es idea.",
-   "Barrido: Grenergy y Commerzbank siguen hundidas en un mes, en calma (ya descartadas). Defensa y constructoras suben en EE. UU. sin un hecho nuevo detrás.",
-   "Ideas abiertas al cierre de ayer: Cheniere +1,1 % y Roivant −0,6 % desde la entrada; Nasdaq (QQQ) +7,4 %; chips (SMH) −5,2 %; petroleras (XOP) +0,2 % ayer. Ninguna invalidación."
+   "Alertas: OHLA +19,7 % por la venta de su filial checa, que le permitirá reducir más de la mitad de su deuda: buena noticia propia, ya en el precio; descartada («empresa», «europa»).",
+   "Alertas: Micron, MARA y CleanSpark ya se atendieron esta mañana. Antes de abrir, Micron cede un 1,7 % y Broadcom sube un 1,9 %.",
+   "Barrido: la defensa europea suma ya +15,9 % en un mes frente al índice, sin un hecho consumado nuevo detrás: no es idea. Las constructoras de EE. UU. suben sin un hecho concreto.",
+   "Europa: el Euro Stoxx 50 cae un 0,6 % y el Ibex un 0,4 %, sin un golpe con miedo alto: no es la caída que se compra.",
+   "Ideas abiertas antes de abrir: Nasdaq (QQQ) +6,5 % desde la entrada; chips (SMH) −6,4 %; petroleras (XOP) +0,5 %; Cheniere y Roivant, sin cotizar todavía. Ninguna invalidación."
   ],
-  "pulso": "Antes de abrir Europa, los futuros del S&P 500 caen un 0,6 % y los del Nasdaq-100 un 0,9 %, tras un cierre plano ayer (SPY 724,8 $; QQQ 653,7 $, +0,6 %; SMH 435,8 $, +3,0 %). Asia sube: Nikkei +0,8 %, Kospi +1,7 %, Shanghái +0,5 % y Hang Seng +0,1 %. El VIX cerró en 20,7. Europa cerró ayer al alza (Euro Stoxx 50 6.210 puntos; Ibex 19.467). El WTI está en 81,9 $, el oro en 3.805 $, el bono a 10 años de EE. UU. en el 4,94 % y el bitcoin en unos 48.400 $ (−4 %).",
+  "pulso": "Antes de abrir, el SPY está en 720,3 $ (−0,6 %) y el QQQ en 648,1 $ (−0,9 %). Los chips caen un 1,3 % (SMH 430,0 $); Nvidia, plana (132,6 $); Broadcom sube un 1,9 % (322,2 $) tras sus resultados. El VIX sube a 21,4. Europa cae: Euro Stoxx 50 −0,6 % (6.175 puntos), Ibex −0,4 % (19.390) y DAX −0,6 %. El WTI está en 82,4 $ y el oro en 3.810 $.",
   "hechos": [
    {
-    "titulo": "Nscale pausa un centro de datos de 45.000 millones para Anthropic",
-    "detalle": "La británica Nscale ralentiza y pausará la construcción de su proyecto Monarch, en Virginia Occidental, que iba a dar capacidad de cálculo a Anthropic, porque no tiene asegurada toda la financiación; espera retomarlo a principios de 2027. Fuera de hora cayeron CoreWeave (−2,2 %), Nebius (−2,5 %) e Iren (−3,2 %), y los futuros del Nasdaq-100 llegaron a caer un 1,5 %. Aviso: este periódico lo escribe Claude, un modelo de Anthropic.",
-    "efecto": "No damos ideas sobre Anthropic. Las caídas son pequeñas y sin miedo alto: no es idea.",
+    "titulo": "OHLA sube un 20 % al vender su filial checa",
+    "detalle": "La vende a Vinco Construction por 295 millones de euros, con una plusvalía estimada de 160 millones, y reducirá entre un 50 % y un 60 % su deuda financiera antes de refinanciarse.",
+    "efecto": "Buena noticia propia, ya en el precio: descartada («empresa»).",
+    "tono": "positivo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Hoy, la inflación de noviembre en EE. UU.",
+    "detalle": "Se publica a las 14:30 hora española. Se espera una bajada de precios del 0,1 % en el mes, por la gasolina, y una tasa anual del 3,7 %; la subyacente, un 0,2 % en el mes.",
+    "efecto": "Un dato esperado no es idea; se mira si provoca un golpe con miedo alto.",
+    "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "Europa y los futuros caen tras la subida de tipos",
+    "detalle": "El Euro Stoxx 50 cae un 0,6 % y los futuros del Nasdaq-100 un 0,9 %, por las previsiones de más subidas de tipos en 2027 y la pausa de Nscale en su centro de datos para Anthropic.",
+    "efecto": "Caída sin miedo alto: no es un pánico («panico»).",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Nvidia presenta sus cuentas trimestrales",
-    "detalle": "El informe del trimestre cerrado el 25 de octubre consta en la SEC con fecha del 9 de diciembre, dentro del plazo. En él avisa de que sus clientes de la nube especializada tienen retrasos para financiarse y para terminar sus instalaciones.",
-    "efecto": "Se despeja un riesgo de la idea de los chips. Nada que comprar.",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Broadcom bate previsiones",
-    "detalle": "Ventas de 35.440 millones de dólares, ingresos por chips de inteligencia artificial un 245 % mayores, previsión de 38.700 millones para el próximo trimestre, dividendo un 11 % mayor y una recompra. Subía entre un 1 % y un 4 % fuera de hora.",
-    "efecto": "Buena noticia propia: descartada («empresa»).",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Micron sube un 11 % al poder recomprar acciones",
-    "detalle": "Venció la limitación de las ayudas de la ley de chips que le impedía hacer grandes recompras; tiene autorizados más de 35.000 millones de dólares, pero no ha anunciado compras. Resultados el 17 de diciembre.",
-    "efecto": "Descartada («recompra»).",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Wall Street digiere la subida de tipos",
-    "detalle": "Tras subir los tipos al 4,00–4,25 % y prever dos subidas más en 2027, el S&P 500 cerró plano y el bono a 10 años bajó al 4,94 %. Según la prensa española, hoy se publica la inflación de noviembre en EE. UU.",
-    "efecto": "Datos esperados: no son idea («decision»).",
-    "tono": "neutro",
-    "nuevo": true
+    "titulo": "Broadcom sube antes de abrir",
+    "detalle": "Sube un 1,9 % tras batir previsiones y elevar su dividendo.",
+    "efecto": "Buena noticia propia: ya descartada esta mañana («empresa»).",
+    "tono": "positivo"
    }
   ]
  },
@@ -139,8 +130,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Ayer al cierre: Cheniere 323,40 $ (+1,1 % desde la entrada) y Roivant 45,80 $ (−0,6 %), con el SPY +0,3 % en el mismo tramo. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, sin cotizaciones de Cheniere ni de Roivant (cerraron en 323,40 $ y 45,80 $). Sin cambios."
     }
    ],
    "fuentes": [
@@ -253,8 +249,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El XOP cerró ayer en 169,98 $ (+0,2 %); el WTI, en 81,9 $ esta mañana. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el XOP cotiza en torno a 170,9 $ (+0,5 %), con el WTI en 82,4 $. Sin cambios."
     }
    ],
    "fuentes": [
@@ -655,8 +656,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró ayer en 653,69 $: +7,4 % sobre la entrada, con el SPY +5,1 %. Esta mañana los futuros del Nasdaq-100 caen cerca de un 1 % por la pausa de Nscale. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el QQQ está en 648,1 $ (−0,9 %): +6,5 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -998,8 +1004,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Los chips rebotaron ayer: SMH 435,76 $ (+3,0 %), −5,2 % desde la entrada; Applied Materials −7,5 % y Lam −9,4 %; −7,4 % de media, con el SPY −0,7 %. Nvidia presentó por fin sus cuentas trimestrales (el informe consta en la SEC con fecha del 9 de diciembre), lo que quita un riesgo; en él avisa de que sus clientes de la nube especializada tienen retrasos para financiarse. Micron, cliente de las máquinas de Applied Materials y Lam, subió un 11 %. Ni Comercio amplía la norma ni Nvidia recorta previsiones por ella. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-10",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Antes de abrir, el SMH está en 430,0 $ (−1,3 %): −6,4 % desde la entrada; Applied Materials −9,8 % y Lam −11,5 %; −9,2 % de media. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1257,14 +1268,24 @@
  "descartes": [
   {
    "fecha": "2026-12-10",
+   "titulo": "Comprar OHLA tras subir un 20 % por vender su filial checa",
+   "por_que": "La constructora española vende su negocio en la República Checa a Vinco Construction por 295 millones de euros, cerca del 60 % de lo que valía en bolsa, con una plusvalía estimada de 160 millones, y reducirá entre un 50 % y un 60 % su deuda financiera antes de refinanciarse. La acción, de unos 40 céntimos, sube cerca de un 20 %. Es una buena noticia de la propia empresa y ya está en el precio; en Europa no se persigue el salto, y sus competidoras apenas se mueven (+0,8 %).",
+   "leccion": "«empresa» y «europa».",
+   "tipo": "empresa",
+   "valores": [
+    "OHLA.MC"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-10",
    "titulo": "Comprar Micron tras subir un 11 % al poder recomprar acciones",
    "por_que": "Micron subió ayer un 11,1 % el día en que venció la limitación de las ayudas de la ley de chips que le impedía hacer grandes recompras: desde ayer puede usar su autorización de más de 35.000 millones de dólares. No ha anunciado ninguna compra, y Bernstein y Goldman recortan sus precios objetivo. Una gran recompra no es idea por sí sola. Presenta resultados el 17 de diciembre.",
    "leccion": "«recompra» y «empresa».",
    "tipo": "recompra",
    "valores": [
     "MU"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-10",
@@ -1274,8 +1295,7 @@
    "tipo": "empresa",
    "valores": [
     "AVGO"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-09",
@@ -2135,6 +2155,10 @@
   {
    "cuando": "2026-12-10T07:50:00Z",
    "resumen": "Mañana del 10-dic. Sin ideas nuevas. Nscale pausa un centro de datos para Anthropic y caen los futuros; Nvidia presenta sus cuentas; Broadcom bate. Descartes: Micron y Broadcom."
+  },
+  {
+   "cuando": "2026-12-10T12:45:00Z",
+   "resumen": "Preapertura del 10-dic. Sin ideas nuevas. OHLA +20 % por la venta de su filial checa: descarte. Futuros y Europa a la baja antes de la inflación de noviembre."
   }
  ]
 }

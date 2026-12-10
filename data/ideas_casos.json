@@ -1100,6 +1100,19 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-10-comprar-ohla-tras-subir-un-20-por-vender-su-fili",
+   "fecha": "2026-12-10",
+   "titulo": "Comprar OHLA tras subir un 20 % por vender su filial checa",
+   "tipo": "empresa",
+   "valores": [
+    "OHLA.MC"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1155,5 +1168,5 @@
    }
   }
  },
- "generado": 1796888483
+ "generado": 1796906175
 }
