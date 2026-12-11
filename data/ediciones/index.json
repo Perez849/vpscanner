@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-11-1250",
+  "cuando": "2026-12-11T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "Europa cae un 1,4 % y el petróleo, a mínimos desde agosto; Wall Street abre plano: hoy no se compra",
+  "hoy": "Hoy no hay nada que comprar. Europa cae un 1,4 %, pero el VIX previo estaba en 26,2, por debajo de 28: sin miedo alto, la caída europea no se compra (lección «europa»), y entre 25 y 28 el rebote no se ha sostenido (lección «miedo»). Los futuros del S&P 500 suben un 0,2 % tras la caída de ayer. Vigilancia: si el VIX cierra hoy en 28 o más, una caída del 2 % el lunes sí sería un pánico comprable. Las petroleras (XOP) caen otro 2,9 % en la preapertura por el petróleo: no hay acuerdo de paz, así que la idea sigue.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-11-0750",
   "cuando": "2026-12-11T07:50:00Z",
   "tipo": "mañana",

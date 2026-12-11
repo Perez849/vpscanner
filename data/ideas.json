@@ -1,47 +1,40 @@
 {
- "actualizado": "2026-12-11T07:50:00Z",
+ "actualizado": "2026-12-11T12:50:00Z",
  "sesion": {
-  "cuando": "2026-12-11T07:50:00Z",
-  "tipo": "mañana",
-  "titular": "Asia se hunde tras Wall Street y el petróleo cae por la votación sobre Irán: *hoy no se compra*",
+  "cuando": "2026-12-11T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "Europa cae un 1,4 % y el petróleo, a mínimos desde agosto; Wall Street abre plano: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no hay nada que comprar, ni en Europa ni en EE. UU. El S&P 500 cayó ayer un 2,9 %, pero el VIX del día anterior estaba en 20,7: una caída desde la calma no se compra (lección «panico»). El VIX cerró en 26,2, por debajo de 28: aunque hoy hubiera otra caída del 2 %, llegaría con miedo moderado, y entre 25 y 28 el rebote no se ha sostenido (lección «miedo»). Lo mismo para Europa (lección «europa»). Vigilancia: si el VIX cierra hoy en 28 o más, una caída del 2 % el lunes sí sería un pánico comprable. Las cuatro ideas abiertas siguen igual; los chips están cerca del peor tramo visto por el camino, sin invalidación."
+   "texto": "Hoy no hay nada que comprar. Europa cae un 1,4 %, pero el VIX previo estaba en 26,2, por debajo de 28: sin miedo alto, la caída europea no se compra (lección «europa»), y entre 25 y 28 el rebote no se ha sostenido (lección «miedo»). Los futuros del S&P 500 suben un 0,2 % tras la caída de ayer. Vigilancia: si el VIX cierra hoy en 28 o más, una caída del 2 % el lunes sí sería un pánico comprable. Las petroleras (XOP) caen otro 2,9 % en la preapertura por el petróleo: no hay acuerdo de paz, así que la idea sigue."
   },
   "cambios": [
-   "Alertas: S&P 500 −2,9 % con el VIX previo en 20,7: no es idea (lección «panico»). El VIX cierra en 26,2, por debajo de 28: sigue en vigilancia.",
-   "Alertas: United Rentals −10,2 % sin noticia propia: descartada («caido»). Ciena (−11,6 % al cierre) ya se descartó ayer.",
-   "Barrido: Nexans y TUI ya se descartaron el 9-dic y Grenergy el 7-dic; la subida de turismo y viajes en Europa (+3,6 %) la hace TUI. La defensa europea (+3,2 %) sube en un día de caídas sin un hecho consumado nuevo: no sigue. Medios y telecos de EE. UU. (+8,3 % en veinte sesiones) se debe en buena parte a Comcast y Charter (+8 % y +10 % el 8-dic), ya descartadas: no hay hecho nuevo.",
-   "Ideas abiertas: el petróleo cae casi un 4 % por la votación en la Cámara sobre Irán y el relevo en Israel. No es la invalidación de las petroleras (no hay acuerdo de paz), pero va en esa dirección: se vigila. Chips −13,9 % de media desde la entrada, cerca del peor tramo visto por el camino."
+   "Alertas: el S&P 500 (−2,9 % ayer), Ciena y United Rentals ya se atendieron en las ediciones de ayer y de esta mañana. Europa cae hoy un 1,4 % con el VIX previo en 26,2: no es idea («europa» y «miedo»).",
+   "Barrido: turismo y viajes sube un 3,9 % en Europa porque el petróleo se hunde con la menor prima de guerra; no hay paz firmada ni un hecho consumado que cambie lo que ganarán: no sigue («estructural»). La defensa europea (+19,2 % en veinte sesiones) ya está en el precio, sin un hecho estructural de los dos últimos días. Medios y telecos de EE. UU. (+8,3 %), ya atendido esta mañana: no hay hecho nuevo.",
+   "Preapertura de EE. UU.: Dell cae un 5 % con la venta de los servidores de inteligencia artificial; GameStop (−15 %) y Planet Labs (−13 %) también caen. Son caídas sin miedo alto: no son idea («caido»).",
+   "Ideas abiertas: las petroleras (XOP) van −6,0 % desde la entrada en la preapertura, sin invalidación; los chips, −12,9 % de media; el Nasdaq, +4,3 %; Cheniere, −1,3 %."
   ],
-  "pulso": "Wall Street cerró ayer con su mayor caída desde noviembre: S&P 500 −2,9 % (7.046,6 puntos), Dow −3,1 % y Nasdaq −3,0 %. El VIX cerró en 26,2. Esta mañana Asia se hunde: Kospi −5,4 %, Taiwán −5 %, Nikkei −3,8 % y Hong Kong −0,9 %. Los futuros del S&P 500 caen un 0,5 % y los del Nasdaq-100 un 0,8 %. El WTI cae un 3,7 % (78,9 $) y el oro un 1,3 % (3.698 $). El bono a 10 años de EE. UU., en el 4,93 %. Europa abre a las 9:00, tras cerrar ayer con el Euro Stoxx 50 −1,4 % y el Ibex −1,2 %.",
+  "pulso": "Europa cae por la venta global: Euro Stoxx 50 −1,4 % (6.034 puntos), Ibex −1,0 % (19.053) y DAX −1,5 %. El STOXX 600 va camino de su primera semana a la baja en tres, y la energía es el peor sector (−4,6 %). El WTI cae un 5,6 % (77,3 $), en mínimos desde agosto, y el oro está plano (3.751 $). En la preapertura de EE. UU., los futuros del S&P 500 suben un 0,2 % y los del Nasdaq-100 un 0,4 %; el SPY está en 704,5 $ y el QQQ en 634,6 $. El bono a 10 años de EE. UU., en el 4,93 %.",
   "hechos": [
    {
-    "titulo": "Wall Street cae un 2,9 % por la financiación de la inteligencia artificial y los tipos",
-    "detalle": "El Dow pierde 1.587 puntos (−3,1 %) y la tecnología del S&P 500 un 3,8 %. Pesan la pausa de Nscale en su centro de datos de Virginia Occidental, ligado a un contrato de 45.000 millones con Anthropic, y la subida de tipos de la Reserva Federal con una inflación firme. Caterpillar y United Rentals, proveedores de los centros de datos, caen con fuerza. Aviso: este periódico lo escribe Claude, un modelo de Anthropic.",
-    "efecto": "Caída del 2 % sin miedo previo alto: no es idea («panico»). En vigilancia si el VIX llega a 28.",
+    "titulo": "La venta llega a Europa",
+    "detalle": "El STOXX 600 llegó a caer un 2 %, a mínimos de dos semanas, y va camino de perder casi un 3 % en la semana. La energía es el peor sector por la caída del petróleo. El BCE se reúne la semana que viene y se espera que suba los tipos un cuarto de punto.",
+    "efecto": "Sin miedo alto (VIX previo 26,2), la caída europea no se compra («europa»).",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Asia se hunde, con los chips coreanos y taiwaneses a la cabeza",
-    "detalle": "El Kospi cae más de un 5 % y salta el mecanismo que frena las ventas automáticas; SK Hynix cae más de un 7 % y Samsung cerca de un 5 %. Taiwán cae un 5 % y el Nikkei casi un 4 %.",
-    "efecto": "Pesa en la idea de los chips, sin ser su invalidación.",
+    "titulo": "El petróleo, en mínimos desde agosto",
+    "detalle": "El WTI cae a 77,3 $ tras la votación de la Cámara para limitar la guerra con Irán y la llegada de Eisenkot al Gobierno israelí, y con la AIE previendo un excedente. Circula un informe sin confirmar de un alto el fuego que incluiría el paso libre por Ormuz: es un rumor, y ni Washington ni Teherán lo han confirmado.",
+    "efecto": "Pesa en las petroleras (XOP −2,9 % en la preapertura), sin ser la invalidación: no hay acuerdo de paz.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "El petróleo cae por la votación sobre Irán y el relevo en Israel",
-    "detalle": "La Cámara de Representantes aprueba por 213 a 208 una resolución para limitar la guerra con Irán; pasa al Senado, que rechazó la anterior, y la Casa Blanca se opone. Gadi Eisenkot sustituye a Netanyahu como primer ministro de Israel, aunque dice que la guerra no ha terminado. La AIE prevé además un excedente de petróleo. El WTI cae a 78,9 $.",
-    "efecto": "No invalida la idea de las petroleras (no hay acuerdo de paz), pero va en esa dirección: se vigila.",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "United Rentals cae un 10 % sin noticia propia",
-    "detalle": "Cae con Sunbelt (−8 %) y con los proveedores de los centros de datos. La prensa no encuentra comunicado ni cambio de recomendación.",
-    "efecto": "Gigante caído sin miedo alto: descartada («caido»).",
-    "tono": "negativo",
+    "titulo": "Wall Street, plano antes de abrir",
+    "detalle": "Los futuros suben ligeramente tras la caída de ayer. Dell cae un 5 % con los servidores de inteligencia artificial; GameStop y Planet Labs, más de un 10 %.",
+    "efecto": "Sin idea: caídas sin miedo alto.",
+    "tono": "neutro",
     "nuevo": true
    }
   ]
@@ -145,8 +138,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre de ayer: Cheniere en 320,84 $ (+0,3 % desde la entrada) y Roivant en 43,25 $ (−6,2 %); juntas, −2,9 %, lo mismo que el SPY (−2,9 %). El gas puede bajar si avanza la paz con Irán (ver la idea de las petroleras). Sin cambios: la inclusión sigue el 21 de diciembre."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: Cheniere cae un 1,6 % (315,80 $), −1,3 % desde la entrada, con el gas a la baja por la menor prima de guerra; Roivant aún no cotiza. Sin cambios: la inclusión sigue el 21 de diciembre."
     }
    ],
    "fuentes": [
@@ -274,8 +272,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El XOP cerró ayer en 166,84 $ (−3,1 % desde la apertura de compra) y esta mañana el WTI cae cerca de un 4 %, a 78,9 $. Dos hechos de la noche: la Cámara de Representantes aprueba por 213 a 208 una resolución para limitar la guerra con Irán, y Gadi Eisenkot sustituye a Netanyahu como primer ministro de Israel. No es la invalidación: la resolución no detiene las operaciones, pasa al Senado (que rechazó la anterior en noviembre) y la Casa Blanca se opone; Eisenkot dice que la guerra no ha terminado. Pero va en la dirección de lo que la invalidaría, un acuerdo de paz que reabra Ormuz, y hoy las petroleras abrirán a la baja. Sin cambios; lo vigilamos en cada edición."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "El WTI cae un 5,6 % (77,3 $), en mínimos desde agosto, y la energía europea es el peor sector del día (−4,6 %). En la preapertura el XOP cae un 2,9 % (161,95 $): −6,0 % desde la entrada. El motivo sigue siendo la menor prima de guerra tras la votación en la Cámara y el relevo en Israel, y la previsión de excedente de la AIE. No hay acuerdo de paz confirmado ni reapertura de Ormuz: la invalidación no se cumple. La caída sigue dentro de lo que cabe esperar por el camino. No hay stop de precio (lección «salidas»). Sin cambios."
     }
    ],
    "fuentes": [
@@ -691,8 +694,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "El QQQ cerró ayer en 632,60 $ (−3,2 %): +4,0 % sobre la entrada, con el SPY +2,0 %. Los futuros del Nasdaq-100 caen otro 0,8 % esta mañana. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: QQQ 634,59 $ (+0,3 %), +4,3 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1049,8 +1057,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre de ayer: SMH 413,49 $, −10,0 % desde la entrada; Applied Materials −15,7 % y Lam −16,0 %; −13,9 % de media, con el SPY −3,7 %. Está cerca del peor tramo visto por el camino (una de cada cinco veces, más del 16 %), pero sigue dentro. La causa es la venta general por la financiación de la inteligencia artificial y los tipos, no la norma de exportación. No hay stop de precio (lección «salidas»). La invalidación sigue siendo que Comercio amplíe la norma o que Nvidia recorte previsiones por ella. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: SMH 416,87 $ (+0,8 %), −9,3 % desde la entrada; Applied Materials −14,6 % y Lam −14,9 %; −12,9 % de media. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1314,8 +1327,7 @@
    "tipo": "caido",
    "valores": [
     "URI"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-10",
@@ -2227,6 +2239,10 @@
   {
    "cuando": "2026-12-11T07:50:00Z",
    "resumen": "Mañana del 11-dic. Sin ideas nuevas. Asia se hunde tras la caída del 2,9 % de Wall Street; el VIX cierra en 26,2, por debajo de 28. El petróleo cae por la votación sobre Irán: se vigila la idea de las petroleras. Descarte: United Rentals."
+  },
+  {
+   "cuando": "2026-12-11T12:50:00Z",
+   "resumen": "Preapertura del 11-dic. Sin ideas nuevas. Europa cae un 1,4 % sin miedo alto; el petróleo, en mínimos desde agosto: las petroleras (XOP) van −6 % desde la entrada, sin invalidación. Wall Street abre plano."
   }
  ]
 }
