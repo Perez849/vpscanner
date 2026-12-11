@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-11-2015",
+  "cuando": "2026-12-11T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street rebota con el petróleo en mínimos desde agosto; las aerolíneas suben un 10 %: hoy no se compra",
+  "hoy": "Hoy no hay nada que comprar al cierre, ni el lunes en Europa. El S&P 500 sube un 0,4 % y el VIX baja a 23,3: se aleja el pánico que vigilábamos (hacía falta un VIX de 28 o más). La subida de las aerolíneas y la caída de las petroleras vienen del petróleo, sin un acuerdo de paz detrás: comprar o vender por el movimiento en sí no funciona (lección «obvio»). Dell cae un 9 % por un problema propio sin miedo alto: descartada. Las cuatro ideas abiertas siguen; las petroleras van −8,4 % desde la entrada, sin invalidación.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-11-1250",
   "cuando": "2026-12-11T12:50:00Z",
   "tipo": "preapertura",

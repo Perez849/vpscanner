@@ -1128,6 +1128,19 @@
    "e60": null
   },
   {
+   "id": "2026-12-11-comprar-dell-tras-caer-un-9-por-el-cambio-de-nvi",
+   "fecha": "2026-12-11",
+   "titulo": "Comprar Dell tras caer un 9 % por el cambio de Nvidia en la venta de servidores",
+   "tipo": "caido",
+   "valores": [
+    "DELL"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-11-comprar-united-rentals-tras-caer-un-10-en-la-ven",
    "fecha": "2026-12-11",
    "titulo": "Comprar United Rentals tras caer un 10 % en la venta de ayer",
@@ -1194,5 +1207,5 @@
    }
   }
  },
- "generado": 1796992622
+ "generado": 1797019895
 }
