@@ -1,40 +1,48 @@
 {
- "actualizado": "2026-12-11T12:50:00Z",
+ "actualizado": "2026-12-11T20:15:00Z",
  "sesion": {
-  "cuando": "2026-12-11T12:50:00Z",
-  "tipo": "preapertura",
-  "titular": "Europa cae un 1,4 % y el petróleo, a mínimos desde agosto; Wall Street abre plano: *hoy no se compra*",
+  "cuando": "2026-12-11T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street rebota con el petróleo en mínimos desde agosto; las aerolíneas suben un 10 %: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no hay nada que comprar. Europa cae un 1,4 %, pero el VIX previo estaba en 26,2, por debajo de 28: sin miedo alto, la caída europea no se compra (lección «europa»), y entre 25 y 28 el rebote no se ha sostenido (lección «miedo»). Los futuros del S&P 500 suben un 0,2 % tras la caída de ayer. Vigilancia: si el VIX cierra hoy en 28 o más, una caída del 2 % el lunes sí sería un pánico comprable. Las petroleras (XOP) caen otro 2,9 % en la preapertura por el petróleo: no hay acuerdo de paz, así que la idea sigue."
+   "texto": "Hoy no hay nada que comprar al cierre, ni el lunes en Europa. El S&P 500 sube un 0,4 % y el VIX baja a 23,3: se aleja el pánico que vigilábamos (hacía falta un VIX de 28 o más). La subida de las aerolíneas y la caída de las petroleras vienen del petróleo, sin un acuerdo de paz detrás: comprar o vender por el movimiento en sí no funciona (lección «obvio»). Dell cae un 9 % por un problema propio sin miedo alto: descartada. Las cuatro ideas abiertas siguen; las petroleras van −8,4 % desde la entrada, sin invalidación."
   },
   "cambios": [
-   "Alertas: el S&P 500 (−2,9 % ayer), Ciena y United Rentals ya se atendieron en las ediciones de ayer y de esta mañana. Europa cae hoy un 1,4 % con el VIX previo en 26,2: no es idea («europa» y «miedo»).",
-   "Barrido: turismo y viajes sube un 3,9 % en Europa porque el petróleo se hunde con la menor prima de guerra; no hay paz firmada ni un hecho consumado que cambie lo que ganarán: no sigue («estructural»). La defensa europea (+19,2 % en veinte sesiones) ya está en el precio, sin un hecho estructural de los dos últimos días. Medios y telecos de EE. UU. (+8,3 %), ya atendido esta mañana: no hay hecho nuevo.",
-   "Preapertura de EE. UU.: Dell cae un 5 % con la venta de los servidores de inteligencia artificial; GameStop (−15 %) y Planet Labs (−13 %) también caen. Son caídas sin miedo alto: no son idea («caido»).",
-   "Ideas abiertas: las petroleras (XOP) van −6,0 % desde la entrada en la preapertura, sin invalidación; los chips, −12,9 % de media; el Nasdaq, +4,3 %; Cheniere, −1,3 %."
+   "Alertas: el petróleo cae un 5,9 %: no se compran aerolíneas ni petroleras por el movimiento en sí («obvio»). No hay paz firmada ni reapertura de Ormuz detrás («estructural»).",
+   "Barrido: aerolíneas y viajes (+6,6 % frente al índice; United +10 %) y turismo europeo (+3,8 %), por el petróleo: sin hecho consumado, no sigue. Energía (−5,1 %) y petróleo europeo (−3,2 %): la causa es la menor prima de guerra, no una norma ni un arancel; sin miedo alto, un sector castigado no rebota (ya tenemos la idea de las petroleras abierta).",
+   "Barrido: la defensa europea (+19,3 % en veinte sesiones) y la de EE. UU. (+8,7 %), la biotecnología (+10,1 %) y medios y telecos (+9,8 %) ya están en el precio, sin un hecho estructural de los dos últimos días.",
+   "Dell cae un 9 % por el cambio de Nvidia en su forma de vender servidores: descartada («caido»). El cambio de Nvidia no es la invalidación de la idea de los chips.",
+   "Vigilancia: el VIX baja a 23,3; deja de haber un pánico en ciernes."
   ],
-  "pulso": "Europa cae por la venta global: Euro Stoxx 50 −1,4 % (6.034 puntos), Ibex −1,0 % (19.053) y DAX −1,5 %. El STOXX 600 va camino de su primera semana a la baja en tres, y la energía es el peor sector (−4,6 %). El WTI cae un 5,6 % (77,3 $), en mínimos desde agosto, y el oro está plano (3.751 $). En la preapertura de EE. UU., los futuros del S&P 500 suben un 0,2 % y los del Nasdaq-100 un 0,4 %; el SPY está en 704,5 $ y el QQQ en 634,6 $. El bono a 10 años de EE. UU., en el 4,93 %.",
+  "pulso": "A media hora del cierre, el S&P 500 sube un 0,4 % (SPY 706,3 $) y el Nasdaq-100 un 1,2 % (QQQ 640,2 $); el rebote de la mañana se ha ido desinflando. Los chips suben un 3,1 % (SMH 426,2 $) y Nvidia un 2,4 % (128,6 $). Las aerolíneas suben con fuerza (JETS 29,2 $) y la energía cae (XLE −4 %). El VIX baja a 23,3. Europa cerró a la baja: Euro Stoxx 50 −0,7 % (6.075 puntos), Ibex −1,0 % (19.042) y DAX −1,1 %. El WTI cae un 5,9 % (77,1 $), el oro está plano (3.743 $) y el bono a 10 años de EE. UU. baja al 4,89 %.",
   "hechos": [
    {
-    "titulo": "La venta llega a Europa",
-    "detalle": "El STOXX 600 llegó a caer un 2 %, a mínimos de dos semanas, y va camino de perder casi un 3 % en la semana. La energía es el peor sector por la caída del petróleo. El BCE se reúne la semana que viene y se espera que suba los tipos un cuarto de punto.",
-    "efecto": "Sin miedo alto (VIX previo 26,2), la caída europea no se compra («europa»).",
+    "titulo": "El petróleo se hunde a mínimos desde agosto",
+    "detalle": "El WTI cae un 5,9 % (77,1 $) y el Brent ronda los 85 $, tras la votación de la Cámara para limitar la guerra con Irán y el relevo en Israel. No hay alto el fuego firmado: el estrecho de Ormuz no ha reabierto, aunque el tráfico de petroleros sube algo. Según una fuente, Irán prohibirá desde el 1 de enero el paso por Ormuz a los barcos que hagan escala en puertos israelíes.",
+    "efecto": "Pesa en las petroleras (XOP −5,4 %), sin ser la invalidación.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "El petróleo, en mínimos desde agosto",
-    "detalle": "El WTI cae a 77,3 $ tras la votación de la Cámara para limitar la guerra con Irán y la llegada de Eisenkot al Gobierno israelí, y con la AIE previendo un excedente. Circula un informe sin confirmar de un alto el fuego que incluiría el paso libre por Ormuz: es un rumor, y ni Washington ni Teherán lo han confirmado.",
-    "efecto": "Pesa en las petroleras (XOP −2,9 % en la preapertura), sin ser la invalidación: no hay acuerdo de paz.",
+    "titulo": "Las aerolíneas suben un 10 %",
+    "detalle": "United sube un 10 %, American cerca de un 10 %, y Southwest y Delta cerca de un 8 %, por el abaratamiento del combustible.",
+    "efecto": "Movimiento por el petróleo, sin un hecho consumado: no es idea («obvio»).",
+    "tono": "positivo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Dell cae un 9 % por el cambio de Nvidia",
+    "detalle": "Nvidia conservará la propiedad de algunos sistemas de inteligencia artificial que suministra a ciertos clientes, para cumplir mejor las normas de exportación. Dell, que vende servidores con sus chips, cae un 9 % y acumula cerca de un 14 % en dos sesiones.",
+    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Wall Street, plano antes de abrir",
-    "detalle": "Los futuros suben ligeramente tras la caída de ayer. Dell cae un 5 % con los servidores de inteligencia artificial; GameStop y Planet Labs, más de un 10 %.",
-    "efecto": "Sin idea: caídas sin miedo alto.",
-    "tono": "neutro",
+    "titulo": "Wall Street recupera algo tras su peor día desde noviembre",
+    "detalle": "El S&P 500 sube un 0,4 % y el Nasdaq-100 un 1,2 %, con los chips al alza; el VIX baja a 23,3. Siguen las dudas por la financiación de la inteligencia artificial y la subida de tipos.",
+    "efecto": "Se aleja el pánico que vigilábamos.",
+    "tono": "positivo",
     "nuevo": true
    }
   ]
@@ -143,8 +151,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: Cheniere cae un 1,6 % (315,80 $), −1,3 % desde la entrada, con el gas a la baja por la menor prima de guerra; Roivant aún no cotiza. Sin cambios: la inclusión sigue el 21 de diciembre."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Cheniere cae un 3,8 % hoy (308,55 $) con el gas y el petróleo a la baja; Roivant, 43,49 $. Juntas, −4,6 % desde la entrada, con el SPY −2,5 %. Sin cambios: la inclusión sigue el 21 de diciembre."
     }
    ],
    "fuentes": [
@@ -277,8 +290,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "El WTI cae un 5,6 % (77,3 $), en mínimos desde agosto, y la energía europea es el peor sector del día (−4,6 %). En la preapertura el XOP cae un 2,9 % (161,95 $): −6,0 % desde la entrada. El motivo sigue siendo la menor prima de guerra tras la votación en la Cámara y el relevo en Israel, y la previsión de excedente de la AIE. No hay acuerdo de paz confirmado ni reapertura de Ormuz: la invalidación no se cumple. La caída sigue dentro de lo que cabe esperar por el camino. No hay stop de precio (lección «salidas»). Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Las petroleras caen un 5,4 % hoy (XOP 157,84 $) con el petróleo un 5,9 % abajo (WTI 77,1 $, mínimos desde agosto): van −8,4 % desde la entrada, con el SPY −2,1 % en el mismo tramo. No hay alto el fuego firmado ni reapertura de Ormuz: el mercado descuenta la posibilidad de la paz, no la paz. La resolución de la Cámara no es vinculante y el Senado rechazó la anterior. La invalidación no se cumple. La caída está dentro de lo que cabe esperar por el camino en un vehículo que se mueve más que el índice. No hay stop de precio (lección «salidas»). Sin cambios."
     }
    ],
    "fuentes": [
@@ -699,8 +717,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: QQQ 634,59 $ (+0,3 %), +4,3 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "El QQQ sube un 1,2 % (640,20 $): +5,2 % sobre la entrada, con el SPY +2,4 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1062,8 +1085,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: SMH 416,87 $ (+0,8 %), −9,3 % desde la entrada; Applied Materials −14,6 % y Lam −14,9 %; −12,9 % de media. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Rebote: SMH 426,18 $ (+3,1 % hoy), −7,3 % desde la entrada; Applied Materials −12,5 % y Lam −14,5 %; −11,4 % de media, con el SPY −3,3 %. Nvidia explica que conservará la propiedad de algunos sistemas que suministra a ciertos clientes para cumplir mejor las normas de exportación. Eso no es una ampliación de la norma por parte de Comercio ni un recorte de previsiones: no es la invalidación. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1319,6 +1347,17 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-11",
+   "titulo": "Comprar Dell tras caer un 9 % por el cambio de Nvidia en la venta de servidores",
+   "por_que": "Dell cae un 9 % hoy (299,2 $), y alrededor de un 14 % en dos sesiones, después de que Nvidia explicara que conservará la propiedad de algunos de los sistemas de inteligencia artificial que suministra a ciertos clientes; lo justifica por las normas de exportación de EE. UU. Se suma un recorte de las previsiones de inversión de las nubes de alquiler. Es un problema propio y el miedo previo estaba en 26,2, por debajo de 28: el gigante caído no se compra.",
+   "leccion": "«caido» y «miedo».",
+   "tipo": "caido",
+   "valores": [
+    "DELL"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-11",
    "titulo": "Comprar United Rentals tras caer un 10 % en la venta de ayer",
@@ -2243,6 +2282,10 @@
   {
    "cuando": "2026-12-11T12:50:00Z",
    "resumen": "Preapertura del 11-dic. Sin ideas nuevas. Europa cae un 1,4 % sin miedo alto; el petróleo, en mínimos desde agosto: las petroleras (XOP) van −6 % desde la entrada, sin invalidación. Wall Street abre plano."
+  },
+  {
+   "cuando": "2026-12-11T20:15:00Z",
+   "resumen": "Cierre del 11-dic. Sin ideas nuevas: nada que comprar al cierre. Rebote moderado (S&P 500 +0,4 %) y el VIX baja a 23,3. El petróleo cae un 6 % sin paz firmada: las petroleras van −8,4 %, sin invalidación. Descarte: Dell."
   }
  ]
 }
