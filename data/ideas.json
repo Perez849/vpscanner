@@ -1,54 +1,46 @@
 {
- "actualizado": "2026-12-10T20:15:00Z",
+ "actualizado": "2026-12-11T07:50:00Z",
  "sesion": {
-  "cuando": "2026-12-10T20:15:00Z",
-  "tipo": "cierre",
-  "titular": "La inflación tumba a Wall Street (S&P 500 −2,7 %), pero llega sin miedo previo: *hoy no se compra*",
+  "cuando": "2026-12-11T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Asia se hunde tras Wall Street y el petróleo cae por la votación sobre Irán: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no se compra nada al cierre, ni mañana en Europa. El S&P 500 cae un 2,7 % tras un dato de inflación firme, pero el VIX de ayer estaba en 20,7: una caída del 2 % que llega desde la calma ha dado solo +0,7 % (lección «panico»), y con el VIX previo entre 25 y 28 tampoco se sostiene. Vigilancia: el VIX está hoy en 25,5; si cerrara en 28 o más y mañana el S&P 500 volviera a caer un 2 %, sí sería un pánico comprable, en EE. UU. y en Europa. Las cuatro ideas abiertas siguen igual."
+   "texto": "Hoy no hay nada que comprar, ni en Europa ni en EE. UU. El S&P 500 cayó ayer un 2,9 %, pero el VIX del día anterior estaba en 20,7: una caída desde la calma no se compra (lección «panico»). El VIX cerró en 26,2, por debajo de 28: aunque hoy hubiera otra caída del 2 %, llegaría con miedo moderado, y entre 25 y 28 el rebote no se ha sostenido (lección «miedo»). Lo mismo para Europa (lección «europa»). Vigilancia: si el VIX cierra hoy en 28 o más, una caída del 2 % el lunes sí sería un pánico comprable. Las cuatro ideas abiertas siguen igual; los chips están cerca del peor tramo visto por el camino, sin invalidación."
   },
   "cambios": [
-   "Alertas: S&P 500 −2,7 % con el VIX previo en 20,7: no es idea (lección «panico»). Queda en vigilancia por si el miedo sube a 28 o más antes de otra caída.",
-   "Alertas: Ciena −13 % por sus resultados: problema propio sin miedo alto, descartada («caido»).",
-   "Alertas: el oro cae un 2,1 %; las mineras lo recogen el mismo día («obvio»): no es idea. El trigo sube un 5,0 % en el futuro continuo, pero su fondo no se mueve: cambio de contrato.",
-   "Alertas: OHLA (+17,6 %) ya se descartó en la preapertura. Barrido: la defensa europea sube un 3,6 % hoy frente al índice (Rheinmetall +3 %) en un día de caídas; sin un hecho consumado nuevo, no sigue.",
-   "Ideas abiertas: chips (SMH) −9,0 % desde la entrada y −12,7 % de media con Applied Materials y Lam, todavía dentro de lo visto por el camino; Nasdaq (QQQ) +4,3 %; Cheniere y Roivant, −2,7 % juntas (SPY −2,4 %); petroleras (XOP), −2,1 %. Ninguna invalidación."
+   "Alertas: S&P 500 −2,9 % con el VIX previo en 20,7: no es idea (lección «panico»). El VIX cierra en 26,2, por debajo de 28: sigue en vigilancia.",
+   "Alertas: United Rentals −10,2 % sin noticia propia: descartada («caido»). Ciena (−11,6 % al cierre) ya se descartó ayer.",
+   "Barrido: Nexans y TUI ya se descartaron el 9-dic y Grenergy el 7-dic; la subida de turismo y viajes en Europa (+3,6 %) la hace TUI. La defensa europea (+3,2 %) sube en un día de caídas sin un hecho consumado nuevo: no sigue. Medios y telecos de EE. UU. (+8,3 % en veinte sesiones) se debe en buena parte a Comcast y Charter (+8 % y +10 % el 8-dic), ya descartadas: no hay hecho nuevo.",
+   "Ideas abiertas: el petróleo cae casi un 4 % por la votación en la Cámara sobre Irán y el relevo en Israel. No es la invalidación de las petroleras (no hay acuerdo de paz), pero va en esa dirección: se vigila. Chips −13,9 % de media desde la entrada, cerca del peor tramo visto por el camino."
   ],
-  "pulso": "A media hora del cierre, el S&P 500 cae un 2,7 % (SPY 705,3 $) y el Nasdaq-100 un 2,9 % (QQQ 634,8 $). Los chips caen un 4,1 % (SMH 418,0 $) y Nvidia un 4,9 % (126,3 $); Broadcom sube un 2,7 % tras sus resultados. El VIX salta a 25,5 desde 20,7. Europa cerró a la baja: Euro Stoxx 50 −1,4 % (6.121 puntos) e Ibex −1,2 % (19.243). El oro cae un 2,1 % (3.722 $), el WTI está en 81,7 $ y el bono a 10 años de EE. UU. en el 4,93 %.",
+  "pulso": "Wall Street cerró ayer con su mayor caída desde noviembre: S&P 500 −2,9 % (7.046,6 puntos), Dow −3,1 % y Nasdaq −3,0 %. El VIX cerró en 26,2. Esta mañana Asia se hunde: Kospi −5,4 %, Taiwán −5 %, Nikkei −3,8 % y Hong Kong −0,9 %. Los futuros del S&P 500 caen un 0,5 % y los del Nasdaq-100 un 0,8 %. El WTI cae un 3,7 % (78,9 $) y el oro un 1,3 % (3.698 $). El bono a 10 años de EE. UU., en el 4,93 %. Europa abre a las 9:00, tras cerrar ayer con el Euro Stoxx 50 −1,4 % y el Ibex −1,2 %.",
   "hechos": [
    {
-    "titulo": "La inflación de noviembre no afloja y Wall Street se hunde",
-    "detalle": "Los precios bajan un 0,1 % en el mes por la gasolina, pero la tasa anual se queda en el 3,7 % y la subyacente sube al 2,9 %. Un día después de que la Reserva Federal subiera los tipos y previera dos subidas más, el S&P 500 cae un 2,7 % y casi todas sus empresas caen.",
-    "efecto": "Caída del 2 % sin miedo previo alto: no es idea («panico»). En vigilancia.",
+    "titulo": "Wall Street cae un 2,9 % por la financiación de la inteligencia artificial y los tipos",
+    "detalle": "El Dow pierde 1.587 puntos (−3,1 %) y la tecnología del S&P 500 un 3,8 %. Pesan la pausa de Nscale en su centro de datos de Virginia Occidental, ligado a un contrato de 45.000 millones con Anthropic, y la subida de tipos de la Reserva Federal con una inflación firme. Caterpillar y United Rentals, proveedores de los centros de datos, caen con fuerza. Aviso: este periódico lo escribe Claude, un modelo de Anthropic.",
+    "efecto": "Caída del 2 % sin miedo previo alto: no es idea («panico»). En vigilancia si el VIX llega a 28.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Ciena cae un 13 %",
-    "detalle": "Su beneficio por acción del cuarto trimestre (1,89 $ ajustado) queda por debajo de lo esperado por un cargo por inventario obsoleto, aunque las ventas baten. B. Riley y Stifel recortan precios objetivo.",
-    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
-    "tono": "negativo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Los chips y Nvidia, otra vez abajo",
-    "detalle": "Nvidia cae un 4,9 % y marca mínimos desde noviembre; Applied Materials −7,4 % y Lam −5,8 %. Solo Broadcom sube (+2,7 %) tras sus resultados.",
+    "titulo": "Asia se hunde, con los chips coreanos y taiwaneses a la cabeza",
+    "detalle": "El Kospi cae más de un 5 % y salta el mecanismo que frena las ventas automáticas; SK Hynix cae más de un 7 % y Samsung cerca de un 5 %. Taiwán cae un 5 % y el Nikkei casi un 4 %.",
     "efecto": "Pesa en la idea de los chips, sin ser su invalidación.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Europa cae; la defensa resiste",
-    "detalle": "El Euro Stoxx 50 cae un 1,4 % y el Ibex un 1,2 % al acelerarse la venta en Wall Street. Rheinmetall (+3,1 %), Leonardo y Hensoldt suben.",
-    "efecto": "Sin miedo alto, la caída europea no se compra («europa»).",
+    "titulo": "El petróleo cae por la votación sobre Irán y el relevo en Israel",
+    "detalle": "La Cámara de Representantes aprueba por 213 a 208 una resolución para limitar la guerra con Irán; pasa al Senado, que rechazó la anterior, y la Casa Blanca se opone. Gadi Eisenkot sustituye a Netanyahu como primer ministro de Israel, aunque dice que la guerra no ha terminado. La AIE prevé además un excedente de petróleo. El WTI cae a 78,9 $.",
+    "efecto": "No invalida la idea de las petroleras (no hay acuerdo de paz), pero va en esa dirección: se vigila.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "El oro cae un 2 %",
-    "detalle": "Con la inflación firme y una Reserva Federal que sube tipos, el oro cae a 3.722 $.",
-    "efecto": "Las mineras lo recogen el mismo día: no es idea («obvio»).",
+    "titulo": "United Rentals cae un 10 % sin noticia propia",
+    "detalle": "Cae con Sunbelt (−8 %) y con los proveedores de los centros de datos. La prensa no encuentra comunicado ni cambio de recomendación.",
+    "efecto": "Gigante caído sin miedo alto: descartada («caido»).",
     "tono": "negativo",
     "nuevo": true
    }
@@ -148,8 +140,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Día de venta general: Cheniere en 320,80 $ (+0,3 % desde la entrada) y Roivant en 43,53 $ (−5,6 %); juntas, −2,7 %, con el SPY −2,4 % en el mismo tramo. Sin cambios: la inclusión sigue el 21 de diciembre."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre de ayer: Cheniere en 320,84 $ (+0,3 % desde la entrada) y Roivant en 43,25 $ (−6,2 %); juntas, −2,9 %, lo mismo que el SPY (−2,9 %). El gas puede bajar si avanza la paz con Irán (ver la idea de las petroleras). Sin cambios: la inclusión sigue el 21 de diciembre."
     }
    ],
    "fuentes": [
@@ -272,8 +269,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "El XOP cae un 1,9 % hoy (166,8 $): −2,1 % desde el cierre del 7-dic, lo mismo que el SPY (−2,2 %). El WTI, en 81,7 $. Sin noticias de un acuerdo con Irán. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El XOP cerró ayer en 166,84 $ (−3,1 % desde la apertura de compra) y esta mañana el WTI cae cerca de un 4 %, a 78,9 $. Dos hechos de la noche: la Cámara de Representantes aprueba por 213 a 208 una resolución para limitar la guerra con Irán, y Gadi Eisenkot sustituye a Netanyahu como primer ministro de Israel. No es la invalidación: la resolución no detiene las operaciones, pasa al Senado (que rechazó la anterior en noviembre) y la Casa Blanca se opone; Eisenkot dice que la guerra no ha terminado. Pero va en la dirección de lo que la invalidaría, un acuerdo de paz que reabra Ormuz, y hoy las petroleras abrirán a la baja. Sin cambios; lo vigilamos en cada edición."
     }
    ],
    "fuentes": [
@@ -684,8 +686,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "El QQQ cae un 2,9 % hoy (634,8 $): +4,3 % sobre la entrada, con el SPY +2,2 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "El QQQ cerró ayer en 632,60 $ (−3,2 %): +4,0 % sobre la entrada, con el SPY +2,0 %. Los futuros del Nasdaq-100 caen otro 0,8 % esta mañana. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1037,8 +1044,13 @@
     {
      "fecha": "2026-12-10",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Los chips caen con fuerza: SMH 418,0 $ (−4,1 % hoy), −9,0 % desde la entrada; Applied Materials −14,3 % y Lam −14,6 %; −12,7 % de media, con el SPY −3,4 %. Es la venta general por la inflación, no la norma: sigue dentro de lo visto por el camino en una idea de «norma» con pánico (una de cada cinco veces, más del 16 %). No hay stop de precio (lección «salidas»). La invalidación sigue siendo que Comercio amplíe la norma o que Nvidia recorte previsiones por ella. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-11",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre de ayer: SMH 413,49 $, −10,0 % desde la entrada; Applied Materials −15,7 % y Lam −16,0 %; −13,9 % de media, con el SPY −3,7 %. Está cerca del peor tramo visto por el camino (una de cada cinco veces, más del 16 %), pero sigue dentro. La causa es la venta general por la financiación de la inteligencia artificial y los tipos, no la norma de exportación. No hay stop de precio (lección «salidas»). La invalidación sigue siendo que Comercio amplíe la norma o que Nvidia recorte previsiones por ella. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1295,6 +1307,17 @@
  ],
  "descartes": [
   {
+   "fecha": "2026-12-11",
+   "titulo": "Comprar United Rentals tras caer un 10 % en la venta de ayer",
+   "por_que": "United Rentals cierra ayer con una caída del 10,2 % (1.048,8 $), y Sunbelt un 8 %, sin ninguna noticia propia: la prensa no encuentra comunicado ni cambio de recomendación detrás. Cae con el resto de proveedores de los centros de datos (Caterpillar también cae con fuerza) por el miedo a la financiación de la inteligencia artificial. El miedo previo estaba en 20,7, sin miedo alto: el gigante caído no se compra, caiga solo o con su sector. Sus competidoras, −1,6 % frente al S&P 500.",
+   "leccion": "«caido» y «miedo».",
+   "tipo": "caido",
+   "valores": [
+    "URI"
+   ],
+   "nuevo": true
+  },
+  {
    "fecha": "2026-12-10",
    "titulo": "Comprar Ciena tras caer un 13 % por sus resultados",
    "por_que": "Ciena gana 1,89 $ por acción ajustado en su cuarto trimestre, por debajo de los 2,08 $ esperados, por un cargo por inventario obsoleto que le resta 3,4 puntos de margen; las ventas sí baten. B. Riley y Stifel recortan precios objetivo, y la acción cae un 13 %. Es un problema propio y el miedo previo estaba en 20,7, sin miedo alto: el gigante caído no se compra. Sus competidoras apenas se mueven frente al mercado (−0,4 %).",
@@ -1302,8 +1325,7 @@
    "tipo": "caido",
    "valores": [
     "CIEN"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-10",
@@ -2201,6 +2223,10 @@
   {
    "cuando": "2026-12-10T20:15:00Z",
    "resumen": "Cierre del 10-dic. Sin ideas nuevas: nada que comprar al cierre. La inflación firme tumba al S&P 500 (−2,7 %), pero sin miedo previo alto (VIX 20,7): en vigilancia por si el VIX llega a 28. Descarte: Ciena."
+  },
+  {
+   "cuando": "2026-12-11T07:50:00Z",
+   "resumen": "Mañana del 11-dic. Sin ideas nuevas. Asia se hunde tras la caída del 2,9 % de Wall Street; el VIX cierra en 26,2, por debajo de 28. El petróleo cae por la votación sobre Irán: se vigila la idea de las petroleras. Descarte: United Rentals."
   }
  ]
 }
