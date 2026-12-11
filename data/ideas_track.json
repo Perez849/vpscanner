@@ -1,17 +1,16 @@
 {
- "generado": 1796933465,
+ "generado": 1796974940,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
    "desde": "2026-12-08",
-   "hasta": "2026-12-09",
+   "hasta": "2026-12-10",
    "por_valor": {
     "LNG": {
      "ref": 325.79,
-     "ahora": 323.4,
-     "pct": -0.73,
+     "ahora": 320.84,
+     "pct": -1.52,
      "serie": [
-      267.75,
       269.85,
       268.34,
       274.98,
@@ -70,16 +69,16 @@
       324.61,
       320.56,
       325.79,
-      323.4
+      323.4,
+      320.84
      ],
-     "i0": 58
+     "i0": 57
     },
     "ROIV": {
      "ref": 46.6,
-     "ahora": 45.8,
-     "pct": -1.72,
+     "ahora": 43.25,
+     "pct": -7.19,
      "serie": [
-      39.57,
       39.98,
       39.77,
       38.99,
@@ -138,13 +137,14 @@
       47.19,
       45.93,
       46.6,
-      45.8
+      45.8,
+      43.25
      ],
-     "i0": 58
+     "i0": 57
     }
    },
-   "media": -1.23,
-   "spy": 0.05,
+   "media": -4.36,
+   "spy": -2.88,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -152,14 +152,13 @@
   "2026-12-07-panico-petroleras": {
    "estado": "abierta",
    "desde": "2026-12-07",
-   "hasta": "2026-12-09",
+   "hasta": "2026-12-10",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 169.98,
-     "pct": -0.24,
+     "ahora": 166.84,
+     "pct": -2.08,
      "serie": [
-      191.8,
       192.59,
       190.61,
       184.75,
@@ -218,13 +217,14 @@
       171.53,
       170.39,
       169.66,
-      169.98
+      169.98,
+      166.84
      ],
-     "i0": 57
+     "i0": 56
     }
    },
-   "media": -0.24,
-   "spy": 0.5,
+   "media": -2.08,
+   "spy": -2.45,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-09",
+   "hasta": "2026-12-10",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 653.69,
-     "pct": 7.44,
+     "ahora": 632.6,
+     "pct": 3.97,
      "serie": [
-      704.72,
       716.92,
       721.45,
       741.47,
@@ -446,13 +445,14 @@
       654.41,
       644.16,
       649.73,
-      653.69
+      653.69,
+      632.6
      ],
-     "i0": 47
+     "i0": 46
     }
    },
-   "media": 7.44,
-   "spy": 5.07,
+   "media": 3.97,
+   "spy": 1.98,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-09",
+   "hasta": "2026-12-10",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 435.76,
-     "pct": -5.17,
+     "ahora": 413.49,
+     "pct": -10.02,
      "serie": [
-      545.56,
       560.61,
       573.0,
       596.03,
@@ -526,16 +525,16 @@
       440.79,
       423.32,
       422.91,
-      435.76
+      435.76,
+      413.49
      ],
-     "i0": 45
+     "i0": 44
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 325.98,
-     "pct": -7.47,
+     "ahora": 296.9,
+     "pct": -15.73,
      "serie": [
-      415.38,
       417.4,
       444.57,
       464.24,
@@ -594,16 +593,16 @@
       321.6,
       312.06,
       316.38,
-      325.98
+      325.98,
+      296.9
      ],
-     "i0": 45
+     "i0": 44
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 191.72,
-     "pct": -9.43,
+     "ahora": 177.87,
+     "pct": -15.97,
      "serie": [
-      269.23,
       269.31,
       288.11,
       302.28,
@@ -662,13 +661,14 @@
       196.5,
       190.42,
       188.97,
-      191.72
+      191.72,
+      177.87
      ],
-     "i0": 45
+     "i0": 44
     }
    },
-   "media": -7.36,
-   "spy": -0.75,
+   "media": -13.91,
+   "spy": -3.66,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1039,10 +1039,8 @@
   }
  },
  "alertas": [
-  "S&P 500 -2.7 % con el VIX previo en 20.7: caída del 2 % sin miedo alto: no es idea (lección «panico»).",
-  "Oro -2.1 %: las mineras lo recogen el mismo día (lección «obvio»).",
-  "Trigo +5.0 % en el futuro continuo, pero su fondo (WEAT) solo +0.0 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "CIEN -12.8 %: gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»); tampoco sus competidoras europeas, que en calma siguen peor (−1,3 % a 60 sesiones, lección «europa»). Sus competidoras, -0.4 % frente al S&P 500 en la misma sesión.",
-  "Europa (2026-12-10): OHLA.MC +17.6 %: no se persigue el salto (lección «europa»); si sus competidoras caen hoy, solo es idea con miedo alto (lección «contagio»). Sus competidoras, +0.9 % frente al Euro Stoxx 50 en la misma sesión."
+  "S&P 500 -2.9 % con el VIX previo en 20.7: caída del 2 % sin miedo alto: no es idea (lección «panico»).",
+  "CIEN -11.6 %: gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»); tampoco sus competidoras europeas, que en calma siguen peor (−1,3 % a 60 sesiones, lección «europa»). Sus competidoras, -0.8 % frente al S&P 500 en la misma sesión.",
+  "URI -10.2 %: gigante caído sin miedo alto: no se compra, esté cerca o lejos de máximos y caiga sola o con su sector (lección «caido»); tampoco sus competidoras europeas, que en calma siguen peor (−1,3 % a 60 sesiones, lección «europa»). Sus competidoras, -1.6 % frente al S&P 500 en la misma sesión."
  ]
 }
