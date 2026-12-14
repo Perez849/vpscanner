@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-14-1250",
+  "cuando": "2026-12-14T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "Europa, plana; Puma se hunde por un aviso de pérdidas y Wall Street abre con leves subidas: hoy no se compra",
+  "hoy": "Hoy no hay nada que comprar. Europa está plana (Euro Stoxx 50 +0,2 %, Ibex 0,0 %) y Wall Street apunta a una apertura con leves subidas (SPY +0,2 % antes de abrir), con el VIX previo en 23,2. Puma cae un 12 % por un aviso de pérdidas: descartada. La caída de Atresmedia es, sobre todo, el pago de su dividendo. Esta noche publica Oracle. Las cuatro ideas abiertas siguen sin invalidación.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-14-0750",
   "cuando": "2026-12-14T07:50:00Z",
   "tipo": "mañana",

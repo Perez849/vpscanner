@@ -1167,6 +1167,19 @@
    "e60": null
   },
   {
+   "id": "2026-12-14-comprar-puma-tras-caer-un-12-por-su-aviso-de-per",
+   "fecha": "2026-12-14",
+   "titulo": "Comprar Puma tras caer un 12 % por su aviso de pérdidas",
+   "tipo": "caido",
+   "valores": [
+    "PUM.DE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-14-comprar-shopify-tras-subir-un-10-el-viernes",
    "fecha": "2026-12-14",
    "titulo": "Comprar Shopify tras subir un 10 % el viernes",
@@ -1233,5 +1246,5 @@
    }
   }
  },
- "generado": 1797234088
+ "generado": 1797251763
 }
