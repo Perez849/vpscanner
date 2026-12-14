@@ -1,17 +1,16 @@
 {
- "generado": 1797019870,
+ "generado": 1797234066,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
    "desde": "2026-12-08",
-   "hasta": "2026-12-10",
+   "hasta": "2026-12-11",
    "por_valor": {
     "LNG": {
      "ref": 325.79,
-     "ahora": 320.84,
-     "pct": -1.52,
+     "ahora": 309.21,
+     "pct": -5.09,
      "serie": [
-      269.85,
       268.34,
       274.98,
       272.96,
@@ -70,16 +69,16 @@
       320.56,
       325.79,
       323.4,
-      320.84
+      320.84,
+      309.21
      ],
-     "i0": 57
+     "i0": 56
     },
     "ROIV": {
      "ref": 46.6,
-     "ahora": 43.25,
-     "pct": -7.19,
+     "ahora": 43.69,
+     "pct": -6.24,
      "serie": [
-      39.98,
       39.77,
       38.99,
       38.22,
@@ -138,13 +137,14 @@
       45.93,
       46.6,
       45.8,
-      43.25
+      43.25,
+      43.69
      ],
-     "i0": 57
+     "i0": 56
     }
    },
-   "media": -4.36,
-   "spy": -2.88,
+   "media": -5.67,
+   "spy": -2.63,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -152,14 +152,13 @@
   "2026-12-07-panico-petroleras": {
    "estado": "abierta",
    "desde": "2026-12-07",
-   "hasta": "2026-12-10",
+   "hasta": "2026-12-11",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 166.84,
-     "pct": -2.08,
+     "ahora": 157.24,
+     "pct": -7.72,
      "serie": [
-      192.59,
       190.61,
       184.75,
       181.61,
@@ -218,13 +217,14 @@
       170.39,
       169.66,
       169.98,
-      166.84
+      166.84,
+      157.24
      ],
-     "i0": 56
+     "i0": 55
     }
    },
-   "media": -2.08,
-   "spy": -2.45,
+   "media": -7.72,
+   "spy": -2.2,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-10",
+   "hasta": "2026-12-11",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 632.6,
-     "pct": 3.97,
+     "ahora": 640.57,
+     "pct": 5.28,
      "serie": [
-      716.92,
       721.45,
       741.47,
       747.46,
@@ -446,13 +445,14 @@
       644.16,
       649.73,
       653.69,
-      632.6
+      632.6,
+      640.57
      ],
-     "i0": 46
+     "i0": 45
     }
    },
-   "media": 3.97,
-   "spy": 1.98,
+   "media": 5.28,
+   "spy": 2.24,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-10",
+   "hasta": "2026-12-11",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 413.49,
-     "pct": -10.02,
+     "ahora": 427.03,
+     "pct": -7.07,
      "serie": [
-      560.61,
       573.0,
       596.03,
       607.46,
@@ -526,16 +525,16 @@
       423.32,
       422.91,
       435.76,
-      413.49
+      413.49,
+      427.03
      ],
-     "i0": 44
+     "i0": 43
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 296.9,
-     "pct": -15.73,
+     "ahora": 309.87,
+     "pct": -12.04,
      "serie": [
-      417.4,
       444.57,
       464.24,
       472.46,
@@ -594,16 +593,16 @@
       312.06,
       316.38,
       325.98,
-      296.9
+      296.9,
+      309.87
      ],
-     "i0": 44
+     "i0": 43
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 177.87,
-     "pct": -15.97,
+     "ahora": 182.15,
+     "pct": -13.95,
      "serie": [
-      269.31,
       288.11,
       302.28,
       310.96,
@@ -662,13 +661,14 @@
       190.42,
       188.97,
       191.72,
-      177.87
+      177.87,
+      182.15
      ],
-     "i0": 44
+     "i0": 43
     }
    },
-   "media": -13.91,
-   "spy": -3.66,
+   "media": -11.02,
+   "spy": -3.41,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1039,6 +1039,11 @@
   }
  },
  "alertas": [
-  "Petróleo -5.9 %: no comprar aerolíneas ni petroleras por el movimiento en sí (lección «obvio»); solo cuenta si hay un hecho duradero detrás (lección «estructural»)."
+  "Petróleo -5.8 %: no comprar aerolíneas ni petroleras por el movimiento en sí (lección «obvio»); solo cuenta si hay un hecho duradero detrás (lección «estructural»).",
+  "SHOP +10.3 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio.",
+  "ALGT +10.6 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio.",
+  "UAL +10.8 %: Sus competidoras, +8.6 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "ALK +11.5 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio.",
+  "JBLU +14.7 %: si sus competidoras caen hoy ≥ 1 %, sin miedo alto no es idea (lección «contagio»). Si están quietas, no se compran por contagio."
  ]
 }

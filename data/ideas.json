@@ -1,48 +1,48 @@
 {
- "actualizado": "2026-12-11T20:15:00Z",
+ "actualizado": "2026-12-14T07:50:00Z",
  "sesion": {
-  "cuando": "2026-12-11T20:15:00Z",
-  "tipo": "cierre",
-  "titular": "Wall Street rebota con el petróleo en mínimos desde agosto; las aerolíneas suben un 10 %: *hoy no se compra*",
+  "cuando": "2026-12-14T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Asia y los futuros rebotan tras una semana de caídas; Irán vuelve a agitar Ormuz: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no hay nada que comprar al cierre, ni el lunes en Europa. El S&P 500 sube un 0,4 % y el VIX baja a 23,3: se aleja el pánico que vigilábamos (hacía falta un VIX de 28 o más). La subida de las aerolíneas y la caída de las petroleras vienen del petróleo, sin un acuerdo de paz detrás: comprar o vender por el movimiento en sí no funciona (lección «obvio»). Dell cae un 9 % por un problema propio sin miedo alto: descartada. Las cuatro ideas abiertas siguen; las petroleras van −8,4 % desde la entrada, sin invalidación."
+   "texto": "Hoy no hay nada que comprar. Los futuros del S&P 500 suben cerca de un 0,6 % y Asia rebota; el VIX cerró el viernes en 23,2, lejos del 28 que haría falta para un pánico comprable. Shopify (+10 %) y CF Industries (−7 %) se descartan. Revisión del lunes: ninguna lección cambia, porque aún no hay casos con 20 sesiones. Las cuatro ideas abiertas siguen sin invalidación; esta noche publica Oracle."
   },
   "cambios": [
-   "Alertas: el petróleo cae un 5,9 %: no se compran aerolíneas ni petroleras por el movimiento en sí («obvio»). No hay paz firmada ni reapertura de Ormuz detrás («estructural»).",
-   "Barrido: aerolíneas y viajes (+6,6 % frente al índice; United +10 %) y turismo europeo (+3,8 %), por el petróleo: sin hecho consumado, no sigue. Energía (−5,1 %) y petróleo europeo (−3,2 %): la causa es la menor prima de guerra, no una norma ni un arancel; sin miedo alto, un sector castigado no rebota (ya tenemos la idea de las petroleras abierta).",
-   "Barrido: la defensa europea (+19,3 % en veinte sesiones) y la de EE. UU. (+8,7 %), la biotecnología (+10,1 %) y medios y telecos (+9,8 %) ya están en el precio, sin un hecho estructural de los dos últimos días.",
-   "Dell cae un 9 % por el cambio de Nvidia en su forma de vender servidores: descartada («caido»). El cambio de Nvidia no es la invalidación de la idea de los chips.",
-   "Vigilancia: el VIX baja a 23,3; deja de haber un pánico en ciernes."
+   "Revisión del lunes (ideas_casos.json): ningún caso llega aún a 20 sesiones, el plazo con el que se juzgan las lecciones. A 5 sesiones, los 53 descartes van +1,4 % de media frente al S&P 500 (mediana +0,2 %; 31 de 53 por encima), sin ventaja ni en contra; las 5 ideas dadas, −2,6 % de media, sobre todo por la de chips (−9,5 %). Son plazos demasiado cortos para reescribir una lección: no cambia ninguna. A vigilar: los dos descartes por «contagio» van +10,5 % a 5 sesiones. Calibración de la convicción: sin casos cerrados a 20 sesiones todavía.",
+   "Alertas: Shopify +10,3 %: descartada («empresa» y «contagio»). Las aerolíneas (United +10,8 %, Alaska +11,5 %, JetBlue +14,7 %, Allegiant +10,6 %) suben todas por el petróleo, ya atendidas el viernes: no se compran por el movimiento en sí («obvio»).",
+   "Alertas: el petróleo −5,8 % el viernes: no es idea por sí mismo («obvio»). Barrido: energía (−5,1 %) y petróleo europeo (−3,2 %) caen por la menor prima de guerra, no por una norma; la idea de las petroleras ya está abierta.",
+   "Barrido: CF Industries −7,4 %, descartada («caido»). Defensa (EE. UU. +9,1 % y Europa +19,3 % en veinte sesiones), biotecnología (+10,2 %) y medios y telecos (+10,0 %): ya en el precio, sin un hecho estructural de los dos últimos días. Turismo europeo (+3,8 %) y aerolíneas: por el petróleo, sin un hecho consumado.",
+   "Ideas abiertas: Nasdaq +5,3 %, chips −11,0 % de media, petroleras −8,7 % y Cheniere y Roivant −4,3 % desde la entrada. Ninguna invalidación."
   ],
-  "pulso": "A media hora del cierre, el S&P 500 sube un 0,4 % (SPY 706,3 $) y el Nasdaq-100 un 1,2 % (QQQ 640,2 $); el rebote de la mañana se ha ido desinflando. Los chips suben un 3,1 % (SMH 426,2 $) y Nvidia un 2,4 % (128,6 $). Las aerolíneas suben con fuerza (JETS 29,2 $) y la energía cae (XLE −4 %). El VIX baja a 23,3. Europa cerró a la baja: Euro Stoxx 50 −0,7 % (6.075 puntos), Ibex −1,0 % (19.042) y DAX −1,1 %. El WTI cae un 5,9 % (77,1 $), el oro está plano (3.743 $) y el bono a 10 años de EE. UU. baja al 4,89 %.",
+  "pulso": "Wall Street cerró el viernes con una leve subida: S&P 500 +0,3 % (SPY 705,3 $) y Nasdaq-100 +1,3 % (QQQ 640,6 $); el VIX, en 23,2. Esta mañana Asia rebota: Nikkei +1,9 %, Kospi +1,3 % y Hong Kong +0,5 %. Los futuros del S&P 500 suben cerca de un 0,6 % y los del Nasdaq-100 un 0,6 % (hoy pasan al contrato de marzo). El WTI sube un 0,8 % (77,8 $) y el oro cae un 0,4 % (3.727 $). El bono a 10 años de EE. UU., en el 4,88 %. Europa abre a las 9:00, tras cerrar el viernes con el Euro Stoxx 50 −0,7 % y el Ibex −1,0 %.",
   "hechos": [
    {
-    "titulo": "El petróleo se hunde a mínimos desde agosto",
-    "detalle": "El WTI cae un 5,9 % (77,1 $) y el Brent ronda los 85 $, tras la votación de la Cámara para limitar la guerra con Irán y el relevo en Israel. No hay alto el fuego firmado: el estrecho de Ormuz no ha reabierto, aunque el tráfico de petroleros sube algo. Según una fuente, Irán prohibirá desde el 1 de enero el paso por Ormuz a los barcos que hagan escala en puertos israelíes.",
-    "efecto": "Pesa en las petroleras (XOP −5,4 %), sin ser la invalidación.",
-    "tono": "negativo",
+    "titulo": "Irán dice que cinco petroleros chocaron con minas en Ormuz; EE. UU. lo niega",
+    "detalle": "La Guardia Revolucionaria iraní lo afirmó el fin de semana y el Mando Central de EE. UU. lo desmintió. Una fuente informa además de un ataque iraní con misiles y drones contra una base en Kuwait, sin confirmar. El petróleo apenas sube (WTI +0,8 %).",
+    "efecto": "No hay acuerdo de paz: la idea de las petroleras sigue.",
+    "tono": "neutro",
     "nuevo": true
    },
    {
-    "titulo": "Las aerolíneas suben un 10 %",
-    "detalle": "United sube un 10 %, American cerca de un 10 %, y Southwest y Delta cerca de un 8 %, por el abaratamiento del combustible.",
-    "efecto": "Movimiento por el petróleo, sin un hecho consumado: no es idea («obvio»).",
+    "titulo": "Asia y los futuros rebotan",
+    "detalle": "Tras una semana de caídas por la financiación de la inteligencia artificial y los tipos, el Nikkei sube un 1,9 % y los futuros del S&P 500 cerca de un 0,6 %. Esta noche publica Oracle, y los operadores dan alta probabilidad a otra subida de tipos en enero.",
+    "efecto": "Sin miedo alto: no hay idea.",
     "tono": "positivo",
     "nuevo": true
    },
    {
-    "titulo": "Dell cae un 9 % por el cambio de Nvidia",
-    "detalle": "Nvidia conservará la propiedad de algunos sistemas de inteligencia artificial que suministra a ciertos clientes, para cumplir mejor las normas de exportación. Dell, que vende servidores con sus chips, cae un 9 % y acumula cerca de un 14 % en dos sesiones.",
-    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
-    "tono": "negativo",
+    "titulo": "Shopify sube un 10 %, su mayor alza desde agosto",
+    "detalle": "Sin anuncio propio: se atribuye al rebote, a una recomendación de JPMorgan para 2027 y a compras ligadas a índices.",
+    "efecto": "Una recomendación no es un hecho consumado: descartada («empresa»).",
+    "tono": "positivo",
     "nuevo": true
    },
    {
-    "titulo": "Wall Street recupera algo tras su peor día desde noviembre",
-    "detalle": "El S&P 500 sube un 0,4 % y el Nasdaq-100 un 1,2 %, con los chips al alza; el VIX baja a 23,3. Siguen las dudas por la financiación de la inteligencia artificial y la subida de tipos.",
-    "efecto": "Se aleja el pánico que vigilábamos.",
-    "tono": "positivo",
+    "titulo": "CF Industries cae un 7 %",
+    "detalle": "Pierde un 11 % en la semana con la caída de la energía y unos precios del nitrógeno más flojos, sin anuncio propio.",
+    "efecto": "Gigante caído sin miedo alto: descartada («caido»).",
+    "tono": "negativo",
     "nuevo": true
    }
   ]
@@ -156,8 +156,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Cheniere cae un 3,8 % hoy (308,55 $) con el gas y el petróleo a la baja; Roivant, 43,49 $. Juntas, −4,6 % desde la entrada, con el SPY −2,5 %. Sin cambios: la inclusión sigue el 21 de diciembre."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre del viernes: Cheniere 309,21 $ (−3,4 % desde la entrada) y Roivant 43,69 $ (−5,2 %); juntas, −4,3 %, con el SPY −2,7 %. La inclusión es efectiva el lunes 21; los fondos compran al cierre del viernes 18. Sin cambios."
     }
    ],
    "fuentes": [
@@ -295,8 +300,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Las petroleras caen un 5,4 % hoy (XOP 157,84 $) con el petróleo un 5,9 % abajo (WTI 77,1 $, mínimos desde agosto): van −8,4 % desde la entrada, con el SPY −2,1 % en el mismo tramo. No hay alto el fuego firmado ni reapertura de Ormuz: el mercado descuenta la posibilidad de la paz, no la paz. La resolución de la Cámara no es vinculante y el Senado rechazó la anterior. La invalidación no se cumple. La caída está dentro de lo que cabe esperar por el camino en un vehículo que se mueve más que el índice. No hay stop de precio (lección «salidas»). Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre del viernes: XOP 157,24 $, −8,7 % desde la entrada, con el SPY −2,2 % en el mismo tramo. El fin de semana, la Guardia Revolucionaria de Irán dijo que cinco petroleros chocaron con minas en Ormuz, y el Mando Central de EE. UU. lo desmintió; el WTI sube un 0,8 % (77,8 $). No hay acuerdo de paz: la invalidación no se cumple. Sin cambios."
     }
    ],
    "fuentes": [
@@ -722,8 +732,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "El QQQ sube un 1,2 % (640,20 $): +5,2 % sobre la entrada, con el SPY +2,4 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre del viernes: QQQ 640,57 $, +5,3 % sobre la entrada, con el SPY +2,2 %. Esta mañana los futuros del Nasdaq-100 suben cerca de un 0,6 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1090,8 +1105,13 @@
     {
      "fecha": "2026-12-11",
      "edicion": "cierre",
-     "nuevo": true,
      "texto": "Rebote: SMH 426,18 $ (+3,1 % hoy), −7,3 % desde la entrada; Applied Materials −12,5 % y Lam −14,5 %; −11,4 % de media, con el SPY −3,3 %. Nvidia explica que conservará la propiedad de algunos sistemas que suministra a ciertos clientes para cumplir mejor las normas de exportación. Eso no es una ampliación de la norma por parte de Comercio ni un recorte de previsiones: no es la invalidación. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "mañana",
+     "nuevo": true,
+     "texto": "Cierre del viernes: SMH 427,03 $, −7,1 % desde la entrada; Applied Materials −12,0 % y Lam −13,9 %; −11,0 % de media, con el SPY −3,4 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1348,6 +1368,28 @@
  ],
  "descartes": [
   {
+   "fecha": "2026-12-14",
+   "titulo": "Comprar Shopify tras subir un 10 % el viernes",
+   "por_que": "Shopify cerró el viernes en 161,28 $ (+10,3 %), su mayor subida desde agosto, sin anuncio propio: la prensa la atribuye al rebote del mercado, a que JPMorgan la elige entre sus ideas para 2027 y a compras ligadas a índices. Una recomendación o un salto sin un hecho consumado detrás no siguen («empresa»), y sus competidoras no se compran por contagio sin miedo alto («contagio»).",
+   "leccion": "«empresa» y «contagio».",
+   "tipo": "empresa",
+   "valores": [
+    "SHOP"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-14",
+   "titulo": "Comprar CF Industries tras caer un 7 % con el petróleo y el gas",
+   "por_que": "CF Industries cerró el viernes en 107,03 $ (−7,4 %), −11 % en la semana, sin anuncio propio: cae con la energía y con unos precios del nitrógeno más flojos, al bajar la prima de la guerra con Irán. Es un gigante caído sin miedo alto (VIX previo 26,2): no se compra.",
+   "leccion": "«caido».",
+   "tipo": "caido",
+   "valores": [
+    "CF"
+   ],
+   "nuevo": true
+  },
+  {
    "fecha": "2026-12-11",
    "titulo": "Comprar Dell tras caer un 9 % por el cambio de Nvidia en la venta de servidores",
    "por_que": "Dell cae un 9 % hoy (299,2 $), y alrededor de un 14 % en dos sesiones, después de que Nvidia explicara que conservará la propiedad de algunos de los sistemas de inteligencia artificial que suministra a ciertos clientes; lo justifica por las normas de exportación de EE. UU. Se suma un recorte de las previsiones de inversión de las nubes de alquiler. Es un problema propio y el miedo previo estaba en 26,2, por debajo de 28: el gigante caído no se compra.",
@@ -1355,8 +1397,7 @@
    "tipo": "caido",
    "valores": [
     "DELL"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-11",
@@ -2286,6 +2327,10 @@
   {
    "cuando": "2026-12-11T20:15:00Z",
    "resumen": "Cierre del 11-dic. Sin ideas nuevas: nada que comprar al cierre. Rebote moderado (S&P 500 +0,4 %) y el VIX baja a 23,3. El petróleo cae un 6 % sin paz firmada: las petroleras van −8,4 %, sin invalidación. Descarte: Dell."
+  },
+  {
+   "cuando": "2026-12-14T07:50:00Z",
+   "resumen": "Mañana del lunes 14-dic. Sin ideas nuevas. Asia y los futuros rebotan; Irán dice que cinco petroleros chocaron con minas en Ormuz y EE. UU. lo niega. Revisión del lunes: aún sin casos a 20 sesiones; no cambia ninguna lección. Descartes: Shopify y CF Industries."
   }
  ]
 }

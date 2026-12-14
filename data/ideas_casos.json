@@ -828,7 +828,7 @@
     "FTNT"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -5.76,
    "e20": null,
    "e60": null
   },
@@ -843,7 +843,7 @@
     "HOOD"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -2.33,
    "e20": null,
    "e60": null
   },
@@ -856,7 +856,7 @@
     "CRM"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -6.33,
    "e20": null,
    "e60": null
   },
@@ -1152,6 +1152,32 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-14-comprar-cf-industries-tras-caer-un-7-con-el-petr",
+   "fecha": "2026-12-14",
+   "titulo": "Comprar CF Industries tras caer un 7 % con el petróleo y el gas",
+   "tipo": "caido",
+   "valores": [
+    "CF"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-14-comprar-shopify-tras-subir-un-10-el-viernes",
+   "fecha": "2026-12-14",
+   "titulo": "Comprar Shopify tras subir un 10 % el viernes",
+   "tipo": "empresa",
+   "valores": [
+    "SHOP"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1207,5 +1233,5 @@
    }
   }
  },
- "generado": 1797019895
+ "generado": 1797234088
 }
