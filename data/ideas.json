@@ -1,48 +1,41 @@
 {
- "actualizado": "2026-12-14T07:50:00Z",
+ "actualizado": "2026-12-14T12:50:00Z",
  "sesion": {
-  "cuando": "2026-12-14T07:50:00Z",
-  "tipo": "mañana",
-  "titular": "Asia y los futuros rebotan tras una semana de caídas; Irán vuelve a agitar Ormuz: *hoy no se compra*",
+  "cuando": "2026-12-14T12:50:00Z",
+  "tipo": "preapertura",
+  "titular": "Europa, plana; Puma se hunde por un aviso de pérdidas y Wall Street abre con leves subidas: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no hay nada que comprar. Los futuros del S&P 500 suben cerca de un 0,6 % y Asia rebota; el VIX cerró el viernes en 23,2, lejos del 28 que haría falta para un pánico comprable. Shopify (+10 %) y CF Industries (−7 %) se descartan. Revisión del lunes: ninguna lección cambia, porque aún no hay casos con 20 sesiones. Las cuatro ideas abiertas siguen sin invalidación; esta noche publica Oracle."
+   "texto": "Hoy no hay nada que comprar. Europa está plana (Euro Stoxx 50 +0,2 %, Ibex 0,0 %) y Wall Street apunta a una apertura con leves subidas (SPY +0,2 % antes de abrir), con el VIX previo en 23,2. Puma cae un 12 % por un aviso de pérdidas: descartada. La caída de Atresmedia es, sobre todo, el pago de su dividendo. Esta noche publica Oracle. Las cuatro ideas abiertas siguen sin invalidación."
   },
   "cambios": [
-   "Revisión del lunes (ideas_casos.json): ningún caso llega aún a 20 sesiones, el plazo con el que se juzgan las lecciones. A 5 sesiones, los 53 descartes van +1,4 % de media frente al S&P 500 (mediana +0,2 %; 31 de 53 por encima), sin ventaja ni en contra; las 5 ideas dadas, −2,6 % de media, sobre todo por la de chips (−9,5 %). Son plazos demasiado cortos para reescribir una lección: no cambia ninguna. A vigilar: los dos descartes por «contagio» van +10,5 % a 5 sesiones. Calibración de la convicción: sin casos cerrados a 20 sesiones todavía.",
-   "Alertas: Shopify +10,3 %: descartada («empresa» y «contagio»). Las aerolíneas (United +10,8 %, Alaska +11,5 %, JetBlue +14,7 %, Allegiant +10,6 %) suben todas por el petróleo, ya atendidas el viernes: no se compran por el movimiento en sí («obvio»).",
-   "Alertas: el petróleo −5,8 % el viernes: no es idea por sí mismo («obvio»). Barrido: energía (−5,1 %) y petróleo europeo (−3,2 %) caen por la menor prima de guerra, no por una norma; la idea de las petroleras ya está abierta.",
-   "Barrido: CF Industries −7,4 %, descartada («caido»). Defensa (EE. UU. +9,1 % y Europa +19,3 % en veinte sesiones), biotecnología (+10,2 %) y medios y telecos (+10,0 %): ya en el precio, sin un hecho estructural de los dos últimos días. Turismo europeo (+3,8 %) y aerolíneas: por el petróleo, sin un hecho consumado.",
-   "Ideas abiertas: Nasdaq +5,3 %, chips −11,0 % de media, petroleras −8,7 % y Cheniere y Roivant −4,3 % desde la entrada. Ninguna invalidación."
+   "Alertas: Puma −12,1 % por su aviso de pérdidas: descartada («caido» y «europa»).",
+   "Alertas: Atresmedia −15,0 %: no es una caída de verdad. Hoy cotiza sin su dividendo de 0,83 € por acción; descontado, cae un 2,2 %. Por eso también cae el sector de medios europeo (−3,0 %). No hay idea.",
+   "Alertas: Shopify, las aerolíneas, el petróleo y CF Industries ya se atendieron esta mañana. Barrido: defensa europea (+16,6 % en veinte sesiones) y de EE. UU. (+9,1 %), biotecnología y medios y telecos de EE. UU.: ya en el precio, sin un hecho estructural nuevo. Energía y aerolíneas, por el petróleo: sin un hecho consumado.",
+   "El Ibex encadena tres sesiones a la baja (−2,2 %), pero sin miedo alto (VIX previo 23,2): no se compra («europa»).",
+   "Ideas abiertas: Nasdaq +5,3 %, chips −11,3 % de media, petroleras −7,7 % y Cheniere y Roivant −3,6 % desde la entrada. Ninguna invalidación."
   ],
-  "pulso": "Wall Street cerró el viernes con una leve subida: S&P 500 +0,3 % (SPY 705,3 $) y Nasdaq-100 +1,3 % (QQQ 640,6 $); el VIX, en 23,2. Esta mañana Asia rebota: Nikkei +1,9 %, Kospi +1,3 % y Hong Kong +0,5 %. Los futuros del S&P 500 suben cerca de un 0,6 % y los del Nasdaq-100 un 0,6 % (hoy pasan al contrato de marzo). El WTI sube un 0,8 % (77,8 $) y el oro cae un 0,4 % (3.727 $). El bono a 10 años de EE. UU., en el 4,88 %. Europa abre a las 9:00, tras cerrar el viernes con el Euro Stoxx 50 −0,7 % y el Ibex −1,0 %.",
+  "pulso": "Europa, plana: Euro Stoxx 50 +0,2 % (6.085 puntos), Ibex 0,0 % (19.035) y DAX +0,2 %. En la preapertura de EE. UU., el SPY sube un 0,2 % (706,7 $) y el QQQ está plano (640,7 $); Oracle sube un 1,7 % antes de sus resultados de esta noche. El WTI, en 77,9 $; el oro cae un 0,6 % (3.719 $); el bono a 10 años de EE. UU., en el 4,88 %. Esta semana deciden el BCE, el Banco de Inglaterra y el Banco de Japón.",
   "hechos": [
    {
-    "titulo": "Irán dice que cinco petroleros chocaron con minas en Ormuz; EE. UU. lo niega",
-    "detalle": "La Guardia Revolucionaria iraní lo afirmó el fin de semana y el Mando Central de EE. UU. lo desmintió. Una fuente informa además de un ataque iraní con misiles y drones contra una base en Kuwait, sin confirmar. El petróleo apenas sube (WTI +0,8 %).",
-    "efecto": "No hay acuerdo de paz: la idea de las petroleras sigue.",
+    "titulo": "Puma se hunde por un aviso de pérdidas",
+    "detalle": "Su resultado operativo de 2026 será peor que la pérdida de 80 a 130 millones prevista, por un deterioro de unos 30 millones en lo que le debe su socio de licencias en Norteamérica, United Legwear. La acción ya había perdido cerca de un 28 % en seis meses.",
+    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
+    "tono": "negativo",
+    "nuevo": true
+   },
+   {
+    "titulo": "Atresmedia cotiza sin su dividendo",
+    "detalle": "Reparte 0,83 € por acción, cerca del 13 % de su precio del viernes. Descontado el dividendo, la acción cae un 2,2 %.",
+    "efecto": "No es una caída de verdad: no hay idea.",
     "tono": "neutro",
     "nuevo": true
    },
    {
-    "titulo": "Asia y los futuros rebotan",
-    "detalle": "Tras una semana de caídas por la financiación de la inteligencia artificial y los tipos, el Nikkei sube un 1,9 % y los futuros del S&P 500 cerca de un 0,6 %. Esta noche publica Oracle, y los operadores dan alta probabilidad a otra subida de tipos en enero.",
-    "efecto": "Sin miedo alto: no hay idea.",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "Shopify sube un 10 %, su mayor alza desde agosto",
-    "detalle": "Sin anuncio propio: se atribuye al rebote, a una recomendación de JPMorgan para 2027 y a compras ligadas a índices.",
-    "efecto": "Una recomendación no es un hecho consumado: descartada («empresa»).",
-    "tono": "positivo",
-    "nuevo": true
-   },
-   {
-    "titulo": "CF Industries cae un 7 %",
-    "detalle": "Pierde un 11 % en la semana con la caída de la energía y unos precios del nitrógeno más flojos, sin anuncio propio.",
-    "efecto": "Gigante caído sin miedo alto: descartada («caido»).",
-    "tono": "negativo",
+    "titulo": "Semana de bancos centrales",
+    "detalle": "El BCE, el Banco de Inglaterra y el Banco de Japón deciden esta semana; se espera que el BCE suba los tipos un cuarto de punto. Esta noche publica Oracle.",
+    "efecto": "Sin idea: son citas, no hechos consumados.",
+    "tono": "neutro",
     "nuevo": true
    }
   ]
@@ -161,8 +154,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre del viernes: Cheniere 309,21 $ (−3,4 % desde la entrada) y Roivant 43,69 $ (−5,2 %); juntas, −4,3 %, con el SPY −2,7 %. La inclusión es efectiva el lunes 21; los fondos compran al cierre del viernes 18. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: Cheniere 311,66 $ (+0,8 %) y Roivant 44,00 $ (+0,7 %); juntas, −3,6 % desde la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -305,8 +303,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre del viernes: XOP 157,24 $, −8,7 % desde la entrada, con el SPY −2,2 % en el mismo tramo. El fin de semana, la Guardia Revolucionaria de Irán dijo que cinco petroleros chocaron con minas en Ormuz, y el Mando Central de EE. UU. lo desmintió; el WTI sube un 0,8 % (77,8 $). No hay acuerdo de paz: la invalidación no se cumple. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: XOP 158,89 $ (+1,0 %), −7,7 % desde la entrada; el WTI, en 77,9 $. Sin cambios."
     }
    ],
    "fuentes": [
@@ -737,8 +740,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre del viernes: QQQ 640,57 $, +5,3 % sobre la entrada, con el SPY +2,2 %. Esta mañana los futuros del Nasdaq-100 suben cerca de un 0,6 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: QQQ 640,70 $, +5,3 % sobre la entrada. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1110,8 +1118,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "mañana",
-     "nuevo": true,
      "texto": "Cierre del viernes: SMH 427,03 $, −7,1 % desde la entrada; Applied Materials −12,0 % y Lam −13,9 %; −11,0 % de media, con el SPY −3,4 %. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "preapertura",
+     "nuevo": true,
+     "texto": "Preapertura: SMH 426,72 $, −7,1 % desde la entrada; −11,3 % de media con Applied Materials y Lam. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1369,14 +1382,25 @@
  "descartes": [
   {
    "fecha": "2026-12-14",
+   "titulo": "Comprar Puma tras caer un 12 % por su aviso de pérdidas",
+   "por_que": "Puma cae un 12,3 % (20,13 €) después de avisar de que su resultado operativo de 2026 será peor que la pérdida de 80 a 130 millones prevista, por un deterioro de unos 30 millones en lo que le debe su socio de licencias en Norteamérica, United Legwear, que tiene problemas para pagar. Avisa de que también pesará en 2027. Es un problema propio y el miedo previo está en 23,2: en Europa, el gigante caído sin miedo alto no se compra, ni sus competidoras.",
+   "leccion": "«caido» y «europa».",
+   "tipo": "caido",
+   "valores": [
+    "PUM.DE"
+   ],
+   "indice": "^GDAXI",
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-14",
    "titulo": "Comprar Shopify tras subir un 10 % el viernes",
    "por_que": "Shopify cerró el viernes en 161,28 $ (+10,3 %), su mayor subida desde agosto, sin anuncio propio: la prensa la atribuye al rebote del mercado, a que JPMorgan la elige entre sus ideas para 2027 y a compras ligadas a índices. Una recomendación o un salto sin un hecho consumado detrás no siguen («empresa»), y sus competidoras no se compran por contagio sin miedo alto («contagio»).",
    "leccion": "«empresa» y «contagio».",
    "tipo": "empresa",
    "valores": [
     "SHOP"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-14",
@@ -1386,8 +1410,7 @@
    "tipo": "caido",
    "valores": [
     "CF"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-11",
@@ -2331,6 +2354,10 @@
   {
    "cuando": "2026-12-14T07:50:00Z",
    "resumen": "Mañana del lunes 14-dic. Sin ideas nuevas. Asia y los futuros rebotan; Irán dice que cinco petroleros chocaron con minas en Ormuz y EE. UU. lo niega. Revisión del lunes: aún sin casos a 20 sesiones; no cambia ninguna lección. Descartes: Shopify y CF Industries."
+  },
+  {
+   "cuando": "2026-12-14T12:50:00Z",
+   "resumen": "Preapertura del 14-dic. Sin ideas nuevas. Europa, plana; Puma cae un 12 % por un aviso de pérdidas (descarte); la caída de Atresmedia es su dividendo. Wall Street, con leves subidas antes de abrir; esta noche, Oracle."
   }
  ]
 }
