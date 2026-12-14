@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-14-2015",
+  "cuando": "2026-12-14T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street se da la vuelta y cae un 0,6 % a la espera de Oracle; Trump amenaza con volver a atacar a Irán: hoy no se compra",
+  "hoy": "Hoy no hay nada que comprar al cierre, ni mañana en Europa. El S&P 500 cae un 0,6 % tras abrir al alza, con el VIX en 23,7: no hay miedo alto ni una caída del 2 %. Puma, que cierra con −14,5 %, ya está descartada; la caída de Atresmedia es su dividendo. Oracle publica al cierre: es una cita, no un hecho, y se mirará mañana. Las cuatro ideas abiertas siguen sin invalidación.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-14-1250",
   "cuando": "2026-12-14T12:50:00Z",
   "tipo": "preapertura",
