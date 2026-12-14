@@ -1,41 +1,41 @@
 {
- "actualizado": "2026-12-14T12:50:00Z",
+ "actualizado": "2026-12-14T20:15:00Z",
  "sesion": {
-  "cuando": "2026-12-14T12:50:00Z",
-  "tipo": "preapertura",
-  "titular": "Europa, plana; Puma se hunde por un aviso de pérdidas y Wall Street abre con leves subidas: *hoy no se compra*",
+  "cuando": "2026-12-14T20:15:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street se da la vuelta y cae un 0,6 % a la espera de Oracle; Trump amenaza con volver a atacar a Irán: *hoy no se compra*",
   "hoy": {
    "accion": "nada",
-   "texto": "Hoy no hay nada que comprar. Europa está plana (Euro Stoxx 50 +0,2 %, Ibex 0,0 %) y Wall Street apunta a una apertura con leves subidas (SPY +0,2 % antes de abrir), con el VIX previo en 23,2. Puma cae un 12 % por un aviso de pérdidas: descartada. La caída de Atresmedia es, sobre todo, el pago de su dividendo. Esta noche publica Oracle. Las cuatro ideas abiertas siguen sin invalidación."
+   "texto": "Hoy no hay nada que comprar al cierre, ni mañana en Europa. El S&P 500 cae un 0,6 % tras abrir al alza, con el VIX en 23,7: no hay miedo alto ni una caída del 2 %. Puma, que cierra con −14,5 %, ya está descartada; la caída de Atresmedia es su dividendo. Oracle publica al cierre: es una cita, no un hecho, y se mirará mañana. Las cuatro ideas abiertas siguen sin invalidación."
   },
   "cambios": [
-   "Alertas: Puma −12,1 % por su aviso de pérdidas: descartada («caido» y «europa»).",
-   "Alertas: Atresmedia −15,0 %: no es una caída de verdad. Hoy cotiza sin su dividendo de 0,83 € por acción; descontado, cae un 2,2 %. Por eso también cae el sector de medios europeo (−3,0 %). No hay idea.",
-   "Alertas: Shopify, las aerolíneas, el petróleo y CF Industries ya se atendieron esta mañana. Barrido: defensa europea (+16,6 % en veinte sesiones) y de EE. UU. (+9,1 %), biotecnología y medios y telecos de EE. UU.: ya en el precio, sin un hecho estructural nuevo. Energía y aerolíneas, por el petróleo: sin un hecho consumado.",
-   "El Ibex encadena tres sesiones a la baja (−2,2 %), pero sin miedo alto (VIX previo 23,2): no se compra («europa»).",
-   "Ideas abiertas: Nasdaq +5,3 %, chips −11,3 % de media, petroleras −7,7 % y Cheniere y Roivant −3,6 % desde la entrada. Ninguna invalidación."
+   "Alertas: Puma cierra con −14,5 %, ya descartada en la preapertura. Atresmedia −16,7 %: descontado su dividendo de 0,83 €, cae un 4,1 %; sin miedo alto no se compra («caido»). Eso explica también la caída de los medios europeos (−3,6 %).",
+   "Alertas: el trigo (+4,2 %) y el maíz (+4,3 %) suben en el futuro continuo, pero sus fondos no se mueven: es el cambio de contrato. No se atiende.",
+   "Barrido: defensa (Europa +16,7 % y EE. UU. +9,5 % en veinte sesiones) y biotecnología (+10,8 %): ya en el precio, sin un hecho estructural de los dos últimos días. La amenaza de Trump contra Irán es una declaración, no un hecho consumado.",
+   "Europa encadena tres sesiones a la baja (Euro Stoxx 50 −2,2 %, Ibex −2,3 %), sin miedo alto (VIX previo 23,2): no se compra («europa»).",
+   "Ideas abiertas: Nasdaq +4,6 %, chips −13,1 % de media, petroleras −9,3 % y Cheniere y Roivant −3,6 % desde la entrada. Ninguna invalidación."
   ],
-  "pulso": "Europa, plana: Euro Stoxx 50 +0,2 % (6.085 puntos), Ibex 0,0 % (19.035) y DAX +0,2 %. En la preapertura de EE. UU., el SPY sube un 0,2 % (706,7 $) y el QQQ está plano (640,7 $); Oracle sube un 1,7 % antes de sus resultados de esta noche. El WTI, en 77,9 $; el oro cae un 0,6 % (3.719 $); el bono a 10 años de EE. UU., en el 4,88 %. Esta semana deciden el BCE, el Banco de Inglaterra y el Banco de Japón.",
+  "pulso": "A media hora del cierre, el S&P 500 cae un 0,6 % (SPY 701,3 $) y el Nasdaq-100 un 0,6 % (QQQ 636,6 $), tras abrir al alza. Los chips caen un 1,3 % (SMH 421,6 $); Oracle sube un 2,7 % (99,8 $) antes de sus resultados. El VIX, en 23,7. Europa cerró plana: Euro Stoxx 50 0,0 % (6.075 puntos), Ibex −0,1 % (19.018) y DAX +0,2 %. El WTI sube un 0,6 % (77,7 $), el oro cae un 1,6 % (3.685 $) y el bono a 10 años de EE. UU. baja al 4,86 %.",
   "hechos": [
    {
-    "titulo": "Puma se hunde por un aviso de pérdidas",
-    "detalle": "Su resultado operativo de 2026 será peor que la pérdida de 80 a 130 millones prevista, por un deterioro de unos 30 millones en lo que le debe su socio de licencias en Norteamérica, United Legwear. La acción ya había perdido cerca de un 28 % en seis meses.",
-    "efecto": "Problema propio sin miedo alto: descartada («caido»).",
+    "titulo": "Trump amenaza con volver a la ofensiva contra Irán",
+    "detalle": "Dice que EE. UU. podría pasar a la ofensiva «y acabarlo todo», y que probablemente vetará la ley de defensa si limita las operaciones contra Irán. Este mes van al menos diez ataques a barcos en Ormuz y el golfo de Omán. No anuncia una decisión.",
+    "efecto": "Aleja la paz que invalidaría la idea de las petroleras.",
+    "tono": "neutro",
+    "nuevo": true
+   },
+   {
+    "titulo": "Wall Street se da la vuelta a la espera de Oracle",
+    "detalle": "El S&P 500 abrió al alza y cae un 0,6 % antes del cierre; Oracle, que ha perdido cerca de la mitad de su valor en el año, publica al cierre y se ve como una prueba para la inteligencia artificial.",
+    "efecto": "Sin miedo alto: no hay idea.",
     "tono": "negativo",
     "nuevo": true
    },
    {
-    "titulo": "Atresmedia cotiza sin su dividendo",
-    "detalle": "Reparte 0,83 € por acción, cerca del 13 % de su precio del viernes. Descontado el dividendo, la acción cae un 2,2 %.",
-    "efecto": "No es una caída de verdad: no hay idea.",
-    "tono": "neutro",
-    "nuevo": true
-   },
-   {
-    "titulo": "Semana de bancos centrales",
-    "detalle": "El BCE, el Banco de Inglaterra y el Banco de Japón deciden esta semana; se espera que el BCE suba los tipos un cuarto de punto. Esta noche publica Oracle.",
-    "efecto": "Sin idea: son citas, no hechos consumados.",
-    "tono": "neutro",
+    "titulo": "Puma cierra con un −14,5 %",
+    "detalle": "Por su aviso de pérdidas, ligado a lo que le debe su socio de licencias en Norteamérica.",
+    "efecto": "Ya descartada («caido»).",
+    "tono": "negativo",
     "nuevo": true
    }
   ]
@@ -159,8 +159,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: Cheniere 311,66 $ (+0,8 %) y Roivant 44,00 $ (+0,7 %); juntas, −3,6 % desde la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Cheniere 313,48 $ (+1,4 % hoy) y Roivant 43,68 $; juntas, −3,6 % desde la entrada, con el SPY −3,2 %. Los fondos compran al cierre del viernes 18. Sin cambios."
     }
    ],
    "fuentes": [
@@ -308,8 +313,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: XOP 158,89 $ (+1,0 %), −7,7 % desde la entrada; el WTI, en 77,9 $. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "XOP 156,16 $ (−0,7 % hoy), −9,3 % desde la entrada, con el SPY −2,8 % en el mismo tramo. Trump dice que EE. UU. podría volver a la ofensiva contra Irán «y acabarlo todo», y amenaza con vetar la ley de defensa si limita las operaciones. Va en contra de la paz que invalidaría la idea, no a favor. El WTI sube un 0,6 % (77,7 $). Sin cambios."
     }
    ],
    "fuentes": [
@@ -745,8 +755,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: QQQ 640,70 $, +5,3 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "QQQ 636,56 $ (−0,6 % hoy), +4,6 % sobre la entrada, con el SPY +1,7 %. Sin cambios."
     }
    ],
    "fuentes": [
@@ -1123,8 +1138,13 @@
     {
      "fecha": "2026-12-14",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: SMH 426,72 $, −7,1 % desde la entrada; −11,3 % de media con Applied Materials y Lam. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-14",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "SMH 421,64 $ (−1,3 % hoy), −8,2 % desde la entrada; Applied Materials −14,6 % y Lam −16,4 %; −13,1 % de media, con el SPY −4,0 %. Sigue dentro del peor tramo visto por el camino, sin invalidación. No hay stop de precio (lección «salidas»). Sin cambios."
     }
    ],
    "fuentes": [
@@ -1389,8 +1409,7 @@
    "valores": [
     "PUM.DE"
    ],
-   "indice": "^GDAXI",
-   "nuevo": true
+   "indice": "^GDAXI"
   },
   {
    "fecha": "2026-12-14",
@@ -2358,6 +2377,10 @@
   {
    "cuando": "2026-12-14T12:50:00Z",
    "resumen": "Preapertura del 14-dic. Sin ideas nuevas. Europa, plana; Puma cae un 12 % por un aviso de pérdidas (descarte); la caída de Atresmedia es su dividendo. Wall Street, con leves subidas antes de abrir; esta noche, Oracle."
+  },
+  {
+   "cuando": "2026-12-14T20:15:00Z",
+   "resumen": "Cierre del 14-dic. Sin ideas nuevas: nada que comprar al cierre. El S&P 500 cae un 0,6 % con el VIX en 23,7; Trump amenaza con volver a atacar a Irán. Oracle publica al cierre."
   }
  ]
 }
