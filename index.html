@@ -359,6 +359,8 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-bal{border:1.5px solid var(--ink);padding:16px 20px;margin:0 8px 18px 0;background:var(--card)}
 .x-tc{display:inline-block;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin:0 6px 4px 0;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
 .x-tc:hover{background:var(--hl)}
+.x-disp{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin:0 8px 18px 0}
+.x-disp>div{border:1.5px solid var(--ink);background:var(--card);padding:12px 16px}.x-disp p{margin:6px 0 0;font-size:16px;line-height:1.45}
 .x-tsec{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 12px}
 .x-tsec span{font-family:var(--fm);font-size:12px;border:1px solid var(--rule2);padding:3px 8px;background:var(--ink3)}
 .x-tsec span b{font-weight:700}.x-tsec .up{color:var(--cu)}.x-tsec .dn{color:var(--cd)}
@@ -864,6 +866,11 @@ function mapaHtml() {                                                         //
   return `<section class="x-sec">${secHead('<b>Mapa</b> · Todos los sectores', 'Dónde entra <em>y de dónde sale</em> el dinero', 'Cada sector de EE. UU. y de Europa frente a su índice, en puntos, a 1, 5, 20 y 60 sesiones, ordenado por el último mes. Cada uno cuelga de su tema de fondo: el número dice qué se mueve; el tema, por qué. Un sector arriba del todo no es una idea por sí solo (lección «Sector en racha»).')}
     <div class="x-map x-rv">${tab('EE. UU.')}${tab('Europa')}</div></section>`;
 }
+function dispHtml(T) {                                                       // lo que sería una idea en cada tema: la lista de disparadores que se vigila cada día
+  if (!T.length) return '';
+  return `<section class="x-sec">${secHead('<b>Vigilancia</b> · Lo que compraría', 'Qué hecho, y dónde, <em>sería una idea</em>', 'La cartera solo compra cuando un hecho concreto cumple una lección fuerte del entrenamiento. Esta es la lista de lo que se vigila en cada tema de fondo. Mientras no pase, no se compra nada.')}
+    <div class="x-disp x-rv">${T.map(t => `<div><a class="x-tc" data-tema="${esc(t.id)}" href="#ideas">${esc(t.titulo)}</a><p>${esc(t.idea || '')}</p></div>`).join('')}</div></section>`;
+}
 function balHtml(ideas, txt) {                                                // balance de las ideas compradas frente al S&P 500: lo primero que se ve del marcador
   const T = (S.idt && S.idt.ideas) || {}, b = ideas.filter(i => i.entrada && T[i.id] && !T[i.id].pendiente && T[i.id].media != null && T[i.id].spy != null).map(i => T[i.id].media - T[i.id].spy);
   if (!b.length) return '';
@@ -897,6 +904,7 @@ function renderIdeas() {
     </div></div>${sd}</section>
 
   ${camb.length ? `<div class="x-camb x-rv"><h4>${NEW} Qué ha cambiado desde la edición anterior</h4><ul>${camb.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+  ${dispHtml(D.temas || [])}
   ${(D.temas || []).length ? `<section class="x-sec">${secHead('<b>Fondo</b> · Temas de fondo', 'Lo que mueve sectores enteros <em>durante meses</em>', 'Una guerra, un ciclo de tipos, una ola de compras. Aquí se explica qué pasa, quién gana y quién pierde, cuánto está ya en el precio y qué hecho concreto sí sería una idea. Comprar un sector solo porque lleva meses subiendo no ha funcionado en 25 años (lección «Sector en racha»).')}
     ${D.temas.map(t => `<div class="x-tema x-rv" id="tema-${esc(t.id)}"><h4>${t.nuevo ? NEW : ''}${esc(t.titulo)}</h4><span class="x-mono">desde ${esc(t.desde || '')} · actualizado ${fdate(t.actualizado || '')}</span>${temaSec(t)}<p>${esc(t.que_pasa || '')}</p><dl>${[['Ganan', t.ganan], ['Pierden', t.pierden], ['En el precio', t.en_precio], ['Qué dice la evidencia', t.evidencia], ['Qué sería una idea', t.idea], ['Qué vigilar', t.vigilar]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd${r[0] === 'Qué sería una idea' ? ' class="idea"' : ''}>${esc(r[1])}</dd>`).join('')}</dl>${temaLinks(t, ideas, disc, facts)}</div>`).join('')}</section>` : ''}
   ${mapaHtml()}
@@ -913,9 +921,11 @@ function renderIdeas() {
     ${discAnt.length ? `<details class="x-dayg"><summary class="x-day"><span>Descartes de días anteriores</span><small>${discAnt.length}</small></summary>${discAnt.map(d => `<div class="x-dis x-rv"><h4><small class="x-mono">${fdate(d.fecha)}</small> ${esc(d.titulo)}</h4><div>${tChips(d.temas)}<p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</details>` : ''}</section>` : ''}
 
   <section class="x-sec">${secHead('<b>Resultados</b> · Marcador', 'Cada idea, <em>contra el S&amp;P 500</em>', 'Las ideas no se borran ni se retocan. Una idea abierta cuenta desde el cierre del día en que se compró; hasta que exista ese cierre, sale como pendiente. Las que siguen en vigilancia se miden desde el precio del día en que se dieron, solo como referencia.')}
-    ${balHtml(ideas, D.autocritica)}
+    ${(() => { const ini = D.inicio || '', ant = ini ? ideas.filter(i => i.fecha < ini) : [], nue = ideas.filter(i => !ant.includes(i)), cer = nue.filter(i => i.estado === 'cerrada');
+      return `${nue.some(i => i.entrada) ? balHtml(nue) : `<div class="x-bal x-rv"><b class="n">0</b>ideas compradas${ini ? ' desde el ' + fdate(ini) : ''}. La cartera está vacía: la primera entrará cuando un hecho cumpla una lección fuerte, y aquí se medirá contra el S&amp;P 500 desde ese día.</div>`}
     ${live.map(scRow).join('')}
-    ${closed.length ? `<h3 class="x-subh">Cerradas</h3><p class="x-subp">Las que se cerraron sin llegar a comprarse no suman ni restan: la cifra en gris es lo que habrían hecho sus valores entre el día en que se dieron y el día en que se cerraron. Sirve para aprender (queda apuntada en los casos propios), no es una ganancia ni una pérdida real. La ficha completa de cada una está en la <a href="#hemeroteca">Hemeroteca</a>.</p>${closed.map(scRow).join('')}` : ''}
+    ${cer.length ? `<h3 class="x-subh">Cerradas</h3>${cer.map(scRow).join('')}` : ''}
+    ${ant.length ? `<details class="x-dayg"><summary class="x-day"><span>Etapa anterior · ${fdate(ant.map(i => i.fecha).sort()[0])} → ${fdate(ant.map(i => i.salida || i.fecha).sort().pop())}</span><small>${ant.length}</small></summary>${balHtml(ant)}${ant.map(scRow).join('')}</details>` : ''}`; })()}
   </section>
   <p class="x-end">Esto no es una recomendación de inversión personalizada. Es un razonamiento público, con su registro, para que juzgues tú. Las noticias salen de búsquedas en prensa y pueden contener errores; los precios son de Yahoo Finance al último cierre. En <a href="#entrenamiento">Entrenamiento</a> está lo que se ha aprendido probando este tipo de ideas con hechos pasados.</p></div>`;
   aiStart(ses.pulso || '');

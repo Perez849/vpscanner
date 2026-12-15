@@ -1,5 +1,5 @@
 {
- "generado": 1797362798,
+ "generado": 1797363116,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "cerrada",
@@ -378,7 +378,7 @@
    "hipotetica": true
   },
   "2026-11-19-panico-miedo": {
-   "estado": "abierta",
+   "estado": "cerrada",
    "desde": "2026-11-20",
    "hasta": "2026-12-14",
    "por_valor": {
@@ -1039,8 +1039,8 @@
   }
  },
  "alertas": [
-  "Trigo +6.3 % en el futuro continuo, pero su fondo (WEAT) solo +0.5 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Maíz +4.3 % en el futuro continuo, pero su fondo (CORN) solo -0.4 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "ORCL +10.8 %: Sus competidoras, +1.4 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
+  "Trigo +6.4 % en el futuro continuo, pero su fondo (WEAT) solo +0.5 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "Maíz +4.5 % en el futuro continuo, pero su fondo (CORN) solo -0.3 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "ORCL +10.4 %: Sus competidoras, +1.4 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
  ]
 }
