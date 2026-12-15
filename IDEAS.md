@@ -2,7 +2,7 @@
 
 La parte principal de **The Many Saints of Wall St** no es un cribador ni una regla de precio. Es un analista que, tres veces al día (9:00, 14:00 y 21:30, hora española, de lunes a viernes), lee lo que ha pasado en el mundo y razona **quién gana y quién pierde** con ello. Lo publica en la pestaña **Ideas** de la web.
 
-## Lo que cambió el 15 de diciembre de 2026 (después de un mes de ediciones)
+## Reglas de fondo (desde el 15 de diciembre de 2026)
 
 El balance de las primeras cuatro ideas compradas fue malo: una gana y tres pierden frente al S&P 500. La que gana sale de la regla más fuerte del entrenamiento (pánico con miedo alto, 57 casos). Las que pierden salen de lecciones con poca evidencia (la norma contra los chips, 19 casos; la entrada en el índice, 10) o de un estudio hecho después de ver la operación (las petroleras). Y el diario no explicaba por qué subían sectores enteros, como defensa o biotecnología. De ahí cuatro reglas:
 
@@ -18,7 +18,7 @@ El balance de las primeras cuatro ideas compradas fue malo: una gana y tres pier
    - `actualizado`.
    Se revisan en cada edición y se cambian cuando hay algo nuevo. Una pista del barrido sobre un sector en racha («tendencia») se atiende diciendo a qué tema pertenece. Si es nueva, se abre el tema.
 3. **Explicar antes que juzgar.** El `pulso` dice qué ha pasado **y por qué**, en tres a cinco frases: la causa, el efecto en el mercado y lo que viene. Los hechos (`hechos`) explican la cadena: quién gana, quién pierde y cuánto se ha movido. «No es idea (lección X)» no basta: se dice en palabras qué enseña la lección.
-4. **Balance a la vista.** La web enseña arriba del marcador el balance de las ideas compradas frente al S&P 500. Los lunes se revisa la `autocritica` de `data/ideas.json`: qué ha fallado, por qué y qué se cambia.
+4. **Balance a la vista, sin autojustificarse.** La web enseña arriba del marcador el balance de las ideas compradas frente al S&P 500: los números hablan solos. En la web no se escriben frases sobre errores corregidos, revisiones del método o lo que «se habría hecho»: se publica el estado actual, limpio. Los cambios de método van a este fichero y a las lecciones, no a las ediciones.
 5. **Todo integrado, todos los sectores.** Se siguen **todos** los sectores: 21 de EE. UU. (la tecnología, los chips y el software incluidos) y los 22 europeos de `vp.europa.SECTOR`. `python -m vp.ideas barrido` los recorre todos y añade a cada pista su tema de fondo; `python -m vp.ideas` (o `python -m vp.ideas mapa`) escribe `data/ideas_mapa.json`, cada sector frente a su índice a 1, 5, 20 y 60 sesiones, y la web lo enseña en «Mapa · Todos los sectores» y dentro de cada tema. Reglas:
    - Cada tema lleva `sectores`, una lista de claves «región:sector» (p. ej. «Europa:defensa», «EE. UU.:chips»). **Ningún sector puede quedarse sin tema** (lo comprueba el test, y el barrido avisa con «SECTOR SIN TEMA»). Si un sector se mueve y ningún tema lo explica, se amplía un tema o se crea uno nuevo con hechos buscados en prensa, nunca inventados. Si no se encuentra la causa, se dice («no hemos encontrado una noticia concreta»).
    - Toda idea viva, todo descarte nuevo y todo hecho de la sesión llevan `temas` (lista de ids; un hecho general del mercado puede llevar la lista vacía). La web enlaza cada uno con su tema, y cada tema enseña sus ideas vivas, sus hechos de hoy y sus últimos descartes.

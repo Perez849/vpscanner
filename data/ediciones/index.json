@@ -4,9 +4,9 @@
   "cuando": "2026-12-15T12:50:00Z",
   "tipo": "preapertura",
   "titular": "Nvidia suspende envíos a China, según Reuters; Wall Street sube tras Oracle y Europa cae por cuarta sesión: hoy no se compra",
-  "hoy": "Hoy no hay nada que comprar. Europa cae un 0,7 % y suma cuatro sesiones a la baja (−2,9 %), pero el VIX previo está en 24,6, por debajo de 28: sin miedo alto no se compra (lección «europa»). En EE. UU., el SPY sube un 0,8 % antes de abrir por Oracle. Según Reuters, Nvidia suspende envíos de algunos chips a China: no cumple la invalidación de la idea de los chips, pero queda en vigilancia. Hoy se publican los precios industriales de noviembre.",
-  "accion": "nada",
-  "vivas": 4
+  "hoy": "Vender al cierre de hoy: los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Se queda una sola idea, el Nasdaq-100 (QQQ), comprado tras el pánico del 19 de noviembre.",
+  "accion": "vender",
+  "vivas": 1
  },
  {
   "id": "2026-12-15-0750",
