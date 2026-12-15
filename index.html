@@ -359,25 +359,48 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-bal{border:1.5px solid var(--ink);padding:16px 20px;margin:0 8px 18px 0;background:var(--card)}
 .x-tc{display:inline-block;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin:0 6px 4px 0;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
 .x-tc:hover{background:var(--hl)}
-.x-disp{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin:0 8px 18px 0}
-.x-disp>div{border:1.5px solid var(--ink);background:var(--card);padding:12px 16px}.x-disp p{margin:6px 0 0;font-size:16px;line-height:1.45}
-.x-tst{width:100%;max-width:560px;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
-.x-tst th{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:4px 8px;border-bottom:1.5px solid var(--ink)}
-.x-tst th:first-child,.x-tst td:first-child{text-align:left;padding-left:0}
-.x-tst td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right;font-family:var(--fm);font-size:14px}
-.x-tst td:first-child{font-family:inherit;font-size:15px}.x-tst small{color:var(--sub);font-size:12px}
-.x-tst .up{color:var(--cu)}.x-tst .dn{color:var(--cd)}
-.x-tleg{font-size:13px!important;color:var(--sub);margin:0 0 12px!important;line-height:1.4!important}
+.x-panel{margin-top:8px}
+.x-tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+.x-tabs::-webkit-scrollbar{display:none}
+.x-tabs button{font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;border:0;background:none;color:var(--sub);cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px}
+.x-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.x-tabs button:focus-visible,.x-seg button:focus-visible,.x-hc:focus-visible,.x-tl:focus-visible,.x-tma summary:focus-visible{outline:3px solid var(--sapphire);outline-offset:2px}
+.x-tp{padding:16px 0 8px}.x-tp:focus{outline:none}
+.x-ctl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.x-seg{display:inline-flex;border:1.5px solid var(--ink)}
+.x-seg button{font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:0;border-right:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.x-seg button:last-child{border-right:0}.x-seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.x-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.x-heat.mini{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));margin:10px 0 12px}
+.x-hc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid #0000001a;padding:9px 10px;min-height:74px;text-align:left;cursor:pointer;font:inherit;transition:transform .12s}
+.x-hc:hover{transform:translateY(-2px)}.x-hc.sel{outline:3px solid var(--ink);outline-offset:1px}
+.x-hc span{font-size:14.5px;line-height:1.15;font-weight:600}.x-hc small{font-family:var(--fm);font-size:10px;opacity:.75;letter-spacing:.05em}
+.x-hc b{font-family:var(--fm);font-size:18px;margin-top:auto}
+.x-sd{scroll-margin-top:64px;border:1.5px solid var(--ink);background:var(--card);padding:14px 18px;margin:4px 0 14px;box-shadow:5px 5px 0 var(--ink)}
+.x-sdh{display:flex;justify-content:space-between;align-items:flex-start}.x-sdh h4{font-family:var(--fh);font-size:26px;margin:0}.x-sdh small{font-family:var(--fm);font-size:12px;color:var(--sub)}
+.x-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;padding:0 4px;color:var(--ink)}
+.x-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.x-pills span{font-family:var(--fm);font-size:15px;font-weight:700;padding:6px 10px;min-width:74px}.x-pills small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.x-sd p{margin:6px 0;font-size:16px;line-height:1.45}.x-sdt{border-top:1px solid var(--rule);margin-top:10px;padding-top:8px}.x-sdt b{display:block;font-size:17px}.x-sd .idea{background:var(--hl);padding:4px 8px}
+.x-tl{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;text-align:left}
+.x-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:18px}
+.x-g{border:1.5px solid var(--ink);background:var(--card);padding:12px 14px}.x-g.on{box-shadow:5px 5px 0 var(--cu);border-color:var(--cu)}
+.x-gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.x-gh b{font-size:16px;line-height:1.25}.x-gh .x-mono{font-size:9.5px;white-space:nowrap;color:var(--sub)}
+.x-gb{height:10px;background:var(--ink2);margin:10px 0 6px;position:relative}.x-gb i{display:block;height:100%;background:var(--ink)}.x-g.on .x-gb i{background:var(--cu)}
+.x-gv{font-family:var(--fm);font-size:13px}.x-gv b{font-size:20px}.x-gv span{color:var(--sub)}.x-gv em{font-style:normal;background:var(--cu);color:#fff;padding:1px 6px;margin-left:6px}
+.x-g p{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:var(--sub)}
+.x-trig{list-style:none;padding:0;margin:0;border-top:1.5px solid var(--ink)}.x-trig li{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.x-trig .x-tl{font-weight:700}
+.x-tma{border:1.5px solid var(--ink);background:var(--card);margin:0 0 8px}
+.x-tma summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}.x-tma summary::-webkit-details-marker{display:none}
+.x-tma summary::after{content:'+';font-family:var(--fm);font-size:20px;font-weight:700}.x-tma[open] summary::after{content:'−'}
+.x-tma-t{font-family:var(--fh);font-weight:900;font-size:clamp(19px,2vw,24px);line-height:1.1}
+.x-dots{display:flex;gap:3px;margin-left:auto}.x-dots i{width:14px;height:14px;display:block}
+.x-tma-b{padding:0 16px 16px}.x-tma-b>p{font-size:17px;line-height:1.5}
+.x-tma dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:16px;line-height:1.46}
+.x-tma dt{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}.x-tma dd{margin:0}.x-tma .idea{background:var(--hl);padding:2px 6px}
+@media (max-width:700px){.x-heat{grid-template-columns:repeat(3,1fr);gap:4px}.x-hc{min-height:58px;padding:6px 7px}.x-hc span{font-size:12.5px}.x-hc small{font-size:9px}.x-hc b{font-size:15px}.x-seg button{padding:8px 9px;font-size:10.5px}.x-trig li{grid-template-columns:1fr;gap:4px}.x-tma dl{grid-template-columns:1fr}.x-dots{display:none}.x-tabs button{padding:12px 12px}}
+@media (prefers-reduced-motion:reduce){.x-hc{transition:none}}
 .x-tlk{margin-top:12px;font-size:15.5px;line-height:1.5}.x-tlk div{margin:2px 0}.x-tlk .x-mono{display:inline;margin-right:6px}
-.x-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin:0 8px 18px 0}
-.x-map table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1.5px solid var(--ink)}
-.x-map th,.x-map td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
-.x-map th:first-child,.x-map td:first-child,.x-map td.tm{text-align:left}
-.x-map th{font-family:var(--fm);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
-.x-map caption{font-family:var(--fh);font-weight:900;font-size:22px;text-align:left;padding:0 0 6px}
-.x-map .up{color:var(--cu)}.x-map .dn{color:var(--cd)}.x-map small{display:block;color:var(--sub);font-size:12px}
-.x-map td.mv{white-space:nowrap;font-size:13px}.x-map .x-tl{color:var(--sub);text-decoration:underline;text-decoration-color:var(--rule2);font-size:12.5px}.x-map .x-tc{font-size:9.5px;padding:1px 5px;margin:3px 4px 0 0}
-@media (max-width:700px){.x-map{grid-template-columns:1fr}.x-map td.mv,.x-map th.mv{display:none}}
 .x-bal b.n{font-family:var(--fh);font-size:34px;font-weight:900;margin-right:6px}.x-bal p{margin:8px 0 0;font-size:17px;line-height:1.48}
 @media (max-width:700px){.x-tema dl{grid-template-columns:1fr}.x-tema,.x-bal{margin-right:5px;box-shadow:4px 4px 0 var(--ink)}}
 .x-camb{margin-top:26px;border:1.5px solid var(--ink);background:var(--card);padding:16px 20px 18px;box-shadow:6px 6px 0 var(--hl)}
@@ -848,35 +871,96 @@ function tChips(ids) {                                                        //
   const T = TEMAS(); return (ids || []).map(id => { const t = T.find(x => x.id === id); return t ? `<a class="x-tc" data-tema="${esc(id)}" href="#ideas" title="Ir al tema de fondo">${esc(t.titulo)}</a>` : ''; }).join('');
 }
 const pcx = x => x == null ? '—' : `<span class="${x >= 0 ? 'up' : 'dn'}">${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1).replace('.', ',')}</span>`;
-document.addEventListener('click', e => {                                   // los enlaces a temas e ideas bajan a su tarjeta sin cambiar de página
-  const a = e.target.closest && e.target.closest('[data-tema],[data-idea]'); if (!a) return;
-  const el = document.getElementById(a.dataset.tema ? 'tema-' + a.dataset.tema : 'i-' + a.dataset.idea); if (!el) return;
-  e.preventDefault(); el.scrollIntoView({behavior: 'smooth', block: 'start'});
-});
 function mapaFilas() { return (S.map && S.map.filas) || []; }
-function temaSec(t) {                                                         // los sectores del tema: cuánto han subido o bajado más que su índice en una semana, un mes y tres meses
-  const F = mapaFilas(), rows = (t.sectores || []).map(k => F.find(f => f.clave === k) || {clave: k, region: k.split(':')[0], sector: k.split(':')[1], rel: {}});
-  if (!rows.length) return '';
-  return `<table class="x-tst"><thead><tr><th>Sector</th><th>Semana</th><th>Mes</th><th>3 meses</th></tr></thead><tbody>${rows.map(f => `<tr><td>${esc(f.sector.charAt(0).toUpperCase() + f.sector.slice(1))} <small>${f.region === 'Europa' ? 'Europa' : 'EE. UU.'}</small></td><td>${pcx(f.rel.d5)}</td><td>${pcx(f.rel.d20)}</td><td>${pcx(f.rel.d60)}</td></tr>`).join('')}</tbody></table>
-    <p class="x-tleg">Puntos que cada sector ha ganado (+) o perdido (−) frente a su índice: el S&amp;P 500 en EE. UU. y el Euro Stoxx 50 en Europa. +5 es que ha subido 5 puntos más que el índice.</p>`;
-}
 function temaLinks(t, ideas, disc, facts) {                                   // todo lo que cuelga del tema: ideas vivas, hechos de hoy y descartes recientes
   const has = x => (x.temas || []).includes(t.id), iv = ideas.filter(i => i.estado !== 'cerrada' && has(i)), hf = facts.filter(has), ds = disc.filter(has).slice(0, 4);
   if (!iv.length && !hf.length && !ds.length) return '<div class="x-tlk"><span class="x-mono">Hoy</span>ninguna idea, hecho ni descarte de este tema.</div>';
   return `<div class="x-tlk">${iv.map(i => `<div><span class="x-mono">Idea viva</span><a href="#ideas" data-idea="${esc(i.id)}">${esc(i.titulo)}</a></div>`).join('')}${hf.map(h => `<div><span class="x-mono">En el radar</span>${esc(h.titulo)}</div>`).join('')}${ds.map(d => `<div><span class="x-mono">Descartada ${fdate(d.fecha)}</span>${esc(d.titulo)}</div>`).join('')}</div>`;
 }
-function mapaHtml() {                                                         // todos los sectores seguidos, frente a su índice, con su tema de fondo
-  const F = mapaFilas(); if (!F.length) return '';
-  const T = TEMAS(), tab = reg => { const r = F.filter(f => f.region === reg).sort((a, b) => (b.rel.d20 ?? -99) - (a.rel.d20 ?? -99));
-    return `<table><caption>${reg === 'Europa' ? 'Europa · frente al Euro Stoxx 50' : 'EE. UU. · frente al S&amp;P 500'}</caption><thead><tr><th>Sector</th><th>Hoy</th><th>Semana</th><th>Mes</th><th>3 meses</th><th class="mv">Los que más se mueven (semana)</th></tr></thead><tbody>${r.map(f => `<tr><td>${esc(f.sector.charAt(0).toUpperCase() + f.sector.slice(1))}<small>${T.filter(t => (t.sectores || []).includes(f.clave)).map(t => t.id).map(id => { const t = T.find(x => x.id === id); return t ? `<a class="x-tl" data-tema="${esc(id)}" href="#ideas">${esc(t.titulo)}</a>` : ''; }).join(' · ') || '<b>sin tema</b>'}</small></td><td>${pcx(f.rel.d1)}</td><td>${pcx(f.rel.d5)}</td><td>${pcx(f.rel.d20)}</td><td>${pcx(f.rel.d60)}</td><td class="mv">${(f.mueven || []).map(m => `${esc(m[0])} ${pcx(m[1])}`).join('<br>')}</td></tr>`).join('')}</tbody></table>`; };
-  return `<section class="x-sec">${secHead('<b>Mapa</b> · Todos los sectores', 'Dónde entra <em>y de dónde sale</em> el dinero', 'Cuántos puntos ha ganado (+) o perdido (−) cada sector frente a su índice (el S&P 500 en EE. UU., el Euro Stoxx 50 en Europa) hoy, en la última semana, en el último mes y en tres meses. Ordenado por el último mes. Cada uno cuelga de su tema de fondo: el número dice qué se mueve; el tema, por qué. Un sector arriba del todo no es una idea por sí solo (lección «Sector en racha»).')}
-    <div class="x-map x-rv">${tab('EE. UU.')}${tab('Europa')}</div></section>`;
+/* ── panel de ideas: pestañas accesibles (termómetro, sectores, temas, descartes, marcador) en lugar de una página infinita ── */
+const PANEL = {tab: sessionStorage.getItem('xtab') || 'term', reg: 'todos', per: 'd20', sel: null, desc: '', marc: ''};
+const PER = {d1: 'Hoy', d5: 'Semana', d20: 'Mes', d60: '3 meses'};
+const cap = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : '';
+const nfmt = (x, d = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d).replace('.', ',');
+function heat(v) {                                                            // color de una casilla: verde si gana a su índice, rojo si pierde; más intenso cuanto más
+  if (v == null) return 'background:var(--ink2)';
+  const k = Math.min(1, Math.abs(v) / 12), pct = Math.round(12 + 70 * k);
+  return `background:color-mix(in srgb, var(${v >= 0 ? '--cu' : '--cd'}) ${pct}%, var(--card));color:${k > 0.55 ? '#fff' : 'var(--ink)'}`;
 }
-function dispHtml(T) {                                                       // lo que sería una idea en cada tema: la lista de disparadores que se vigila cada día
-  if (!T.length) return '';
-  return `<section class="x-sec">${secHead('<b>Vigilancia</b> · Lo que compraría', 'Qué hecho, y dónde, <em>sería una idea</em>', 'La cartera solo compra cuando un hecho concreto cumple una lección fuerte del entrenamiento. Esta es la lista de lo que se vigila en cada tema de fondo. Mientras no pase, no se compra nada.')}
-    <div class="x-disp x-rv">${T.map(t => `<div><a class="x-tc" data-tema="${esc(t.id)}" href="#ideas">${esc(t.titulo)}</a><p>${esc(t.idea || '')}</p></div>`).join('')}</div></section>`;
+function termos() {                                                           // disparadores medibles de las reglas fuertes, con lo cerca que están
+  const M = (S.idt && S.idt.metricas) || {}, v = M.vix_prev ?? M.vix, out = [];
+  if (v != null) out.push({t: 'El miedo (VIX del cierre anterior)', val: v.toFixed(1).replace('.', ','), meta: '28', p: v / 28, ok: v >= 28, fuerte: true,
+    txt: v >= 28 ? 'Miedo alto: las reglas de pánico, de grandes castigadas y de Europa están activas.' : `Le faltan ${(28 - v).toFixed(1).replace('.', ',')} puntos. Sin miedo alto, ninguna caída del mercado es compra.`});
+  if (M.spy_1d != null) out.push({t: 'Un día de −2 % en el S&P 500', val: nfmt(100 * M.spy_1d) + ' %', meta: '−2 %', p: Math.max(0, -M.spy_1d) / 0.02, ok: M.spy_1d <= -0.02 && v >= 28, fuerte: true,
+    txt: 'Con el VIX en 28 o más: comprar el Nasdaq-100 a la apertura siguiente. Ha dado +10,7 % en 60 sesiones (57 casos, gana el 77 %).'});
+  if (M.eu_3d != null) out.push({t: 'Tres días de −3 % en el Euro Stoxx 50', val: nfmt(100 * M.eu_3d) + ' %', meta: '−3 %', p: Math.max(0, -M.eu_3d) / 0.03, ok: M.eu_3d <= -0.03 && (M.eu_vix_prev ?? 0) >= 28, fuerte: true,
+    txt: 'Con el VIX en 28 o más: comprar el Euro Stoxx 50 o el Ibex 35 (lección «europa»).'});
+  if (M.tnx_10d != null) out.push({t: 'El bono a 10 años baja 0,30 puntos en diez sesiones', val: nfmt(M.tnx_10d, 2), meta: '−0,30', p: Math.max(0, -M.tnx_10d) / 0.30, ok: M.tnx_10d <= -0.30, fuerte: false,
+    txt: 'Constructoras: +4,5 % en 60 sesiones, pero es una lección débil. Solo vigilancia, no da compra.'});
+  return out;
 }
+function termHtml(D) {
+  const T = termos(), tm = D.temas || [];
+  return `<p class="x-subp">Solo se compra cuando salta un disparador de una regla fuerte del entrenamiento. Arriba, los que se pueden medir cada día; abajo, los hechos que se esperan en cada tema.</p>
+  <div class="x-gauges">${T.map(g => `<div class="x-g${g.ok ? ' on' : ''}" role="group" aria-label="${esc(g.t)}: ${esc(g.val)} de ${esc(g.meta)}"><div class="x-gh"><b>${esc(g.t)}</b><span class="x-mono">${g.fuerte ? 'regla fuerte' : 'solo vigilancia'}</span></div>
+    <div class="x-gb"><i style="width:${Math.round(100 * Math.min(1, g.p))}%"></i></div><div class="x-gv"><b>${esc(g.val)}</b> <span>de ${esc(g.meta)}</span>${g.ok ? '<em>salta</em>' : ''}</div><p>${esc(g.txt)}</p></div>`).join('') || '<p class="x-subp">Sin métricas todavía.</p>'}</div>
+  <h3 class="x-subh">Los hechos que se esperan en cada tema</h3>
+  <ul class="x-trig">${tm.map(t => `<li><button type="button" class="x-tl" data-tema="${esc(t.id)}">${esc(t.titulo)}</button><span>${esc(t.idea || '')}</span></li>`).join('')}</ul>`;
+}
+function secFilas() { const F = (S.map && S.map.filas) || []; return PANEL.reg === 'todos' ? F : F.filter(f => f.region === PANEL.reg); }
+function secTemas(f) { return ((S.ideas && S.ideas.temas) || []).filter(t => (t.sectores || []).includes(f.clave)); }
+function sectHtml() {
+  const F = secFilas().slice().sort((a, b) => (b.rel[PANEL.per] ?? -99) - (a.rel[PANEL.per] ?? -99)), sel = F.find(f => f.clave === PANEL.sel);
+  const seg = (k, opts) => `<div class="x-seg" role="group" aria-label="${k === 'reg' ? 'Región' : 'Periodo'}">${Object.entries(opts).map(([v, l]) => `<button type="button" data-${k}="${v}" aria-pressed="${PANEL[k] === v}">${l}</button>`).join('')}</div>`;
+  if (!F.length) return '<p class="x-subp">El mapa de sectores todavía no se ha generado.</p>';
+  return `<div class="x-ctl">${seg('reg', {todos: 'Todos', 'EE. UU.': 'EE. UU.', Europa: 'Europa'})}${seg('per', PER)}</div>
+  <p class="x-subp">Cada casilla es un sector: cuántos puntos ha ganado o perdido frente a su índice (el S&amp;P 500 en EE. UU., el Euro Stoxx 50 en Europa) ${PER[PANEL.per] === 'Hoy' ? 'hoy' : 'en ' + (PANEL.per === 'd5' ? 'la última semana' : PANEL.per === 'd20' ? 'el último mes' : 'tres meses')}. Toca una para ver qué la mueve.</p>
+  ${sel ? `<div class="x-sd" aria-live="polite"><div class="x-sdh"><h4>${esc(cap(sel.sector))} <small>${sel.region}</small></h4><button type="button" class="x-x" data-sec="" aria-label="Cerrar">×</button></div>
+    <div class="x-pills">${Object.entries(PER).map(([k, l]) => `<span style="${heat(sel.rel[k])}"><small>${l}</small>${sel.rel[k] == null ? '—' : nfmt(sel.rel[k])}</span>`).join('')}</div>
+    ${(sel.mueven || []).length ? `<p><b>Los que más se mueven esta semana:</b> ${sel.mueven.map(m => `${esc(m[0])} ${nfmt(m[1])}`).join(' · ')}</p>` : ''}
+    ${secTemas(sel).map(t => `<div class="x-sdt"><span class="x-mono">Por qué se mueve</span><b>${esc(t.titulo)}</b><p>${esc((t.que_pasa || '').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'))}</p><p class="idea"><b>Sería idea:</b> ${esc(t.idea || '')}</p><button type="button" class="x-tl" data-tema="${esc(t.id)}">Leer el tema entero →</button></div>`).join('')}</div>` : ''}
+  <div class="x-heat">${F.map(f => { const v = f.rel[PANEL.per]; return `<button type="button" class="x-hc${f.clave === PANEL.sel ? ' sel' : ''}" data-sec="${esc(f.clave)}" style="${heat(v)}" aria-pressed="${f.clave === PANEL.sel}" aria-label="${esc(cap(f.sector))}, ${f.region}: ${v == null ? 'sin dato' : nfmt(v) + ' puntos'}"><span>${esc(cap(f.sector))}</span><small>${f.region === 'Europa' ? 'EU' : 'EE. UU.'}</small><b>${v == null ? '—' : nfmt(v)}</b></button>`; }).join('')}</div>
+`;
+}
+function temasHtml(D, ideas, disc, facts) {
+  const F = (S.map && S.map.filas) || [];
+  return `<p class="x-subp">Lo que mueve sectores enteros durante meses: qué pasa, quién gana y quién pierde, cuánto está ya en el precio y qué hecho sería una idea. Toca uno para abrirlo.</p>
+  ${(D.temas || []).map(t => { const fs = (t.sectores || []).map(k => F.find(f => f.clave === k)).filter(Boolean);
+    return `<details class="x-tma" id="tema-${esc(t.id)}" name="temas"><summary><span class="x-tma-t">${t.nuevo ? NEW : ''}${esc(t.titulo)}</span><span class="x-dots" aria-hidden="true">${fs.map(f => `<i style="${heat(f.rel.d20)}" title="${esc(cap(f.sector))} ${f.region}: ${f.rel.d20 == null ? '—' : nfmt(f.rel.d20)} en el mes"></i>`).join('')}</span></summary>
+    <div class="x-tma-b"><span class="x-mono">desde ${esc(t.desde || '')} · actualizado ${fdate(t.actualizado || '')}</span>
+      <div class="x-heat mini">${fs.map(f => `<button type="button" class="x-hc" data-sec="${esc(f.clave)}" data-goto="sec" style="${heat(f.rel.d20)}" aria-label="${esc(cap(f.sector))}, ${f.region}: ${f.rel.d20 == null ? 'sin dato' : nfmt(f.rel.d20) + ' puntos en el mes'}"><span>${esc(cap(f.sector))}</span><small>${f.region === 'Europa' ? 'EU' : 'EE. UU.'} · mes</small><b>${f.rel.d20 == null ? '—' : nfmt(f.rel.d20)}</b></button>`).join('')}</div>
+      <p>${esc(t.que_pasa || '')}</p><dl>${[['Ganan', t.ganan], ['Pierden', t.pierden], ['En el precio', t.en_precio], ['Qué dice la evidencia', t.evidencia], ['Qué sería una idea', t.idea], ['Qué vigilar', t.vigilar]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd${r[0] === 'Qué sería una idea' ? ' class="idea"' : ''}>${esc(r[1])}</dd>`).join('')}</dl>${temaLinks(t, ideas, disc, facts)}</div></details>`; }).join('')}`;
+}
+function panelHtml(D, ideas, disc, facts, live) {
+  const tabs = [['term', 'Termómetro'], ['sec', 'Sectores'], ['temas', 'Temas'], ['desc', 'Descartes'], ['marc', 'Marcador']];
+  PANEL.render = {term: () => termHtml(D), sec: () => sectHtml(), temas: () => temasHtml(D, ideas, disc, facts), desc: () => PANEL.desc, marc: () => PANEL.marc};
+  if (!PANEL.render[PANEL.tab]) PANEL.tab = 'term';
+  return `<section class="x-sec x-panel" id="xpanel"><div class="x-tabs" role="tablist" aria-label="Secciones del análisis">${tabs.map(([k, l]) => `<button type="button" role="tab" id="xt-${k}" aria-controls="xp" aria-selected="${PANEL.tab === k}" tabindex="${PANEL.tab === k ? 0 : -1}" data-tab="${k}">${l}</button>`).join('')}</div>
+  <div class="x-tp" id="xp" role="tabpanel" aria-labelledby="xt-${PANEL.tab}" tabindex="0">${PANEL.render[PANEL.tab]()}</div></section>`;
+}
+function panelGo(tab, focus) {
+  PANEL.tab = tab; sessionStorage.setItem('xtab', tab);
+  const box = $('#xpanel'); if (!box) return;
+  box.querySelectorAll('[role=tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+  const tp = $('#xp'); tp.setAttribute('aria-labelledby', 'xt-' + tab); tp.innerHTML = PANEL.render[tab]();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-tab],[data-reg],[data-per],[data-sec],[data-tema],[data-idea]'); if (!t || !$('#xpanel')) return;
+  const d = t.dataset;
+  if (d.tab) { panelGo(d.tab); return; }
+  if (d.reg) { PANEL.reg = d.reg; panelGo('sec'); return; }
+  if (d.per) { PANEL.per = d.per; panelGo('sec'); return; }
+  if (d.sec !== undefined) { e.preventDefault(); PANEL.sel = d.sec || null; if (d.goto === 'sec') { PANEL.reg = 'todos'; PANEL.per = 'd20'; } panelGo('sec'); if (PANEL.sel) { const sd = $('.x-sd'); if (sd) sd.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
+  if (d.tema) { e.preventDefault(); panelGo('temas'); const el = document.getElementById('tema-' + d.tema); if (el) { el.open = true; el.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
+  if (d.idea) { e.preventDefault(); const el = document.getElementById('i-' + d.idea); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+});
+document.addEventListener('keydown', e => {                                   // flechas entre pestañas (patrón de pestañas accesibles)
+  const t = e.target; if (!t || t.getAttribute('role') !== 'tab' || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+  const all = [...document.querySelectorAll('#xpanel [role=tab]')], i = all.indexOf(t);
+  const j = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+  e.preventDefault(); panelGo(all[j].dataset.tab, true);
+});
+
 function balHtml(ideas, txt) {                                                // balance de las ideas compradas frente al S&P 500: lo primero que se ve del marcador
   const T = (S.idt && S.idt.ideas) || {}, b = ideas.filter(i => i.entrada && T[i.id] && !T[i.id].pendiente && T[i.id].media != null && T[i.id].spy != null).map(i => T[i.id].media - T[i.id].spy);
   if (!b.length) return '';
@@ -894,6 +978,16 @@ function renderIdeas() {
   const sd = side(), hoy = ses.hoy || null, camb = ses.cambios || [];
   const ageH = when ? (Date.now() - when) / 36e5 : 0, wd = new Date().getUTCDay(), stale = !S.arch && when && ageH > (wd === 0 || wd === 6 || wd === 1 ? 80 : 30);
   const ACC = {nada: 'Hoy · nada que hacer', vigilar: 'Hoy · solo vigilar', comprar: 'Hoy · comprar', vender: 'Hoy · vender'};
+  PANEL.desc = `<p class="x-subp">Parecían buenas y no se dan. Cada una lleva la lección del entrenamiento que lo explica.</p>
+    ${discHoy.length ? discHoy.map(disHtml).join('') : '<p class="x-subp">Hoy no hay descartes nuevos.</p>'}
+    ${discAnt.length ? `<details class="x-dayg"><summary class="x-day"><span>Descartes de días anteriores</span><small>${discAnt.length}</small></summary>${discAnt.map(d => `<div class="x-dis x-rv"><h4><small class="x-mono">${fdate(d.fecha)}</small> ${esc(d.titulo)}</h4><div>${tChips(d.temas)}<p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</details>` : ''}`;
+  PANEL.marc = `<p class="x-subp">Cada idea contra el S&amp;P 500, desde el cierre del día en que se compró. Las ideas no se borran ni se retocan.</p>
+    ${(() => { const ini = D.inicio || '', ant = ini ? ideas.filter(i => i.fecha < ini) : [], nue = ideas.filter(i => !ant.includes(i)), cer = nue.filter(i => i.estado === 'cerrada');
+      return `${nue.some(i => i.entrada) ? balHtml(nue) : `<div class="x-bal x-rv"><b class="n">0</b>ideas compradas${ini ? ' desde el ' + fdate(ini) : ''}. La cartera está vacía: la primera entrará cuando un hecho cumpla una lección fuerte, y aquí se medirá contra el S&amp;P 500 desde ese día.</div>`}
+    ${live.map(scRow).join('')}
+    ${cer.length ? `<h3 class="x-subh">Cerradas</h3>${cer.map(scRow).join('')}` : ''}
+    ${ant.length ? `<details class="x-dayg"><summary class="x-day"><span>Etapa anterior · ${fdate(ant.map(i => i.fecha).sort()[0])} → ${fdate(ant.map(i => i.salida || i.fecha).sort().pop())}</span><small>${ant.length}</small></summary>${balHtml(ant)}${ant.map(scRow).join('')}</details>` : ''}`; })()}
+  `;
   $('#view').innerHTML = `<div class="x-wrap">${mast('edición de las ' + (when ? madrid(when, {hour: '2-digit', minute: '2-digit'}) : '—'), when)}
   ${S.arch ? `<div class="x-warn arch">Estás leyendo una edición antigua, la del ${madrid(when, {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}. <a href="#ideas" id="xback">Volver a la última</a></div>` : ''}
   ${stale ? `<div class="x-warn">La última edición es de hace ${ageH < 48 ? Math.round(ageH) + ' horas' : Math.round(ageH / 24) + ' días'}. Es posible que alguna lectura no se haya hecho: no des por actual lo que lees aquí.</div>` : ''}
@@ -910,29 +1004,16 @@ function renderIdeas() {
     </div></div>${sd}</section>
 
   ${camb.length ? `<div class="x-camb x-rv"><h4>${NEW} Qué ha cambiado desde la edición anterior</h4><ul>${camb.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
-  ${dispHtml(D.temas || [])}
-  ${(D.temas || []).length ? `<section class="x-sec">${secHead('<b>Fondo</b> · Temas de fondo', 'Lo que mueve sectores enteros <em>durante meses</em>', 'Una guerra, un ciclo de tipos, una ola de compras. Aquí se explica qué pasa, quién gana y quién pierde, cuánto está ya en el precio y qué hecho concreto sí sería una idea. Comprar un sector solo porque lleva meses subiendo no ha funcionado en 25 años (lección «Sector en racha»).')}
-    ${D.temas.map(t => `<div class="x-tema x-rv" id="tema-${esc(t.id)}"><h4>${t.nuevo ? NEW : ''}${esc(t.titulo)}</h4><span class="x-mono">desde ${esc(t.desde || '')} · actualizado ${fdate(t.actualizado || '')}</span>${temaSec(t)}<p>${esc(t.que_pasa || '')}</p><dl>${[['Ganan', t.ganan], ['Pierden', t.pierden], ['En el precio', t.en_precio], ['Qué dice la evidencia', t.evidencia], ['Qué sería una idea', t.idea], ['Qué vigilar', t.vigilar]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd${r[0] === 'Qué sería una idea' ? ' class="idea"' : ''}>${esc(r[1])}</dd>`).join('')}</dl>${temaLinks(t, ideas, disc, facts)}</div>`).join('')}</section>` : ''}
-  ${mapaHtml()}
 
   <section class="x-sec">${secHead('<b>Exclusiva</b> · Ideas vivas', 'Pocas, razonadas <em>y con la salida escrita</em>', 'Cada idea nace de un hecho, no de un gráfico. Lleva su cadena lógica, lo que el precio ya ha recogido, qué tiene que pasar para entrar y qué hecho la rompe. No hay tope de ganancia: se sale cuando cambia el hecho que la sostenía.')}
-    ${live.length ? live.map(ideaCard).join('') : '<div class="x-none x-rv"><h3>Hoy no hay ninguna idea que merezca tu dinero.</h3><p>Es lo normal. El entrenamiento enseña que casi todo lo evidente ya está en el precio el mismo día. Cuando no hay nada, se dice.</p></div>'}
+    ${live.length ? live.map(ideaCard).join('') : `<div class="x-none x-rv"><h3>Hoy no hay ninguna idea que merezca tu dinero.</h3><p>Ninguna regla fuerte del entrenamiento se cumple hoy. ${(() => { const g = termos()[0]; return g ? `Lo que lo cambiaría antes: ${esc(g.t.toLowerCase())}, hoy en <b>${esc(g.val)}</b> de ${esc(g.meta)}.` : ''; })()} <button type="button" class="x-tl" data-tab="term">Ver el termómetro de disparadores →</button></p></div>`}
   </section>
 
   ${facts.length ? `<section class="x-sec">${secHead('<b>Teletipo</b> · En el radar', 'Lo que está moviendo <em>el mercado</em>', 'Hechos de las últimas sesiones. Unos alimentan las ideas de arriba; otros todavía no dan para una idea, y se dice por qué.')}
     <div class="x-wire">${facts.map((h, i) => `<div class="x-rad" style="--tc:${TONE[h.tono] || TONE.neutro}"><div class="ix">${{riesgo: 'Riesgo', oportunidad: 'Oportunidad', neutro: 'Contexto'}[h.tono] || 'Contexto'}${h.nuevo ? NEW : ''}</div><h4>${esc(h.titulo)}</h4>${tChips(h.temas)}<p>${esc(h.detalle)}</p><div class="ef"><span class="x-mono">Qué implica</span>${esc(h.efecto)}</div></div>`).join('')}</div></section>` : ''}
 
-  ${disc.length ? `<section class="x-sec">${secHead('<b>Papelera</b> · Descartadas', 'Parecían buenas <em>y no te las doy</em>', 'Tan importante como dar una idea es saber cuál callarse. Cada descarte lleva la lección del entrenamiento que lo explica.')}
-    ${discHoy.length ? discHoy.map(disHtml).join('') : '<p class="x-subp">Hoy no hay descartes nuevos.</p>'}
-    ${discAnt.length ? `<details class="x-dayg"><summary class="x-day"><span>Descartes de días anteriores</span><small>${discAnt.length}</small></summary>${discAnt.map(d => `<div class="x-dis x-rv"><h4><small class="x-mono">${fdate(d.fecha)}</small> ${esc(d.titulo)}</h4><div>${tChips(d.temas)}<p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</details>` : ''}</section>` : ''}
+  ${panelHtml(D, ideas, disc, facts, live)}
 
-  <section class="x-sec">${secHead('<b>Resultados</b> · Marcador', 'Cada idea, <em>contra el S&amp;P 500</em>', 'Las ideas no se borran ni se retocan. Una idea abierta cuenta desde el cierre del día en que se compró; hasta que exista ese cierre, sale como pendiente. Las que siguen en vigilancia se miden desde el precio del día en que se dieron, solo como referencia.')}
-    ${(() => { const ini = D.inicio || '', ant = ini ? ideas.filter(i => i.fecha < ini) : [], nue = ideas.filter(i => !ant.includes(i)), cer = nue.filter(i => i.estado === 'cerrada');
-      return `${nue.some(i => i.entrada) ? balHtml(nue) : `<div class="x-bal x-rv"><b class="n">0</b>ideas compradas${ini ? ' desde el ' + fdate(ini) : ''}. La cartera está vacía: la primera entrará cuando un hecho cumpla una lección fuerte, y aquí se medirá contra el S&amp;P 500 desde ese día.</div>`}
-    ${live.map(scRow).join('')}
-    ${cer.length ? `<h3 class="x-subh">Cerradas</h3>${cer.map(scRow).join('')}` : ''}
-    ${ant.length ? `<details class="x-dayg"><summary class="x-day"><span>Etapa anterior · ${fdate(ant.map(i => i.fecha).sort()[0])} → ${fdate(ant.map(i => i.salida || i.fecha).sort().pop())}</span><small>${ant.length}</small></summary>${balHtml(ant)}${ant.map(scRow).join('')}</details>` : ''}`; })()}
-  </section>
   <p class="x-end">Esto no es una recomendación de inversión personalizada. Es un razonamiento público, con su registro, para que juzgues tú. Las noticias salen de búsquedas en prensa y pueden contener errores; los precios son de Yahoo Finance al último cierre. En <a href="#entrenamiento">Entrenamiento</a> está lo que se ha aprendido probando este tipo de ideas con hechos pasados.</p></div>`;
   aiStart(ses.pulso || '');
   const xb = $('#xback'); if (xb) xb.onclick = e => { e.preventDefault(); go('ideas'); };

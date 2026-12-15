@@ -565,6 +565,9 @@ def movers_europa() -> Optional[tuple]:
     return mv, hundidas(S)
 
 
+ULTIMAS_METRICAS: Dict = {}
+
+
 def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     """Alertas del día. Si Wall Street está en plena sesión (o con `vivo`), con el precio del momento: la barra de hoy entra aunque no haya cerrado, y las caídas o saltos del 10 % se
     miran ahora mismo en los valores del escaneo, no en los de la madrugada. Fuera de sesión, con el último cierre. Europa siempre con su última sesión (la de hoy si está abierta)."""
@@ -593,6 +596,8 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
         except (OSError, ValueError, KeyError):
             movers = []
     m = metricas(cl)
+    global ULTIMAS_METRICAS
+    ULTIMAS_METRICAS = dict(m)                                            # para el termómetro de la web (main lo guarda en ideas_track.json)
     mov_eu, hun_eu = [], []
     if m.get('eu_fecha'):
         try:
@@ -809,6 +814,7 @@ def main(out: str = 'data') -> None:
     track = {'generado': int(time.time()), 'ideas': {i['id']: score(i, cl) for i in ideas}}
     try:
         track['alertas'] = alertas(out)
+        track['metricas'] = {k: v for k, v in ULTIMAS_METRICAS.items() if isinstance(v, (int, float, str)) or v is None}
     except Exception as e:                                                # las alertas nunca deben impedir el marcador
         print(f'alertas no disponibles: {e}')
     json.dump(track, open(f'{out}/ideas_track.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
