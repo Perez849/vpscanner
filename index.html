@@ -349,6 +349,16 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-hoy.comprar span{background:var(--go)}.x-hoy.vender span{background:var(--no)}.x-hoy.vigilar span{background:var(--hl);color:var(--ink)}
 .x-warn{margin-top:14px;padding:12px 16px;border:1.5px solid var(--red);color:var(--red);font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.03em;background:#fff5f2}
 .x-warn.arch{border-color:var(--ink);color:var(--ink);background:var(--hl)}.x-warn a{color:inherit}
+.x-tema{border:1.5px solid var(--ink);background:var(--card);padding:18px 22px 20px;margin:0 8px 18px 0;box-shadow:6px 6px 0 var(--ink)}
+.x-tema h4{font-family:var(--fh);font-weight:900;font-size:clamp(24px,2.4vw,32px);line-height:1.02;margin:0 0 4px;letter-spacing:-.022em}
+.x-tema .x-mono{display:block;margin-bottom:10px;color:var(--sub)}
+.x-tema p{margin:0 0 10px;font-size:18px;line-height:1.5}
+.x-tema dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:16.5px;line-height:1.46}
+.x-tema dt{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.x-tema dd{margin:0}.x-tema .idea{background:var(--hl);padding:2px 6px}
+.x-bal{border:1.5px solid var(--ink);padding:16px 20px;margin:0 8px 18px 0;background:var(--card)}
+.x-bal b.n{font-family:var(--fh);font-size:34px;font-weight:900;margin-right:6px}.x-bal p{margin:8px 0 0;font-size:17px;line-height:1.48}
+@media (max-width:700px){.x-tema dl{grid-template-columns:1fr}.x-tema,.x-bal{margin-right:5px;box-shadow:4px 4px 0 var(--ink)}}
 .x-camb{margin-top:26px;border:1.5px solid var(--ink);background:var(--card);padding:16px 20px 18px;box-shadow:6px 6px 0 var(--hl)}
 .x-camb h4{margin:0 0 10px;font-family:var(--fh);font-weight:900;font-size:24px;letter-spacing:-.02em}
 .x-camb ul{margin:0;padding-left:20px;display:grid;gap:7px}.x-camb li{font-size:18px;line-height:1.44}
@@ -811,6 +821,12 @@ function scRow(i) {
   const v = (x, lab) => pend ? `<div class="v pend">pendiente<small>${lab}</small></div>` : `<div class="v${hip ? ' hip' : ''}">${x != null ? (hip ? num(x) : sgn(x)) : '—'}<small>${hip ? (lab === 'la idea' ? 'habría hecho' : lab + ' igual') : lab}</small></div>`;
   return `<div class="x-sc x-rv${hip ? ' hip' : ''}"><div><h4>${esc(i.titulo)}</h4><span class="x-mono">${sub}</span></div>${v(t && t.media, 'la idea')}${v(t && t.spy, bname(t)).replace('class="v', 'class="v spy')}</div>`;
 }
+function balHtml(ideas, txt) {                                                // balance de las ideas compradas frente al S&P 500: lo primero que se ve del marcador
+  const T = (S.idt && S.idt.ideas) || {}, b = ideas.filter(i => i.entrada && T[i.id] && !T[i.id].pendiente && T[i.id].media != null && T[i.id].spy != null).map(i => T[i.id].media - T[i.id].spy);
+  if (!b.length) return '';
+  const g = b.filter(x => x > 0).length, m = b.reduce((a, x) => a + x, 0) / b.length;
+  return `<div class="x-bal x-rv"><b class="n">${b.length}</b>ideas compradas · <b>${g}</b> ganan al S&amp;P 500 y <b>${b.length - g}</b> pierden · de media, <b>${sgn(m)}</b> frente al S&amp;P 500${txt ? `<p>${esc(txt)}</p>` : ''}</div>`;
+}
 function renderIdeas() {
   const D = S.ideas;
   if (!D) { $('#view').innerHTML = '<div class="empty">Todavía no hay ninguna lectura guardada (data/ideas.json).</div>'; return; }
@@ -838,6 +854,9 @@ function renderIdeas() {
     </div></div>${sd}</section>
 
   ${camb.length ? `<div class="x-camb x-rv"><h4>${NEW} Qué ha cambiado desde la edición anterior</h4><ul>${camb.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+  ${(D.temas || []).length ? `<section class="x-sec">${secHead('<b>Fondo</b> · Temas de fondo', 'Lo que mueve sectores enteros <em>durante meses</em>', 'Una guerra, un ciclo de tipos, una ola de compras. Aquí se explica qué pasa, quién gana y quién pierde, cuánto está ya en el precio y qué hecho concreto sí sería una idea. Comprar un sector solo porque lleva meses subiendo no ha funcionado en 25 años (lección «Sector en racha»).')}
+    ${D.temas.map(t => `<div class="x-tema x-rv"><h4>${t.nuevo ? NEW : ''}${esc(t.titulo)}</h4><span class="x-mono">desde ${esc(t.desde || '')} · actualizado ${fdate(t.actualizado || '')}</span><p>${esc(t.que_pasa || '')}</p><dl>${[['Ganan', t.ganan], ['Pierden', t.pierden], ['En el precio', t.en_precio], ['Qué dice la evidencia', t.evidencia], ['Qué sería una idea', t.idea], ['Qué vigilar', t.vigilar]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd${r[0] === 'Qué sería una idea' ? ' class="idea"' : ''}>${esc(r[1])}</dd>`).join('')}</dl></div>`).join('')}</section>` : ''}
+
   <section class="x-sec">${secHead('<b>Exclusiva</b> · Ideas vivas', 'Pocas, razonadas <em>y con la salida escrita</em>', 'Cada idea nace de un hecho, no de un gráfico. Lleva su cadena lógica, lo que el precio ya ha recogido, qué tiene que pasar para entrar y qué hecho la rompe. No hay tope de ganancia: se sale cuando cambia el hecho que la sostenía.')}
     ${live.length ? live.map(ideaCard).join('') : '<div class="x-none x-rv"><h3>Hoy no hay ninguna idea que merezca tu dinero.</h3><p>Es lo normal. El entrenamiento enseña que casi todo lo evidente ya está en el precio el mismo día. Cuando no hay nada, se dice.</p></div>'}
   </section>
@@ -850,6 +869,7 @@ function renderIdeas() {
     ${discAnt.length ? `<details class="x-dayg"><summary class="x-day"><span>Descartes de días anteriores</span><small>${discAnt.length}</small></summary>${discAnt.map(d => `<div class="x-dis x-rv"><h4><small class="x-mono">${fdate(d.fecha)}</small> ${esc(d.titulo)}</h4><div><p>${esc(d.por_que)}</p>${d.leccion ? `<div class="le"><b>Lección</b>${esc(d.leccion)}</div>` : ''}</div></div>`).join('')}</details>` : ''}</section>` : ''}
 
   <section class="x-sec">${secHead('<b>Resultados</b> · Marcador', 'Cada idea, <em>contra el S&amp;P 500</em>', 'Las ideas no se borran ni se retocan. Una idea abierta cuenta desde el cierre del día en que se compró; hasta que exista ese cierre, sale como pendiente. Las que siguen en vigilancia se miden desde el precio del día en que se dieron, solo como referencia.')}
+    ${balHtml(ideas, D.autocritica)}
     ${live.map(scRow).join('')}
     ${closed.length ? `<h3 class="x-subh">Cerradas</h3><p class="x-subp">Las que se cerraron sin llegar a comprarse no suman ni restan: la cifra en gris es lo que habrían hecho sus valores entre el día en que se dieron y el día en que se cerraron. Sirve para aprender (queda apuntada en los casos propios), no es una ganancia ni una pérdida real. La ficha completa de cada una está en la <a href="#hemeroteca">Hemeroteca</a>.</p>${closed.map(scRow).join('')}` : ''}
   </section>
@@ -884,7 +904,7 @@ function renderArch() {
 
 function casosSec() {                                                         // lo que el propio diario ha dicho y lo que pasó después: es con lo que aprende
   const C = S.idc; if (!C || !C.casos || !C.casos.length) return '';
-  const NOM = {estructural: 'Hecho consumado', decision: 'Decisión anunciada', norma: 'Sector castigado por una norma', ataque: 'Ataque que obliga a gastar', demanda: 'Demanda contra un gigante', jefe: 'Cambio de jefe', bajista: 'Informe de un bajista', split: 'Split', indice: 'Entrada en el S&P 500', farmaco: 'Fármaco aprobado', huelga: 'Huelga o bloqueo', activista: 'Entra un activista', agricola: 'Materia prima agrícola', opa: 'Tras una compra', canario: 'Aviso de otra empresa', victima: 'Víctima de una novedad', susto: 'Susto de un día', obvio: 'Beneficiario evidente', panico: 'Pánico general', rival: 'Competencia del que tropieza', caido: 'Gigante caído', segundo: 'Segundo efecto', contagio: 'Buena noticia', empresa: 'Noticia de la propia empresa', miedo: 'Con el miedo alto', impulso_corto: 'Split o entrada en un índice', europa: 'Europa y España', fusion_rota: 'Fusión u OPA rota', aranceles: 'Aranceles', bruselas: 'Multa de Bruselas', recompra: 'Recompra de acciones', ventana: 'Cuánto tarde se llega'};
+  const NOM = {estructural: 'Hecho consumado', decision: 'Decisión anunciada', norma: 'Sector castigado por una norma', ataque: 'Ataque que obliga a gastar', demanda: 'Demanda contra un gigante', jefe: 'Cambio de jefe', bajista: 'Informe de un bajista', split: 'Split', indice: 'Entrada en el S&P 500', farmaco: 'Fármaco aprobado', huelga: 'Huelga o bloqueo', activista: 'Entra un activista', agricola: 'Materia prima agrícola', opa: 'Tras una compra', canario: 'Aviso de otra empresa', victima: 'Víctima de una novedad', susto: 'Susto de un día', obvio: 'Beneficiario evidente', tendencia: 'Sector en racha', panico: 'Pánico general', rival: 'Competencia del que tropieza', caido: 'Gigante caído', segundo: 'Segundo efecto', contagio: 'Buena noticia', empresa: 'Noticia de la propia empresa', miedo: 'Con el miedo alto', impulso_corto: 'Split o entrada en un índice', europa: 'Europa y España', fusion_rota: 'Fusión u OPA rota', aranceles: 'Aranceles', bruselas: 'Multa de Bruselas', recompra: 'Recompra de acciones', ventana: 'Cuánto tarde se llega'};
   const cell = v => v == null ? '<small class="t">pendiente</small>' : sgn(v);
   const rows = C.casos.slice().reverse().map(c => `<tr><td>${esc(c.titulo)}<small>${fdate(c.fecha)} · ${esc(NOM[c.tipo] || c.tipo || '')} · ${esc((c.valores || []).join(' '))}</small></td><td>${c.dada ? '<b style="color:var(--go)">dada</b>' : '<b style="color:var(--no)">descartada</b>'}</td><td>${cell(c.e5)}</td><td>${cell(c.e20)}</td><td>${cell(c.e60)}</td></tr>`).join('');
   const K = C.calibracion || {}, ks = Object.keys(K).sort(), med = ks.filter(k => K[k].e20 && K[k].e20.n);

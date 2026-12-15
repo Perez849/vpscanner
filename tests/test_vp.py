@@ -1211,9 +1211,13 @@ def test_web_ideas():
         assert all(v['sym'] in i['ref'] for v in i['valores']) and (i.get('indice') or 'SPY') in i['ref'], i['id']
         assert i['estado'] != 'vigilancia' or i.get('caduca'), i['id']          # toda idea en vigilancia lleva fecha de caducidad
         assert i['estado'] == 'cerrada' or i.get('camino'), i['id']              # toda idea viva dice qué caída es normal por el camino (lección «salidas»)
+    for t_ in D.get('temas', []):                                             # temas de fondo: el motor, quién gana y pierde, cuánto está en el precio, la evidencia y qué sería una idea
+        assert all(t_.get(k) for k in ('id', 'titulo', 'desde', 'que_pasa', 'ganan', 'pierden', 'en_precio', 'evidencia', 'idea', 'vigilar', 'actualizado')), t_.get('id')
+    assert 'function balHtml(' in html and 'D.temas' in html
     assert D['sesion'].get('titular') and D['sesion'].get('hoy', {}).get('accion') in ('nada', 'vigilar', 'comprar', 'vender') and D['sesion']['hoy'].get('texto') and isinstance(D['sesion'].get('cambios'), list)
     P = json.load(open(os.path.join(root, 'ideas_playbook.json'), encoding='utf-8'))
     assert P['lecciones'] and P['estudios'] and all(l['veredicto'] in ('dar', 'esperar', 'no') for l in P['lecciones'])
+    assert all(l.get('fuerza') in ('fuerte', 'débil') for l in P['lecciones']), [l['id'] for l in P['lecciones'] if l.get('fuerza') not in ('fuerte', 'débil')]   # listón de evidencia: solo una lección fuerte da compra
     ids = [l['id'] for l in P['lecciones']]
     assert len(ids) == len(set(ids)) and all(l.get('titulo') and l.get('texto') and l.get('cifra') for l in P['lecciones']), ids
     nom = re.search(r'const NOM = \{(.*?)\};', html).group(1)

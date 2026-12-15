@@ -667,7 +667,7 @@ def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.', 
             if rel['d1'] >= 3:
                 out.append((rel['d1'], f'{region} · {s}: {rel["d1"]:+.1f} % en la última sesión frente al índice. Un salto así, sin más, no sigue (en calma, −1,1 % a 60 sesiones{" en EE. UU." if eu else ""}): solo cuenta si es un hecho consumado que cambia lo que ganarán («estructural»).'))
             elif rel['d20'] >= 8:
-                out.append((rel['d20'] / 4, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. La fuerza de un sector no continúa por sí sola (894 casos de EE. UU., −0,7 % a 60 sesiones): ya está en el precio, salvo un hecho estructural de los dos últimos días.'))
+                out.append((rel['d20'] / 4, f'{region} · {s}: {rel["d20"]:+.1f} % en veinte sesiones frente al índice. La fuerza de un sector no continúa por sí sola (894 casos de EE. UU., −0,7 % a 60 sesiones; ni con 3, 6 o 12 meses de subida, lección «tendencia»): ya está en el precio. Di a qué tema de fondo pertenece y qué hecho nuevo sería idea («estructural», solo al día siguiente).'))
         sd1 = rel['d1'] if rel else 0.0
         for v, x in f.get('valores', []):
             if not x:
