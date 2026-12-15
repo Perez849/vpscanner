@@ -7,7 +7,7 @@
   "titular": "La inflación de fábrica frena a Wall Street, Oracle sube un 11 % y Europa encadena cuatro caídas: *hoy no se compra*",
   "hoy": {
    "accion": "vender",
-   "texto": "Vender al cierre de hoy todas las ideas abiertas: el Nasdaq-100 (QQQ), los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Mañana la cartera empieza vacía. No hay nada que comprar: el VIX está en 24,5, lejos de 28, y ningún hecho consumado nuevo cumple una lección fuerte. Lo más cerca de un disparador es el bono a 10 años, que baja 0,21 puntos en diez sesiones: si llega a 0,30, las constructoras."
+   "texto": "Vender al cierre de hoy todas las ideas abiertas: el Nasdaq-100 (QQQ), los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Mañana la cartera empieza vacía. No hay nada que comprar: el VIX está en 24,5, lejos de 28, y ningún hecho consumado nuevo cumple una lección fuerte. Lo que activaría las reglas fuertes es el miedo: con el VIX en 28 o más, un día de −2 % sería compra."
   },
   "pulso": "Wall Street cae un 0,5 % (S&P 500, 6.945 puntos) a una hora del cierre. La causa son los precios industriales de noviembre: bajan un 0,1 % por la energía, pero sin ella suben un 0,4 %, el doble de lo esperado, según la prensa, una semana después de que la Fed subiera los tipos. El Nasdaq se sostiene (+0,0 %) gracias a Oracle, que sube un 11 % tras crecer un 80 % en la nube. Europa cae por cuarta sesión (Euro Stoxx 50 −1,1 %, Ibex −0,7 %, DAX −0,9 %) antes del BCE y el Banco de Inglaterra, y solo la defensa sube: Rheinmetall +4,1 % por una nota de Morgan Stanley. El petróleo baja a 76,2 $ (las petroleras, −2,1 %), el oro sube a 3.736 $ y el bono a 10 años de EE. UU. queda en el 4,84 %.",
   "cambios": [
@@ -15,13 +15,13 @@
    "Alertas en vivo: Oracle +11 %; sus competidoras suben un 1,6 % más que el S&P 500, pero sin miedo alto no se compran por contagio. El trigo y el maíz saltan por un cambio de contrato, no por un movimiento real.",
    "Barrido: la defensa europea sube un 3 % más que su índice (Rheinmetall, por Morgan Stanley): descartada, una opinión no es un hecho. La biotecnología (+13 % en veinte sesiones), la defensa de EE. UU. (+9 %) y los medios (+8 %) son rachas ya en el precio, explicadas en sus temas. Puma, ya descartada.",
    "Europa: tres sesiones suman −1,8 % en el Euro Stoxx 50 con el VIX en 24,6: ni la racha llega a −3 % ni el miedo a 28. No se compra («europa»).",
-   "Tipos: el bono a 10 años baja 0,21 puntos en diez sesiones. A 0,30, las constructoras serían idea («tipos»)."
+   "Tipos: el bono a 10 años baja 0,21 puntos en diez sesiones; a 0,30 se vigilarían las constructoras («segundo», lección débil: no da compra)."
   ],
   "hechos": [
    {
     "titulo": "Los precios industriales de noviembre: inflación de fondo",
     "detalle": "El índice general baja un 0,1 % por la energía, pero sin energía ni alimentos sube un 0,4 %, el doble de lo esperado, según la prensa. Llega una semana después de que la Fed subiera los tipos al 4,00–4,25 %.",
-    "efecto": "Aleja las bajadas de tipos. Para el tema de los tipos, el disparador es el bono: −0,21 puntos en diez sesiones, aún lejos de −0,30.",
+    "efecto": "Aleja las bajadas de tipos. El bono a 10 años baja 0,21 puntos en diez sesiones: solo vigilancia.",
     "tono": "riesgo",
     "temas": [
      "tipos"
@@ -2645,8 +2645,8 @@
    "ganan": "Quien tiene caja y cobra intereses.",
    "pierden": "Bancos regionales (−7,8 % frente al S&P 500 en veinte sesiones), inmobiliario, empresas endeudadas y valores de crecimiento caros.",
    "en_precio": "Las subidas anunciadas ya se descuentan; lo que mueve es la sorpresa.",
-   "evidencia": "Comprar o vender por una decisión anunciada no ha funcionado (−2,7 % en 20 sesiones, 40 casos). Lo que sí: si el bono a 10 años baja 0,30 puntos en diez sesiones, las constructoras ganan +4,5 % en 60 (t 2,5).",
-   "idea": "Si el bono a 10 años de EE. UU. baja 0,30 puntos en diez sesiones, las constructoras (+4,5 % en 60 sesiones). La decisión de un banco central en sí, no: ya está en el precio.",
+   "evidencia": "Comprar o vender por una decisión anunciada no ha funcionado (−2,7 % en 20 sesiones, 40 casos). Lo único que se ha visto: si el bono a 10 años baja 0,30 puntos en diez sesiones, las constructoras ganan +4,5 % en 60 (t 2,5). Pero es una lección débil («segundo»): no da compra.",
+   "idea": "Ninguna compra por una decisión de un banco central: ya está en el precio. Se vigila el bono a 10 años de EE. UU.: si baja 0,30 puntos en diez sesiones, las constructoras han ganado +4,5 % en 60 sesiones, pero es una lección débil («segundo»): solo vigilancia.",
    "vigilar": "La inflación de enero, las actas de la Fed, el BCE este jueves y el bono a 10 años.",
    "sectores": [
     "EE. UU.:bancos",

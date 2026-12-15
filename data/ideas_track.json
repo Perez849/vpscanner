@@ -1,5 +1,5 @@
 {
- "generado": 1797365482,
+ "generado": 1797366732,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "cerrada",
@@ -1040,7 +1040,33 @@
  },
  "alertas": [
   "Trigo +6.4 % en el futuro continuo, pero su fondo (WEAT) solo +0.5 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Maíz +4.5 % en el futuro continuo, pero su fondo (CORN) solo -0.4 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "ORCL +10.8 %: Sus competidoras, +1.6 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
- ]
+  "Maíz +4.5 % en el futuro continuo, pero su fondo (CORN) solo -0.2 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "ORCL +10.6 %: Sus competidoras, +1.7 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
+ ],
+ "metricas": {
+  "spy_1d": -0.007018478574684739,
+  "spy_3d": -0.015586218600079915,
+  "vix": 24.389999389648438,
+  "vix_prev": 24.610000610351562,
+  "tnx_1d": -0.020000457763671875,
+  "tnx_10d": -0.21500015258789062,
+  "racha": 2,
+  "oil_1d": -0.019736827213004293,
+  "oil_fondo": -0.012888830006477114,
+  "trigo_1d": 0.06430260047281333,
+  "trigo_fondo": 0.004689008503517389,
+  "maiz_1d": 0.044679600235155714,
+  "maiz_fondo": -0.0017804561404343167,
+  "oro_1d": 0.012006668342089633,
+  "oro_fondo": 0.013567564734286996,
+  "chips_rel": 0.006570144992726679,
+  "eu_fecha": "2026-12-15",
+  "eu_1d": -0.011003859778087044,
+  "ibex_1d": -0.007366529597518712,
+  "eu_3d": -0.018405635222084493,
+  "eu_racha3": true,
+  "ibex_3d": -0.018936971022492144,
+  "ibex_racha3": true,
+  "eu_vix_prev": 24.610000610351562
+ }
 }
