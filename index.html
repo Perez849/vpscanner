@@ -361,9 +361,13 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-tc:hover{background:var(--hl)}
 .x-disp{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin:0 8px 18px 0}
 .x-disp>div{border:1.5px solid var(--ink);background:var(--card);padding:12px 16px}.x-disp p{margin:6px 0 0;font-size:16px;line-height:1.45}
-.x-tsec{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 12px}
-.x-tsec span{font-family:var(--fm);font-size:12px;border:1px solid var(--rule2);padding:3px 8px;background:var(--ink3)}
-.x-tsec span b{font-weight:700}.x-tsec .up{color:var(--cu)}.x-tsec .dn{color:var(--cd)}
+.x-tst{width:100%;max-width:560px;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
+.x-tst th{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:4px 8px;border-bottom:1.5px solid var(--ink)}
+.x-tst th:first-child,.x-tst td:first-child{text-align:left;padding-left:0}
+.x-tst td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right;font-family:var(--fm);font-size:14px}
+.x-tst td:first-child{font-family:inherit;font-size:15px}.x-tst small{color:var(--sub);font-size:12px}
+.x-tst .up{color:var(--cu)}.x-tst .dn{color:var(--cd)}
+.x-tleg{font-size:13px!important;color:var(--sub);margin:0 0 12px!important;line-height:1.4!important}
 .x-tlk{margin-top:12px;font-size:15.5px;line-height:1.5}.x-tlk div{margin:2px 0}.x-tlk .x-mono{display:inline;margin-right:6px}
 .x-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin:0 8px 18px 0}
 .x-map table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1.5px solid var(--ink)}
@@ -372,7 +376,7 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-map th{font-family:var(--fm);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
 .x-map caption{font-family:var(--fh);font-weight:900;font-size:22px;text-align:left;padding:0 0 6px}
 .x-map .up{color:var(--cu)}.x-map .dn{color:var(--cd)}.x-map small{display:block;color:var(--sub);font-size:12px}
-.x-map td.mv{white-space:nowrap;font-size:13px}.x-map .x-tc{font-size:9.5px;padding:1px 5px;margin:3px 4px 0 0}
+.x-map td.mv{white-space:nowrap;font-size:13px}.x-map .x-tl{color:var(--sub);text-decoration:underline;text-decoration-color:var(--rule2);font-size:12.5px}.x-map .x-tc{font-size:9.5px;padding:1px 5px;margin:3px 4px 0 0}
 @media (max-width:700px){.x-map{grid-template-columns:1fr}.x-map td.mv,.x-map th.mv{display:none}}
 .x-bal b.n{font-family:var(--fh);font-size:34px;font-weight:900;margin-right:6px}.x-bal p{margin:8px 0 0;font-size:17px;line-height:1.48}
 @media (max-width:700px){.x-tema dl{grid-template-columns:1fr}.x-tema,.x-bal{margin-right:5px;box-shadow:4px 4px 0 var(--ink)}}
@@ -850,9 +854,11 @@ document.addEventListener('click', e => {                                   // l
   e.preventDefault(); el.scrollIntoView({behavior: 'smooth', block: 'start'});
 });
 function mapaFilas() { return (S.map && S.map.filas) || []; }
-function temaSec(t) {                                                         // los sectores del tema con su fuerza frente al índice (5 / 20 / 60 sesiones)
+function temaSec(t) {                                                         // los sectores del tema: cuánto han subido o bajado más que su índice en una semana, un mes y tres meses
   const F = mapaFilas(), rows = (t.sectores || []).map(k => F.find(f => f.clave === k) || {clave: k, region: k.split(':')[0], sector: k.split(':')[1], rel: {}});
-  return rows.length ? `<div class="x-tsec" title="Frente a su índice (S&amp;P 500 o Euro Stoxx 50), en puntos: 5 / 20 / 60 sesiones">${rows.map(f => `<span>${f.region === 'Europa' ? 'Europa' : 'EE. UU.'} · <b>${esc(f.sector)}</b> ${pcx(f.rel.d5)} / ${pcx(f.rel.d20)} / ${pcx(f.rel.d60)}</span>`).join('')}</div>` : '';
+  if (!rows.length) return '';
+  return `<table class="x-tst"><thead><tr><th>Sector</th><th>Semana</th><th>Mes</th><th>3 meses</th></tr></thead><tbody>${rows.map(f => `<tr><td>${esc(f.sector.charAt(0).toUpperCase() + f.sector.slice(1))} <small>${f.region === 'Europa' ? 'Europa' : 'EE. UU.'}</small></td><td>${pcx(f.rel.d5)}</td><td>${pcx(f.rel.d20)}</td><td>${pcx(f.rel.d60)}</td></tr>`).join('')}</tbody></table>
+    <p class="x-tleg">Puntos que cada sector ha ganado (+) o perdido (−) frente a su índice: el S&amp;P 500 en EE. UU. y el Euro Stoxx 50 en Europa. +5 es que ha subido 5 puntos más que el índice.</p>`;
 }
 function temaLinks(t, ideas, disc, facts) {                                   // todo lo que cuelga del tema: ideas vivas, hechos de hoy y descartes recientes
   const has = x => (x.temas || []).includes(t.id), iv = ideas.filter(i => i.estado !== 'cerrada' && has(i)), hf = facts.filter(has), ds = disc.filter(has).slice(0, 4);
@@ -862,8 +868,8 @@ function temaLinks(t, ideas, disc, facts) {                                   //
 function mapaHtml() {                                                         // todos los sectores seguidos, frente a su índice, con su tema de fondo
   const F = mapaFilas(); if (!F.length) return '';
   const T = TEMAS(), tab = reg => { const r = F.filter(f => f.region === reg).sort((a, b) => (b.rel.d20 ?? -99) - (a.rel.d20 ?? -99));
-    return `<table><caption>${reg === 'Europa' ? 'Europa · frente al Euro Stoxx 50' : 'EE. UU. · frente al S&amp;P 500'}</caption><thead><tr><th>Sector</th><th>1</th><th>5</th><th>20</th><th>60</th><th class="mv">Se mueven (5 ses.)</th></tr></thead><tbody>${r.map(f => `<tr><td>${esc(f.sector)}<small>${T.filter(t => (t.sectores || []).includes(f.clave)).map(t => t.id).map(id => { const t = T.find(x => x.id === id); return t ? `<a class="x-tc" data-tema="${esc(id)}" href="#ideas">${esc(t.titulo)}</a>` : ''; }).join('') || '<b>sin tema</b>'}</small></td><td>${pcx(f.rel.d1)}</td><td>${pcx(f.rel.d5)}</td><td>${pcx(f.rel.d20)}</td><td>${pcx(f.rel.d60)}</td><td class="mv">${(f.mueven || []).map(m => `${esc(m[0])} ${pcx(m[1])}`).join('<br>')}</td></tr>`).join('')}</tbody></table>`; };
-  return `<section class="x-sec">${secHead('<b>Mapa</b> · Todos los sectores', 'Dónde entra <em>y de dónde sale</em> el dinero', 'Cada sector de EE. UU. y de Europa frente a su índice, en puntos, a 1, 5, 20 y 60 sesiones, ordenado por el último mes. Cada uno cuelga de su tema de fondo: el número dice qué se mueve; el tema, por qué. Un sector arriba del todo no es una idea por sí solo (lección «Sector en racha»).')}
+    return `<table><caption>${reg === 'Europa' ? 'Europa · frente al Euro Stoxx 50' : 'EE. UU. · frente al S&amp;P 500'}</caption><thead><tr><th>Sector</th><th>Hoy</th><th>Semana</th><th>Mes</th><th>3 meses</th><th class="mv">Los que más se mueven (semana)</th></tr></thead><tbody>${r.map(f => `<tr><td>${esc(f.sector.charAt(0).toUpperCase() + f.sector.slice(1))}<small>${T.filter(t => (t.sectores || []).includes(f.clave)).map(t => t.id).map(id => { const t = T.find(x => x.id === id); return t ? `<a class="x-tl" data-tema="${esc(id)}" href="#ideas">${esc(t.titulo)}</a>` : ''; }).join(' · ') || '<b>sin tema</b>'}</small></td><td>${pcx(f.rel.d1)}</td><td>${pcx(f.rel.d5)}</td><td>${pcx(f.rel.d20)}</td><td>${pcx(f.rel.d60)}</td><td class="mv">${(f.mueven || []).map(m => `${esc(m[0])} ${pcx(m[1])}`).join('<br>')}</td></tr>`).join('')}</tbody></table>`; };
+  return `<section class="x-sec">${secHead('<b>Mapa</b> · Todos los sectores', 'Dónde entra <em>y de dónde sale</em> el dinero', 'Cuántos puntos ha ganado (+) o perdido (−) cada sector frente a su índice (el S&P 500 en EE. UU., el Euro Stoxx 50 en Europa) hoy, en la última semana, en el último mes y en tres meses. Ordenado por el último mes. Cada uno cuelga de su tema de fondo: el número dice qué se mueve; el tema, por qué. Un sector arriba del todo no es una idea por sí solo (lección «Sector en racha»).')}
     <div class="x-map x-rv">${tab('EE. UU.')}${tab('Europa')}</div></section>`;
 }
 function dispHtml(T) {                                                       // lo que sería una idea en cada tema: la lista de disparadores que se vigila cada día
