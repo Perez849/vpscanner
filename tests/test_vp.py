@@ -1224,6 +1224,8 @@ def test_web_ideas():
     assert all(d.get('temas') for d in D.get('descartes', []) if d.get('fecha', '') >= '2026-12-15'), 'descarte nuevo sin tema'
     assert all('temas' in h for h in D['sesion'].get('hechos', [])), 'hecho sin el campo temas'
     assert all(f in html for f in ('function mapaHtml(', 'function temaLinks(', 'function tChips(', "'ideas_mapa.json'"))
+    assert 'function dispHtml(' in html and 'D.inicio' in html and all(t_.get('idea') for t_ in D.get('temas', []))   # lista de disparadores y marcador desde el inicio de la cartera
+    assert not D.get('inicio') or all(i['estado'] == 'cerrada' for i in D['ideas'] if i['fecha'] < D['inicio']), 'idea de la etapa anterior sin cerrar'
     assert D['sesion'].get('titular') and D['sesion'].get('hoy', {}).get('accion') in ('nada', 'vigilar', 'comprar', 'vender') and D['sesion']['hoy'].get('texto') and isinstance(D['sesion'].get('cambios'), list)
     P = json.load(open(os.path.join(root, 'ideas_playbook.json'), encoding='utf-8'))
     assert P['lecciones'] and P['estudios'] and all(l['veredicto'] in ('dar', 'esperar', 'no') for l in P['lecciones'])
