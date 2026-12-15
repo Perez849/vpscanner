@@ -611,7 +611,7 @@ def alertas(out: str = 'data', vivo: Optional[bool] = None) -> List[str]:
     return al
 
 
-# ── barrido por sectores fuera de la tecnología: pistas para buscar ideas donde no mira el titular del día ──
+# ── barrido y mapa de todos los sectores: pistas para buscar ideas, cada una dentro de su tema de fondo ──
 SECTORES_US = {                                                           # sector: (fondo del sector, valores grandes)
     'salud': ('XLV', 'UNH LLY JNJ MRK ABBV PFE TMO ISRG CVS HUM ELV'),
     'biotecnología': ('XBI', 'AMGN GILD VRTX REGN BIIB MRNA'),
@@ -634,15 +634,90 @@ SECTORES_US = {                                                           # sect
 }
 
 
+SECTORES_TEC_US = {                                                       # la tecnología va aparte: el barrido la recorre igual, pero el titular del día ya mira ahí
+    'tecnología': ('XLK', 'AAPL MSFT ORCL CRM ADBE IBM'),
+    'chips': ('SMH', 'NVDA AVGO AMD MU AMAT LRCX'),
+    'software': ('IGV', 'NOW PLTR INTU PANW CRWD'),
+}
+
+
+def regiones() -> Dict[str, Dict[str, tuple]]:
+    """Todos los sectores que se siguen, por región: {región: {sector: (fondo o None, [valores])}}. Europa no tiene fondo por sector: se usa la media de sus valores."""
+    us = {s: (e, vs.split()) for s, (e, vs) in {**SECTORES_US, **SECTORES_TEC_US}.items()}
+    eu: Dict[str, tuple] = {}
+    for sym, sec in europa.SECTOR.items():
+        eu.setdefault(sec, (None, []))[1].append(sym)
+    return {'EE. UU.': us, 'Europa': eu}
+
+
+def claves_sector() -> List[str]:
+    """Clave de cada sector seguido, «región:sector» (p. ej. «Europa:defensa»). Cada una debe pertenecer al menos a un tema de fondo."""
+    return [f'{r}:{s}' for r, secs in regiones().items() for s in secs]
+
+
+def tema_de(temas: List[Dict]) -> Dict[str, List[str]]:
+    """{clave de sector: [ids de los temas que lo explican]}. Pura."""
+    m: Dict[str, List[str]] = {}
+    for t in temas:
+        for k in t.get('sectores', []):
+            m.setdefault(k, []).append(t['id'])
+    return m
+
+
+def sin_tema(temas: List[Dict]) -> List[str]:
+    """Sectores seguidos que ningún tema de fondo explica (deben ser cero)."""
+    m = tema_de(temas)
+    return [k for k in claves_sector() if k not in m]
+
+
 def _rets(sym: str) -> Optional[Dict[str, float]]:
     """Variación de 1, 5 y 20 sesiones con la barra de hoy si la hay (%)."""
-    b = _raw(sym, '3mo')
+    b = _raw(sym, '6mo')
     if b is None:
         return None
     c = [float(x) for x in b['c'] if x]
     if len(c) < 22:
         return None
-    return {'d1': 100 * (c[-1] / c[-2] - 1), 'd5': 100 * (c[-1] / c[-6] - 1), 'd20': 100 * (c[-1] / c[-21] - 1)}
+    r = {'d1': 100 * (c[-1] / c[-2] - 1), 'd5': 100 * (c[-1] / c[-6] - 1), 'd20': 100 * (c[-1] / c[-21] - 1)}
+    if len(c) >= 61:
+        r['d60'] = 100 * (c[-1] / c[-61] - 1)
+    return r
+
+
+def filas_mapa(R: Dict[str, Optional[Dict[str, float]]], temas: List[Dict]) -> List[Dict]:
+    """Cada sector seguido frente a su índice (S&P 500 o Euro Stoxx 50) a 1, 5, 20 y 60 sesiones, con sus temas y sus valores que más se mueven. Pura: sin red."""
+    tm, out = tema_de(temas), []
+    for reg, secs in regiones().items():
+        b = R.get('SPY' if reg == 'EE. UU.' else '^STOXX50E')
+        if not b:
+            continue
+        for s, (e, vs) in secs.items():
+            if e:
+                r = R.get(e)
+            else:
+                ok = [R[v] for v in vs if R.get(v)]
+                r = {k: sum(x[k] for x in ok) / len(ok) for k in ('d1', 'd5', 'd20', 'd60') if ok and all(k in x for x in ok)} if ok else None
+            rel = {k: round(r[k] - b[k], 2) for k in ('d1', 'd5', 'd20', 'd60') if r and k in r and k in b}
+            mov = sorted(((v, round(R[v]['d5'] - b['d5'], 2)) for v in vs if R.get(v)), key=lambda t: -abs(t[1]))[:3]
+            out.append({'clave': f'{reg}:{s}', 'region': reg, 'sector': s, 'fondo': e, 'rel': rel, 'temas': tm.get(f'{reg}:{s}', []), 'mueven': mov})
+    return out
+
+
+def mapa(out: str = 'data') -> Optional[Dict]:
+    """Escribe data/ideas_mapa.json: todos los sectores de EE. UU. y Europa frente a su índice y el tema de fondo que explica cada uno."""
+    from concurrent.futures import ThreadPoolExecutor
+    D = json.load(open(f'{out}/ideas.json', encoding='utf-8'))
+    syms = ['SPY', '^STOXX50E'] + sorted({x for secs in regiones().values() for e, vs in secs.values() for x in ([e] if e else []) + vs})
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        R = dict(zip(syms, ex.map(_rets, syms)))
+    if not R.get('SPY'):
+        print('mapa de sectores: sin precios')
+        return None
+    M = {'generado': int(time.time()), 'filas': filas_mapa(R, D.get('temas', []))}
+    json.dump(M, open(f'{out}/ideas_mapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    falta = sin_tema(D.get('temas', []))
+    print(f"mapa de sectores: {len(M['filas'])} sectores" + (' · SECTORES SIN TEMA: ' + ', '.join(falta) if falta else ' · todos con su tema de fondo'))
+    return M
 
 
 def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.', alto: bool = False) -> List[tuple]:
@@ -686,32 +761,45 @@ def pistas(filas: List[Dict], bench: Dict[str, float], region: str = 'EE. UU.', 
     return sorted(out, key=lambda t: -t[0])
 
 
-def barrido(n: int = 15) -> List[str]:
-    """Recorre los sectores que no son tecnología, en EE. UU. y en Europa, y escribe las pistas más fuertes del día. Cada pista se atiende en la edición
-    (idea, descarte o «no hay hecho detrás») junto con las alertas."""
+def barrido(n: int = 15, out: str = 'data') -> List[str]:
+    """Recorre todos los sectores, en EE. UU. y en Europa (la tecnología también), y escribe las pistas más fuertes del día con el tema de fondo
+    al que pertenece cada una. Cada pista se atiende en la edición (idea, descarte o «no hay hecho detrás») junto con las alertas."""
     from concurrent.futures import ThreadPoolExecutor
-    eu_sec: Dict[str, List[str]] = {}
-    for sym, sec in europa.SECTOR.items():
-        if 'tecnolog' not in sec:
-            eu_sec.setdefault(sec, []).append(sym)
-    syms = ['SPY', '^STOXX50E'] + [e for e, _ in SECTORES_US.values()] + [v for _, vs in SECTORES_US.values() for v in vs.split()] + [v for vs in eu_sec.values() for v in vs]
+    RG = regiones()
+    syms = ['SPY', '^STOXX50E'] + sorted({x for secs in RG.values() for e, vs in secs.values() for x in ([e] if e else []) + vs})
     with ThreadPoolExecutor(max_workers=8) as ex:
         R = dict(zip(syms, ex.map(_rets, syms)))
-    filas_us = [{'sector': s, 'ret': R.get(e), 'valores': [(v, R.get(v)) for v in vs.split()]} for s, (e, vs) in SECTORES_US.items()]
+    filas_us = [{'sector': s, 'ret': R.get(e), 'valores': [(v, R.get(v)) for v in vs]} for s, (e, vs) in RG['EE. UU.'].items()]
     filas_eu = []
-    for s, vs in eu_sec.items():
+    for s, (_, vs) in RG['Europa'].items():
         ok = [R[v] for v in vs if R.get(v)]
         avg = {k: sum(x[k] for x in ok) / len(ok) for k in ('d1', 'd5', 'd20')} if ok else None    # Europa: media de los valores del sector (no hay un fondo por sector en la lista)
         filas_eu.append({'sector': s, 'ret': avg, 'valores': [(v, R.get(v)) for v in vs]})
     vx = closes('^VIX')
     alto = bool(vx) and vx[max(vx)] >= 28                                 # el miedo con el que se abrirá la próxima sesión
+    try:
+        temas = json.load(open(f'{out}/ideas.json', encoding='utf-8')).get('temas', [])
+    except Exception:
+        temas = []
+    tm, nombres = tema_de(temas), {t['id']: t['titulo'] for t in temas}
     P = (pistas(filas_us, R['SPY'], 'EE. UU.', alto) if R.get('SPY') else []) + (pistas(filas_eu, R['^STOXX50E'], 'Europa', alto) if R.get('^STOXX50E') else [])
     P.sort(key=lambda t: -t[0])
-    print('BARRIDO FUERA DE LA TECNOLOGÍA (pistas, no ideas: cada una se atiende con un hecho o se dice que no lo hay) · VIX ' + (f'{vx[max(vx)]:.1f}' if vx else '—') + (' · MIEDO ALTO' if alto else ''))
-    print('   sectores de EE. UU. frente al S&P 500 (1 / 5 / 20 sesiones): ' + ' · '.join(f'{s} {R[e]["d1"] - R["SPY"]["d1"]:+.1f}/{R[e]["d5"] - R["SPY"]["d5"]:+.1f}/{R[e]["d20"] - R["SPY"]["d20"]:+.1f}' for s, (e, _) in SECTORES_US.items() if R.get(e) and R.get('SPY')))
-    for _, t in P[:n] or [(0, 'Ningún sector ni valor se sale de lo normal hoy.')]:
-        print(' · ' + t)
-    return [t for _, t in P[:n]]
+    print('BARRIDO DE TODOS LOS SECTORES (pistas, no ideas: cada una se atiende con un hecho o se dice que no lo hay, dentro de su tema de fondo) · VIX ' + (f'{vx[max(vx)]:.1f}' if vx else '—') + (' · MIEDO ALTO' if alto else ''))
+    print('   sectores de EE. UU. frente al S&P 500 (1 / 5 / 20 sesiones): ' + ' · '.join(f'{s} {R[e]["d1"] - R["SPY"]["d1"]:+.1f}/{R[e]["d5"] - R["SPY"]["d5"]:+.1f}/{R[e]["d20"] - R["SPY"]["d20"]:+.1f}' for s, (e, _) in RG['EE. UU.'].items() if R.get(e) and R.get('SPY')))
+    res = []
+    for _, t in P[:n]:
+        m = re.match(r'(EE\. UU\.|Europa) · (?:[^ ]+ \(([^)]+)\)|([^:]+):)', t)
+        k = f'{m.group(1)}:{m.group(2) or m.group(3)}' if m else ''
+        ids = tm.get(k, [])
+        t2 = t + (' → tema: ' + '; '.join(nombres[i] for i in ids) if ids else ' → SECTOR SIN TEMA: crea o amplía un tema de fondo')
+        res.append(t2)
+        print(' · ' + t2)
+    if not P:
+        print(' · Ningún sector ni valor se sale de lo normal hoy.')
+    falta = sin_tema(temas)
+    if falta:
+        print('   SECTORES SIN TEMA DE FONDO: ' + ', '.join(falta))
+    return res
 
 
 def main(out: str = 'data') -> None:
@@ -731,6 +819,10 @@ def main(out: str = 'data') -> None:
     reg = registro(D, prev, {x: bars(x) for x in need})
     reg['generado'] = int(time.time())
     json.dump(reg, open(pc, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try:
+        mapa(out)
+    except Exception as e:                                                # el mapa nunca debe impedir el marcador
+        print(f'mapa de sectores no disponible: {e}')
     eid = archivar(D, track, out)
     print(f'hemeroteca: edición {eid} guardada')
     for cid in caducadas(D, datetime.now(timezone.utc).strftime('%Y-%m-%d')):
@@ -747,6 +839,8 @@ def main(out: str = 'data') -> None:
 if __name__ == '__main__':
     if sys.argv[1:2] == ['barrido']:                                         # python -m vp.ideas barrido
         barrido()
+    elif sys.argv[1:2] == ['mapa']:                                          # python -m vp.ideas mapa
+        mapa()
     elif sys.argv[1:2] == ['grandes']:                                       # python -m vp.ideas grandes (tras reentrenar)
         grandes()
     elif sys.argv[1:2] == ['alertas']:                                       # python -m vp.ideas alertas [vivo|cierre] [carpeta]
