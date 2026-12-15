@@ -1,0 +1,1149 @@
+{
+ "generado": 1797361962,
+ "filas": [
+  {
+   "clave": "EE. UU.:salud",
+   "region": "EE. UU.",
+   "sector": "salud",
+   "fondo": "XLV",
+   "rel": {
+    "d1": -0.55,
+    "d5": -0.44,
+    "d20": 0.17,
+    "d60": 14.7
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "HUM",
+     2.99
+    ],
+    [
+     "TMO",
+     -2.7
+    ],
+    [
+     "PFE",
+     -2.42
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:biotecnología",
+   "region": "EE. UU.",
+   "sector": "biotecnología",
+   "fondo": "XBI",
+   "rel": {
+    "d1": 0.99,
+    "d5": 3.61,
+    "d20": 13.57,
+    "d60": 9.27
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "MRNA",
+     -9.07
+    ],
+    [
+     "GILD",
+     -5.02
+    ],
+    [
+     "BIIB",
+     2.39
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:energía",
+   "region": "EE. UU.",
+   "sector": "energía",
+   "fondo": "XLE",
+   "rel": {
+    "d1": -1.04,
+    "d5": -4.22,
+    "d20": -3.68,
+    "d60": 2.15
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "SLB",
+     -8.5
+    ],
+    [
+     "OXY",
+     -6.8
+    ],
+    [
+     "COP",
+     -5.19
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:bancos",
+   "region": "EE. UU.",
+   "sector": "bancos",
+   "fondo": "XLF",
+   "rel": {
+    "d1": -0.54,
+    "d5": -1.59,
+    "d20": -2.5,
+    "d60": 5.27
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "C",
+     -3.16
+    ],
+    [
+     "WFC",
+     -3.01
+    ],
+    [
+     "JPM",
+     -1.79
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:bancos regionales",
+   "region": "EE. UU.",
+   "sector": "bancos regionales",
+   "fondo": "KRE",
+   "rel": {
+    "d1": -0.39,
+    "d5": -2.85,
+    "d20": -9.27,
+    "d60": -4.97
+   },
+   "temas": [],
+   "mueven": []
+  },
+  {
+   "clave": "EE. UU.:seguros",
+   "region": "EE. UU.",
+   "sector": "seguros",
+   "fondo": "KIE",
+   "rel": {
+    "d1": 0.03,
+    "d5": -2.33,
+    "d20": -2.91,
+    "d60": 8.05
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "TRV",
+     -3.82
+    ],
+    [
+     "CB",
+     -2.92
+    ],
+    [
+     "ALL",
+     -2.55
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:industria",
+   "region": "EE. UU.",
+   "sector": "industria",
+   "fondo": "XLI",
+   "rel": {
+    "d1": -0.58,
+    "d5": 0.37,
+    "d20": 3.03,
+    "d60": 4.64
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "GE",
+     2.94
+    ],
+    [
+     "DE",
+     -1.45
+    ],
+    [
+     "CAT",
+     -1.29
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:defensa",
+   "region": "EE. UU.",
+   "sector": "defensa",
+   "fondo": "ITA",
+   "rel": {
+    "d1": -0.8,
+    "d5": 3.23,
+    "d20": 9.14,
+    "d60": 9.92
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "LHX",
+     5.05
+    ],
+    [
+     "RTX",
+     3.17
+    ],
+    [
+     "NOC",
+     3.01
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:aerolíneas y viajes",
+   "region": "EE. UU.",
+   "sector": "aerolíneas y viajes",
+   "fondo": "JETS",
+   "rel": {
+    "d1": -0.01,
+    "d5": 6.91,
+    "d20": 3.09,
+    "d60": 7.19
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "AAL",
+     13.14
+    ],
+    [
+     "UAL",
+     11.87
+    ],
+    [
+     "DAL",
+     5.8
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:transporte",
+   "region": "EE. UU.",
+   "sector": "transporte",
+   "fondo": "IYT",
+   "rel": {
+    "d1": -1.0,
+    "d5": -0.33,
+    "d20": -1.63,
+    "d60": 7.18
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "CSX",
+     -2.55
+    ],
+    [
+     "UPS",
+     -1.8
+    ],
+    [
+     "FDX",
+     -1.38
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:consumo",
+   "region": "EE. UU.",
+   "sector": "consumo",
+   "fondo": "XLY",
+   "rel": {
+    "d1": -0.3,
+    "d5": 1.9,
+    "d20": 3.13,
+    "d60": 12.29
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "MCD",
+     4.66
+    ],
+    [
+     "TGT",
+     -3.68
+    ],
+    [
+     "NKE",
+     2.28
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:alimentación y básicos",
+   "region": "EE. UU.",
+   "sector": "alimentación y básicos",
+   "fondo": "XLP",
+   "rel": {
+    "d1": -0.28,
+    "d5": 0.26,
+    "d20": 1.63,
+    "d60": 18.11
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "PEP",
+     4.81
+    ],
+    [
+     "COST",
+     -1.94
+    ],
+    [
+     "MDLZ",
+     -1.4
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:eléctricas",
+   "region": "EE. UU.",
+   "sector": "eléctricas",
+   "fondo": "XLU",
+   "rel": {
+    "d1": 0.82,
+    "d5": 0.92,
+    "d20": 2.06,
+    "d60": 14.26
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "CEG",
+     7.15
+    ],
+    [
+     "VST",
+     4.37
+    ],
+    [
+     "NEE",
+     -2.2
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:materiales y minas",
+   "region": "EE. UU.",
+   "sector": "materiales y minas",
+   "fondo": "XLB",
+   "rel": {
+    "d1": -0.98,
+    "d5": -1.19,
+    "d20": 0.2,
+    "d60": 7.58
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "DOW",
+     -6.74
+    ],
+    [
+     "FCX",
+     -4.67
+    ],
+    [
+     "NUE",
+     -3.95
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:agricultura y fertilizantes",
+   "region": "EE. UU.",
+   "sector": "agricultura y fertilizantes",
+   "fondo": "MOO",
+   "rel": {
+    "d1": 0.08,
+    "d5": 1.3,
+    "d20": 0.33,
+    "d60": 2.83
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "MOS",
+     8.85
+    ],
+    [
+     "CF",
+     -4.55
+    ],
+    [
+     "NTR",
+     2.11
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:constructoras",
+   "region": "EE. UU.",
+   "sector": "constructoras",
+   "fondo": "XHB",
+   "rel": {
+    "d1": -0.75,
+    "d5": 0.23,
+    "d20": 2.26,
+    "d60": 10.33
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "DHI",
+     -1.26
+    ],
+    [
+     "LEN",
+     -0.95
+    ],
+    [
+     "PHM",
+     0.19
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:inmobiliario",
+   "region": "EE. UU.",
+   "sector": "inmobiliario",
+   "fondo": "XLRE",
+   "rel": {
+    "d1": 1.16,
+    "d5": 3.65,
+    "d20": 5.26,
+    "d60": 13.17
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "AMT",
+     7.29
+    ],
+    [
+     "EQIX",
+     6.54
+    ],
+    [
+     "PLD",
+     4.21
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:medios y telecos",
+   "region": "EE. UU.",
+   "sector": "medios y telecos",
+   "fondo": "XLC",
+   "rel": {
+    "d1": 0.43,
+    "d5": 1.52,
+    "d20": 8.03,
+    "d60": 5.07
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "DIS",
+     2.76
+    ],
+    [
+     "T",
+     1.83
+    ],
+    [
+     "VZ",
+     1.65
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:tecnología",
+   "region": "EE. UU.",
+   "sector": "tecnología",
+   "fondo": "XLK",
+   "rel": {
+    "d1": 0.75,
+    "d5": 0.45,
+    "d20": -0.57,
+    "d60": -10.88
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "ORCL",
+     16.67
+    ],
+    [
+     "CRM",
+     -8.51
+    ],
+    [
+     "MSFT",
+     -6.82
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:chips",
+   "region": "EE. UU.",
+   "sector": "chips",
+   "fondo": "SMH",
+   "rel": {
+    "d1": 0.82,
+    "d5": 2.61,
+    "d20": -3.67,
+    "d60": -19.85
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "MU",
+     19.04
+    ],
+    [
+     "AVGO",
+     18.03
+    ],
+    [
+     "AMD",
+     4.85
+    ]
+   ]
+  },
+  {
+   "clave": "EE. UU.:software",
+   "region": "EE. UU.",
+   "sector": "software",
+   "fondo": "IGV",
+   "rel": {
+    "d1": 1.75,
+    "d5": -1.11,
+    "d20": 4.39,
+    "d60": 1.01
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "NOW",
+     -5.87
+    ],
+    [
+     "CRWD",
+     -5.5
+    ],
+    [
+     "PANW",
+     -2.02
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:banca",
+   "region": "Europa",
+   "sector": "banca",
+   "fondo": null,
+   "rel": {
+    "d1": -1.2,
+    "d5": -1.77,
+    "d20": -6.01,
+    "d60": -10.21
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "CBK.DE",
+     5.6
+    ],
+    [
+     "UNI.MC",
+     -4.68
+    ],
+    [
+     "ABN.AS",
+     -4.26
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:seguros",
+   "region": "Europa",
+   "sector": "seguros",
+   "fondo": null,
+   "rel": {
+    "d1": 0.19,
+    "d5": -1.53,
+    "d20": 0.45,
+    "d60": 6.92
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "AGS.BR",
+     -4.62
+    ],
+    [
+     "MAP.MC",
+     -3.57
+    ],
+    [
+     "AGN.AS",
+     -3.43
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:eléctricas y gas",
+   "region": "Europa",
+   "sector": "eléctricas y gas",
+   "fondo": null,
+   "rel": {
+    "d1": 1.22,
+    "d5": 2.16,
+    "d20": 3.38,
+    "d60": 6.96
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "SLR.MC",
+     5.81
+    ],
+    [
+     "GRE.MC",
+     5.66
+    ],
+    [
+     "A2A.MI",
+     4.67
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:petróleo",
+   "region": "Europa",
+   "sector": "petróleo",
+   "fondo": null,
+   "rel": {
+    "d1": 0.17,
+    "d5": -3.23,
+    "d20": -1.4,
+    "d60": -3.22
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "NESTE.HE",
+     -6.75
+    ],
+    [
+     "REP.MC",
+     -6.52
+    ],
+    [
+     "TTE.PA",
+     -5.46
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:automóvil",
+   "region": "Europa",
+   "sector": "automóvil",
+   "fondo": null,
+   "rel": {
+    "d1": 1.14,
+    "d5": 3.9,
+    "d20": 5.51,
+    "d60": 2.91
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "BMW.DE",
+     8.38
+    ],
+    [
+     "RNO.PA",
+     7.8
+    ],
+    [
+     "VOW3.DE",
+     7.49
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:lujo y moda",
+   "region": "Europa",
+   "sector": "lujo y moda",
+   "fondo": null,
+   "rel": {
+    "d1": -0.84,
+    "d5": -2.59,
+    "d20": -2.75,
+    "d60": 6.47
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "PUM.DE",
+     -14.83
+    ],
+    [
+     "ZAL.DE",
+     -4.85
+    ],
+    [
+     "ADS.DE",
+     -4.53
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:telecomunicaciones",
+   "region": "Europa",
+   "sector": "telecomunicaciones",
+   "fondo": null,
+   "rel": {
+    "d1": 1.54,
+    "d5": 4.92,
+    "d20": 5.52,
+    "d60": 2.78
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "ORA.PA",
+     8.89
+    ],
+    [
+     "KPN.AS",
+     7.31
+    ],
+    [
+     "TEF.MC",
+     6.34
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:tecnología y chips",
+   "region": "Europa",
+   "sector": "tecnología y chips",
+   "fondo": null,
+   "rel": {
+    "d1": 0.75,
+    "d5": 1.37,
+    "d20": 2.94,
+    "d60": 4.04
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "PRX.AS",
+     5.92
+    ],
+    [
+     "IDR.MC",
+     4.99
+    ],
+    [
+     "WKL.AS",
+     4.7
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:industria",
+   "region": "Europa",
+   "sector": "industria",
+   "fondo": null,
+   "rel": {
+    "d1": 0.11,
+    "d5": 0.6,
+    "d20": 0.86,
+    "d60": -1.83
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "NEX.PA",
+     -13.82
+    ],
+    [
+     "NDX1.DE",
+     7.75
+    ],
+    [
+     "SAF.PA",
+     5.66
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:defensa",
+   "region": "Europa",
+   "sector": "defensa",
+   "fondo": null,
+   "rel": {
+    "d1": 3.02,
+    "d5": 7.93,
+    "d20": 18.51,
+    "d60": 14.73
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "RHM.DE",
+     10.89
+    ],
+    [
+     "AM.PA",
+     9.17
+    ],
+    [
+     "HO.PA",
+     6.23
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:construcción e infraestructuras",
+   "region": "Europa",
+   "sector": "construcción e infraestructuras",
+   "fondo": null,
+   "rel": {
+    "d1": 0.64,
+    "d5": 4.25,
+    "d20": 3.83,
+    "d60": 6.1
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "OHLA.MC",
+     23.52
+    ],
+    [
+     "FER.MC",
+     5.13
+    ],
+    [
+     "SCYR.MC",
+     4.39
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:farmacia y química",
+   "region": "Europa",
+   "sector": "farmacia y química",
+   "fondo": null,
+   "rel": {
+    "d1": 1.1,
+    "d5": 0.0,
+    "d20": 1.41,
+    "d60": 12.76
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "PHM.MC",
+     -6.71
+    ],
+    [
+     "BAYN.DE",
+     6.7
+    ],
+    [
+     "IMCD.AS",
+     -4.38
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:alimentación y bebidas",
+   "region": "Europa",
+   "sector": "alimentación y bebidas",
+   "fondo": null,
+   "rel": {
+    "d1": 0.76,
+    "d5": 1.46,
+    "d20": 4.63,
+    "d60": 18.38
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "CPR.MI",
+     2.88
+    ],
+    [
+     "AD.AS",
+     2.63
+    ],
+    [
+     "EBRO.MC",
+     2.02
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:turismo y viajes",
+   "region": "Europa",
+   "sector": "turismo y viajes",
+   "fondo": null,
+   "rel": {
+    "d1": 0.12,
+    "d5": 5.33,
+    "d20": 4.64,
+    "d60": 18.12
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "AF.PA",
+     13.02
+    ],
+    [
+     "RYA.IR",
+     9.18
+    ],
+    [
+     "TUI1.DE",
+     8.53
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:acero",
+   "region": "Europa",
+   "sector": "acero",
+   "fondo": null,
+   "rel": {
+    "d1": 1.46,
+    "d5": -1.73,
+    "d20": -0.56,
+    "d60": -11.64
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "MT.AS",
+     -4.05
+    ],
+    [
+     "MTS.MC",
+     -4.02
+    ],
+    [
+     "ACX.MC",
+     2.89
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:inmobiliario",
+   "region": "Europa",
+   "sector": "inmobiliario",
+   "fondo": null,
+   "rel": {
+    "d1": -0.35,
+    "d5": 2.02,
+    "d20": 5.08,
+    "d60": 8.58
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "LEG.DE",
+     5.04
+    ],
+    [
+     "COL.MC",
+     2.97
+    ],
+    [
+     "VNA.DE",
+     2.49
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:distribución",
+   "region": "Europa",
+   "sector": "distribución",
+   "fondo": null,
+   "rel": {
+    "d1": 0.42,
+    "d5": 2.43,
+    "d20": 4.04,
+    "d60": 7.98
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "DIA.MC",
+     6.46
+    ],
+    [
+     "JMT.LS",
+     2.89
+    ],
+    [
+     "LOG.MC",
+     0.68
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:bolsas",
+   "region": "Europa",
+   "sector": "bolsas",
+   "fondo": null,
+   "rel": {
+    "d1": 0.93,
+    "d5": 0.97,
+    "d20": 4.46,
+    "d60": 16.25
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "ENX.PA",
+     1.17
+    ],
+    [
+     "DB1.DE",
+     0.76
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:medios",
+   "region": "Europa",
+   "sector": "medios",
+   "fondo": null,
+   "rel": {
+    "d1": 0.45,
+    "d5": -1.27,
+    "d20": 1.42,
+    "d60": 15.3
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "A3M.MC",
+     -13.44
+    ],
+    [
+     "VIV.PA",
+     4.15
+    ],
+    [
+     "UMG.AS",
+     4.03
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:materiales",
+   "region": "Europa",
+   "sector": "materiales",
+   "fondo": null,
+   "rel": {
+    "d1": -1.32,
+    "d5": -1.55,
+    "d20": -2.65,
+    "d60": -2.3
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "HEI.DE",
+     -7.18
+    ],
+    [
+     "TUB.MC",
+     -5.02
+    ],
+    [
+     "ENC.MC",
+     3.27
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:servicios",
+   "region": "Europa",
+   "sector": "servicios",
+   "fondo": null,
+   "rel": {
+    "d1": 1.21,
+    "d5": 0.71,
+    "d20": 4.58,
+    "d60": 11.93
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "TEP.PA",
+     -7.36
+    ],
+    [
+     "DOM.MC",
+     4.16
+    ],
+    [
+     "RAND.AS",
+     3.72
+    ]
+   ]
+  },
+  {
+   "clave": "Europa:sociedades de cartera",
+   "region": "Europa",
+   "sector": "sociedades de cartera",
+   "fondo": null,
+   "rel": {
+    "d1": 0.47,
+    "d5": 0.48,
+    "d20": -0.07,
+    "d60": 6.13
+   },
+   "temas": [],
+   "mueven": [
+    [
+     "DIE.BR",
+     1.28
+    ],
+    [
+     "GBLB.BR",
+     0.97
+    ],
+    [
+     "ACKB.BR",
+     -0.81
+    ]
+   ]
+  }
+ ]
+}

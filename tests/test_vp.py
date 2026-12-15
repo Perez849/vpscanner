@@ -1214,6 +1214,16 @@ def test_web_ideas():
     for t_ in D.get('temas', []):                                             # temas de fondo: el motor, quién gana y pierde, cuánto está en el precio, la evidencia y qué sería una idea
         assert all(t_.get(k) for k in ('id', 'titulo', 'desde', 'que_pasa', 'ganan', 'pierden', 'en_precio', 'evidencia', 'idea', 'vigilar', 'actualizado')), t_.get('id')
     assert 'function balHtml(' in html and 'D.temas' in html
+    from vp import ideas as ideas_
+    tid = {t_['id'] for t_ in D.get('temas', [])}                             # todo integrado: cada sector seguido cuelga de un tema, y todo lo que se publica dice de qué tema es
+    assert all(k in ideas_.claves_sector() for t_ in D.get('temas', []) for k in t_.get('sectores', [])), 'sector desconocido en un tema'
+    assert not D.get('temas') or ideas_.sin_tema(D['temas']) == [], ideas_.sin_tema(D['temas'])
+    for x in D['ideas'] + D.get('descartes', []) + D['sesion'].get('hechos', []):
+        assert set(x.get('temas', [])) <= tid, x.get('id') or x.get('titulo')
+    assert all(i.get('temas') for i in D['ideas'] if i['estado'] != 'cerrada'), 'idea viva sin tema'
+    assert all(d.get('temas') for d in D.get('descartes', []) if d.get('fecha', '') >= '2026-12-15'), 'descarte nuevo sin tema'
+    assert all('temas' in h for h in D['sesion'].get('hechos', [])), 'hecho sin el campo temas'
+    assert all(f in html for f in ('function mapaHtml(', 'function temaLinks(', 'function tChips(', "'ideas_mapa.json'"))
     assert D['sesion'].get('titular') and D['sesion'].get('hoy', {}).get('accion') in ('nada', 'vigilar', 'comprar', 'vender') and D['sesion']['hoy'].get('texto') and isinstance(D['sesion'].get('cambios'), list)
     P = json.load(open(os.path.join(root, 'ideas_playbook.json'), encoding='utf-8'))
     assert P['lecciones'] and P['estudios'] and all(l['veredicto'] in ('dar', 'esperar', 'no') for l in P['lecciones'])
@@ -1348,8 +1358,14 @@ def test_ideas_barrido():
     assert any('IDEA' in t and 'bancos' in t and '+2,9 %' in t for _, t in p) and any('BAC' in t and 'IDEA' in t and '«miedo»' in t for _, t in p), p
     p = ideas.pistas([{'sector': 'banca', 'ret': {'d1': -4.0, 'd5': -6.0, 'd20': -12.0}, 'valores': [('CBK.DE', {'d1': -2.0, 'd5': -10.0, 'd20': -25.0})]}], b, 'Europa', alto=True)
     assert any('banca' in t and 'ni con el miedo alto' in t and 'IDEA' not in t for _, t in p) and any('CBK.DE' in t and '+4,2 %' in t for _, t in p), p     # Europa, con sus propias cifras
-    assert all(s != 'tecnología' for s in ideas.SECTORES_US) and len({e for e, _ in ideas.SECTORES_US.values()}) == len(ideas.SECTORES_US)
-    print('ok · ideas: barrido por sectores fuera de la tecnología (pistas frente al índice, sin red)')
+    assert all(s != 'tecnología' for s in ideas.SECTORES_US) and 'tecnología' in ideas.SECTORES_TEC_US
+    todos = {**ideas.SECTORES_US, **ideas.SECTORES_TEC_US}
+    assert len({e for e, _ in todos.values()}) == len(todos) and len(ideas.claves_sector()) == len(todos) + len(set(ideas.europa.SECTOR.values()))
+    R = {'SPY': {'d1': 0.0, 'd5': 1.0, 'd20': 2.0, 'd60': 3.0}, '^STOXX50E': {'d1': 0.0, 'd5': 0.0, 'd20': 0.0, 'd60': 0.0}, 'ITA': {'d1': 1.0, 'd5': 4.0, 'd20': 12.0, 'd60': 13.0}, 'LMT': {'d1': 2.0, 'd5': 9.0, 'd20': 1.0, 'd60': 1.0}}
+    F = {f['clave']: f for f in ideas.filas_mapa(R, [{'id': 'defensa', 'sectores': ['EE. UU.:defensa']}])}
+    assert F['EE. UU.:defensa']['rel'] == {'d1': 1.0, 'd5': 3.0, 'd20': 10.0, 'd60': 10.0} and F['EE. UU.:defensa']['temas'] == ['defensa'] and F['EE. UU.:defensa']['mueven'][0] == ('LMT', 8.0)
+    assert F['EE. UU.:salud']['temas'] == [] and F['EE. UU.:salud']['rel'] == {} and 'EE. UU.:salud' in ideas.sin_tema([{'id': 'defensa', 'sectores': ['EE. UU.:defensa']}])
+    print('ok · ideas: barrido y mapa de todos los sectores, cada uno con su tema de fondo (sin red)')
 
 
 
