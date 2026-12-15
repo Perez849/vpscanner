@@ -1,17 +1,16 @@
 {
- "generado": 1797279055,
+ "generado": 1797320437,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
    "desde": "2026-12-08",
-   "hasta": "2026-12-11",
+   "hasta": "2026-12-14",
    "por_valor": {
     "LNG": {
      "ref": 325.79,
-     "ahora": 309.21,
-     "pct": -5.09,
+     "ahora": 314.0,
+     "pct": -3.62,
      "serie": [
-      268.34,
       274.98,
       272.96,
       273.61,
@@ -70,16 +69,16 @@
       325.79,
       323.4,
       320.84,
-      309.21
+      309.21,
+      314.0
      ],
-     "i0": 56
+     "i0": 55
     },
     "ROIV": {
      "ref": 46.6,
-     "ahora": 43.69,
-     "pct": -6.24,
+     "ahora": 43.94,
+     "pct": -5.71,
      "serie": [
-      39.77,
       38.99,
       38.22,
       36.82,
@@ -138,13 +137,14 @@
       46.6,
       45.8,
       43.25,
-      43.69
+      43.69,
+      43.94
      ],
-     "i0": 56
+     "i0": 55
     }
    },
-   "media": -5.67,
-   "spy": -2.63,
+   "media": -4.67,
+   "spy": -3.72,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -152,14 +152,13 @@
   "2026-12-07-panico-petroleras": {
    "estado": "abierta",
    "desde": "2026-12-07",
-   "hasta": "2026-12-11",
+   "hasta": "2026-12-14",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 157.24,
-     "pct": -7.72,
+     "ahora": 155.69,
+     "pct": -8.63,
      "serie": [
-      190.61,
       184.75,
       181.61,
       182.65,
@@ -218,13 +217,14 @@
       169.66,
       169.98,
       166.84,
-      157.24
+      157.24,
+      155.69
      ],
-     "i0": 55
+     "i0": 54
     }
    },
-   "media": -7.72,
-   "spy": -2.2,
+   "media": -8.63,
+   "spy": -3.29,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "abierta",
    "desde": "2026-11-20",
-   "hasta": "2026-12-11",
+   "hasta": "2026-12-14",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 640.57,
-     "pct": 5.28,
+     "ahora": 631.8,
+     "pct": 3.84,
      "serie": [
-      721.45,
       741.47,
       747.46,
       741.21,
@@ -446,13 +445,14 @@
       649.73,
       653.69,
       632.6,
-      640.57
+      640.57,
+      631.8
      ],
-     "i0": 45
+     "i0": 44
     }
    },
-   "media": 5.28,
-   "spy": 2.24,
+   "media": 3.84,
+   "spy": 1.1,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "abierta",
    "desde": "2026-11-18",
-   "hasta": "2026-12-11",
+   "hasta": "2026-12-14",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 427.03,
-     "pct": -7.07,
+     "ahora": 414.88,
+     "pct": -9.72,
      "serie": [
-      573.0,
       596.03,
       607.46,
       601.41,
@@ -526,16 +525,16 @@
       422.91,
       435.76,
       413.49,
-      427.03
+      427.03,
+      414.88
      ],
-     "i0": 43
+     "i0": 42
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 309.87,
-     "pct": -12.04,
+     "ahora": 297.27,
+     "pct": -15.62,
      "serie": [
-      444.57,
       464.24,
       472.46,
       474.38,
@@ -594,16 +593,16 @@
       316.38,
       325.98,
       296.9,
-      309.87
+      309.87,
+      297.27
      ],
-     "i0": 43
+     "i0": 42
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 182.15,
-     "pct": -13.95,
+     "ahora": 174.49,
+     "pct": -17.57,
      "serie": [
-      288.11,
       302.28,
       310.96,
       307.28,
@@ -662,13 +661,14 @@
       188.97,
       191.72,
       177.87,
-      182.15
+      182.15,
+      174.49
      ],
-     "i0": 43
+     "i0": 42
     }
    },
-   "media": -11.02,
-   "spy": -3.41,
+   "media": -14.3,
+   "spy": -4.49,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1038,10 +1038,5 @@
    "hipotetica": true
   }
  },
- "alertas": [
-  "Trigo +4.2 % en el futuro continuo, pero su fondo (WEAT) solo -0.8 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Maíz +4.3 % en el futuro continuo, pero su fondo (CORN) solo -0.1 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Europa (2026-12-14): A3M.MC -16.7 %: gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»). Sus competidoras, +0.8 % frente al Euro Stoxx 50 en la misma sesión.",
-  "Europa (2026-12-14): PUM.DE -14.5 %: gigante caído sin miedo alto: no se compra (lecciones «caido» y «europa»). Sus competidoras, -0.6 % frente al Euro Stoxx 50 en la misma sesión."
- ]
+ "alertas": []
 }
