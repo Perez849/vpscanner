@@ -1,5 +1,5 @@
 {
- "generado": 1797338172,
+ "generado": 1797361472,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "abierta",
@@ -1038,5 +1038,9 @@
    "hipotetica": true
   }
  },
- "alertas": []
+ "alertas": [
+  "Trigo +6.0 % en el futuro continuo, pero su fondo (WEAT) solo +0.3 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "Maíz +4.2 % en el futuro continuo, pero su fondo (CORN) solo -0.4 %: probable cambio de contrato, no un movimiento real. No se atiende.",
+  "ORCL +10.8 %: Sus competidoras, +1.5 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
+ ]
 }

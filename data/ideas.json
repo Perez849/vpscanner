@@ -176,6 +176,12 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Preapertura: Cheniere 312,80 $ (−0,4 %), −2,3 % desde la entrada; Roivant aún no cotiza. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Revisión del método: lección débil (10 casos, t 1,4). Con el listón nuevo no se habría dado. Sigue hasta su horizonte (6 de enero), que ya es corto."
     }
    ],
    "fuentes": [
@@ -340,6 +346,12 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Preapertura: XOP 155,16 $ (−0,3 %), −9,9 % desde la entrada; el WTI, en 77,0 $. Sin acuerdo de paz: sin cambios."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Revisión del método: la cifra del sector castigado comprado con retraso es fuerte (57 casos, t 3,7 con 10 sesiones de retraso), pero el estudio se hizo después de ver la operación y el petróleo cae por un motivo de fondo (la posible paz). Sigue abierta; se cierra si se firma la paz y se reabre Ormuz (ver el tema «La guerra con Irán»)."
     }
    ],
    "fuentes": [
@@ -1185,6 +1197,12 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Reuters informa, citando a dos fuentes, de que Nvidia ha dicho a sus clientes chinos que suspende los envíos de varios chips de inteligencia artificial que sí cumplen las normas de exportación (entre ellos el L20 y los RTX Pro), y que cancela las entregas de prueba del RTX Pro 5500. Nvidia no lo ha confirmado ni ha dado el motivo. Comparado con la invalidación: no es una ampliación de la norma por parte de Comercio ni un recorte de previsiones, así que no se cumple. Pero va en esa dirección. Si Nvidia lo atribuye a una nueva exigencia del Gobierno o recorta previsiones por ello, la idea se cierra. En la preapertura, SMH 419,25 $ (+1,1 %), −8,8 % desde la entrada; −13,2 % de media con Applied Materials y Lam. Nvidia, +0,5 %: el mercado apenas reacciona. Sin cambios, en vigilancia."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "nuevo": true,
+     "texto": "Revisión del método: esta idea sale de una lección débil (la norma, 19 casos, t 1,3 a 20 sesiones). Con el listón nuevo no se habría dado. Sigue abierta hasta su horizonte (mediados de febrero) o su invalidación: venderla ahora por ir perdiendo sería decidir a toro pasado."
     }
    ],
    "fuentes": [
@@ -2439,6 +2457,79 @@
   {
    "cuando": "2026-12-15T12:50:00Z",
    "resumen": "Preapertura del 15-dic. Sin ideas nuevas. Nvidia suspende envíos de chips a China, según Reuters: no invalida la idea de los chips, pero se vigila. Wall Street sube antes de abrir por Oracle; Europa cae por cuarta sesión sin miedo alto."
+  }
+ ],
+ "autocritica": "Balance honesto tras un mes. La idea que gana (el Nasdaq tras el pánico del 19-nov) sale de la regla más fuerte del entrenamiento: 57 casos, t 5,9. Las que pierden salen de lecciones débiles: la norma contra los chips (19 casos, t 1,3 a 20 sesiones) y la entrada de Cheniere y Roivant en el S&P 500 (10 casos, t 1,4). La de las petroleras usa un estudio que hice después de ver la operación, y además el petróleo cae por un motivo de fondo (la posible paz con Irán). Desde hoy, solo las lecciones fuertes (30 casos o más, t ≥ 2, en las dos mitades) dan ideas de compra. Las tres ideas débiles siguen abiertas hasta su horizonte: venderlas ahora por ir perdiendo sería decidir a toro pasado, y no hay ningún hecho que las rompa. Y a defensa y biotecnología no se llegó porque su motor (la guerra con Irán, los presupuestos de defensa, la ola de compras en farmacia) empezó antes que este diario. Comprar un sector solo porque sube no ha funcionado en 25 años (lección «tendencia»). Ahora cada motor tiene su sitio en «Temas de fondo».",
+ "temas": [
+  {
+   "id": "iran",
+   "titulo": "La guerra con Irán y el petróleo",
+   "desde": "28 de febrero de 2026",
+   "actualizado": "2026-12-15",
+   "nuevo": true,
+   "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel.",
+   "ganan": "Si sigue la guerra: petroleras (XOP), gas licuado (Cheniere) y defensa. Si llega la paz: aerolíneas, cruceros, químicas y Europa, que importa la energía.",
+   "pierden": "Lo contrario en cada caso.",
+   "en_precio": "Las petroleras (XOP) caen un 9 % en una semana y las aerolíneas suben un 10 % en un día: el mercado ya descuenta la posibilidad de la paz, no la paz.",
+   "evidencia": "Un hecho consumado (una guerra o una paz firmada), comprando al día siguiente: +5,1 % sobre el S&P 500 en 20 sesiones (30 casos, t 2,5, fuerte). Cinco sesiones después ya no queda ventaja (t 0,9). Una votación o una amenaza no es un hecho consumado: comprar por decisiones anunciadas ha dado −2,7 % (40 casos).",
+   "idea": "Si se firma un alto el fuego que reabra Ormuz: cerrar la idea de las petroleras y, al día siguiente, comprar a quien más gana con el petróleo barato (aerolíneas o Europa), según cuánto hayan subido ya.",
+   "vigilar": "Un alto el fuego firmado, la reapertura de Ormuz, una ofensiva nueva y la prohibición iraní del 1 de enero."
+  },
+  {
+   "id": "defensa",
+   "titulo": "El rearme: defensa en Europa y EE. UU.",
+   "desde": "2022, y con más fuerza desde 2025",
+   "actualizado": "2026-12-15",
+   "nuevo": true,
+   "que_pasa": "Europa sube su gasto militar con programas de varios años que llegan a la década de 2030, y la guerra con Irán mantiene la demanda en EE. UU. En veinte sesiones, la defensa europea ha subido un 18 % más que su índice y la de EE. UU. un 9 % más que el S&P 500. Hoy Morgan Stanley mantiene su recomendación y prevé que el sector siga creciendo hasta 2027, aunque rebaja lo que paga por cada euro de beneficio. Hace unas semanas Rumanía encargó 66 blindados Lynx a Rheinmetall (738 millones). En EE. UU., Trump amenaza con vetar la ley de defensa si limita la guerra con Irán.",
+   "ganan": "Fabricantes de armas, munición, blindados y electrónica: Rheinmetall, Leonardo, Thales, Hensoldt, Indra; Lockheed, RTX, Northrop.",
+   "pierden": "Las cuentas públicas europeas, que tienen que pagarlo.",
+   "en_precio": "Mucho: el sector lleva meses subiendo y sube aunque caiga el mercado.",
+   "evidencia": "Medido de nuevo con 22 sectores desde 2001: comprar un sector porque lleva 1, 3, 6 o 12 meses subiendo no gana al S&P 500 de forma que se distinga del azar (lección «tendencia», fuerte). La subida no es «por la cara»: tiene motor, pero el motor ya se conoce y está en el precio. Lo que sí ha pagado es comprar al día siguiente de un hecho consumado nuevo (+5,1 % en 20 sesiones).",
+   "idea": "Al día siguiente de un hecho nuevo que cambie lo que ganarán: un presupuesto aprobado con cifras (Alemania, la UE), un pedido grande firmado o una ofensiva nueva. No por la subida en sí.",
+   "vigilar": "La ley de defensa de EE. UU. y el posible veto, los presupuestos europeos de 2027, los grandes pedidos y la guerra con Irán."
+  },
+  {
+   "id": "biotec",
+   "titulo": "La biotecnología y la ola de compras",
+   "desde": "2026",
+   "actualizado": "2026-12-15",
+   "nuevo": true,
+   "que_pasa": "Las grandes farmacéuticas compran biotecnológicas para sustituir los medicamentos que pierden la patente. Sanofi pagó 41.000 millones por Insmed en noviembre, y según la prensa el dinero de las compras de 2026 ya superaba en septiembre al de todo 2025. Se suman la reapertura de las salidas a bolsa y muchas aprobaciones de la FDA. Las compras ponen un suelo a las valoraciones que no depende de los tipos, y por eso el sector sube aunque la Fed los suba. El fondo XBI subió un 13 % en dos semanas a principios de diciembre, cerca de un 35 % en el año según la prensa (sin verificar contra el gestor). En veinte sesiones va un 11 % por encima del S&P 500.",
+   "ganan": "Biotecnológicas medianas con un fármaco en fase avanzada, que son las candidatas a ser compradas.",
+   "pierden": "Las compradoras, que pagan primas altas.",
+   "en_precio": "Mucho: el fondo está cerca de máximos del año.",
+   "evidencia": "Tras una gran compra, comprar a otras del sector ha dado +3,8 % en 20 sesiones y +1,1 % en 60 (16 casos, débil). La subida del sector tampoco sigue por sí sola (lección «tendencia»). Y de nueve candidatas a ser compradas en 2026, solo cuatro batieron al fondo (prensa).",
+   "idea": "Ninguna por la ola en sí. Sí cuenta un fármaco aprobado o una compra firmada, caso a caso y con su lección.",
+   "vigilar": "Las decisiones de la FDA de diciembre, las nuevas compras grandes y las normas de precios de medicamentos."
+  },
+  {
+   "id": "ia",
+   "titulo": "Cómo se paga la inteligencia artificial",
+   "desde": "noviembre de 2026",
+   "actualizado": "2026-12-15",
+   "nuevo": true,
+   "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030.",
+   "ganan": "Las empresas con caja propia y contratos firmados (Oracle dice estarlo; Broadcom bate).",
+   "pierden": "Las nubes de alquiler endeudadas (CoreWeave, Nebius), los fabricantes de servidores (Dell) y los de equipos para fabricar chips (Applied Materials, Lam).",
+   "en_precio": "El Nasdaq-100 (QQQ) está un 17 % por debajo de su máximo de los últimos tres meses, y los chips han caído con más fuerza.",
+   "evidencia": "Un pánico con el miedo alto (S&P 500 −2 % con el VIX previo en 28 o más), comprando el Nasdaq-100: +10,7 % en 60 sesiones (57 casos, t 5,9, fuerte). Funciona también con el mercado en tendencia bajista: por debajo de su media de 200 sesiones, +15,6 % a 90 sesiones (50 casos). Sin miedo alto no funciona (+0,7 %).",
+   "idea": "Si el S&P 500 cae un 2 % con el VIX del día anterior en 28 o más: comprar el Nasdaq-100 al cierre. Es la regla más fuerte que tenemos.",
+   "vigilar": "El VIX (hoy en torno a 24), nuevas pausas de centros de datos, la financiación de las nubes de alquiler y Nvidia en China."
+  },
+  {
+   "id": "tipos",
+   "titulo": "La inflación y los bancos centrales que suben tipos",
+   "desde": "otoño de 2026",
+   "actualizado": "2026-12-15",
+   "nuevo": true,
+   "que_pasa": "La inflación de EE. UU. sigue en el 3,7 % y la subyacente en el 2,9 %. La Fed subió los tipos al 4,00–4,25 % el 9 de diciembre, prevé dos subidas más en 2027 y el mercado da alta probabilidad a otra en enero. Esta semana deciden el BCE (se espera que suba un cuarto de punto), el Banco de Inglaterra y el Banco de Japón. El bono a 10 años de EE. UU. está en el 4,86 %, después de rozar el 5 %. Tipos más altos encarecen la deuda de todos y bajan lo que el mercado paga por el beneficio futuro.",
+   "ganan": "Quien tiene caja y cobra intereses.",
+   "pierden": "Bancos regionales (−7,8 % frente al S&P 500 en veinte sesiones), inmobiliario, empresas endeudadas y valores de crecimiento caros.",
+   "en_precio": "Las subidas anunciadas ya se descuentan; lo que mueve es la sorpresa.",
+   "evidencia": "Comprar o vender por una decisión anunciada no ha funcionado (−2,7 % en 20 sesiones, 40 casos). Lo que sí: si el bono a 10 años baja 0,30 puntos en diez sesiones, las constructoras ganan +4,5 % en 60 (t 2,5).",
+   "idea": "Ninguna por la decisión en sí. Si el bono baja con fuerza (−0,30 puntos en diez sesiones), mirar las constructoras.",
+   "vigilar": "La inflación de enero, las actas de la Fed, el BCE este jueves y el bono a 10 años."
   }
  ]
 }
