@@ -1,15 +1,16 @@
 {
  "actualizado": "2026-12-15T12:50:00Z",
+ "inicio": "2026-12-16",
  "sesion": {
   "cuando": "2026-12-15T12:50:00Z",
   "tipo": "preapertura",
   "titular": "Nvidia suspende envíos a China, según Reuters; Wall Street sube tras Oracle y Europa cae por cuarta sesión: *hoy no se compra*",
   "hoy": {
    "accion": "vender",
-   "texto": "Vender al cierre de hoy: los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Se queda una sola idea, el Nasdaq-100 (QQQ), comprado tras el pánico del 19 de noviembre."
+   "texto": "Vender al cierre de hoy todas las ideas abiertas: el Nasdaq-100 (QQQ), los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Desde mañana la cartera empieza vacía."
   },
   "cambios": [
-   "Se venden al cierre de hoy los chips, las petroleras y Cheniere con Roivant. Queda el Nasdaq-100.",
+   "Se vende todo al cierre de hoy: Nasdaq-100, chips, petroleras y Cheniere con Roivant. La cartera empieza vacía.",
    "Alertas: ninguna condición del entrenamiento se activa.",
    "Barrido: Puma (−25 % en veinte sesiones) ya está descartada; en calma sigue cayendo y no hay una norma detrás. Defensa (Europa +18,4 %, EE. UU. +9,3 %) y biotecnología (+11,1 %): ya en el precio, sin un hecho estructural nuevo.",
    "Europa: cuarta sesión a la baja (Euro Stoxx 50 −2,9 %, Ibex −3,0 %) con el VIX previo en 24,6: no se compra («europa» y «miedo»)."
@@ -507,7 +508,7 @@
   {
    "id": "2026-11-19-panico-miedo",
    "fecha": "2026-11-19",
-   "estado": "abierta",
+   "estado": "cerrada",
    "conviccion": 3,
    "tipo": "panico",
    "caduca": "2026-11-25",
@@ -829,7 +830,9 @@
    "camino": "Comprar el Nasdaq en un pánico con miedo alto ha caído de mediana un 4 % por el camino antes de subir, y una de cada cinco veces más de un 13 % (57 casos). Una caída así no rompe la idea. No hay stop de precio: con uno al −10 %, el resultado medio habría bajado de +10,7 % a +7,4 %. Se sale por la invalidación o al cumplirse las 90 sesiones (hacia el 5 de abril), que es donde esta idea ha rendido más y donde más se distingue del azar.",
    "temas": [
     "ia"
-   ]
+   ],
+   "salida": "2026-12-15",
+   "motivo_cierre": "venta al cierre"
   },
   {
    "id": "2026-11-17-veto-chips",
@@ -2511,7 +2514,7 @@
    "pierden": "Lo contrario en cada caso.",
    "en_precio": "Las petroleras (XOP) caen un 9 % en una semana y las aerolíneas suben un 10 % en un día: el mercado ya descuenta la posibilidad de la paz, no la paz.",
    "evidencia": "Un hecho consumado (una guerra o una paz firmada), comprando al día siguiente: +5,1 % sobre el S&P 500 en 20 sesiones (30 casos, t 2,5, fuerte). Cinco sesiones después ya no queda ventaja (t 0,9). Una votación o una amenaza no es un hecho consumado: comprar por decisiones anunciadas ha dado −2,7 % (40 casos).",
-   "idea": "Si se firma un alto el fuego que reabra Ormuz: cerrar la idea de las petroleras y, al día siguiente, comprar a quien más gana con el petróleo barato (aerolíneas o Europa), según cuánto hayan subido ya.",
+   "idea": "Un alto el fuego firmado que reabra Ormuz: al día siguiente, comprar a quien más gana con el petróleo barato (aerolíneas, turismo europeo), según cuánto hayan subido ya («estructural»: +5,1 % sobre el S&P 500 en 20 sesiones). Si Ormuz se cierra del todo, al día siguiente, petroleras y gas licuado. Una votación o una amenaza no cuentan.",
    "vigilar": "Un alto el fuego firmado, la reapertura de Ormuz, una ofensiva nueva y la prohibición iraní del 1 de enero.",
    "sectores": [
     "EE. UU.:energía",
@@ -2532,7 +2535,7 @@
    "pierden": "Las cuentas públicas europeas, que tienen que pagarlo.",
    "en_precio": "Mucho: el sector lleva meses subiendo y sube aunque caiga el mercado.",
    "evidencia": "Con 22 sectores desde 2001, comprar un sector porque lleva 1, 3, 6 o 12 meses subiendo no gana al S&P 500 de forma que se distinga del azar (lección «tendencia», fuerte). La subida tiene motor, pero el motor ya se conoce y está en el precio. Lo que sí ha pagado es comprar al día siguiente de un hecho consumado nuevo (+5,1 % en 20 sesiones).",
-   "idea": "Al día siguiente de un hecho nuevo que cambie lo que ganarán: un presupuesto aprobado con cifras (Alemania, la UE), un pedido grande firmado o una ofensiva nueva. No por la subida en sí.",
+   "idea": "Un hecho nuevo que cambie lo que ganarán, comprado al día siguiente («estructural»): un presupuesto aprobado con cifras (Alemania, la UE), un pedido grande firmado o una ofensiva nueva. La subida en sí, no.",
    "vigilar": "La ley de defensa de EE. UU. y el posible veto, los presupuestos europeos de 2027, los grandes pedidos y la guerra con Irán.",
    "sectores": [
     "EE. UU.:defensa",
@@ -2553,7 +2556,7 @@
    "pierden": "Las compradoras, que pagan primas altas.",
    "en_precio": "Mucho: el fondo está cerca de máximos del año.",
    "evidencia": "Tras una gran compra, comprar a otras del sector ha dado +3,8 % en 20 sesiones y +1,1 % en 60 (16 casos, débil). La subida del sector tampoco sigue por sí sola (lección «tendencia»). Y de nueve candidatas a ser compradas en 2026, solo cuatro batieron al fondo (prensa).",
-   "idea": "Ninguna por la ola en sí. Sí cuenta un fármaco aprobado o una compra firmada, caso a caso y con su lección.",
+   "idea": "Una compra firmada o un fármaco aprobado que cambie lo que ganará una empresa, comprado al día siguiente («estructural»). Comprar a las demás candidatas por contagio, no: es una lección débil.",
    "vigilar": "Las decisiones de la FDA de diciembre, las nuevas compras grandes y las normas de precios de medicamentos.",
    "sectores": [
     "EE. UU.:biotecnología"
@@ -2570,7 +2573,7 @@
    "pierden": "Las nubes de alquiler endeudadas (CoreWeave, Nebius), los fabricantes de servidores (Dell) y los de equipos para fabricar chips (Applied Materials, Lam).",
    "en_precio": "El Nasdaq-100 (QQQ) está un 17 % por debajo de su máximo de los últimos tres meses, y los chips han caído con más fuerza.",
    "evidencia": "Un pánico con el miedo alto (S&P 500 −2 % con el VIX previo en 28 o más), comprando el Nasdaq-100: +10,7 % en 60 sesiones (57 casos, t 5,9, fuerte). Funciona también con el mercado en tendencia bajista: por debajo de su media de 200 sesiones, +15,6 % a 90 sesiones (50 casos). Sin miedo alto no funciona (+0,7 %).",
-   "idea": "Si el S&P 500 cae un 2 % con el VIX del día anterior en 28 o más: comprar el Nasdaq-100 al cierre. Es la regla más fuerte que tenemos.",
+   "idea": "Un día de −2 % en el S&P 500 con el VIX del día anterior en 28 o más: comprar el Nasdaq-100 (QQQ) a la apertura siguiente («pánico»: +10,7 % en 60 sesiones, 57 casos, gana el 77 %). Y con ese mismo miedo, una grande de la tecnología que caiga un 10 % sin un problema propio grave («miedo»: +18,6 % en 60 sesiones, 635 casos).",
    "vigilar": "El VIX (hoy en torno a 24), nuevas pausas de centros de datos, la financiación de las nubes de alquiler y Nvidia en China.",
    "sectores": [
     "EE. UU.:tecnología",
@@ -2596,7 +2599,7 @@
    "pierden": "Bancos regionales (−7,8 % frente al S&P 500 en veinte sesiones), inmobiliario, empresas endeudadas y valores de crecimiento caros.",
    "en_precio": "Las subidas anunciadas ya se descuentan; lo que mueve es la sorpresa.",
    "evidencia": "Comprar o vender por una decisión anunciada no ha funcionado (−2,7 % en 20 sesiones, 40 casos). Lo que sí: si el bono a 10 años baja 0,30 puntos en diez sesiones, las constructoras ganan +4,5 % en 60 (t 2,5).",
-   "idea": "Ninguna por la decisión en sí. Si el bono baja con fuerza (−0,30 puntos en diez sesiones), mirar las constructoras.",
+   "idea": "Si el bono a 10 años de EE. UU. baja 0,30 puntos en diez sesiones, las constructoras (+4,5 % en 60 sesiones). La decisión de un banco central en sí, no: ya está en el precio.",
    "vigilar": "La inflación de enero, las actas de la Fed, el BCE este jueves y el bono a 10 años.",
    "sectores": [
     "EE. UU.:bancos",
@@ -2627,7 +2630,7 @@
    "pierden": "Los fármacos con precio negociado y las aseguradoras si Medicare aprieta. La tecnología, de donde sale el dinero.",
    "en_precio": "Bastante: la salud cotiza a 19 veces el beneficio esperado y la tecnología a 15,7, según Reuters. Ya no es la ganga de hace un año.",
    "evidencia": "Un sector que lleva meses subiendo no sigue por sí solo: tras subir un 15 % en seis meses, +0,5 % en tres meses (754 casos, gana el 51 %; lección «tendencia»). Que diciembre sea buen mes para la salud lo dice un solo analista: no es evidencia.",
-   "idea": "Una decisión de precios concreta que castigue a un valor más de lo que le cuesta (lección «norma», débil: solo vigilancia), o comprar el sector si cae con el miedo alto («miedo»). Comprar la racha, no.",
+   "idea": "Con el VIX en 28 o más, una farmacéutica o aseguradora grande que caiga un 10 % sin un problema propio grave («miedo»: +18,6 % en 60 sesiones). Una decisión de precios de Medicare se vigila, pero sola no da compra («norma», débil). La racha, no.",
    "vigilar": "Los anuncios de Medicare, la vuelta del dinero a la tecnología y los resultados de enero."
   },
   {
@@ -2649,7 +2652,7 @@
    "pierden": "Quien importa mercancía con arancel y vende a rentas medias (Target), y el transporte de paquetes y mercancías (UPS, FedEx).",
    "en_precio": "Los básicos ya han subido como refugio; el consumo discrecional, poco.",
    "evidencia": "Ninguna lección da compra por un dato de ventas. Los resultados sueltos de una empresa son la lección «empresa», débil.",
-   "idea": "Un arancel concreto que se pone o se quita, comprado al día siguiente si es hecho consumado («aranceles», «estructural»).",
+   "idea": "Un arancel que se quita o se pone, ya firmado: al día siguiente, quien más gana con él («estructural»). Un dato de ventas, no. Con el VIX en 28 o más, una grande del consumo que caiga un 10 % sin problema propio grave («miedo»).",
    "vigilar": "Las ventas minoristas de diciembre (a mediados de enero), los resultados de Nike, y cualquier cambio en los aranceles."
   },
   {
@@ -2670,7 +2673,7 @@
    "pierden": "El lujo y la moda que dependen de China, y las químicas europeas que compiten con China y pagan la energía más cara.",
    "en_precio": "Los coches ya subieron con la noticia: el sector va +5,5 puntos sobre el Euro Stoxx 50 en veinte sesiones.",
    "evidencia": "Una norma o un arancel concretos son las lecciones «norma» y «aranceles» (débiles: solo vigilancia). Un hecho consumado comprado al día siguiente es «estructural», fuerte, pero ya no sirve cinco días después.",
-   "idea": "Una barrera nueva y firmada, comprada al día siguiente («estructural»). Comprar la subida que ya se ha hecho, no.",
+   "idea": "Una barrera nueva y firmada (precios mínimos para los eléctricos chinos, una cuota nueva de acero), comprada al día siguiente («estructural»). La subida que ya se ha hecho, no.",
    "vigilar": "Las matriculaciones de cada mes, el acuerdo de precios mínimos para eléctricos chinos y la cuota de acero de enero."
   },
   {
@@ -2687,7 +2690,7 @@
    "pierden": "Los clientes, si suben las tarifas, y las operadoras que se quedan fuera.",
    "en_precio": "La subida de esta semana, sin noticia conocida, ya descuenta algo.",
    "evidencia": "Una fusión anunciada y firmada es hecho consumado («estructural», al día siguiente). Un rumor de fusión no lo es.",
-   "idea": "Una fusión firmada o la aprobación de Bruselas, comprada al día siguiente.",
+   "idea": "Una fusión firmada o la aprobación de Bruselas, comprada al día siguiente («estructural»). Un rumor de fusión, no.",
    "vigilar": "Francia (SFR), la nueva ley europea de redes y Telefónica."
   }
  ]
