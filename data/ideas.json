@@ -1,49 +1,62 @@
 {
- "actualizado": "2026-12-15T12:50:00Z",
+ "actualizado": "2026-12-15T20:30:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-15T12:50:00Z",
-  "tipo": "preapertura",
-  "titular": "Nvidia suspende envíos a China, según Reuters; Wall Street sube tras Oracle y Europa cae por cuarta sesión: *hoy no se compra*",
+  "cuando": "2026-12-15T20:30:00Z",
+  "tipo": "cierre",
+  "titular": "La inflación de fábrica frena a Wall Street, Oracle sube un 11 % y Europa encadena cuatro caídas: *hoy no se compra*",
   "hoy": {
    "accion": "vender",
-   "texto": "Vender al cierre de hoy todas las ideas abiertas: el Nasdaq-100 (QQQ), los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Desde mañana la cartera empieza vacía."
+   "texto": "Vender al cierre de hoy todas las ideas abiertas: el Nasdaq-100 (QQQ), los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Mañana la cartera empieza vacía. No hay nada que comprar: el VIX está en 24,5, lejos de 28, y ningún hecho consumado nuevo cumple una lección fuerte. Lo más cerca de un disparador es el bono a 10 años, que baja 0,21 puntos en diez sesiones: si llega a 0,30, las constructoras."
   },
+  "pulso": "Wall Street cae un 0,5 % (S&P 500, 6.945 puntos) a una hora del cierre. La causa son los precios industriales de noviembre: bajan un 0,1 % por la energía, pero sin ella suben un 0,4 %, el doble de lo esperado, según la prensa, una semana después de que la Fed subiera los tipos. El Nasdaq se sostiene (+0,0 %) gracias a Oracle, que sube un 11 % tras crecer un 80 % en la nube. Europa cae por cuarta sesión (Euro Stoxx 50 −1,1 %, Ibex −0,7 %, DAX −0,9 %) antes del BCE y el Banco de Inglaterra, y solo la defensa sube: Rheinmetall +4,1 % por una nota de Morgan Stanley. El petróleo baja a 76,2 $ (las petroleras, −2,1 %), el oro sube a 3.736 $ y el bono a 10 años de EE. UU. queda en el 4,84 %.",
   "cambios": [
-   "Se vende todo al cierre de hoy: Nasdaq-100, chips, petroleras y Cheniere con Roivant. La cartera empieza vacía.",
-   "Alertas: ninguna condición del entrenamiento se activa.",
-   "Barrido: Puma (−25 % en veinte sesiones) ya está descartada; en calma sigue cayendo y no hay una norma detrás. Defensa (Europa +18,4 %, EE. UU. +9,3 %) y biotecnología (+11,1 %): ya en el precio, sin un hecho estructural nuevo.",
-   "Europa: cuarta sesión a la baja (Euro Stoxx 50 −2,9 %, Ibex −3,0 %) con el VIX previo en 24,6: no se compra («europa» y «miedo»)."
+   "Se vende todo al cierre de hoy: Nasdaq-100, chips, petroleras y Cheniere con Roivant. Mañana la cartera empieza vacía.",
+   "Alertas en vivo: Oracle +11 %; sus competidoras suben un 1,6 % más que el S&P 500, pero sin miedo alto no se compran por contagio. El trigo y el maíz saltan por un cambio de contrato, no por un movimiento real.",
+   "Barrido: la defensa europea sube un 3 % más que su índice (Rheinmetall, por Morgan Stanley): descartada, una opinión no es un hecho. La biotecnología (+13 % en veinte sesiones), la defensa de EE. UU. (+9 %) y los medios (+8 %) son rachas ya en el precio, explicadas en sus temas. Puma, ya descartada.",
+   "Europa: tres sesiones suman −1,8 % en el Euro Stoxx 50 con el VIX en 24,6: ni la racha llega a −3 % ni el miedo a 28. No se compra («europa»).",
+   "Tipos: el bono a 10 años baja 0,21 puntos en diez sesiones. A 0,30, las constructoras serían idea («tipos»)."
   ],
-  "pulso": "Europa cae por cuarta sesión: Euro Stoxx 50 −0,7 % (6.030 puntos), Ibex −0,7 % (18.889) y DAX −0,6 %, con la tecnología y los bancos a la cabeza y el BCE y el Banco de Inglaterra a la vista. En la preapertura de EE. UU., el SPY sube un 0,8 % (703,2 $) y el QQQ un 1,1 % (638,4 $); Oracle sube un 4 % (102,6 $). El WTI, en 77,0 $; el oro, en 3.723 $; el bono a 10 años de EE. UU., en el 4,86 %. Hoy se publican los precios industriales de noviembre.",
   "hechos": [
    {
-    "titulo": "Nvidia suspende envíos de chips a China, según Reuters",
-    "detalle": "Dos fuentes dicen que Nvidia ha comunicado a clientes chinos que suspende los envíos de varios chips que cumplen las normas de exportación de EE. UU. y cancela las entregas de prueba del RTX Pro 5500. Nvidia no lo ha confirmado y no se conoce el motivo; la empresa está bajo la lupa en Washington por el desvío de chips a China.",
-    "efecto": "No cumple la invalidación de la idea de los chips (no es una norma nueva ni un recorte de previsiones), pero se vigila.",
-    "tono": "negativo",
-    "nuevo": true,
+    "titulo": "Los precios industriales de noviembre: inflación de fondo",
+    "detalle": "El índice general baja un 0,1 % por la energía, pero sin energía ni alimentos sube un 0,4 %, el doble de lo esperado, según la prensa. Llega una semana después de que la Fed subiera los tipos al 4,00–4,25 %.",
+    "efecto": "Aleja las bajadas de tipos. Para el tema de los tipos, el disparador es el bono: −0,21 puntos en diez sesiones, aún lejos de −0,30.",
+    "tono": "riesgo",
     "temas": [
-     "ia"
-    ]
+     "tipos"
+    ],
+    "nuevo": true
    },
    {
-    "titulo": "Wall Street sube antes de abrir por Oracle",
-    "detalle": "Oracle sube un 4 % antes de abrir: además de batir, anuncia 42.000 millones en contratos nuevos con grandes nubes y dice tener financiada su inversión hasta 2030, lo que calma las dudas sobre cómo se pagará la inteligencia artificial.",
-    "efecto": "Oracle ya está descartada («empresa»).",
-    "tono": "positivo",
-    "nuevo": true,
+    "titulo": "Oracle sube un 11 % con sus resultados",
+    "detalle": "Gana 2,04 $ por acción ajustado frente a 1,89 $ esperados, la nube crece un 80 % y dice tener financiada su inversión. La acción venía de perder casi la mitad en el año.",
+    "efecto": "Descartada ayer («empresa», débil). Sus competidoras suben, pero sin miedo alto no se compran por contagio.",
+    "tono": "neutro",
     "temas": [
      "ia"
-    ]
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "Rheinmetall sube un 4 % por Morgan Stanley",
+    "detalle": "El banco mantiene su recomendación de compra y prevé que el sector de defensa siga creciendo hasta 2027. La defensa europea es lo único que sube hoy en Europa.",
+    "efecto": "Una opinión no es un hecho consumado: descartada.",
+    "tono": "neutro",
+    "temas": [
+     "defensa"
+    ],
+    "nuevo": true
    },
    {
     "titulo": "Europa, cuarta sesión a la baja",
-    "detalle": "El STOXX 600 cae cerca de un 0,8 %, con la tecnología y los bancos a la cabeza, a la espera del BCE y del Banco de Inglaterra, que se espera que suban los tipos esta semana.",
+    "detalle": "Euro Stoxx 50 −1,1 % (6.008 puntos), Ibex −0,7 % (18.878) y DAX −0,9 %, antes de que decidan el BCE y el Banco de Inglaterra esta semana.",
     "efecto": "Sin miedo alto: no se compra («europa»).",
-    "tono": "negativo",
-    "nuevo": true,
-    "temas": []
+    "tono": "riesgo",
+    "temas": [
+     "tipos"
+    ],
+    "nuevo": true
    }
   ]
  },
@@ -181,8 +194,13 @@
     {
      "fecha": "2026-12-15",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: Cheniere 312,80 $ (−0,4 %), −2,3 % desde la entrada; Roivant aún no cotiza. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "texto": "Se vende al cierre de hoy. Cheniere 306,55 $ y Roivant 43,89 $ a una hora del cierre. El resultado final se mide con el cierre oficial.",
+     "nuevo": true
     }
    ],
    "fuentes": [
@@ -351,8 +369,13 @@
     {
      "fecha": "2026-12-15",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: XOP 155,16 $ (−0,3 %), −9,9 % desde la entrada; el WTI, en 77,0 $. Sin acuerdo de paz: sin cambios."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "texto": "Se vende al cierre de hoy. XOP 152,37 $ a una hora del cierre (−2,1 % hoy). El resultado final se mide con el cierre oficial.",
+     "nuevo": true
     }
    ],
    "fuentes": [
@@ -808,8 +831,13 @@
     {
      "fecha": "2026-12-15",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Preapertura: QQQ 638,44 $ (+1,1 %), +4,9 % sobre la entrada. Sin cambios."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "texto": "Se vende al cierre de hoy. QQQ 632,66 $ a una hora del cierre (+0,1 % hoy). El resultado final se mide con el cierre oficial.",
+     "nuevo": true
     }
    ],
    "fuentes": [
@@ -1206,8 +1234,13 @@
     {
      "fecha": "2026-12-15",
      "edicion": "preapertura",
-     "nuevo": true,
      "texto": "Reuters informa, citando a dos fuentes, de que Nvidia ha dicho a sus clientes chinos que suspende los envíos de varios chips de inteligencia artificial que sí cumplen las normas de exportación (entre ellos el L20 y los RTX Pro), y que cancela las entregas de prueba del RTX Pro 5500. Nvidia no lo ha confirmado ni ha dado el motivo. Comparado con la invalidación: no es una ampliación de la norma por parte de Comercio ni un recorte de previsiones, así que no se cumple. Pero va en esa dirección. Si Nvidia lo atribuye a una nueva exigencia del Gobierno o recorta previsiones por ello, la idea se cierra. En la preapertura, SMH 419,25 $ (+1,1 %), −8,8 % desde la entrada; −13,2 % de media con Applied Materials y Lam. Nvidia, +0,5 %: el mercado apenas reacciona. Sin cambios, en vigilancia."
+    },
+    {
+     "fecha": "2026-12-15",
+     "edicion": "cierre",
+     "texto": "Se vende al cierre de hoy. SMH 415,77 $, Applied Materials 292,71 $ y Lam Research 173,62 $ a una hora del cierre. El resultado final se mide con el cierre oficial.",
+     "nuevo": true
     }
    ],
    "fuentes": [
@@ -1471,6 +1504,20 @@
   }
  ],
  "descartes": [
+  {
+   "fecha": "2026-12-15",
+   "titulo": "Comprar Rheinmetall tras subir un 4 % por Morgan Stanley",
+   "por_que": "Rheinmetall sube un 4,1 % (834 €) después de que Morgan Stanley mantenga su recomendación de compra y prevea que el sector de defensa siga creciendo hasta 2027. Una opinión de un banco no cambia lo que ganará la empresa: no es un hecho consumado. Y el sector ya lleva +18 % sobre el Euro Stoxx 50 en veinte sesiones: lo evidente ya está en el precio («obvio», «tendencia»).",
+   "leccion": "«obvio» y «tendencia».",
+   "tipo": "obvio",
+   "valores": [
+    "RHM.DE"
+   ],
+   "temas": [
+    "defensa"
+   ],
+   "nuevo": true
+  },
   {
    "fecha": "2026-12-15",
    "titulo": "Comprar Oracle tras batir previsiones",
@@ -2500,6 +2547,10 @@
   {
    "cuando": "2026-12-15T12:50:00Z",
    "resumen": "Preapertura del 15-dic. Sin ideas nuevas. Nvidia suspende envíos de chips a China, según Reuters: no invalida la idea de los chips, pero se vigila. Wall Street sube antes de abrir por Oracle; Europa cae por cuarta sesión sin miedo alto."
+  },
+  {
+   "cuando": "2026-12-15T20:30:00Z",
+   "resumen": "Cierre del 15-dic. Se vende todo al cierre: la cartera empieza vacía el 16-dic. Sin ideas nuevas: VIX en 24,5. Los precios industriales subyacentes suben el doble de lo esperado y Wall Street cede; Oracle +11 %; Europa, cuarta caída; Rheinmetall descartada."
   }
  ],
  "temas": [
@@ -2508,7 +2559,6 @@
    "titulo": "La guerra con Irán y el petróleo",
    "desde": "28 de febrero de 2026",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel.",
    "ganan": "Si sigue la guerra: petroleras (XOP), gas licuado (Cheniere) y defensa. Si llega la paz: aerolíneas, cruceros, químicas y Europa, que importa la energía.",
    "pierden": "Lo contrario en cada caso.",
@@ -2529,28 +2579,27 @@
    "titulo": "El rearme: defensa en Europa y EE. UU.",
    "desde": "2022, y con más fuerza desde 2025",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "que_pasa": "Europa sube su gasto militar con programas de varios años que llegan a la década de 2030, y la guerra con Irán mantiene la demanda en EE. UU. En veinte sesiones, la defensa europea ha subido un 18 % más que su índice y la de EE. UU. un 9 % más que el S&P 500. Hoy Morgan Stanley mantiene su recomendación y prevé que el sector siga creciendo hasta 2027, aunque rebaja lo que paga por cada euro de beneficio. Hace unas semanas Rumanía encargó 66 blindados Lynx a Rheinmetall (738 millones). En EE. UU., Trump amenaza con vetar la ley de defensa si limita la guerra con Irán. El mismo dinero público llega a la industria y a las constructoras europeas: Alemania aprobó en 2025 un fondo de 500.000 millones para infraestructuras, además de sacar la defensa del límite de deuda.",
    "ganan": "Fabricantes de armas, munición, blindados y electrónica: Rheinmetall, Leonardo, Thales, Hensoldt, Indra; Lockheed, RTX, Northrop.",
    "pierden": "Las cuentas públicas europeas, que tienen que pagarlo.",
    "en_precio": "Mucho: el sector lleva meses subiendo y sube aunque caiga el mercado.",
    "evidencia": "Con 22 sectores desde 2001, comprar un sector porque lleva 1, 3, 6 o 12 meses subiendo no gana al S&P 500 de forma que se distinga del azar (lección «tendencia», fuerte). La subida tiene motor, pero el motor ya se conoce y está en el precio. Lo que sí ha pagado es comprar al día siguiente de un hecho consumado nuevo (+5,1 % en 20 sesiones).",
    "idea": "Un hecho nuevo que cambie lo que ganarán, comprado al día siguiente («estructural»): un presupuesto aprobado con cifras (Alemania, la UE), un pedido grande firmado o una ofensiva nueva. La subida en sí, no.",
-   "vigilar": "La ley de defensa de EE. UU. y el posible veto, los presupuestos europeos de 2027, los grandes pedidos y la guerra con Irán.",
+   "vigilar": "La ley de defensa de EE. UU. y el posible veto, los presupuestos europeos de 2027, los grandes pedidos y la guerra con Irán. El 15 de diciembre, Rheinmetall sube un 4 % por una nota de Morgan Stanley: una opinión, no un hecho.",
    "sectores": [
     "EE. UU.:defensa",
     "Europa:defensa",
     "EE. UU.:industria",
     "Europa:industria",
     "Europa:construcción e infraestructuras"
-   ]
+   ],
+   "nuevo": true
   },
   {
    "id": "biotec",
    "titulo": "La biotecnología y la ola de compras",
    "desde": "2026",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "que_pasa": "Las grandes farmacéuticas compran biotecnológicas para sustituir los medicamentos que pierden la patente. Sanofi pagó 41.000 millones por Insmed en noviembre, y según la prensa el dinero de las compras de 2026 ya superaba en septiembre al de todo 2025. Se suman la reapertura de las salidas a bolsa y muchas aprobaciones de la FDA. Las compras ponen un suelo a las valoraciones que no depende de los tipos, y por eso el sector sube aunque la Fed los suba. El fondo XBI subió un 13 % en dos semanas a principios de diciembre, cerca de un 35 % en el año según la prensa (sin verificar contra el gestor). En veinte sesiones va un 11 % por encima del S&P 500.",
    "ganan": "Biotecnológicas medianas con un fármaco en fase avanzada, que son las candidatas a ser compradas.",
    "pierden": "Las compradoras, que pagan primas altas.",
@@ -2567,7 +2616,6 @@
    "titulo": "Cómo se paga la inteligencia artificial",
    "desde": "noviembre de 2026",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030. La IA también mueve sectores que no son tecnología: las eléctricas que venden luz a centros de datos (Constellation y Vistra suben un 11 % en la semana del 3 de diciembre; Vistra firma con un campus de centros de datos en el oeste de Texas, y la luz cara para los hogares pone a estas compañías bajo la lupa de los reguladores), los centros de datos en bolsa (Equinix, American Tower) y, en contra, las empresas de servicios que la IA puede sustituir (Teleperformance, centros de llamadas). El fondo de medios y telecos de EE. UU. es, sobre todo, Meta y Alphabet.",
    "ganan": "Las empresas con caja propia y contratos firmados (Oracle dice estarlo; Broadcom bate).",
    "pierden": "Las nubes de alquiler endeudadas (CoreWeave, Nebius), los fabricantes de servidores (Dell) y los de equipos para fabricar chips (Applied Materials, Lam).",
@@ -2593,8 +2641,7 @@
    "titulo": "La inflación y los bancos centrales que suben tipos",
    "desde": "otoño de 2026",
    "actualizado": "2026-12-15",
-   "nuevo": true,
-   "que_pasa": "La inflación de EE. UU. sigue en el 3,7 % y la subyacente en el 2,9 %. La Fed subió los tipos al 4,00–4,25 % el 9 de diciembre, prevé dos subidas más en 2027 y el mercado da alta probabilidad a otra en enero. Esta semana deciden el BCE (se espera que suba un cuarto de punto), el Banco de Inglaterra y el Banco de Japón. El bono a 10 años de EE. UU. está en el 4,86 %, después de rozar el 5 %. Tipos más altos encarecen la deuda de todos y bajan lo que el mercado paga por el beneficio futuro.",
+   "que_pasa": "La inflación de EE. UU. sigue en el 3,7 % y la subyacente en el 2,9 %. La Fed subió los tipos al 4,00–4,25 % el 9 de diciembre, prevé dos subidas más en 2027 y el mercado da alta probabilidad a otra en enero. Esta semana deciden el BCE (se espera que suba un cuarto de punto), el Banco de Inglaterra y el Banco de Japón. El 15 de diciembre, los precios industriales de noviembre bajan un 0,1 % por la energía, pero sin ella suben un 0,4 %, el doble de lo esperado, según la prensa: la inflación de fondo no cede. El bono a 10 años de EE. UU. está en el 4,84 %, 0,21 puntos menos que hace diez sesiones. Tipos más altos encarecen la deuda de todos y bajan lo que el mercado paga por el beneficio futuro.",
    "ganan": "Quien tiene caja y cobra intereses.",
    "pierden": "Bancos regionales (−7,8 % frente al S&P 500 en veinte sesiones), inmobiliario, empresas endeudadas y valores de crecimiento caros.",
    "en_precio": "Las subidas anunciadas ya se descuentan; lo que mueve es la sorpresa.",
@@ -2613,14 +2660,14 @@
     "Europa:inmobiliario",
     "Europa:bolsas",
     "Europa:sociedades de cartera"
-   ]
+   ],
+   "nuevo": true
   },
   {
    "id": "salud",
    "titulo": "La salud, refugio frente a la tecnología",
    "desde": "junio de 2026",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "sectores": [
     "EE. UU.:salud",
     "Europa:farmacia y química"
@@ -2638,7 +2685,6 @@
    "titulo": "El consumidor: aranceles y Navidad",
    "desde": "2025, con los aranceles",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "sectores": [
     "EE. UU.:consumo",
     "EE. UU.:alimentación y básicos",
@@ -2660,7 +2706,6 @@
    "titulo": "Europa frente a China: coches, acero y lujo",
    "desde": "2024",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "sectores": [
     "Europa:automóvil",
     "Europa:acero",
@@ -2681,7 +2726,6 @@
    "titulo": "Las telecos europeas y la concentración",
    "desde": "2025",
    "actualizado": "2026-12-15",
-   "nuevo": true,
    "sectores": [
     "Europa:telecomunicaciones"
    ],
