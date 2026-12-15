@@ -5,15 +5,14 @@
   "tipo": "preapertura",
   "titular": "Nvidia suspende envíos a China, según Reuters; Wall Street sube tras Oracle y Europa cae por cuarta sesión: *hoy no se compra*",
   "hoy": {
-   "accion": "nada",
-   "texto": "Hoy no hay nada que comprar. Europa cae un 0,7 % y suma cuatro sesiones a la baja (−2,9 %), pero el VIX previo está en 24,6, por debajo de 28: sin miedo alto no se compra (lección «europa»). En EE. UU., el SPY sube un 0,8 % antes de abrir por Oracle. Según Reuters, Nvidia suspende envíos de algunos chips a China: no cumple la invalidación de la idea de los chips, pero queda en vigilancia. Hoy se publican los precios industriales de noviembre."
+   "accion": "vender",
+   "texto": "Vender al cierre de hoy: los chips (SMH, Applied Materials, Lam Research), las petroleras (XOP) y Cheniere con Roivant. Se queda una sola idea, el Nasdaq-100 (QQQ), comprado tras el pánico del 19 de noviembre."
   },
   "cambios": [
+   "Se venden al cierre de hoy los chips, las petroleras y Cheniere con Roivant. Queda el Nasdaq-100.",
    "Alertas: ninguna condición del entrenamiento se activa.",
-   "Idea de los chips: Nvidia suspende envíos de varios chips a China (Reuters, dos fuentes; sin confirmar por Nvidia, sin motivo conocido). No es una ampliación de la norma ni un recorte de previsiones: no se cumple la invalidación, pero se vigila.",
    "Barrido: Puma (−25 % en veinte sesiones) ya está descartada; en calma sigue cayendo y no hay una norma detrás. Defensa (Europa +18,4 %, EE. UU. +9,3 %) y biotecnología (+11,1 %): ya en el precio, sin un hecho estructural nuevo.",
-   "Europa: cuarta sesión a la baja (Euro Stoxx 50 −2,9 %, Ibex −3,0 %) con el VIX previo en 24,6: no se compra («europa» y «miedo»).",
-   "Ideas abiertas en la preapertura: Nasdaq +4,9 %, chips −13,2 % de media, petroleras −9,9 % y Cheniere −2,3 % desde la entrada."
+   "Europa: cuarta sesión a la baja (Euro Stoxx 50 −2,9 %, Ibex −3,0 %) con el VIX previo en 24,6: no se compra («europa» y «miedo»)."
   ],
   "pulso": "Europa cae por cuarta sesión: Euro Stoxx 50 −0,7 % (6.030 puntos), Ibex −0,7 % (18.889) y DAX −0,6 %, con la tecnología y los bancos a la cabeza y el BCE y el Banco de Inglaterra a la vista. En la preapertura de EE. UU., el SPY sube un 0,8 % (703,2 $) y el QQQ un 1,1 % (638,4 $); Oracle sube un 4 % (102,6 $). El WTI, en 77,0 $; el oro, en 3.723 $; el bono a 10 años de EE. UU., en el 4,86 %. Hoy se publican los precios industriales de noviembre.",
   "hechos": [
@@ -51,7 +50,7 @@
   {
    "id": "2026-12-08-indice-cheniere-roivant",
    "fecha": "2026-12-08",
-   "estado": "abierta",
+   "estado": "cerrada",
    "conviccion": 1,
    "tipo": "impulso_corto",
    "caduca": "2026-12-09",
@@ -183,12 +182,6 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Preapertura: Cheniere 312,80 $ (−0,4 %), −2,3 % desde la entrada; Roivant aún no cotiza. Sin cambios."
-    },
-    {
-     "fecha": "2026-12-15",
-     "edicion": "cierre",
-     "nuevo": true,
-     "texto": "Revisión del método: lección débil (10 casos, t 1,4). Con el listón nuevo no se habría dado. Sigue hasta su horizonte (6 de enero), que ya es corto."
     }
    ],
    "fuentes": [
@@ -206,12 +199,14 @@
    "temas": [
     "iran",
     "biotec"
-   ]
+   ],
+   "salida": "2026-12-15",
+   "motivo_cierre": "venta al cierre"
   },
   {
    "id": "2026-12-07-panico-petroleras",
    "fecha": "2026-12-07",
-   "estado": "abierta",
+   "estado": "cerrada",
    "conviccion": 2,
    "tipo": "panico",
    "caduca": "2026-12-08",
@@ -357,12 +352,6 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Preapertura: XOP 155,16 $ (−0,3 %), −9,9 % desde la entrada; el WTI, en 77,0 $. Sin acuerdo de paz: sin cambios."
-    },
-    {
-     "fecha": "2026-12-15",
-     "edicion": "cierre",
-     "nuevo": true,
-     "texto": "Revisión del método: la cifra del sector castigado comprado con retraso es fuerte (57 casos, t 3,7 con 10 sesiones de retraso), pero el estudio se hizo después de ver la operación y el petróleo cae por un motivo de fondo (la posible paz). Sigue abierta; se cierra si se firma la paz y se reabre Ormuz (ver el tema «La guerra con Irán»)."
     }
    ],
    "fuentes": [
@@ -379,7 +368,9 @@
    "camino": "No está medida la caída por el camino de este vehículo. Las petroleras se mueven más que el índice; en los pánicos, el Nasdaq ha caído de mediana un 4 % antes de subir, y aquí cabe esperar más. Una caída así no rompe la idea. No hay stop de precio (lección «salidas»). Se sale por la invalidación o al cumplirse las 90 sesiones, hacia mediados de abril.",
    "temas": [
     "iran"
-   ]
+   ],
+   "salida": "2026-12-15",
+   "motivo_cierre": "venta al cierre"
   },
   {
    "id": "2026-11-25-panico-europa",
@@ -843,7 +834,7 @@
   {
    "id": "2026-11-17-veto-chips",
    "fecha": "2026-11-17",
-   "estado": "abierta",
+   "estado": "cerrada",
    "conviccion": 3,
    "tipo": "norma",
    "caduca": "2026-11-20",
@@ -1214,12 +1205,6 @@
      "edicion": "preapertura",
      "nuevo": true,
      "texto": "Reuters informa, citando a dos fuentes, de que Nvidia ha dicho a sus clientes chinos que suspende los envíos de varios chips de inteligencia artificial que sí cumplen las normas de exportación (entre ellos el L20 y los RTX Pro), y que cancela las entregas de prueba del RTX Pro 5500. Nvidia no lo ha confirmado ni ha dado el motivo. Comparado con la invalidación: no es una ampliación de la norma por parte de Comercio ni un recorte de previsiones, así que no se cumple. Pero va en esa dirección. Si Nvidia lo atribuye a una nueva exigencia del Gobierno o recorta previsiones por ello, la idea se cierra. En la preapertura, SMH 419,25 $ (+1,1 %), −8,8 % desde la entrada; −13,2 % de media con Applied Materials y Lam. Nvidia, +0,5 %: el mercado apenas reacciona. Sin cambios, en vigilancia."
-    },
-    {
-     "fecha": "2026-12-15",
-     "edicion": "cierre",
-     "nuevo": true,
-     "texto": "Revisión del método: esta idea sale de una lección débil (la norma, 19 casos, t 1,3 a 20 sesiones). Con el listón nuevo no se habría dado. Sigue abierta hasta su horizonte (mediados de febrero) o su invalidación: venderla ahora por ir perdiendo sería decidir a toro pasado."
     }
    ],
    "fuentes": [
@@ -1259,7 +1244,9 @@
    "camino": "Lo normal en un sector castigado por una norma ha sido caer otro 8 % por el camino antes de recuperarse (mediana de 7 casos). En los semiconductores, en pleno pánico, la caída mediana ha sido del 5 %, y una de cada cinco veces de más del 16 %. Esta idea llegó a ir un 13 % abajo el 20-nov, dentro de los peores casos, y ya lo ha recuperado. No hay stop de precio. Se sale si Comercio amplía la norma o Nvidia recorta previsiones, o al cumplirse el horizonte (60 sesiones desde la entrada, hacia mediados de febrero).",
    "temas": [
     "ia"
-   ]
+   ],
+   "salida": "2026-12-15",
+   "motivo_cierre": "venta al cierre"
   },
   {
    "id": "2026-11-16-panico-chips",
@@ -2512,7 +2499,6 @@
    "resumen": "Preapertura del 15-dic. Sin ideas nuevas. Nvidia suspende envíos de chips a China, según Reuters: no invalida la idea de los chips, pero se vigila. Wall Street sube antes de abrir por Oracle; Europa cae por cuarta sesión sin miedo alto."
   }
  ],
- "autocritica": "Balance honesto tras un mes. La idea que gana (el Nasdaq tras el pánico del 19-nov) sale de la regla más fuerte del entrenamiento: 57 casos, t 5,9. Las que pierden salen de lecciones débiles: la norma contra los chips (19 casos, t 1,3 a 20 sesiones) y la entrada de Cheniere y Roivant en el S&P 500 (10 casos, t 1,4). La de las petroleras usa un estudio que hice después de ver la operación, y además el petróleo cae por un motivo de fondo (la posible paz con Irán). Desde hoy, solo las lecciones fuertes (30 casos o más, t ≥ 2, en las dos mitades) dan ideas de compra. Las tres ideas débiles siguen abiertas hasta su horizonte: venderlas ahora por ir perdiendo sería decidir a toro pasado, y no hay ningún hecho que las rompa. Y a defensa y biotecnología no se llegó porque su motor (la guerra con Irán, los presupuestos de defensa, la ola de compras en farmacia) empezó antes que este diario. Comprar un sector solo porque sube no ha funcionado en 25 años (lección «tendencia»). Ahora cada motor tiene su sitio en «Temas de fondo».",
  "temas": [
   {
    "id": "iran",
@@ -2545,7 +2531,7 @@
    "ganan": "Fabricantes de armas, munición, blindados y electrónica: Rheinmetall, Leonardo, Thales, Hensoldt, Indra; Lockheed, RTX, Northrop.",
    "pierden": "Las cuentas públicas europeas, que tienen que pagarlo.",
    "en_precio": "Mucho: el sector lleva meses subiendo y sube aunque caiga el mercado.",
-   "evidencia": "Medido de nuevo con 22 sectores desde 2001: comprar un sector porque lleva 1, 3, 6 o 12 meses subiendo no gana al S&P 500 de forma que se distinga del azar (lección «tendencia», fuerte). La subida no es «por la cara»: tiene motor, pero el motor ya se conoce y está en el precio. Lo que sí ha pagado es comprar al día siguiente de un hecho consumado nuevo (+5,1 % en 20 sesiones).",
+   "evidencia": "Con 22 sectores desde 2001, comprar un sector porque lleva 1, 3, 6 o 12 meses subiendo no gana al S&P 500 de forma que se distinga del azar (lección «tendencia», fuerte). La subida tiene motor, pero el motor ya se conoce y está en el precio. Lo que sí ha pagado es comprar al día siguiente de un hecho consumado nuevo (+5,1 % en 20 sesiones).",
    "idea": "Al día siguiente de un hecho nuevo que cambie lo que ganarán: un presupuesto aprobado con cifras (Alemania, la UE), un pedido grande firmado o una ofensiva nueva. No por la subida en sí.",
    "vigilar": "La ley de defensa de EE. UU. y el posible veto, los presupuestos europeos de 2027, los grandes pedidos y la guerra con Irán.",
    "sectores": [
