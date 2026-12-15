@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-15-0750",
+  "cuando": "2026-12-15T07:50:00Z",
+  "tipo": "mañana",
+  "titular": "Oracle bate y los futuros suben; Asia cae con los chips: hoy no se compra",
+  "hoy": "Hoy no hay nada que comprar. El S&P 500 cayó ayer un 1,1 %, lejos del −2 % con miedo alto que haría falta, y el VIX cerró en 24,6. Oracle bate previsiones y los futuros del S&P 500 suben un 0,7 %, pero unos buenos resultados no se compran por sí solos: descartada. Europa viene de tres sesiones a la baja sin miedo alto: no se compra. Las cuatro ideas abiertas siguen; los chips están cerca del peor tramo visto por el camino, sin invalidación.",
+  "accion": "nada",
+  "vivas": 4
+ },
+ {
   "id": "2026-12-14-2015",
   "cuando": "2026-12-14T20:15:00Z",
   "tipo": "cierre",
