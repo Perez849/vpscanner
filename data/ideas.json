@@ -1,60 +1,69 @@
 {
- "actualizado": "2026-12-16T12:55:00Z",
+ "actualizado": "2026-12-16T20:25:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-16T12:55:00Z",
-  "tipo": "preapertura",
-  "titular": "La banca española arrastra al Ibex por el ciberataque a Redsys mientras Wall Street apunta a un rebote: *nada que comprar*",
+  "cuando": "2026-12-16T20:25:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street rebota con los chips de memoria y Stellantis se hunde un 9 %; el Ibex encadena cinco caídas: *no se compra al cierre*",
   "hoy": {
-   "accion": "vigilar",
-   "texto": "Nada que comprar: la cartera está vacía y ninguna lección fuerte se activa. Se vigila el miedo: si el VIX cierra en 28 o más y llega un día de −2 % en el S&P 500, se compra al cierre («panico»). Con los futuros subiendo un 1,5 %, hoy no es lo probable."
+   "accion": "nada",
+   "texto": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. Wall Street sube y el miedo baja (VIX 23,5); el Ibex lleva −4,2 % en cinco sesiones, pero sin miedo alto no es compra («europa»). Mañana, el BCE a las 14:15."
   },
-  "pulso": "Europa encadena su quinta caída: el Ibex pierde un 1,3 % a mediodía (unos 18.640 puntos) y el Euro Stoxx 50 un 0,7 %, con la banca española abajo (Santander −2,1 %, Unicaja −2,6 %) por el ciberataque a Redsys y a la espera de que el BCE suba los tipos mañana. Lo único que sube con fuerza es STMicro (+7,2 %), por un contrato con Amazon. En EE. UU., los futuros rebotan (S&P 500 +1,5 %, Nasdaq-100 +2,2 %) después de que Trump respaldara al consejero delegado de Nvidia y dijera que habló con Xi sobre chips. A las 14:30 se publican las ventas minoristas de noviembre y esta noche presenta resultados Micron.",
+  "pulso": "Wall Street sube un 1,3 % (S&P 500) a media hora del cierre, con el Nasdaq-100 +2,2 % y los chips +5 %: Micron gana un 7,8 % tras un acuerdo de 8.500 millones con Apple, según la prensa, y la memoria y el almacenamiento suben entre un 10 % y un 12 %. Las ventas minoristas de noviembre no variaron, lo que mantiene las apuestas por más subidas de tipos: el bono a 10 años sube a 4,89 %. El miedo cede (VIX 23,5, −7,7 %). Europa cerró antes con su quinta caída (Ibex −1,2 %, Euro Stoxx 50 −1,0 %) y Stellantis se hundió un 9 %. El petróleo sube un 3,5 %, a 78,7 $.",
   "cambios": [
-   "Alertas: el trigo y el maíz siguen marcando un cambio de contrato, no un movimiento real. Europa suma −1,8 % en tres sesiones con el VIX en 25,4: ni la racha llega a −3 % ni el miedo a 28 («europa»).",
-   "Nuevo descarte: la banca española, que cae un 2 % por el ciberataque a Redsys.",
-   "Barrido: STMicro (+7,2 %) queda descartada. La defensa europea (+18 % en veinte sesiones) es una racha ya en el precio, explicada en su tema; hoy Rheinmetall cede un 3,5 %. Puma y Oracle siguen descartadas; la biotecnología, la defensa de EE. UU. y los medios, sin hechos nuevos.",
-   "Sin cambios en las ideas: la cartera sigue vacía."
+   "Alertas en vivo: Western Digital, Seagate, SanDisk, Entegris, Ciena y Everpure suben entre un 10 % y un 13 %, todas con la memoria y los chips: sus competidoras suben con ellas y no se compran por contagio. Descartadas junto a Micron.",
+   "Barrido: Stellantis (−9 %) descartada. Las aerolíneas caen un 3,2 % por el petróleo (+3,5 %, por una caída inesperada de inventarios en EE. UU. y un ataque con dron a un petrolero cerca de Basora, según la prensa): no hay norma detrás y sin miedo alto un sector castigado no rebota. La energía lleva −5 % en cinco sesiones por el petróleo de la semana pasada, sin norma detrás. STMicro y la defensa europea, ya explicadas.",
+   "Europa: el Ibex suma −2,1 % en tres sesiones y −4,2 % en cinco, y el Euro Stoxx 50 −2,1 % en tres, con el VIX en 25,4 ayer: ni −3 % en tres sesiones ni miedo de 28. No se compra («europa»).",
+   "Tipos: el bono a 10 años sube 0,05 puntos hoy y queda 0,18 por debajo de hace diez sesiones: solo vigilancia («segundo», débil)."
   ],
   "hechos": [
    {
-    "titulo": "El ciberataque a Redsys pesa sobre la banca española",
-    "detalle": "Redsys, la red de pagos de los grandes bancos españoles, reconoció el 14 de diciembre una intrusión detectada el 30 de noviembre que expuso número, fecha y código de seguridad de al menos 500.000 tarjetas introducidas a mano en tiendas en línea; fuentes bancarias citadas por la prensa hablan de dos a tres millones. Algunos bancos ya bloquean tarjetas. Hoy, Santander −2,1 %, BBVA −2,0 %, CaixaBank −2,1 %, Sabadell −2,4 % y Unicaja −2,6 % a mediodía.",
-    "efecto": "Caída de un sector en un día sin miedo alto: descartada.",
-    "tono": "riesgo",
-    "temas": [
-     "tipos"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Europa, quinta caída antes del BCE",
-    "detalle": "A mediodía, el Ibex cae un 1,3 % (unos 18.640 puntos), el Euro Stoxx 50 un 0,7 % y el DAX un 0,8 %. El BCE decide mañana a las 14:15 y el mercado da por hecha una subida hasta el 2,75 %.",
-    "efecto": "Tres sesiones suman −1,8 % en el Euro Stoxx 50, lejos del −3 % con miedo alto que sería idea.",
-    "tono": "riesgo",
-    "temas": [
-     "tipos"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "STMicro sube un 7 % por un contrato con Amazon",
-    "detalle": "Suministrará a Amazon Web Services láseres para las conexiones ópticas de sus centros de datos de inteligencia artificial y da a Amazon opciones sobre acciones valoradas en más de 543 millones de dólares. Compra además tecnología láser de Almae Technologies.",
-    "efecto": "Contrato de una empresa, ya en el precio: descartada.",
-    "tono": "neutro",
+    "titulo": "Micron firma con Apple y la memoria se dispara",
+    "detalle": "Micron sube un 7,8 % (801 $) tras un acuerdo de 8.500 millones de dólares con Apple para fabricar memoria en EE. UU., según la prensa. Western Digital +10,3 %, Seagate +10,6 %, SanDisk +11,9 %; el fondo de semiconductores (SMH) +5,4 %. Micron presenta resultados esta noche, según la prensa.",
+    "efecto": "Contrato de una empresa, ya en el precio, y resultados a la vista: descartada.",
+    "tono": "oportunidad",
     "temas": [
      "ia"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Wall Street apunta a un rebote; Micron, esta noche",
-    "detalle": "Los futuros del S&P 500 suben un 1,5 % y los del Nasdaq-100 un 2,2 %, tras la caída del martes (S&P 500 −1,3 %). Trump respaldó al consejero delegado de Nvidia y dijo haber hablado con Xi sobre chips; que EE. UU. venderá más chips a China es la versión de Pekín, sin confirmar. A las 14:30 se publican las ventas minoristas de noviembre (se espera que no varíen) y Micron presenta resultados tras el cierre. El petróleo sube a 77,3 $.",
-    "efecto": "Un rebote de futuros no es un hecho consumado: no hay idea.",
+    "titulo": "Stellantis se hunde un 9 % por retrasar pagos a proveedores",
+    "detalle": "Cierra en 2,58 € en Milán, su mínimo desde 2021, tras una caída del 8 % el lunes. Según Reuters, aplaza a 2027 pagos a proveedores para guardar caja, sin desmentido de la empresa; parará nueve plantas norteamericanas en el primer trimestre. Barclays la rebaja a infraponderar. Renault cae un 2,2 % y Volkswagen un 3,0 %.",
+    "efecto": "Problema propio sin miedo alto, y sus competidoras también caen: descartada.",
+    "tono": "riesgo",
+    "temas": [
+     "china"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "Europa, quinta caída seguida antes del BCE",
+    "detalle": "El Ibex cierra en 18.643,8 puntos (−1,24 %), en niveles de junio, y pierde un 4,2 % en cinco sesiones; el Euro Stoxx 50, en 5.948,7 (−1,0 %). Pesa la banca, con el ciberataque a Redsys de fondo. El BCE decide mañana a las 14:15 y se da por hecha una subida hasta el 2,75 %.",
+    "efecto": "Sin miedo alto: no se compra («europa»).",
+    "tono": "riesgo",
+    "temas": [
+     "tipos"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "Ventas minoristas planas y bono al alza",
+    "detalle": "Las ventas minoristas de noviembre no variaron, según la prensa: los consumidores gastaron en otras cosas lo que ahorraron en gasolina. El dato mantiene las apuestas por más subidas de la Fed y el bono a 10 años sube a 4,89 %.",
+    "efecto": "Solo vigilancia.",
     "tono": "neutro",
     "temas": [
-     "ia",
-     "china"
+     "tipos"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "El petróleo sube un 3,5 %",
+    "detalle": "El crudo de Texas sube a 78,7 $ por una caída inesperada de los inventarios de EE. UU. y un ataque con dron a un petrolero cerca de Basora (Irak), según la prensa. Las aerolíneas de EE. UU. caen un 3,2 % frente al S&P 500.",
+    "efecto": "Sin norma detrás y sin miedo alto: no es idea.",
+    "tono": "neutro",
+    "temas": [
+     "iran"
     ],
     "nuevo": true
    }
@@ -1502,6 +1511,37 @@
  "descartes": [
   {
    "fecha": "2026-12-16",
+   "titulo": "Comprar Stellantis tras hundirse un 9 % por retrasar pagos a proveedores",
+   "por_que": "Stellantis cae un 9,0 % en Milán (2,58 €, su mínimo desde que nació en 2021) y un 17 % en dos sesiones. Según Reuters, retrasa a 2027 parte de los pagos a proveedores para guardar caja, y la empresa no lo ha desmentido; además, parará nueve plantas de Norteamérica en el primer trimestre. Barclays rebaja su recomendación. Es un problema propio y el miedo no está alto (VIX 23,5): en Europa la grande caída sin miedo no se compra («caido», «europa»). Sus competidoras también caen (Renault −2,2 %, Volkswagen −3,0 %), así que no hay trasvase de negocio («rival»).",
+   "leccion": "«caido», «europa» y «rival» (las competidoras no suben).",
+   "tipo": "caido",
+   "valores": [
+    "STLAM.MI"
+   ],
+   "temas": [
+    "china"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Comprar Micron y la memoria tras el acuerdo con Apple",
+   "por_que": "Micron sube un 7,8 % (801 $) tras firmar, según la prensa, un acuerdo de 8.500 millones de dólares con Apple para fabricar memoria en EE. UU., y arrastra a todo el almacenamiento: Western Digital +10,3 %, Seagate +10,6 %, SanDisk +11,9 %. Es un contrato de una empresa, ya celebrado en el precio el mismo día («empresa», débil), y Micron presenta resultados esta noche, según la prensa: comprar antes es apostar al dato. Las competidoras que suben con el líder no se compran por contagio («contagio»).",
+   "leccion": "«empresa» (débil) y «contagio».",
+   "tipo": "empresa",
+   "valores": [
+    "MU",
+    "WDC",
+    "STX",
+    "SNDK"
+   ],
+   "temas": [
+    "ia"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-16",
    "titulo": "Comprar la banca española tras caer un 2 % por el ciberataque a Redsys",
    "por_que": "A mediodía, Santander cae un 2,1 % (9,93 €), BBVA un 2,0 %, CaixaBank un 2,1 %, Sabadell un 2,4 % y Unicaja un 2,6 %. La prensa lo achaca al ciberataque a Redsys, la red de pagos de los bancos españoles, que expuso los datos de al menos 500.000 tarjetas (fuentes bancarias hablan de dos a tres millones) y que se reconoció el 14 de diciembre, y a la espera del BCE del jueves. Es la caída de un sector entero en un día, sin miedo alto (VIX 24,5): en Europa no se compra («europa»). Y «ataque» (débil) habla de que suben las empresas de ciberseguridad, no de comprar a las atacadas.",
    "leccion": "«europa» y «ataque» (débil).",
@@ -1515,8 +1555,7 @@
    ],
    "temas": [
     "tipos"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -1529,8 +1568,7 @@
    ],
    "temas": [
     "ia"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -2625,6 +2663,10 @@
   {
    "cuando": "2026-12-16T12:55:00Z",
    "resumen": "Preapertura del 16-dic. Sin ideas nuevas: VIX en 24,5. La banca española cae un 2 % por el ciberataque a Redsys (descarte) y Europa encadena cinco caídas antes del BCE; STMicro sube un 7 % por Amazon (descarte); los futuros de Wall Street rebotan un 1,5 %."
+  },
+  {
+   "cuando": "2026-12-16T20:25:00Z",
+   "resumen": "Cierre del 16-dic. Nada que comprar al cierre: VIX en 23,5. Wall Street rebota un 1,3 % con la memoria (Micron firma con Apple; descarte); Stellantis se hunde un 9 % por retrasar pagos (descarte); el Ibex encadena cinco caídas antes del BCE."
   }
  ],
  "temas": [
