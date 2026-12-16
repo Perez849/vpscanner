@@ -1245,12 +1245,42 @@
    "e60": null
   },
   {
+   "id": "2026-12-16-comprar-la-banca-espanola-tras-caer-un-2-por-el-",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar la banca española tras caer un 2 % por el ciberataque a Redsys",
+   "tipo": "europa",
+   "valores": [
+    "SAN.MC",
+    "BBVA.MC",
+    "CABK.MC",
+    "SAB.MC",
+    "UNI.MC"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-16-comprar-la-banca-regional-de-ee-uu-tras-caer-un-",
    "fecha": "2026-12-16",
    "titulo": "Comprar la banca regional de EE. UU. tras caer un 10 % más que el S&P 500 en un mes",
    "tipo": "caido",
    "valores": [
     "KRE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-16-comprar-stmicroelectronics-tras-subir-un-7-por-s",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar STMicroelectronics tras subir un 7 % por su contrato con Amazon",
+   "tipo": "empresa",
+   "valores": [
+    "STMPA.PA"
    ],
    "dada": false,
    "e5": null,
@@ -1311,5 +1341,5 @@
    }
   }
  },
- "generado": 1797407067
+ "generado": 1797424681
 }
