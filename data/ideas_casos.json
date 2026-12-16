@@ -1275,6 +1275,35 @@
    "e60": null
   },
   {
+   "id": "2026-12-16-comprar-micron-y-la-memoria-tras-el-acuerdo-con-",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar Micron y la memoria tras el acuerdo con Apple",
+   "tipo": "empresa",
+   "valores": [
+    "MU",
+    "WDC",
+    "STX",
+    "SNDK"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-16-comprar-stellantis-tras-hundirse-un-9-por-retras",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar Stellantis tras hundirse un 9 % por retrasar pagos a proveedores",
+   "tipo": "caido",
+   "valores": [
+    "STLAM.MI"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-16-comprar-stmicroelectronics-tras-subir-un-7-por-s",
    "fecha": "2026-12-16",
    "titulo": "Comprar STMicroelectronics tras subir un 7 % por su contrato con Amazon",
@@ -1341,5 +1370,5 @@
    }
   }
  },
- "generado": 1797424681
+ "generado": 1797451915
 }

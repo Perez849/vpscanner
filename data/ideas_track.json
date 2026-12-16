@@ -1,5 +1,5 @@
 {
- "generado": 1797424654,
+ "generado": 1797451888,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "cerrada",
@@ -1039,33 +1039,37 @@
   }
  },
  "alertas": [
-  "Trigo +6.4 % en el futuro continuo, pero su fondo (WEAT) solo +0.5 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Maíz +4.4 % en el futuro continuo, pero su fondo (CORN) solo -0.4 %: probable cambio de contrato, no un movimiento real. No se atiende."
+  "WDC +10.4 %: Sus competidoras, +6.1 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "STX +10.7 %: Sus competidoras, +6.0 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "ENTG +10.9 %: Sus competidoras, +5.3 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "P +11.4 %: Sus competidoras, +5.9 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "SNDK +11.9 %: Sus competidoras, +5.9 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»).",
+  "CIEN +12.9 %: Sus competidoras, +2.7 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
  ],
  "metricas": {
-  "spy_1d": -0.012703773523975781,
-  "spy_3d": -0.021222459132906768,
-  "vix": 25.3799991607666,
-  "vix_prev": 24.610000610351562,
-  "tnx_1d": -0.02000020599365193,
-  "tnx_10d": -0.21499990081787068,
-  "racha": 2,
-  "oil_1d": -0.018575785273083012,
-  "oil_fondo": -0.01682493787905548,
-  "trigo_1d": 0.06430260047281333,
-  "trigo_fondo": 0.004935822802983436,
-  "maiz_1d": 0.04350382128159902,
-  "maiz_fondo": -0.0035608534190724184,
-  "oro_1d": 0.013145056026751645,
-  "oro_fondo": 0.01124169493413274,
-  "chips_rel": -7.101634402362222e-05,
+  "spy_1d": 0.01280916570632118,
+  "spy_3d": -0.011201014653578367,
+  "vix": 23.459999084472656,
+  "vix_prev": 25.399999618530273,
+  "tnx_1d": 0.055999755859375,
+  "tnx_10d": -0.1810002326965332,
+  "racha": 0,
+  "oil_1d": 0.03456883793533838,
+  "oil_fondo": 0.038350718818450646,
+  "trigo_1d": -0.02932030208796088,
+  "trigo_fondo": -0.024066785679222158,
+  "maiz_1d": -0.014084507042253502,
+  "maiz_fondo": -0.011614150776639631,
+  "oro_1d": -0.019662394820856632,
+  "oro_fondo": -0.015333388765845557,
+  "chips_rel": 0.041368292101400694,
   "eu_fecha": "2026-12-16",
-  "eu_1d": -0.008651051855617764,
-  "ibex_1d": -0.015044188420291094,
-  "eu_3d": -0.017690925145877223,
+  "eu_1d": -0.009916214533314038,
+  "ibex_1d": -0.007366529597518712,
+  "eu_3d": -0.020856129898852216,
   "eu_racha3": true,
-  "ibex_3d": -0.021158067384370094,
+  "ibex_3d": -0.018936971022492144,
   "ibex_racha3": true,
-  "eu_vix_prev": 25.3799991607666
+  "eu_vix_prev": 25.399999618530273
  }
 }
