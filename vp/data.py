@@ -103,17 +103,67 @@ def span(rng: str, now: Optional[float] = None) -> str:
     return f'range={rng}'
 
 
+def huecos(payload: Dict) -> List[int]:
+    """Barras diarias de los últimos diez días que Yahoo deja sin cierre aunque la sesión ya terminó (la última no cuenta: puede estar en curso)."""
+    try:
+        q = payload['chart']['result'][0]['indicators']['quote'][0]
+        n = len(q['close'])
+    except (KeyError, IndexError, TypeError):
+        return []
+    return [i for i in range(max(0, n - 11), n - 1) if q['close'][i] is None]
+
+
+def rellena(payload: Dict, horas: Dict) -> Dict:
+    """Rellena esos huecos con las barras de 60 minutos del mismo día (apertura de la primera, máximo, mínimo, cierre de la última y volumen sumado).
+    En EE. UU. el cierre coincide con el oficial; en Europa queda cerca, sin la subasta final. Mejor que juntar dos sesiones en una."""
+    try:
+        res = payload['chart']['result'][0]; q = res['indicators']['quote'][0]; ts = res['timestamp']
+        hr = horas['chart']['result'][0]; hq = hr['indicators']['quote'][0]; hts = hr['timestamp']
+    except (KeyError, IndexError, TypeError):
+        return payload
+    dia = lambda t: datetime.fromtimestamp(int(t), timezone.utc).date()
+    for i in huecos(payload):
+        k = [j for j, t in enumerate(hts) if dia(t) == dia(ts[i]) and hq['close'][j] is not None]
+        if not k:
+            continue
+        q['close'][i] = hq['close'][k[-1]]
+        q['open'][i] = q['open'][i] if q['open'][i] is not None else hq['open'][k[0]]
+        q['high'][i] = max(hq['high'][j] for j in k if hq['high'][j] is not None) if q['high'][i] is None else q['high'][i]
+        q['low'][i] = min(hq['low'][j] for j in k if hq['low'][j] is not None) if q['low'][i] is None else q['low'][i]
+        q['volume'][i] = q['volume'][i] if q['volume'][i] is not None else sum(hq['volume'][j] or 0 for j in k)
+        adj = res['indicators'].get('adjclose')
+        if adj and adj[0]['adjclose'][i] is None:
+            adj[0]['adjclose'][i] = q['close'][i]
+    return payload
+
+
+def _get_json(url: str, timeout: int = 25) -> Dict:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'}), timeout=timeout) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def completa(payload: Dict, host: str, sym_url: str) -> Dict:
+    """Si hay huecos, pide las barras horarias de los últimos cinco días y los rellena. Sin red o sin datos, deja la respuesta como estaba."""
+    if not huecos(payload):
+        return payload
+    try:
+        return rellena(payload, _get_json(f'https://{host}/v8/finance/chart/{sym_url}?range=5d&interval=60m'))
+    except (OSError, ValueError):
+        return payload
+
+
 def fetch_one(sym: str, rng: str = '3y', tries: int = 5, timeout: int = 25) -> Optional[Bars]:
     for k in range(tries):
         if throttled():
             ERRORS[sym] = 'HTTP 429 (se abandona: Yahoo limita las peticiones desde esta IP)'
             return None
         _wait_pause()
-        url = URL.format(host=HOSTS[k % len(HOSTS)], sym=urllib.parse.quote(sym.replace('.', '-'), safe=''), span=span(rng))        # ^GSPC, EURUSD=X, GC=F… con la codificación de URL
+        sym_url = urllib.parse.quote(sym.replace('.', '-'), safe='')
+        url = URL.format(host=HOSTS[k % len(HOSTS)], sym=sym_url, span=span(rng))        # ^GSPC, EURUSD=X, GC=F… con la codificación de URL
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                b = parse(json.loads(r.read().decode('utf-8')))
+                b = parse(completa(json.loads(r.read().decode('utf-8')), HOSTS[k % len(HOSTS)], sym_url))
             _ok()
             return drop_open_bar(b) if b is not None else None
         except urllib.error.HTTPError as e:

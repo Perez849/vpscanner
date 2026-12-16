@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-16-1255",
+  "cuando": "2026-12-16T12:55:00Z",
+  "tipo": "preapertura",
+  "titular": "La banca española arrastra al Ibex por el ciberataque a Redsys mientras Wall Street apunta a un rebote: nada que comprar",
+  "hoy": "Nada que comprar: la cartera está vacía y ninguna lección fuerte se activa. Se vigila el miedo: si el VIX cierra en 28 o más y llega un día de −2 % en el S&P 500, se compra al cierre («panico»). Con los futuros subiendo un 1,5 %, hoy no es lo probable.",
+  "accion": "vigilar",
+  "vivas": 0
+ },
+ {
   "id": "2026-12-16-0755",
   "cuando": "2026-12-16T07:55:00Z",
   "tipo": "mañana",

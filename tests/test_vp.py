@@ -425,6 +425,15 @@ def test_data_parse():
     assert b4['t'][-1] == ts[-1] and b4['c'][-1] == 99.5
     b5 = data.parse({'chart': {'result': [{'meta': {'regularMarketPrice': 99.5, 'regularMarketTime': ts[-1] + 3 * 86400}, 'timestamp': ts, 'indicators': {'quote': [q4]}}], 'error': None}})
     assert b5['t'][-1] == ts[-2]                                           # un precio de otro día no rellena la barra
+    q6 = {k: list(v) for k, v in q.items()}                                 # hueco en una sesión ya cerrada (no la última): se rellena con las barras horarias
+    for k in q6: q6[k][9] = None
+    p6 = {'chart': {'result': [{'meta': {}, 'timestamp': ts, 'indicators': {'quote': [q6]}}], 'error': None}}
+    assert data.huecos(p6) == [3, 9]                                     # la 3 ya venía vacía en esta prueba
+    hts = [ts[9] - ts[9] % 86400 + 3600 * (h + 9) for h in range(7)]          # siete horas del mismo día
+    hq = {'open': [20.0 + h for h in range(7)], 'high': [21.0 + h for h in range(7)], 'low': [19.0 + h for h in range(7)], 'close': [20.5 + h for h in range(6)] + [None], 'volume': [100] * 7}
+    b6 = data.parse(data.rellena(p6, {'chart': {'result': [{'timestamp': hts, 'indicators': {'quote': [hq]}}]}}))
+    k9 = list(b6['t']).index(ts[9])
+    assert len(b6['c']) == 11 and b6['c'][k9] == 25.5 and b6['o'][k9] == 20.0 and b6['h'][k9] == 26.0 and b6['l'][k9] == 19.0
     assert data.span('3y', 1.7e9).startswith('period1=') and data.span('6mo') == 'range=6mo'
     last = int(datetime(2023, 11, 15, 14, 30, tzinfo=timezone.utc).timestamp())
     b2 = {'t': np.array([last - 86400, last]), 'o': np.ones(2), 'h': np.ones(2), 'l': np.ones(2), 'c': np.ones(2), 'v': np.ones(2), 'name': 'x'}

@@ -20,10 +20,11 @@ from . import data, europa
 def _raw(sym: str, rng: str = '1y'):
     """Barras tal cual las da Yahoo, incluida la de hoy aunque la sesión no haya terminado (para las alertas en vivo y los valores de otras bolsas)."""
     for host in data.HOSTS:
-        url = data.URL.format(host=host, sym=urllib.parse.quote(sym, safe='.'), span=data.span(rng))
+        sym_url = urllib.parse.quote(sym, safe='.')
+        url = data.URL.format(host=host, sym=sym_url, span=data.span(rng))
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': data.UA, 'Accept': 'application/json'}), timeout=25) as r:
-                return data.parse(json.loads(r.read().decode('utf-8')))
+                return data.parse(data.completa(json.loads(r.read().decode('utf-8')), host, sym_url))
         except (OSError, ValueError):
             continue
     return None

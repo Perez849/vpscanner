@@ -1,27 +1,26 @@
 {
- "actualizado": "2026-12-16T07:55:00Z",
+ "actualizado": "2026-12-16T12:55:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-16T07:55:00Z",
-  "tipo": "mañana",
-  "titular": "Wall Street cierra con −1,3 % y la banca regional se hunde; los futuros rebotan y el BCE sube el jueves: *nada que comprar*",
+  "cuando": "2026-12-16T12:55:00Z",
+  "tipo": "preapertura",
+  "titular": "La banca española arrastra al Ibex por el ciberataque a Redsys mientras Wall Street apunta a un rebote: *nada que comprar*",
   "hoy": {
    "accion": "vigilar",
-   "texto": "Nada que comprar: la cartera está vacía y ninguna lección fuerte se activa. Se vigila el miedo: si el VIX (25,4) cierra en 28 o más y llega un día de −2 % en el S&P 500, se compra al cierre el Nasdaq-100 o el sector no tecnológico más castigado del mes, hoy la banca regional («panico»). Con los futuros al alza, no es lo probable hoy."
+   "texto": "Nada que comprar: la cartera está vacía y ninguna lección fuerte se activa. Se vigila el miedo: si el VIX cierra en 28 o más y llega un día de −2 % en el S&P 500, se compra al cierre («panico»). Con los futuros subiendo un 1,5 %, hoy no es lo probable."
   },
-  "pulso": "Wall Street cerró el martes peor de lo que iba a una hora del final: el S&P 500 cae un 1,3 % (6.893 puntos), el Dow un 1,6 %, a su mínimo de seis meses, y el Nasdaq un 0,9 %. La subida de Oracle se apagó ante las apuestas por más subidas de tipos tras los precios industriales, y la banca regional volvió a caer (KRE −2,1 %); Nvidia perdió un 3,6 %. Esta mañana los futuros rebotan (S&P 500 +1,5 %, Nasdaq-100 +2 % a las 8:50) después de que Trump dijera que habló con Xi sobre Nvidia, mientras Asia cae (Hang Seng −1,6 %, Nikkei −1,1 %). Europa abre tras cuatro sesiones a la baja, pendiente del BCE del jueves.",
+  "pulso": "Europa encadena su quinta caída: el Ibex pierde un 1,3 % a mediodía (unos 18.640 puntos) y el Euro Stoxx 50 un 0,7 %, con la banca española abajo (Santander −2,1 %, Unicaja −2,6 %) por el ciberataque a Redsys y a la espera de que el BCE suba los tipos mañana. Lo único que sube con fuerza es STMicro (+7,2 %), por un contrato con Amazon. En EE. UU., los futuros rebotan (S&P 500 +1,5 %, Nasdaq-100 +2,2 %) después de que Trump respaldara al consejero delegado de Nvidia y dijera que habló con Xi sobre chips. A las 14:30 se publican las ventas minoristas de noviembre y esta noche presenta resultados Micron.",
   "cambios": [
-   "La cartera empieza vacía: las cuatro ventas de ayer se apuntan al cierre real del martes, con el S&P 500 en −1,3 %.",
-   "Alertas: ningún gigante se mueve un 10 %. El trigo (+6,4 %) y el maíz (+4,4 %) saltan por un cambio de contrato del futuro, no por un movimiento real: sus fondos apenas se mueven.",
-   "Barrido: la banca regional de EE. UU. (−9,6 % frente al S&P 500 en veinte sesiones) queda descartada sin miedo alto. Puma, Oracle y la defensa europea (Rheinmetall) ya estaban descartadas; la biotecnología (+13 %), la defensa de EE. UU. (+9 %) y los medios (+8 %) son rachas ya en el precio, explicadas en sus temas.",
-   "Dos compras de empresas en Europa, descartadas: Gerresheimer (conversaciones sin oferta) e Imperial Brands (rechaza la primera oferta de Altria y Japan Tobacco).",
-   "Miedo y tipos: el VIX sube a 25,4, a 2,6 puntos de 28. Europa suma −1,8 % en tres sesiones, lejos de −3 % («europa»). El bono a 10 años baja 0,21 puntos en diez sesiones: solo vigilancia («segundo», débil)."
+   "Alertas: el trigo y el maíz siguen marcando un cambio de contrato, no un movimiento real. Europa suma −1,8 % en tres sesiones con el VIX en 25,4: ni la racha llega a −3 % ni el miedo a 28 («europa»).",
+   "Nuevo descarte: la banca española, que cae un 2 % por el ciberataque a Redsys.",
+   "Barrido: STMicro (+7,2 %) queda descartada. La defensa europea (+18 % en veinte sesiones) es una racha ya en el precio, explicada en su tema; hoy Rheinmetall cede un 3,5 %. Puma y Oracle siguen descartadas; la biotecnología, la defensa de EE. UU. y los medios, sin hechos nuevos.",
+   "Sin cambios en las ideas: la cartera sigue vacía."
   ],
   "hechos": [
    {
-    "titulo": "Wall Street cierra con −1,3 % y la banca regional se hunde",
-    "detalle": "El S&P 500 cae un 1,3 % (6.893 puntos), el Dow un 1,6 % (47.714, mínimo de seis meses) y el Nasdaq un 0,9 %. La subida de Oracle (+9,9 %) no sostuvo al resto: pesaron las apuestas por más subidas de tipos y los bancos. El fondo de bancos regionales (KRE) cae un 2,1 % y lleva más de diez sesiones seguidas a la baja; el índice de bancos regionales KBW está ya más de un 20 % por debajo de su máximo del verano, según Bloomberg.",
-    "efecto": "El VIX sube a 25,4. Un sector hundido en un mes solo se compra con el miedo alto: descartada, pero sería el vehículo de un pánico.",
+    "titulo": "El ciberataque a Redsys pesa sobre la banca española",
+    "detalle": "Redsys, la red de pagos de los grandes bancos españoles, reconoció el 14 de diciembre una intrusión detectada el 30 de noviembre que expuso número, fecha y código de seguridad de al menos 500.000 tarjetas introducidas a mano en tiendas en línea; fuentes bancarias citadas por la prensa hablan de dos a tres millones. Algunos bancos ya bloquean tarjetas. Hoy, Santander −2,1 %, BBVA −2,0 %, CaixaBank −2,1 %, Sabadell −2,4 % y Unicaja −2,6 % a mediodía.",
+    "efecto": "Caída de un sector en un día sin miedo alto: descartada.",
     "tono": "riesgo",
     "temas": [
      "tipos"
@@ -29,43 +28,33 @@
     "nuevo": true
    },
    {
-    "titulo": "Los futuros rebotan tras la llamada de Trump con Xi",
-    "detalle": "A las 8:50 (hora española), los futuros del S&P 500 suben un 1,5 % y los del Nasdaq-100 un 2 %. Trump dijo que habló con Xi sobre las acusaciones contra el consejero delegado de Nvidia; Pekín asegura que EE. UU. está dispuesto a vender más chips a China, pero es su versión y Washington no lo ha confirmado: rumor. Nvidia había suspendido el lunes envíos a China de chips permitidos, según Reuters. El secretario de Comercio, Lutnick, comparece ante el Senado el jueves 17 por el control de exportaciones.",
-    "efecto": "Rebote de futuros, no un hecho consumado: no hay idea.",
-    "tono": "neutro",
-    "temas": [
-     "china",
-     "ia"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "El BCE subirá los tipos el jueves; la inflación española, en el 4,0 %",
-    "detalle": "El mercado da por hecha una subida de un cuarto de punto, hasta el 2,75 %, el jueves a las 14:15; casi la mitad de los economistas consultados por Reuters cree que será la última por ahora. En España, el INE confirma que la inflación de noviembre bajó al 4,0 % (desde el 4,9 %), por los carburantes; la subyacente, al 2,6 %.",
-    "efecto": "Una subida descontada no es un hecho nuevo. Se vigila el tono para 2027.",
-    "tono": "neutro",
+    "titulo": "Europa, quinta caída antes del BCE",
+    "detalle": "A mediodía, el Ibex cae un 1,3 % (unos 18.640 puntos), el Euro Stoxx 50 un 0,7 % y el DAX un 0,8 %. El BCE decide mañana a las 14:15 y el mercado da por hecha una subida hasta el 2,75 %.",
+    "efecto": "Tres sesiones suman −1,8 % en el Euro Stoxx 50, lejos del −3 % con miedo alto que sería idea.",
+    "tono": "riesgo",
     "temas": [
      "tipos"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Imperial Brands rechaza la primera oferta de Altria y Japan Tobacco",
-    "detalle": "El consejo la consideró baja, según el Financial Times; los dos compradores preparan una mejor antes del 24 de diciembre y Altria dice que pagaría en efectivo. Imperial cerró el martes en 3.648 peniques (−1,2 %), Altria cayó un 3,0 % y Japan Tobacco cae un 3,4 % hoy en Tokio.",
-    "efecto": "Descartada: el entrenamiento no mide comprar a la empresa objetivo tras un rechazo.",
+    "titulo": "STMicro sube un 7 % por un contrato con Amazon",
+    "detalle": "Suministrará a Amazon Web Services láseres para las conexiones ópticas de sus centros de datos de inteligencia artificial y da a Amazon opciones sobre acciones valoradas en más de 543 millones de dólares. Compra además tecnología láser de Almae Technologies.",
+    "efecto": "Contrato de una empresa, ya en el precio: descartada.",
     "tono": "neutro",
     "temas": [
-     "consumo"
+     "ia"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Gerresheimer, en conversaciones con el capital riesgo",
-    "detalle": "La empresa alemana de envases para farmacia confirma conversaciones «en una fase muy temprana» para una posible compra; según Bloomberg, One Rock y CD&R estudian ofrecer unos 45 € por acción. Cerró el martes en 37,52 € (+4,3 %).",
-    "efecto": "Sin oferta no hay hecho consumado: descartada.",
+    "titulo": "Wall Street apunta a un rebote; Micron, esta noche",
+    "detalle": "Los futuros del S&P 500 suben un 1,5 % y los del Nasdaq-100 un 2,2 %, tras la caída del martes (S&P 500 −1,3 %). Trump respaldó al consejero delegado de Nvidia y dijo haber hablado con Xi sobre chips; que EE. UU. venderá más chips a China es la versión de Pekín, sin confirmar. A las 14:30 se publican las ventas minoristas de noviembre (se espera que no varíen) y Micron presenta resultados tras el cierre. El petróleo sube a 77,3 $.",
+    "efecto": "Un rebote de futuros no es un hecho consumado: no hay idea.",
     "tono": "neutro",
     "temas": [
-     "salud"
+     "ia",
+     "china"
     ],
     "nuevo": true
    }
@@ -1513,6 +1502,38 @@
  "descartes": [
   {
    "fecha": "2026-12-16",
+   "titulo": "Comprar la banca española tras caer un 2 % por el ciberataque a Redsys",
+   "por_que": "A mediodía, Santander cae un 2,1 % (9,93 €), BBVA un 2,0 %, CaixaBank un 2,1 %, Sabadell un 2,4 % y Unicaja un 2,6 %. La prensa lo achaca al ciberataque a Redsys, la red de pagos de los bancos españoles, que expuso los datos de al menos 500.000 tarjetas (fuentes bancarias hablan de dos a tres millones) y que se reconoció el 14 de diciembre, y a la espera del BCE del jueves. Es la caída de un sector entero en un día, sin miedo alto (VIX 24,5): en Europa no se compra («europa»). Y «ataque» (débil) habla de que suben las empresas de ciberseguridad, no de comprar a las atacadas.",
+   "leccion": "«europa» y «ataque» (débil).",
+   "tipo": "europa",
+   "valores": [
+    "SAN.MC",
+    "BBVA.MC",
+    "CABK.MC",
+    "SAB.MC",
+    "UNI.MC"
+   ],
+   "temas": [
+    "tipos"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Comprar STMicroelectronics tras subir un 7 % por su contrato con Amazon",
+   "por_que": "STMicro sube un 7,2 % en París (40,05 €) tras anunciar que desarrollará y suministrará a Amazon Web Services láseres para las conexiones ópticas de los centros de datos de inteligencia artificial, con opciones sobre acciones para Amazon valoradas en más de 543 millones de dólares. Es un contrato de una empresa, celebrado ya en el precio el mismo día: lo que dé en ventas tardará años en verse («empresa», débil), y en Europa un salto así no sigue por sí solo («europa»).",
+   "leccion": "«empresa» (débil) y «europa».",
+   "tipo": "empresa",
+   "valores": [
+    "STMPA.PA"
+   ],
+   "temas": [
+    "ia"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-16",
    "titulo": "Comprar Gerresheimer porque el capital riesgo estudia comprarla",
    "por_que": "Gerresheimer (envases para farmacia) confirmó el martes conversaciones «en una fase muy temprana» con fondos de capital riesgo; según Bloomberg, One Rock y CD&R estudian ofrecer unos 45 € por acción, pero no hay oferta, ni precio, ni plazos. La acción cerró el martes en 37,52 € (+4,3 %; +10 % en dos sesiones). Es una subida por una noticia propia que aún no es un hecho consumado, y en Europa un salto así de una empresa no sigue por sí solo («empresa», débil, y «europa»). Comprar esperando la oferta sería apostar por un rumor.",
    "leccion": "«empresa» (débil) y «europa».",
@@ -1522,8 +1543,7 @@
    ],
    "temas": [
     "salud"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -1536,8 +1556,7 @@
    ],
    "temas": [
     "consumo"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -1550,8 +1569,7 @@
    ],
    "temas": [
     "tipos"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-15",
@@ -2603,6 +2621,10 @@
   {
    "cuando": "2026-12-16T07:55:00Z",
    "resumen": "Mañana del 16-dic. Cartera vacía y sin ideas nuevas: VIX en 25,4. Wall Street cerró con −1,3 % y la banca regional se hunde (descarte); los futuros rebotan tras la llamada de Trump con Xi; el BCE sube el jueves; Gerresheimer e Imperial Brands, descartadas."
+  },
+  {
+   "cuando": "2026-12-16T12:55:00Z",
+   "resumen": "Preapertura del 16-dic. Sin ideas nuevas: VIX en 24,5. La banca española cae un 2 % por el ciberataque a Redsys (descarte) y Europa encadena cinco caídas antes del BCE; STMicro sube un 7 % por Amazon (descarte); los futuros de Wall Street rebotan un 1,5 %."
   }
  ],
  "temas": [
