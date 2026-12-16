@@ -1,17 +1,16 @@
 {
- "generado": 1797366732,
+ "generado": 1797407044,
  "ideas": {
   "2026-12-08-indice-cheniere-roivant": {
    "estado": "cerrada",
    "desde": "2026-12-08",
-   "hasta": "2026-12-14",
+   "hasta": "2026-12-15",
    "por_valor": {
     "LNG": {
      "ref": 325.79,
-     "ahora": 314.0,
-     "pct": -3.62,
+     "ahora": 304.16,
+     "pct": -6.64,
      "serie": [
-      274.98,
       272.96,
       273.61,
       276.28,
@@ -70,16 +69,16 @@
       323.4,
       320.84,
       309.21,
-      314.0
+      314.0,
+      304.16
      ],
-     "i0": 55
+     "i0": 54
     },
     "ROIV": {
      "ref": 46.6,
-     "ahora": 43.94,
-     "pct": -5.71,
+     "ahora": 43.53,
+     "pct": -6.59,
      "serie": [
-      38.99,
       38.22,
       36.82,
       36.13,
@@ -138,13 +137,14 @@
       45.8,
       43.25,
       43.69,
-      43.94
+      43.94,
+      43.53
      ],
-     "i0": 55
+     "i0": 54
     }
    },
-   "media": -4.67,
-   "spy": -3.72,
+   "media": -6.62,
+   "spy": -4.94,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -152,14 +152,13 @@
   "2026-12-07-panico-petroleras": {
    "estado": "cerrada",
    "desde": "2026-12-07",
-   "hasta": "2026-12-14",
+   "hasta": "2026-12-15",
    "por_valor": {
     "XOP": {
      "ref": 170.39,
-     "ahora": 155.69,
-     "pct": -8.63,
+     "ahora": 152.07,
+     "pct": -10.75,
      "serie": [
-      184.75,
       181.61,
       182.65,
       184.05,
@@ -218,13 +217,14 @@
       169.98,
       166.84,
       157.24,
-      155.69
+      155.69,
+      152.07
      ],
-     "i0": 54
+     "i0": 53
     }
    },
-   "media": -8.63,
-   "spy": -3.29,
+   "media": -10.75,
+   "spy": -4.52,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -380,14 +380,13 @@
   "2026-11-19-panico-miedo": {
    "estado": "cerrada",
    "desde": "2026-11-20",
-   "hasta": "2026-12-14",
+   "hasta": "2026-12-15",
    "por_valor": {
     "QQQ": {
      "ref": 608.45,
-     "ahora": 631.8,
-     "pct": 3.84,
+     "ahora": 626.53,
+     "pct": 2.97,
      "serie": [
-      741.47,
       747.46,
       741.21,
       741.1,
@@ -446,13 +445,14 @@
       653.69,
       632.6,
       640.57,
-      631.8
+      631.8,
+      626.53
      ],
-     "i0": 44
+     "i0": 43
     }
    },
-   "media": 3.84,
-   "spy": 1.1,
+   "media": 2.97,
+   "spy": -0.18,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -460,14 +460,13 @@
   "2026-11-17-veto-chips": {
    "estado": "cerrada",
    "desde": "2026-11-18",
-   "hasta": "2026-12-14",
+   "hasta": "2026-12-15",
    "por_valor": {
     "SMH": {
      "ref": 459.54,
-     "ahora": 414.88,
-     "pct": -9.72,
+     "ahora": 409.58,
+     "pct": -10.87,
      "serie": [
-      596.03,
       607.46,
       601.41,
       600.52,
@@ -526,16 +525,16 @@
       435.76,
       413.49,
       427.03,
-      414.88
+      414.88,
+      409.58
      ],
-     "i0": 42
+     "i0": 41
     },
     "AMAT": {
      "ref": 352.3,
-     "ahora": 297.27,
-     "pct": -15.62,
+     "ahora": 290.13,
+     "pct": -17.65,
      "serie": [
-      464.24,
       472.46,
       474.38,
       474.25,
@@ -594,16 +593,16 @@
       325.98,
       296.9,
       309.87,
-      297.27
+      297.27,
+      290.13
      ],
-     "i0": 42
+     "i0": 41
     },
     "LRCX": {
      "ref": 211.67,
-     "ahora": 174.49,
-     "pct": -17.57,
+     "ahora": 171.27,
+     "pct": -19.09,
      "serie": [
-      302.28,
       310.96,
       307.28,
       307.16,
@@ -662,13 +661,14 @@
       191.72,
       177.87,
       182.15,
-      174.49
+      174.49,
+      171.27
      ],
-     "i0": 42
+     "i0": 41
     }
    },
-   "media": -14.3,
-   "spy": -4.49,
+   "media": -15.87,
+   "spy": -5.7,
    "indice": "SPY",
    "pendiente": false,
    "hipotetica": false
@@ -1040,32 +1040,31 @@
  },
  "alertas": [
   "Trigo +6.4 % en el futuro continuo, pero su fondo (WEAT) solo +0.5 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "Maíz +4.5 % en el futuro continuo, pero su fondo (CORN) solo -0.2 %: probable cambio de contrato, no un movimiento real. No se atiende.",
-  "ORCL +10.6 %: Sus competidoras, +1.7 % frente al S&P 500 en la misma sesión. No se compran por contagio (lección «contagio»)."
+  "Maíz +4.4 % en el futuro continuo, pero su fondo (CORN) solo -0.4 %: probable cambio de contrato, no un movimiento real. No se atiende."
  ],
  "metricas": {
-  "spy_1d": -0.007018478574684739,
-  "spy_3d": -0.015586218600079915,
-  "vix": 24.389999389648438,
+  "spy_1d": -0.012703773523975781,
+  "spy_3d": -0.021222459132906768,
+  "vix": 25.4,
   "vix_prev": 24.610000610351562,
-  "tnx_1d": -0.020000457763671875,
-  "tnx_10d": -0.21500015258789062,
+  "tnx_1d": -0.02000020599365193,
+  "tnx_10d": -0.21499990081787068,
   "racha": 2,
-  "oil_1d": -0.019736827213004293,
-  "oil_fondo": -0.012888830006477114,
+  "oil_1d": -0.018575785273083012,
+  "oil_fondo": -0.01682493787905548,
   "trigo_1d": 0.06430260047281333,
-  "trigo_fondo": 0.004689008503517389,
-  "maiz_1d": 0.044679600235155714,
-  "maiz_fondo": -0.0017804561404343167,
-  "oro_1d": 0.012006668342089633,
-  "oro_fondo": 0.013567564734286996,
-  "chips_rel": 0.006570144992726679,
+  "trigo_fondo": 0.004935822802983436,
+  "maiz_1d": 0.04350382128159902,
+  "maiz_fondo": -0.0035608534190724184,
+  "oro_1d": 0.013145056026751645,
+  "oro_fondo": 0.01124169493413274,
+  "chips_rel": -7.101634402362222e-05,
   "eu_fecha": "2026-12-15",
-  "eu_1d": -0.011003859778087044,
-  "ibex_1d": -0.007366529597518712,
-  "eu_3d": -0.018405635222084493,
+  "eu_1d": -0.011003827628674578,
+  "ibex_1d": -0.007366570676157536,
+  "eu_3d": -0.018405603313282337,
   "eu_racha3": true,
-  "ibex_3d": -0.018936971022492144,
+  "ibex_3d": -0.018937011622305655,
   "ibex_racha3": true,
   "eu_vix_prev": 24.610000610351562
  }
