@@ -61,6 +61,16 @@ def parse(payload: Dict) -> Optional[Bars]:
         return None
     arr = np.array([[np.nan if x is None else x for x in col] for col in cols], dtype=np.float64)
     t = np.array(ts, dtype=np.int64)
+    meta = res.get('meta', {})
+    px, pt = meta.get('regularMarketPrice'), meta.get('regularMarketTime')
+    if len(t) and not np.isfinite(arr[3, -1]) and px and pt and t[-1] <= pt < t[-1] + 86400:
+        # Yahoo deja a veces vacía la barra de la última sesión aunque ya dé su precio final en `meta`: se rellena con él
+        arr[3, -1] = px
+        for k in (0, 1, 2):
+            if not np.isfinite(arr[k, -1]):
+                arr[k, -1] = px
+        if not np.isfinite(arr[4, -1]):
+            arr[4, -1] = meta.get('regularMarketVolume') or 0
     ok = np.isfinite(arr).all(axis=0) & (arr[3] > 0) & (arr[1] >= arr[2])
     if ok.sum() < 5:
         return None
@@ -68,7 +78,6 @@ def parse(payload: Dict) -> Optional[Bars]:
     order = np.argsort(t)
     t, arr = t[order], arr[:, order]
     keep = np.concatenate([[True], np.diff(t) > 0])                    # sin marcas repetidas
-    meta = res.get('meta', {})
     o_, h_, l_, c_ = arr[0][keep], arr[1][keep], arr[2][keep], arr[3][keep]
     b: Bars = {'t': t[keep], 'o': o_, 'h': np.maximum.reduce([h_, o_, c_]), 'l': np.minimum.reduce([l_, o_, c_]), 'c': c_, 'v': arr[4][keep]}      # un máximo por debajo del cierre o un mínimo por encima (error de dato de Yahoo) falsearía las velas
     b['name'] = meta.get('longName') or meta.get('shortName') or ''        # type: ignore[assignment]

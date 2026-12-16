@@ -884,7 +884,7 @@
     "XBI"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.08,
    "e20": null,
    "e60": null
   },
@@ -897,7 +897,7 @@
     "BE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -4.81,
    "e20": null,
    "e60": null
   },
@@ -910,7 +910,7 @@
     "CBK.DE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 5.2,
    "e20": null,
    "e60": null
   },
@@ -923,7 +923,7 @@
     "GRE.MC"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 2.38,
    "e20": null,
    "e60": null
   },
@@ -936,7 +936,7 @@
     "SNDK"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -4.14,
    "e20": null,
    "e60": null
   },
@@ -949,7 +949,7 @@
     "TSLA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 6.44,
    "e20": null,
    "e60": null
   },
@@ -962,7 +962,7 @@
     "VWS.CO"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 7.12,
    "e20": null,
    "e60": null
   },
@@ -975,7 +975,7 @@
     "XOP"
    ],
    "dada": true,
-   "e5": null,
+   "e5": -6.5,
    "e20": null,
    "e60": null,
    "conviccion": 2,
@@ -1217,6 +1217,45 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-16-comprar-gerresheimer-porque-el-capital-riesgo-es",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar Gerresheimer porque el capital riesgo estudia comprarla",
+   "tipo": "empresa",
+   "valores": [
+    "GXI.DE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-16-comprar-imperial-brands-esperando-una-oferta-mej",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar Imperial Brands esperando una oferta mejor de Altria y Japan Tobacco",
+   "tipo": "opa",
+   "valores": [
+    "IMB.L"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-16-comprar-la-banca-regional-de-ee-uu-tras-caer-un-",
+   "fecha": "2026-12-16",
+   "titulo": "Comprar la banca regional de EE. UU. tras caer un 10 % más que el S&P 500 en un mes",
+   "tipo": "caido",
+   "valores": [
+    "KRE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1272,5 +1311,5 @@
    }
   }
  },
- "generado": 1797366759
+ "generado": 1797407067
 }

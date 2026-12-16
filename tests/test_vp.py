@@ -420,6 +420,11 @@ def test_data_parse():
     b3 = data.parse({'chart': {'result': [{'meta': {}, 'timestamp': ts, 'indicators': {'quote': [q2]}}], 'error': None}})
     assert (b3['h'] >= np.maximum(b3['o'], b3['c'])).all() and (b3['l'] <= np.minimum(b3['o'], b3['c'])).all()
     assert data.parse({'chart': {'result': None, 'error': {'code': 'Not Found'}}}) is None
+    q4 = {k: list(v[:-1]) + [None] for k, v in q.items()}                  # última barra vacía, con el precio final en `meta` (pasa en Yahoo)
+    b4 = data.parse({'chart': {'result': [{'meta': {'regularMarketPrice': 99.5, 'regularMarketTime': ts[-1] + 23400}, 'timestamp': ts, 'indicators': {'quote': [q4]}}], 'error': None}})
+    assert b4['t'][-1] == ts[-1] and b4['c'][-1] == 99.5
+    b5 = data.parse({'chart': {'result': [{'meta': {'regularMarketPrice': 99.5, 'regularMarketTime': ts[-1] + 3 * 86400}, 'timestamp': ts, 'indicators': {'quote': [q4]}}], 'error': None}})
+    assert b5['t'][-1] == ts[-2]                                           # un precio de otro día no rellena la barra
     assert data.span('3y', 1.7e9).startswith('period1=') and data.span('6mo') == 'range=6mo'
     last = int(datetime(2023, 11, 15, 14, 30, tzinfo=timezone.utc).timestamp())
     b2 = {'t': np.array([last - 86400, last]), 'o': np.ones(2), 'h': np.ones(2), 'l': np.ones(2), 'c': np.ones(2), 'v': np.ones(2), 'name': 'x'}
