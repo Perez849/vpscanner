@@ -1,78 +1,47 @@
 {
- "actualizado": "2026-12-17T07:55:00Z",
+ "actualizado": "2026-12-17T12:55:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-17T07:55:00Z",
-  "tipo": "mañana",
-  "titular": "Los chips tiran de Wall Street y Asia; hoy, *el BCE a las 14:15 y los resultados de Micron*",
+  "cuando": "2026-12-17T12:55:00Z",
+  "tipo": "preapertura",
+  "titular": "Europa corta la racha y los futuros suben con Nvidia; *el BCE decide a las 14:15*",
   "hoy": {
    "accion": "nada",
-   "texto": "Nada que comprar: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja (VIX 23,8) y Europa, con cinco caídas, no llega a pánico («europa»). Hoy, el BCE a las 14:15 (se espera subida al 2,75 %) y Micron tras el cierre de Wall Street."
+   "texto": "Nada que comprar antes de la apertura: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja (VIX 23,8 al cierre de ayer) y Europa rebota. Lo que queda del día: el BCE a las 14:15, Lutnick en el Senado y Micron tras el cierre."
   },
-  "pulso": "Wall Street rompió ayer la racha: el S&P 500 sube un 1,2 % (6.974), el Nasdaq-100 un 2,0 % y el Dow un 0,4 %, tras cinco caídas seguidas. Lo empujan los chips: Micron +7,9 % por su acuerdo con Apple, Jabil +21 % por resultados y AMD +9 % por rumores de ventas a China. El miedo cede (VIX 23,8) y el bono a 10 años sube al 4,89 %. En Asia, el Nikkei gana un 3,0 % y Taiwán un 3,4 %, según la prensa. El Brent sube un 3,6 %, a 86,2 $, por ataques a petroleros en Ormuz. Europa viene de su quinta caída (Ibex 18.643,8; Euro Stoxx 50 5.948,7) y espera al BCE.",
+  "pulso": "Europa rompe cinco caídas: el Euro Stoxx 50 sube un 1,4 % (6.031) y el Ibex un 1,0 % (18.822), con los chips (ASML, Infineon, STMicro) y la energía al frente. Los futuros de Wall Street suben: el Nasdaq-100 entre un 1,4 % y un 1,9 % y el S&P 500 en torno a un 1 %, según la prensa. Nvidia gana cerca de un 5 % antes de abrir y Micron un 3,6 %. El Brent sigue cerca de 86 $ tras los ataques a petroleros en Ormuz. A las 14:30 llegan las peticiones de paro y la Fed de Filadelfia; el mercado espera unas 194.000 peticiones.",
   "cambios": [
-   "Alertas: Jabil (+21 %) y sus competidoras de fabricación electrónica y redes ópticas (Celestica, TTM, Fabrinet, Ciena) suben juntas: descartadas por «empresa» y «contagio». Western Digital, Seagate, SanDisk, Entegris y Everpure (+11 % a +12 %) suben con la memoria: ya descartadas ayer con Micron, sin hecho nuevo.",
-   "Oro: −2,7 % en el futuro continuo y −1,2 % en su fondo (GLD), cambio de contrato; hoy recupera un 1,8 %. No se atiende.",
-   "Barrido: los chips (+4,4 % frente al índice) suben por Micron, Jabil y AMD: contratos, resultados y un rumor, nada consumado («estructural»). Las aerolíneas (−3,2 %) caen por el petróleo y la energía (−5 % en cinco sesiones) por la semana anterior de crudo barato: sin norma detrás y sin miedo alto no son idea. Stellantis y Puma (−28 % en veinte sesiones), en calma, no se compran («caido», «norma»). STMicro, ya explicada.",
-   "Fuerza en veinte sesiones: defensa europea (+17,5 %), biotecnología de EE. UU. (+12,7 %) y medios y telecos (+8,3 %): ya en el precio («tendencia»). Sería idea un hecho nuevo y consumado: un contrato firmado de un programa europeo, una compra de una biotecnológica anunciada en firme.",
-   "Europa: el Euro Stoxx 50 y el Ibex llevan −2,1 % en tres sesiones, con el VIX en 25,4 el día anterior: no llegan a −3 % ni a miedo de 28. No se compra («europa»).",
-   "Tipos: el bono a 10 años de EE. UU. queda 0,18 puntos por debajo de hace diez sesiones; hace falta −0,30 para la vigilancia de constructoras («segundo», débil). La banca regional (−9,6 % frente al S&P 500 en veinte sesiones) sigue sin miedo alto: no se compra («caido»)."
+   "Alertas: sin cambios desde la mañana. Jabil y sus competidoras, y la memoria, ya descartadas; el oro, cambio de contrato.",
+   "Europa: el Euro Stoxx 50 vuelve a subir y su caída en tres sesiones se queda en −0,7 % (Ibex −1,0 %): ni −3 % ni miedo alto. No se compra («europa»).",
+   "Barrido: las bolsas europeas caen hoy (Euronext −2,9 %, Deutsche Börse −1,9 %) sin un hecho nuevo detrás que haya encontrado; la rebaja de Kepler a Deutsche Börse es de la semana pasada. Sin norma no es idea. Puma rebota un 2,3 %, sin hecho nuevo: sigue sin comprarse («caido»).",
+   "El resto del barrido (chips, energía, aerolíneas, defensa europea, biotecnología, medios y telecos) mide el cierre de ayer de Wall Street y ya se atendió en la mañana."
   ],
   "hechos": [
    {
-    "titulo": "Los chips rompen la racha bajista de Wall Street",
-    "detalle": "El S&P 500 sube un 1,17 % (6.974,08), el Nasdaq-100 un 2,0 % y el Dow un 0,43 % (47.916,42), que corta cinco caídas seguidas. El fondo de semiconductores SOXX gana un 6,6 %: Micron +7,9 % (801,79 $) por su acuerdo de 8.500 millones con Apple y AMD +9,3 % por informaciones de posibles ventas a China, sin confirmar.",
-    "efecto": "Rebote apoyado en contratos y rumores, con el bono subiendo: no cambia el fondo de tipos altos.",
+    "titulo": "Europa corta cinco caídas seguidas",
+    "detalle": "El Euro Stoxx 50 sube un 1,4 % (6.030,7) y el Ibex un 1,0 % (18.821,5) a media sesión. El Stoxx 600 venía de perder casi un 4 % en cinco sesiones, según Reuters. Suben los chips y la energía; en el Ibex, ACS y Merlin.",
+    "efecto": "Rebote sin hecho nuevo, antes del BCE.",
     "tono": "neutro",
     "temas": [
-     "ia"
+     "tipos"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Jabil sube un 21 % al disparar su previsión por la IA",
-    "detalle": "Ganó 4,96 $ por acción en su primer trimestre fiscal (4,05 esperados) y eleva su previsión del año a 50.400 millones de ventas, de los que 27.600 serán de inteligencia artificial (+92 %), según la prensa. Celestica, TTM, Fabrinet y Ciena suben entre un 11 % y un 14 % con ella.",
-    "efecto": "La demanda de los centros de datos sigue fuerte en los proveedores; ya está en el precio.",
-    "tono": "oportunidad",
-    "temas": [
-     "ia"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Micron presenta resultados hoy tras el cierre",
-    "detalle": "Prometió para el trimestre 61.500 millones de ventas (más o menos 1.500) y 38,15 $ por acción, con un margen bruto del 86,25 %; el consenso espera algo más, unos 61.800 millones, según la prensa. La acción ya subió un 7,9 % ayer.",
-    "efecto": "El dato decide si el rebote de los chips sigue; comprar antes es apostar.",
+    "titulo": "Nvidia sube antes de abrir por Lutnick y un rumor de financiación",
+    "detalle": "Nvidia gana cerca de un 5 % antes de la apertura. El secretario de Comercio, Howard Lutnick, comparece hoy en el Senado sobre los controles a la exportación de chips; además, la prensa habla de una financiación de 17.000 millones para que Anthropic compre chips de Nvidia, sin cerrar. Aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic.",
+    "efecto": "Rumor y comparecencia: descartado.",
     "tono": "neutro",
     "temas": [
-     "ia"
+     "ia",
+     "china"
     ],
     "nuevo": true
    },
    {
-    "titulo": "El petróleo sube por ataques a petroleros en Ormuz",
-    "detalle": "El Brent cierra en 86,18 $ (+3,6 %) y el WTI en 78,34 $ (+3,0 %). La Guardia Revolucionaria iraní asegura que cuatro petroleros arden en el estrecho de Ormuz, algo no confirmado de forma independiente; los inventarios de EE. UU. también bajaron. En Asia, el Brent llegó a 88 $, según la prensa.",
-    "efecto": "Vuelve la prima de guerra después de una semana de caídas: malo para aerolíneas, sin norma que dé idea.",
-    "tono": "riesgo",
-    "temas": [
-     "iran"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Golpes a la defensa de EE. UU.: Sentinel y Lockheed",
-    "detalle": "La Fuerza Aérea eleva el coste del misil Sentinel de Northrop a más de 185.000 millones de dólares, más del doble, y lo retrasa unos cinco años: Northrop −2,5 %. Morgan Stanley rebaja el precio objetivo de Lockheed de 835 a 696 $: −1,7 %. El fondo de defensa ITA cae un 1,5 %.",
-    "efecto": "Problemas propios dentro de un sector que ya descontaba mucho: descartado.",
-    "tono": "riesgo",
-    "temas": [
-     "defensa"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "El BCE decide hoy y Europa llega con cinco caídas",
-    "detalle": "Los 73 economistas de la encuesta de Reuters esperan que el BCE suba el tipo de depósito al 2,75 % a las 14:15, la tercera subida del año; también publica previsiones nuevas y decide el Banco de Inglaterra. El Ibex cerró ayer en 18.643,8 (−1,24 %, quinta caída seguida) y el Euro Stoxx 50 en 5.948,7.",
-    "efecto": "La subida ya está en el precio; mueve lo que diga Lagarde sobre marzo.",
+    "titulo": "El BCE, a las 14:15; el paro de EE. UU., a las 14:30",
+    "detalle": "Se espera que el BCE suba el tipo de depósito un cuarto de punto, al 2,75 %, con previsiones nuevas y la rueda de prensa de Lagarde a las 14:45. En EE. UU., las peticiones semanales de paro (se esperan unas 194.000, frente a 193.000) y el índice de la Fed de Filadelfia. Micron presenta resultados tras el cierre.",
+    "efecto": "La subida ya está en el precio; mueve lo que digan de marzo.",
     "tono": "neutro",
     "temas": [
      "tipos"
@@ -1523,6 +1492,21 @@
  "descartes": [
   {
    "fecha": "2026-12-17",
+   "titulo": "Comprar Nvidia antes de la comparecencia de Lutnick",
+   "por_que": "Nvidia sube cerca de un 5 % antes de la apertura por dos cosas sin confirmar: lo que diga hoy en el Senado el secretario de Comercio, Howard Lutnick, sobre los controles a la exportación de chips, y una información de prensa sobre una financiación de 17.000 millones de dólares para que Anthropic compre sus chips, con Goldman Sachs, Apollo y Blackstone en la negociación, que no está cerrada. Aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic. Es un rumor y una comparecencia: comprar por lo que se anuncia no ha funcionado («decision»), y un contrato de una empresa ya entra en el precio al abrir («empresa», débil).",
+   "leccion": "«decision» y «empresa» (débil).",
+   "tipo": "decision",
+   "valores": [
+    "NVDA"
+   ],
+   "temas": [
+    "ia",
+    "china"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-17",
    "titulo": "Comprar Jabil tras subir un 21 % por sus resultados",
    "por_que": "Jabil sube un 21,0 % (287,42 $) tras ganar 4,96 $ por acción en su primer trimestre fiscal, frente a 4,05 $ esperados, con ventas un 51 % mayores (unos 12.500 millones), y elevar su previsión del año a 50.400 millones de ventas, 27.600 de ellos por la inteligencia artificial (+92 %), según la prensa. Son los resultados de una empresa, celebrados en el precio el mismo día («empresa», débil). Sus competidoras suben con ella (Celestica +13,1 %, TTM +12,0 %, Fabrinet +10,7 %, Ciena +13,7 %): no se compran por contagio («contagio»).",
    "leccion": "«empresa» (débil) y «contagio».",
@@ -1536,8 +1520,7 @@
    ],
    "temas": [
     "ia"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-17",
@@ -1551,8 +1534,7 @@
    "temas": [
     "ia",
     "china"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-17",
@@ -1566,8 +1548,7 @@
    ],
    "temas": [
     "defensa"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -2729,6 +2710,10 @@
   {
    "cuando": "2026-12-17T07:55:00Z",
    "resumen": "Mañana del 17-dic. Sin ideas nuevas: VIX en 23,8. Wall Street rebota un 1,2 % con los chips; Jabil (+21 % por resultados), AMD (+9 % por un rumor sobre China) y Northrop y Lockheed (caídas propias), descartadas. Hoy, el BCE a las 14:15 y Micron tras el cierre."
+  },
+  {
+   "cuando": "2026-12-17T12:55:00Z",
+   "resumen": "Preapertura del 17-dic. Sin ideas nuevas: VIX en 23,8. Europa corta cinco caídas (Euro Stoxx 50 +1,4 %) y los futuros suben; Nvidia (+5 % antes de abrir por Lutnick y un rumor de financiación), descartada. El BCE a las 14:15."
   }
  ],
  "temas": [
