@@ -12,7 +12,7 @@
    ],
    "dada": false,
    "e5": 0.16,
-   "e20": null,
+   "e20": -1.19,
    "e60": null
   },
   {
@@ -28,7 +28,7 @@
    ],
    "dada": true,
    "e5": -1.75,
-   "e20": null,
+   "e20": 15.21,
    "e60": null,
    "conviccion": 2,
    "comprada": false
@@ -45,7 +45,7 @@
    ],
    "dada": false,
    "e5": 2.42,
-   "e20": null,
+   "e20": 0.71,
    "e60": null
   },
   {
@@ -60,7 +60,7 @@
    ],
    "dada": false,
    "e5": 0.9,
-   "e20": null,
+   "e20": -0.11,
    "e60": null
   },
   {
@@ -75,7 +75,7 @@
    ],
    "dada": false,
    "e5": -6.94,
-   "e20": null,
+   "e20": -7.62,
    "e60": null
   },
   {
@@ -90,7 +90,7 @@
    ],
    "dada": false,
    "e5": -5.04,
-   "e20": null,
+   "e20": -0.95,
    "e60": null
   },
   {
@@ -103,7 +103,7 @@
    ],
    "dada": true,
    "e5": -1.11,
-   "e20": null,
+   "e20": 2.08,
    "e60": null,
    "conviccion": 2,
    "comprada": false
@@ -990,7 +990,7 @@
     "CHTR"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 1.23,
    "e20": null,
    "e60": null
   },
@@ -1003,7 +1003,7 @@
     "CMCSA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -2.83,
    "e20": null,
    "e60": null
   },
@@ -1016,7 +1016,7 @@
     "STLAM.MI"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -10.04,
    "e20": null,
    "e60": null
   },
@@ -1030,7 +1030,7 @@
     "ROIV"
    ],
    "dada": true,
-   "e5": null,
+   "e5": -4.12,
    "e20": null,
    "e60": null,
    "conviccion": 1,
@@ -1315,18 +1315,62 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-17-comprar-amd-por-la-posible-vuelta-de-sus-ventas-",
+   "fecha": "2026-12-17",
+   "titulo": "Comprar AMD por la posible vuelta de sus ventas a China",
+   "tipo": "decision",
+   "valores": [
+    "AMD"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-17-comprar-jabil-tras-subir-un-21-por-sus-resultado",
+   "fecha": "2026-12-17",
+   "titulo": "Comprar Jabil tras subir un 21 % por sus resultados",
+   "tipo": "empresa",
+   "valores": [
+    "JBL",
+    "CLS",
+    "TTMI",
+    "FN",
+    "CIEN"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-17-comprar-northrop-y-lockheed-tras-su-caida",
+   "fecha": "2026-12-17",
+   "titulo": "Comprar Northrop y Lockheed tras su caída",
+   "tipo": "caido",
+   "valores": [
+    "NOC",
+    "LMT"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
   "dadas": {
-   "n": 0,
-   "e20": null,
-   "aciertos": 0
+   "n": 2,
+   "e20": 8.64,
+   "aciertos": 2
   },
   "descartadas": {
-   "n": 0,
-   "e20": null,
-   "aciertos": 0
+   "n": 5,
+   "e20": -1.83,
+   "aciertos": 4
   }
  },
  "calibracion": {
@@ -1370,5 +1414,5 @@
    }
   }
  },
- "generado": 1797451915
+ "generado": 1797493474
 }

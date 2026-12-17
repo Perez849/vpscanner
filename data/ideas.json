@@ -1,26 +1,38 @@
 {
- "actualizado": "2026-12-16T20:25:00Z",
+ "actualizado": "2026-12-17T07:55:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-16T20:25:00Z",
-  "tipo": "cierre",
-  "titular": "Wall Street rebota con los chips de memoria y Stellantis se hunde un 9 %; el Ibex encadena cinco caídas: *no se compra al cierre*",
+  "cuando": "2026-12-17T07:55:00Z",
+  "tipo": "mañana",
+  "titular": "Los chips tiran de Wall Street y Asia; hoy, *el BCE a las 14:15 y los resultados de Micron*",
   "hoy": {
    "accion": "nada",
-   "texto": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. Wall Street sube y el miedo baja (VIX 23,5); el Ibex lleva −4,2 % en cinco sesiones, pero sin miedo alto no es compra («europa»). Mañana, el BCE a las 14:15."
+   "texto": "Nada que comprar: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja (VIX 23,8) y Europa, con cinco caídas, no llega a pánico («europa»). Hoy, el BCE a las 14:15 (se espera subida al 2,75 %) y Micron tras el cierre de Wall Street."
   },
-  "pulso": "Wall Street sube un 1,3 % (S&P 500) a media hora del cierre, con el Nasdaq-100 +2,2 % y los chips +5 %: Micron gana un 7,8 % tras un acuerdo de 8.500 millones con Apple, según la prensa, y la memoria y el almacenamiento suben entre un 10 % y un 12 %. Las ventas minoristas de noviembre no variaron, lo que mantiene las apuestas por más subidas de tipos: el bono a 10 años sube a 4,89 %. El miedo cede (VIX 23,5, −7,7 %). Europa cerró antes con su quinta caída (Ibex −1,2 %, Euro Stoxx 50 −1,0 %) y Stellantis se hundió un 9 %. El petróleo sube un 3,5 %, a 78,7 $.",
+  "pulso": "Wall Street rompió ayer la racha: el S&P 500 sube un 1,2 % (6.974), el Nasdaq-100 un 2,0 % y el Dow un 0,4 %, tras cinco caídas seguidas. Lo empujan los chips: Micron +7,9 % por su acuerdo con Apple, Jabil +21 % por resultados y AMD +9 % por rumores de ventas a China. El miedo cede (VIX 23,8) y el bono a 10 años sube al 4,89 %. En Asia, el Nikkei gana un 3,0 % y Taiwán un 3,4 %, según la prensa. El Brent sube un 3,6 %, a 86,2 $, por ataques a petroleros en Ormuz. Europa viene de su quinta caída (Ibex 18.643,8; Euro Stoxx 50 5.948,7) y espera al BCE.",
   "cambios": [
-   "Alertas en vivo: Western Digital, Seagate, SanDisk, Entegris, Ciena y Everpure suben entre un 10 % y un 13 %, todas con la memoria y los chips: sus competidoras suben con ellas y no se compran por contagio. Descartadas junto a Micron.",
-   "Barrido: Stellantis (−9 %) descartada. Las aerolíneas caen un 3,2 % por el petróleo (+3,5 %, por una caída inesperada de inventarios en EE. UU. y un ataque con dron a un petrolero cerca de Basora, según la prensa): no hay norma detrás y sin miedo alto un sector castigado no rebota. La energía lleva −5 % en cinco sesiones por el petróleo de la semana pasada, sin norma detrás. STMicro y la defensa europea, ya explicadas.",
-   "Europa: el Ibex suma −2,1 % en tres sesiones y −4,2 % en cinco, y el Euro Stoxx 50 −2,1 % en tres, con el VIX en 25,4 ayer: ni −3 % en tres sesiones ni miedo de 28. No se compra («europa»).",
-   "Tipos: el bono a 10 años sube 0,05 puntos hoy y queda 0,18 por debajo de hace diez sesiones: solo vigilancia («segundo», débil)."
+   "Alertas: Jabil (+21 %) y sus competidoras de fabricación electrónica y redes ópticas (Celestica, TTM, Fabrinet, Ciena) suben juntas: descartadas por «empresa» y «contagio». Western Digital, Seagate, SanDisk, Entegris y Everpure (+11 % a +12 %) suben con la memoria: ya descartadas ayer con Micron, sin hecho nuevo.",
+   "Oro: −2,7 % en el futuro continuo y −1,2 % en su fondo (GLD), cambio de contrato; hoy recupera un 1,8 %. No se atiende.",
+   "Barrido: los chips (+4,4 % frente al índice) suben por Micron, Jabil y AMD: contratos, resultados y un rumor, nada consumado («estructural»). Las aerolíneas (−3,2 %) caen por el petróleo y la energía (−5 % en cinco sesiones) por la semana anterior de crudo barato: sin norma detrás y sin miedo alto no son idea. Stellantis y Puma (−28 % en veinte sesiones), en calma, no se compran («caido», «norma»). STMicro, ya explicada.",
+   "Fuerza en veinte sesiones: defensa europea (+17,5 %), biotecnología de EE. UU. (+12,7 %) y medios y telecos (+8,3 %): ya en el precio («tendencia»). Sería idea un hecho nuevo y consumado: un contrato firmado de un programa europeo, una compra de una biotecnológica anunciada en firme.",
+   "Europa: el Euro Stoxx 50 y el Ibex llevan −2,1 % en tres sesiones, con el VIX en 25,4 el día anterior: no llegan a −3 % ni a miedo de 28. No se compra («europa»).",
+   "Tipos: el bono a 10 años de EE. UU. queda 0,18 puntos por debajo de hace diez sesiones; hace falta −0,30 para la vigilancia de constructoras («segundo», débil). La banca regional (−9,6 % frente al S&P 500 en veinte sesiones) sigue sin miedo alto: no se compra («caido»)."
   ],
   "hechos": [
    {
-    "titulo": "Micron firma con Apple y la memoria se dispara",
-    "detalle": "Micron sube un 7,8 % (801 $) tras un acuerdo de 8.500 millones de dólares con Apple para fabricar memoria en EE. UU., según la prensa. Western Digital +10,3 %, Seagate +10,6 %, SanDisk +11,9 %; el fondo de semiconductores (SMH) +5,4 %. Micron presenta resultados esta noche, según la prensa.",
-    "efecto": "Contrato de una empresa, ya en el precio, y resultados a la vista: descartada.",
+    "titulo": "Los chips rompen la racha bajista de Wall Street",
+    "detalle": "El S&P 500 sube un 1,17 % (6.974,08), el Nasdaq-100 un 2,0 % y el Dow un 0,43 % (47.916,42), que corta cinco caídas seguidas. El fondo de semiconductores SOXX gana un 6,6 %: Micron +7,9 % (801,79 $) por su acuerdo de 8.500 millones con Apple y AMD +9,3 % por informaciones de posibles ventas a China, sin confirmar.",
+    "efecto": "Rebote apoyado en contratos y rumores, con el bono subiendo: no cambia el fondo de tipos altos.",
+    "tono": "neutro",
+    "temas": [
+     "ia"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "Jabil sube un 21 % al disparar su previsión por la IA",
+    "detalle": "Ganó 4,96 $ por acción en su primer trimestre fiscal (4,05 esperados) y eleva su previsión del año a 50.400 millones de ventas, de los que 27.600 serán de inteligencia artificial (+92 %), según la prensa. Celestica, TTM, Fabrinet y Ciena suben entre un 11 % y un 14 % con ella.",
+    "efecto": "La demanda de los centros de datos sigue fuerte en los proveedores; ya está en el precio.",
     "tono": "oportunidad",
     "temas": [
      "ia"
@@ -28,42 +40,42 @@
     "nuevo": true
    },
    {
-    "titulo": "Stellantis se hunde un 9 % por retrasar pagos a proveedores",
-    "detalle": "Cierra en 2,58 € en Milán, su mínimo desde 2021, tras una caída del 8 % el lunes. Según Reuters, aplaza a 2027 pagos a proveedores para guardar caja, sin desmentido de la empresa; parará nueve plantas norteamericanas en el primer trimestre. Barclays la rebaja a infraponderar. Renault cae un 2,2 % y Volkswagen un 3,0 %.",
-    "efecto": "Problema propio sin miedo alto, y sus competidoras también caen: descartada.",
-    "tono": "riesgo",
-    "temas": [
-     "china"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Europa, quinta caída seguida antes del BCE",
-    "detalle": "El Ibex cierra en 18.643,8 puntos (−1,24 %), en niveles de junio, y pierde un 4,2 % en cinco sesiones; el Euro Stoxx 50, en 5.948,7 (−1,0 %). Pesa la banca, con el ciberataque a Redsys de fondo. El BCE decide mañana a las 14:15 y se da por hecha una subida hasta el 2,75 %.",
-    "efecto": "Sin miedo alto: no se compra («europa»).",
-    "tono": "riesgo",
-    "temas": [
-     "tipos"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Ventas minoristas planas y bono al alza",
-    "detalle": "Las ventas minoristas de noviembre no variaron, según la prensa: los consumidores gastaron en otras cosas lo que ahorraron en gasolina. El dato mantiene las apuestas por más subidas de la Fed y el bono a 10 años sube a 4,89 %.",
-    "efecto": "Solo vigilancia.",
+    "titulo": "Micron presenta resultados hoy tras el cierre",
+    "detalle": "Prometió para el trimestre 61.500 millones de ventas (más o menos 1.500) y 38,15 $ por acción, con un margen bruto del 86,25 %; el consenso espera algo más, unos 61.800 millones, según la prensa. La acción ya subió un 7,9 % ayer.",
+    "efecto": "El dato decide si el rebote de los chips sigue; comprar antes es apostar.",
     "tono": "neutro",
     "temas": [
-     "tipos"
+     "ia"
     ],
     "nuevo": true
    },
    {
-    "titulo": "El petróleo sube un 3,5 %",
-    "detalle": "El crudo de Texas sube a 78,7 $ por una caída inesperada de los inventarios de EE. UU. y un ataque con dron a un petrolero cerca de Basora (Irak), según la prensa. Las aerolíneas de EE. UU. caen un 3,2 % frente al S&P 500.",
-    "efecto": "Sin norma detrás y sin miedo alto: no es idea.",
-    "tono": "neutro",
+    "titulo": "El petróleo sube por ataques a petroleros en Ormuz",
+    "detalle": "El Brent cierra en 86,18 $ (+3,6 %) y el WTI en 78,34 $ (+3,0 %). La Guardia Revolucionaria iraní asegura que cuatro petroleros arden en el estrecho de Ormuz, algo no confirmado de forma independiente; los inventarios de EE. UU. también bajaron. En Asia, el Brent llegó a 88 $, según la prensa.",
+    "efecto": "Vuelve la prima de guerra después de una semana de caídas: malo para aerolíneas, sin norma que dé idea.",
+    "tono": "riesgo",
     "temas": [
      "iran"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "Golpes a la defensa de EE. UU.: Sentinel y Lockheed",
+    "detalle": "La Fuerza Aérea eleva el coste del misil Sentinel de Northrop a más de 185.000 millones de dólares, más del doble, y lo retrasa unos cinco años: Northrop −2,5 %. Morgan Stanley rebaja el precio objetivo de Lockheed de 835 a 696 $: −1,7 %. El fondo de defensa ITA cae un 1,5 %.",
+    "efecto": "Problemas propios dentro de un sector que ya descontaba mucho: descartado.",
+    "tono": "riesgo",
+    "temas": [
+     "defensa"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "El BCE decide hoy y Europa llega con cinco caídas",
+    "detalle": "Los 73 economistas de la encuesta de Reuters esperan que el BCE suba el tipo de depósito al 2,75 % a las 14:15, la tercera subida del año; también publica previsiones nuevas y decide el Banco de Inglaterra. El Ibex cerró ayer en 18.643,8 (−1,24 %, quinta caída seguida) y el Euro Stoxx 50 en 5.948,7.",
+    "efecto": "La subida ya está en el precio; mueve lo que diga Lagarde sobre marzo.",
+    "tono": "neutro",
+    "temas": [
+     "tipos"
     ],
     "nuevo": true
    }
@@ -1510,6 +1522,54 @@
  ],
  "descartes": [
   {
+   "fecha": "2026-12-17",
+   "titulo": "Comprar Jabil tras subir un 21 % por sus resultados",
+   "por_que": "Jabil sube un 21,0 % (287,42 $) tras ganar 4,96 $ por acción en su primer trimestre fiscal, frente a 4,05 $ esperados, con ventas un 51 % mayores (unos 12.500 millones), y elevar su previsión del año a 50.400 millones de ventas, 27.600 de ellos por la inteligencia artificial (+92 %), según la prensa. Son los resultados de una empresa, celebrados en el precio el mismo día («empresa», débil). Sus competidoras suben con ella (Celestica +13,1 %, TTM +12,0 %, Fabrinet +10,7 %, Ciena +13,7 %): no se compran por contagio («contagio»).",
+   "leccion": "«empresa» (débil) y «contagio».",
+   "tipo": "empresa",
+   "valores": [
+    "JBL",
+    "CLS",
+    "TTMI",
+    "FN",
+    "CIEN"
+   ],
+   "temas": [
+    "ia"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-17",
+   "titulo": "Comprar AMD por la posible vuelta de sus ventas a China",
+   "por_que": "AMD sube un 9,3 % (454,45 $) por informaciones de prensa sobre posibles ventas de chips a China, sin confirmación oficial: es un rumor. Aun confirmado, sería el anuncio de una decisión que se veía venir («decision»: comprar por lo anunciado no ha funcionado), y hoy el secretario de Comercio, Howard Lutnick, comparece en el Senado sobre los controles a la exportación, según la prensa.",
+   "leccion": "«decision» y «empresa» (débil).",
+   "tipo": "decision",
+   "valores": [
+    "AMD"
+   ],
+   "temas": [
+    "ia",
+    "china"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-17",
+   "titulo": "Comprar Northrop y Lockheed tras su caída",
+   "por_que": "Northrop cae un 2,5 % (544,36 $) después de que la Fuerza Aérea de EE. UU. elevase el coste del misil Sentinel a más de 185.000 millones de dólares, más del doble de lo previsto, con unos cinco años de retraso; Lockheed cae un 1,7 % (578,30 $) tras rebajar Morgan Stanley su precio objetivo de 835 a 696 $, según la prensa. Son problemas propios, sin miedo alto (VIX 23,8): la grande caída no se compra («caido»).",
+   "leccion": "«caido».",
+   "tipo": "caido",
+   "valores": [
+    "NOC",
+    "LMT"
+   ],
+   "temas": [
+    "defensa"
+   ],
+   "nuevo": true
+  },
+  {
    "fecha": "2026-12-16",
    "titulo": "Comprar Stellantis tras hundirse un 9 % por retrasar pagos a proveedores",
    "por_que": "Stellantis cae un 9,0 % en Milán (2,58 €, su mínimo desde que nació en 2021) y un 17 % en dos sesiones. Según Reuters, retrasa a 2027 parte de los pagos a proveedores para guardar caja, y la empresa no lo ha desmentido; además, parará nueve plantas de Norteamérica en el primer trimestre. Barclays rebaja su recomendación. Es un problema propio y el miedo no está alto (VIX 23,5): en Europa la grande caída sin miedo no se compra («caido», «europa»). Sus competidoras también caen (Renault −2,2 %, Volkswagen −3,0 %), así que no hay trasvase de negocio («rival»).",
@@ -1520,13 +1580,12 @@
    ],
    "temas": [
     "china"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
    "titulo": "Comprar Micron y la memoria tras el acuerdo con Apple",
-   "por_que": "Micron sube un 7,8 % (801 $) tras firmar, según la prensa, un acuerdo de 8.500 millones de dólares con Apple para fabricar memoria en EE. UU., y arrastra a todo el almacenamiento: Western Digital +10,3 %, Seagate +10,6 %, SanDisk +11,9 %. Es un contrato de una empresa, ya celebrado en el precio el mismo día («empresa», débil), y Micron presenta resultados esta noche, según la prensa: comprar antes es apostar al dato. Las competidoras que suben con el líder no se compran por contagio («contagio»).",
+   "por_que": "Micron sube un 7,8 % (801 $) tras firmar, según la prensa, un acuerdo de 8.500 millones de dólares con Apple para fabricar memoria en EE. UU., y arrastra a todo el almacenamiento: Western Digital +10,3 %, Seagate +10,6 %, SanDisk +11,9 %. Es un contrato de una empresa, ya celebrado en el precio el mismo día («empresa», débil), y Micron presenta resultados el jueves 17 tras el cierre: comprar antes es apostar al dato. Las competidoras que suben con el líder no se compran por contagio («contagio»).",
    "leccion": "«empresa» (débil) y «contagio».",
    "tipo": "empresa",
    "valores": [
@@ -1537,8 +1596,7 @@
    ],
    "temas": [
     "ia"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-16",
@@ -2667,6 +2725,10 @@
   {
    "cuando": "2026-12-16T20:25:00Z",
    "resumen": "Cierre del 16-dic. Nada que comprar al cierre: VIX en 23,5. Wall Street rebota un 1,3 % con la memoria (Micron firma con Apple; descarte); Stellantis se hunde un 9 % por retrasar pagos (descarte); el Ibex encadena cinco caídas antes del BCE."
+  },
+  {
+   "cuando": "2026-12-17T07:55:00Z",
+   "resumen": "Mañana del 17-dic. Sin ideas nuevas: VIX en 23,8. Wall Street rebota un 1,2 % con los chips; Jabil (+21 % por resultados), AMD (+9 % por un rumor sobre China) y Northrop y Lockheed (caídas propias), descartadas. Hoy, el BCE a las 14:15 y Micron tras el cierre."
   }
  ],
  "temas": [
@@ -2674,8 +2736,8 @@
    "id": "iran",
    "titulo": "La guerra con Irán y el petróleo",
    "desde": "28 de febrero de 2026",
-   "actualizado": "2026-12-15",
-   "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel.",
+   "actualizado": "2026-12-17",
+   "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel. El 16 de diciembre el Brent sube un 3,6 %, a 86,2 $, después de que la Guardia Revolucionaria asegurase que cuatro petroleros arden en Ormuz (no confirmado de forma independiente).",
    "ganan": "Si sigue la guerra: petroleras (XOP), gas licuado (Cheniere) y defensa. Si llega la paz: aerolíneas, cruceros, químicas y Europa, que importa la energía.",
    "pierden": "Lo contrario en cada caso.",
    "en_precio": "Las petroleras (XOP) caen un 9 % en una semana y las aerolíneas suben un 10 % en un día: el mercado ya descuenta la posibilidad de la paz, no la paz.",
@@ -2694,8 +2756,8 @@
    "id": "defensa",
    "titulo": "El rearme: defensa en Europa y EE. UU.",
    "desde": "2022, y con más fuerza desde 2025",
-   "actualizado": "2026-12-15",
-   "que_pasa": "Europa sube su gasto militar con programas de varios años que llegan a la década de 2030, y la guerra con Irán mantiene la demanda en EE. UU. En veinte sesiones, la defensa europea ha subido un 18 % más que su índice y la de EE. UU. un 9 % más que el S&P 500. Hoy Morgan Stanley mantiene su recomendación y prevé que el sector siga creciendo hasta 2027, aunque rebaja lo que paga por cada euro de beneficio. Hace unas semanas Rumanía encargó 66 blindados Lynx a Rheinmetall (738 millones). En EE. UU., Trump amenaza con vetar la ley de defensa si limita la guerra con Irán. El mismo dinero público llega a la industria y a las constructoras europeas: Alemania aprobó en 2025 un fondo de 500.000 millones para infraestructuras, además de sacar la defensa del límite de deuda.",
+   "actualizado": "2026-12-17",
+   "que_pasa": "Europa sube su gasto militar con programas de varios años que llegan a la década de 2030, y la guerra con Irán mantiene la demanda en EE. UU. En veinte sesiones, la defensa europea ha subido un 18 % más que su índice y la de EE. UU. un 9 % más que el S&P 500. Hoy Morgan Stanley mantiene su recomendación y prevé que el sector siga creciendo hasta 2027, aunque rebaja lo que paga por cada euro de beneficio. Hace unas semanas Rumanía encargó 66 blindados Lynx a Rheinmetall (738 millones). En EE. UU., Trump amenaza con vetar la ley de defensa si limita la guerra con Irán. El mismo dinero público llega a la industria y a las constructoras europeas: Alemania aprobó en 2025 un fondo de 500.000 millones para infraestructuras, además de sacar la defensa del límite de deuda. El 16 de diciembre la defensa de EE. UU. cae: la Fuerza Aérea eleva el coste del misil Sentinel de Northrop a más de 185.000 millones, más del doble, con unos cinco años de retraso, y Morgan Stanley rebaja el precio objetivo de Lockheed de 835 a 696 $.",
    "ganan": "Fabricantes de armas, munición, blindados y electrónica: Rheinmetall, Leonardo, Thales, Hensoldt, Indra; Lockheed, RTX, Northrop.",
    "pierden": "Las cuentas públicas europeas, que tienen que pagarlo.",
    "en_precio": "Mucho: el sector lleva meses subiendo y sube aunque caiga el mercado.",
@@ -2730,8 +2792,8 @@
    "id": "ia",
    "titulo": "Cómo se paga la inteligencia artificial",
    "desde": "noviembre de 2026",
-   "actualizado": "2026-12-15",
-   "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030. La IA también mueve sectores que no son tecnología: las eléctricas que venden luz a centros de datos (Constellation y Vistra suben un 11 % en la semana del 3 de diciembre; Vistra firma con un campus de centros de datos en el oeste de Texas, y la luz cara para los hogares pone a estas compañías bajo la lupa de los reguladores), los centros de datos en bolsa (Equinix, American Tower) y, en contra, las empresas de servicios que la IA puede sustituir (Teleperformance, centros de llamadas). El fondo de medios y telecos de EE. UU. es, sobre todo, Meta y Alphabet.",
+   "actualizado": "2026-12-17",
+   "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030. La IA también mueve sectores que no son tecnología: las eléctricas que venden luz a centros de datos (Constellation y Vistra suben un 11 % en la semana del 3 de diciembre; Vistra firma con un campus de centros de datos en el oeste de Texas, y la luz cara para los hogares pone a estas compañías bajo la lupa de los reguladores), los centros de datos en bolsa (Equinix, American Tower) y, en contra, las empresas de servicios que la IA puede sustituir (Teleperformance, centros de llamadas). El fondo de medios y telecos de EE. UU. es, sobre todo, Meta y Alphabet. El 16 de diciembre Micron firma un acuerdo de 8.500 millones con Apple para fabricar memoria en EE. UU. y Jabil eleva a 27.600 millones su previsión de ventas por la IA: los proveedores de los centros de datos siguen vendiendo más.",
    "ganan": "Las empresas con caja propia y contratos firmados (Oracle dice estarlo; Broadcom bate).",
    "pierden": "Las nubes de alquiler endeudadas (CoreWeave, Nebius), los fabricantes de servidores (Dell) y los de equipos para fabricar chips (Applied Materials, Lam).",
    "en_precio": "El Nasdaq-100 (QQQ) está un 17 % por debajo de su máximo de los últimos tres meses, y los chips han caído con más fuerza.",
