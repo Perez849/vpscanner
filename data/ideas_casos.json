@@ -1347,6 +1347,36 @@
    "e60": null
   },
   {
+   "id": "2026-12-17-comprar-los-chips-tras-la-subida-por-las-ventas-",
+   "fecha": "2026-12-17",
+   "titulo": "Comprar los chips tras la subida por las ventas a China",
+   "tipo": "decision",
+   "valores": [
+    "NVDA",
+    "AMD",
+    "ARM",
+    "MPWR",
+    "COHR"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-17-comprar-moderna-tras-su-avance-en-la-vacuna-cont",
+   "fecha": "2026-12-17",
+   "titulo": "Comprar Moderna tras su avance en la vacuna contra el cáncer de vejiga",
+   "tipo": "empresa",
+   "valores": [
+    "MRNA"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-17-comprar-northrop-y-lockheed-tras-su-caida",
    "fecha": "2026-12-17",
    "titulo": "Comprar Northrop y Lockheed tras su caída",
@@ -1427,5 +1457,5 @@
    }
   }
  },
- "generado": 1797510966
+ "generado": 1797538290
 }

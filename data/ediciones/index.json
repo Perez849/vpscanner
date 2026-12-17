@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-17-2025",
+  "cuando": "2026-12-17T20:25:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street se dispara un 3 % con los chips y el BCE sube al 2,75 %: no se compra al cierre",
+  "hoy": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo se desploma (VIX 20,2) y lo que sube son chips por una puerta abierta a China y un ensayo intermedio de Moderna, nada consumado. Micron publica sus resultados después del cierre.",
+  "accion": "nada",
+  "vivas": 0
+ },
+ {
   "id": "2026-12-17-1255",
   "cuando": "2026-12-17T12:55:00Z",
   "tipo": "preapertura",
