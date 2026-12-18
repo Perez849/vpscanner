@@ -7,6 +7,8 @@ def planning(p,models,last,ledger,confirmed,stamp):
     first=dates.searchsorted('2018-01-02')
     stop=dates.get_loc(last)
     paths={}
+    members={}
+    returns={}
     journal=ledger.setdefault('confirmedBaskets',{})
     close=p['c'].values
     op=p['o'].values
@@ -17,14 +19,44 @@ def planning(p,models,last,ledger,confirmed,stamp):
         # Cada fila contiene los retornos a 1..15 cierres de la MISMA cesta.
         # Una fila al final del histórico solo incluye cierres ya observados.
         rows=[]
+        members[name]=[]
+        returns[name]=[]
         for i in range(first,stop):
             tickers=ids[i]
             ratio=close[i+1:min(i+H,stop)+1,tickers]/op[i+1,tickers]
             if not np.isfinite(ratio).all() or np.any(ratio<=0):
                 raise ValueError('Precios incompletos para el plan de '+name+' '+dates[i])
+            members[name].append(list(p['c'].columns[tickers]))
+            returns[name].append(np.rint((ratio[-1]-1)*1e7).astype(int).tolist())
             rows.append(np.rint((ratio.mean(axis=1)-1)*1e7).astype(int).tolist())
         paths[name]=rows
     if confirmed and last==dates[-1]:
         journal.setdefault(last,dict(stamp=stamp,**basket))
+    # Valorar exclusivamente los títulos de la primera lista publicada.
+    # Conservar el rendimiento de vencimiento para planes de más de 50 sesiones.
+    confirmed_data={}
+    for day,record in sorted(journal.items()):
+        if day not in dates or day>last:
+            continue
+        i=dates.get_loc(day)
+        end=min(stop,i+H)
+        marks={}
+        if end>i:
+            for name in paths:
+                if name in record.get('settled',{}):
+                    marks[name]=record['settled'][name]
+                    continue
+                names=record.get(name,[])
+                cols=p['c'].columns.get_indexer(names)
+                if not names or (cols<0).any():
+                    continue
+                ratios=close[end,cols]/op[i+1,cols]
+                if not np.isfinite(ratios).all() or (ratios<=0).any():
+                    continue
+                marks[name]=dict(asof=dates[end],gross=float(ratios.mean()-1))
+                if end==i+H:
+                    record.setdefault('settled',{})[name]=marks[name]
+        confirmed_data[day]=dict(stamp=record['stamp'],marks=marks,
+                                 **{key:record[key] for key in paths if key in record})
     return dict(days=list(dates[first:stop+1]),spy=p['spy'].values[first:stop+1].round(6).tolist(),
-                paths=paths,confirmed={k:journal[k] for k in sorted(journal)[-50:]})
+                paths=paths,members=members,returns=returns,confirmed=confirmed_data)

@@ -105,6 +105,21 @@ class Checks(unittest.TestCase):
         plan=planning(self.p,self.m,self.dt[-1],journal,True,'second')
         self.assertEqual(plan['confirmed'][self.dt[-1]]['stamp'],'first')
         self.assertEqual(len(plan['confirmed'][self.dt[-1]]['Tendencia']),4)
+    def test_frozen_plan(self):
+        day=self.dt[-17]
+        names=list(self.p['c'].columns[:4])
+        journal={'confirmedBaskets':{day:dict(stamp='frozen',Tendencia=names)}}
+        plan=planning(self.p,self.m,self.dt[-1],journal,False,'later')
+        mark=plan['confirmed'][day]['marks']['Tendencia']
+        self.assertEqual(mark['asof'],self.dt[-2])
+        self.assertAlmostEqual(mark['gross'],(self.p['c'][names].iloc[-2]/self.p['o'][names].iloc[-16]).mean()-1)
+        self.assertEqual(len(plan['members']['Adaptativo'][-1]),5)
+        for key in plan['paths']:
+            np.testing.assert_allclose([np.mean(row) for row in plan['returns'][key]],
+                [row[-1] for row in plan['paths'][key]],atol=1.01)
+        self.assertIn('settled',journal['confirmedBaskets'][day])
+        encode(plan)
+
     def test_brief(self):
         book={}
         sample=dict(stamp='2026-12-17T15:40+00:00',date='2026-12-17',stage='Intradiaria',ref='SPY',
