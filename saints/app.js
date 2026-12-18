@@ -33,7 +33,7 @@ function star(s){
 function list(a,wide=false){
  if(!a.length)return '<p class="empty">No hay activos que cumplan estos filtros.</p>'
  return '<div class="list '+(wide?'wide':'')+'"><div class="row head label"><span style="width:16px"></span><span class="asset">Activo</span><span class="explain">Lectura</span><span class="spark">1 mes</span><span class="move">Día</span><span class="score">Puntos</span><span class="arrow"></span></div>'+a.map(r=>{
- let sub=r.pick?(d.stage==='Cierre'?'Seleccionado':'Candidato'):'Vigilancia'
+ let sub=r.pick?(d.plan?.confirmed?.[d.date]?.Adaptativo?.includes(r.s)?'Cierre registrado':'Lista orientativa'):'Vigilancia'
  return '<div class="row">'+star(r.s)+'<button class="asset" data-s="'+r.s+'"><span class="seal '+(r.kind==='ETF'?'etf':'')+'">'+r.s.slice(0,2)+'</span><span><b>'+r.s+'</b><small>'+esc(r.name)+'</small></span></button><span class="explain"><span class="'+(r.pick?'up':'dim')+'">'+sub+'</span><small>'+esc(r.group)+'</small></span><span class="spark">'+spark(r.line)+'</span><span class="move num">'+pct(r.day)+'</span><span class="score">'+fmt(r.score,1)+'<span class="track"><span style="width:'+r.score+'%"></span></span></span><span class="arrow">›</span></div>'
  }).join('')+'</div>'
 }
@@ -123,7 +123,12 @@ function detail(s){
  if(isStock){series.push(ref().line);labels.push(d.ref)}
  series=series.map(a=>a.slice(-periodAsset)).map(a=>a.map(v=>v*100/a[0]))
  
- modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(r.pick?(d.stage==='Cierre'?'Señal al cierre':'Candidato provisional'):'Vigilancia',r.pick?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
+ const confirmed=d.plan?.confirmed?.[d.date]
+ const inTrend=isStock&&(confirmed?.Tendencia||d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s)).includes(s)
+ const inAdaptive=confirmed?.Adaptativo?.includes(s)??r.pick
+ const route=inTrend&&(view==='Tendencia'||!inAdaptive)?'Tendencia':inAdaptive?'Adaptativo':''
+ modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(route?signalLabel(s):'Vigilancia',route&&confirmed?.[route]?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
+ (isStock&&route?'<p class="note">'+signalHint(route)+'</p>':'')+
  '<div class="stats">'+stat('Día',pct(r.day,2))+stat('5 sesiones',pct(r.week,2))+stat('20 sesiones',pct(r.month,2))+'</div>'+
  '<div class="split">'+toggle('range',['1S','1M','3M'],{6:'1S',21:'1M',64:'3M'}[periodAsset])+'<small>Base 100 · desliza sobre el gráfico</small></div><div class="chartbox">'+graph(series,dates,labels,true)+'<div class="chartoutput" id="readout"></div></div>'+
  (isStock?(r.price?'<div class="stats">'+stat('Último · USD',fmt(r.price,2))+stat('Media 50',fmt(r.average,2))+stat('Máx. 20 previas',fmt(r.resistance,2))+'</div>':'')+thesis(r):'<p class="note">Última observación del '+date(r.date,true)+'. Fuente de precios · Yahoo Finance.</p>'))

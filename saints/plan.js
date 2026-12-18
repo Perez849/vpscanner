@@ -119,15 +119,16 @@ const Plan=(()=>{
   if(stale)return ['Datos pendientes','Faltan cierres recientes. Revisa los vencimientos y espera a que se actualice la edición.']
   if(!sizing(cfg).ok)return ['Revisar gastos','Las comisiones agotan el presupuesto del tramo.']
   if(ready)return ['Cesta confirmada','Entrada simulada en la apertura del '+time(at(upcoming.entry,true))+'.'+(active.length?' Los tramos ya abiertos mantienen su fecha de salida.':'')]
-  if(upcoming.signal<today||upcoming.signal===today&&Date.now()>=at(today))return ['Esperar confirmación','Sin lista confirmada para la próxima apertura. Si sigue faltando al abrir, este tramo se queda en efectivo.']
+  if(upcoming.signal<today||upcoming.signal===today&&Date.now()>=at(today))return ['Esperar la lista de cierre','La edición de las 23:17 de Madrid registra la lista definitiva. Si no está confirmada antes de la apertura, este tramo se queda en efectivo.']
   if(active.length)return ['Mantener hasta el vencimiento','Hay '+active.length+(active.length===1?' tramo en curso.':' tramos en curso.')+' El cambio del ranking no adelanta la salida. Próxima señal del '+date(upcoming.signal,true)+'.']
   return ['Esperar al cierre','La próxima cesta se fija en la edición de cierre del '+date(upcoming.signal,true)+'. Hasta entonces, los candidatos pueden cambiar.']
  }
  const calendarData=()=>d.plan||{days:d.dates,confirmed:Object.fromEntries(d.tracking.snapshots.filter(x=>x.confirmed&&x.route==='Adaptativo').map(x=>[x.date,{stamp:x.stamp,Adaptativo:x.picks}]))}
  function teaser(){
-  if(!cfg.anchor&&!cfg.configured)return '<div class="planstrip"><div><div class="tag">Mi plan · Simulación</div><b>De la lista al calendario</b><p>Elige cómo repartir el dinero y comprueba cuándo entraría y saldría cada parte.</p></div>'+go('Plan','Crear mi plan en 3 pasos')+'</div>'
+
   const cal=calendar(calendarData(),cfg)
   const [status,desc]=notice(cal)
+  if(!cfg.anchor)return '<div class="planstrip"><div><div class="tag">Simulación · sin iniciar · '+cfg.route+'</div><b>'+status+'</b><p>'+desc+(cal&&!cal.stale&&!cal.ready?' La primera compra se simularía el '+time(at(cal.upcoming.entry,true))+' si se confirma la lista.':'')+'</p></div>'+go('Plan',cfg.configured?'Ver mi calendario':'Crear mi plan en 3 pasos')+'</div>'
   return '<div class="planstrip"><div><div class="tag">Plan · '+cfg.route+' · '+label(cfg.parts)+'</div><b>'+status+'</b><p>'+desc+'</p></div>'+go('Plan','Ver mi calendario')+'</div>'
  }
  function agenda(cal){
@@ -141,11 +142,11 @@ const Plan=(()=>{
   const same=[...new Set(held.filter((x,i)=>held.indexOf(x)!==i||u.syms?.includes(x)))]
   const live=cal.due||active[0]
   const current=live?'<div class="nowbox"><div class="tag">'+(cal.due?'Vence hoy':'Próximo vencimiento')+' · tramo '+live.part+' · sesión '+live.age+' de 15</div><b>'+esc(live.syms.join(' · '))+'</b><p class="note">Salida prevista el '+time(at(live.exit))+'.</p></div>':''
-  const dates=[['Señal · cierre',time(at(u.signal))],['Entrada · apertura',time(at(u.entry,true))],['Salida · sesión 15',time(at(u.exit))]]
+  const dates=[['Se fija la lista al cierre',time(at(u.signal))],['Compra simulada · apertura',time(at(u.entry,true))],['Venta simulada · cierre 15',time(at(u.exit))]]
   return '<section class="card space planstatus"><div class="split"><div class="tag">'+(cfg.anchor?'Calendario iniciado · '+date(cfg.anchor,true):'Vista previa · sin iniciar')+'</div>'+tag('Simulación','warn')+'</div><h2>'+status+'</h2><p>'+desc+'</p>'+current+
    '<div class="tag">Próximo tramo '+u.part+' de '+cfg.parts+' · '+cfg.route+'</div><div class="plansteps">'+dates.map(([t,v],i)=>'<div><small>'+('0'+(i+1))+' &nbsp; '+t+'</small><b>'+v+'</b></div>').join('')+'</div>'+
-   (ready&&!stale&&ok?'<h3>'+u.syms.map(s=>pick(s)?'<button class="gold" data-s="'+esc(s)+'">'+esc(s)+' ↗</button>':esc(s)).join(' · ')+'</h3>':'')+
-   '<p class="note">'+(ok?'Presupuesto inicial de '+usd(part)+' por tramo, con '+k+' posiciones iguales de '+usd(ticket)+' tras gastos de entrada. Al renovar, se usa el saldo disponible del tramo.':'Los costes no dejan saldo invertible.')+' Las horas son de mercado. La edición de cierre se programa a las 23:17 de Madrid en días laborables.</p>'+
+   (ready&&!stale&&ok?'<div class="tag">Lista confirmada para este tramo</div><h3>'+u.syms.map(s=>pick(s)?'<button class="gold" data-s="'+esc(s)+'">'+esc(s)+' ↗</button>':esc(s)).join(' · ')+'</h3>':'')+
+   '<p class="note">'+(ok?'Presupuesto inicial de '+usd(part)+' por tramo, con '+k+' posiciones iguales de '+usd(ticket)+' tras gastos de entrada. Al renovar, se usa el saldo disponible del tramo.':'Los costes no dejan saldo invertible.')+' Horas de Madrid. La compra de cada tramo cuenta como sesión 1. Los cambios en el listado no adelantan la venta.</p>'+
    (cfg.anchor?'<button class="link" data-plan="stop">Finalizar calendario local</button>':ok&&!stale?'<button class="primary" data-plan="start">Iniciar seguimiento simulado</button>':'')+
    '<p class="note">'+(cfg.anchor?'Seguimiento simulado en este dispositivo. La selección de un tramo abierto se mantiene hasta su vencimiento.':'Hasta que pulses iniciar, las fechas son una vista previa. Iniciar fija el calendario en este navegador, sin enviar órdenes.')+'</p></section>'+
    '<details id="agendaDetails" class="dayhelp" '+(cfg.anchor?'open':'')+'><summary>Calendario completo · '+interval(cfg.parts)+'</summary>'+
@@ -172,13 +173,13 @@ const Plan=(()=>{
   test(p,cfg,range,n,i,base)
   test(p,{...cfg,flat:0,rate:0},range,n,i,gross)
   const spy=p.spy.slice(a,b+1).map(x=>100*x/p.spy[a])
-  const shift=active.tests.length>1?'<div class="planvariants">'+active.tests.map((v,j)=>'<button data-offset="'+j+'" aria-pressed="'+(j===i)+'" class="'+(v.total>v.ref?'up':'down')+'"><small>Día +'+j+'</small>'+pc(v.total)+'</button>').join('')+'</div>':''
+  const shift=active.tests.length>1?'<div class="planvariants">'+active.tests.map((v,j)=>'<button data-offset="'+j+'" aria-pressed="'+(j===i)+'" class="'+(v.total>v.ref?'up':'down')+'"><small>D+'+j+'</small>'+pc(v.total)+'</button>').join('')+'</div>':''
   const diff=(gross.at(-1)-base.at(-1))
   const other=cfg.route==='Adaptativo'?'Tendencia':'Adaptativo'
   const rival=scenarios(p,{...cfg,route:other},range,n)
   return '<div class="planreview"><h3>'+label(n)+' · efecto de la fecha de inicio</h3>'+
    '<p class="note">'+(shift?'Cada botón cambia únicamente la prueba histórica. Toca un inicio para comparar. El color indica si superó a SPY.':'Hay una sola secuencia al escalonar a diario.')+' La simulación empieza con efectivo hasta la entrada.</p>'+shift+
-   '<div class="tag">Primera señal · '+date(p.days[a+i],true)+' · '+result.orders+' órdenes</div>'+
+   historicalDates(range,i)+'<div class="tag">'+result.orders+' órdenes en el periodo</div>'+
    '<div class="plansteps"><div><small>Saldo final neto</small><b>'+usd(cfg.cash*(1+result.total))+'</b></div><div><small>Gastos acumulados</small><b>'+usd(result.fees)+'</b></div><div><small>Caída máxima</small><b>'+pc(result.dd)+'</b></div></div>'+
    '<div class="chartbox">'+graph([base,spy,gross],p.days.slice(a,b+1),[cfg.route+' neto','SPY','Sin gastos'])+'</div>'+
    '<p class="note">Los gastos reducen el resultado en '+fmt(Math.max(0,diff),2)+' puntos, incluido el efecto de reinvertir menos capital.'+(rival?' Con el mismo reparto, la mediana de '+other+' fue '+pc(rival.med)+' frente a '+pc(active.med)+' de '+cfg.route+'.':'')+'</p></div>'
@@ -211,7 +212,7 @@ const Plan=(()=>{
  }
  let step=cfg.anchor||cfg.configured?4:1,draft={...cfg},showTests=false
  const guideButton=(to,caption,cls='link')=>'<button type="button" class="'+cls+'" data-guide="'+to+'">'+caption+'</button>'
- const dayHelp=()=>'<details class="dayhelp"><summary>¿Es mejor empezar el día +3?</summary><p>El día 0 es el primer cierre de una prueba histórica. El día +3 prueba qué habría pasado al empezar tres sesiones después. Cambian los valores elegidos y todas las fechas siguientes. Saber qué calendario ganó al final no permite elegirlo de antemano.</p><p>En el plan se usa la cesta de la fecha indicada, con entrada simulada a la apertura siguiente. Esperar tres días para comprar la lista antigua sería otra estrategia.</p></details>'
+ const dayHelp=()=>'<details class="dayhelp"><summary>¿Es mejor empezar el día +3?</summary><p>D+0 es el primer cierre del intervalo que estás comparando. Por ejemplo, en «Desde 2024» es el 2 de enero de 2024. D+3 es el 5 de enero de 2024 y su compra se simula en la apertura del 8 de enero. El día +3 prueba qué habría pasado al empezar tres sesiones después. Cambian los valores elegidos y todas las fechas siguientes. Saber qué calendario ganó al final no permite elegirlo de antemano.</p><p>En el plan se usa la cesta de la fecha indicada, con entrada simulada a la apertura siguiente. Esperar tres días para comprar la lista antigua sería otra estrategia.</p></details>'
  function guide(){
   const k=counts[draft.route]
   const steps=['Modelo','Reparto','Gastos']
@@ -234,7 +235,9 @@ const Plan=(()=>{
     '<div class="guidefees">'+moneyField('cash','Capital total en USD',1e9,1)+moneyField('flat','Fijo por orden en USD',1e6)+moneyField('rate','Variable por operación (%)',20)+'</div>'+
     '<p class="note">Si pagas 1 $ por compra y 1 $ por venta, escribe 1 en el fijo. Si la parte variable es del 0,10 % por compra o venta, escribe 0,10. Incluye el cambio de divisa si se aplica por orden.</p><div id="previewCost" aria-live="polite">'+costPreview(draft)+'</div>'
   }
-  return '<div class="guide"><div class="split"><div class="kicker">Mi plan · Paso '+step+' de 3</div>'+guideButton(4,cfg.configured?'Volver a mi plan':'Ver ejemplo ↗')+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(i<step?'filled':'')+'">'+s+'</span>').join('')+'</div><form id="planform" class="card">'+block+'<div class="actions">'+(step>1?guideButton(step-1,'← Atrás','secondary'):'')+'<button type="submit" class="primary">'+['Elegir reparto','Calcular gastos','Ver mi calendario'][step-1]+' →</button></div></form>'+dayHelp()+'<div class="note">Simulación sin órdenes reales. Los ajustes se guardan en este navegador.</div></div>'
+  const next=calendar(calendarData(),draft)
+  const intro=step===1?'<div class="audit space"><div class="tag">La regla para ambos modelos</div><p class="note">Al cierre se eligen los activos. La compra se simula en la apertura siguiente y la venta al cierre de la sesión 15. Si la lista sigue provisional al abrir, se omite esa entrada.'+(next&&!next.stale?' Para esta simulación, la primera entrada posible sería el '+time(at(next.upcoming.entry,true))+'.':'')+'</p></div>':''
+  return '<div class="guide"><div class="split"><div class="kicker">Mi plan · Paso '+step+' de 3</div>'+guideButton(4,cfg.configured?'Volver a mi plan':'Ver ejemplo ↗')+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(i<step?'filled':'')+'">'+s+'</span>').join('')+'</div><form id="planform" class="card">'+block+intro+'<div class="actions">'+(step>1?guideButton(step-1,'← Atrás','secondary'):'')+'<button type="submit" class="primary">'+['Elegir reparto','Calcular gastos','Ver mi calendario'][step-1]+' →</button></div></form>'+dayHelp()+'<div class="note">Simulación sin órdenes reales. Los ajustes se guardan en este navegador.</div></div>'
  }
  const moneyField=(k,title,max,min=0)=>'<label>'+title+'<input type="number" step="any" min="'+min+'" max="'+max+'" required inputmode="decimal" id="budget-'+k+'" value="'+Number(draft[k])+'"></label>'
  function costPreview(c){

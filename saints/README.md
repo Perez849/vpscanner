@@ -57,3 +57,13 @@ El coste individual fijo F y el tipo proporcional r por lado sustituyen la hipó
 Los 15, 5 o 1 inicios posibles se comparan dejando el capital en efectivo hasta que corresponde invertirlo. El periodo anual vuelve a comenzar con el capital inicial. El gráfico muestra la cartera neta, la bruta y SPY en base 100. Las señales históricas proceden de reconstrucciones, con sesgo de supervivencia. Estas simulaciones difieren del registro prospectivo de cestas confirmadas.
 
 Para probar los calendarios, importes y rotaciones desde la raíz, después de generar una edición con plan, ejecuta `node saints/test_plan.cjs`.
+
+### Selector experimental entre Adaptativo y Tendencia
+
+[Modelos y pruebas](https://perez849.github.io/vpscanner/#Modelo) muestra un experimento separado. El selector solo lee la edición, sin modificar las cestas, el registro, el calendario ni el modelo del usuario. La lectura se fecha con la última sesión completa que figura en el simulador.
+
+En cada señal clasifica SPY según su cierre frente a la media de 200 sesiones y la volatilidad de 20 frente a 252 sesiones. Usa la desviación estándar muestral de los rendimientos diarios. Compara los dos modelos en bloques anteriores de 15 sesiones con ese perfil inicial. Los bloques se anclan al primer cierre del histórico de 2018, no se solapan y deben haber empezado en las últimas 1260 sesiones y vencido antes de la señal. Se requieren 12 ejemplos como mínimo, al menos un 60 % de victorias y una diferencia media favorable. Sin preferencia se conserva la estrategia anterior.
+
+La prueba comienza en 2024 con cada uno de los dos modelos de partida. Descuenta 0,20 % de coste completo por posición y rota solo al vencer cada bloque. La tabla muestra D+0 y cuenta además en cuántos de los 15 calendarios se superó a las dos estrategias fijas. Los inicios se solapan y sus fechas finales pueden diferir. El diseño se hizo después de ver el histórico, con sesgo de supervivencia y sin validación prospectiva.
+
+Para comprobar que el selector solo utiliza información anterior y que los 15 calendarios fijos reproducen el informe, ejecuta `node saints/test_regime.cjs` desde la raíz.
