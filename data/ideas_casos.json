@@ -1404,6 +1404,19 @@
    "e60": null
   },
   {
+   "id": "2026-12-18-comprar-a2a-tras-caer-un-6-por-las-concesiones-h",
+   "fecha": "2026-12-18",
+   "titulo": "Comprar A2A tras caer un 6 % por las concesiones hidroeléctricas",
+   "tipo": "norma",
+   "valores": [
+    "A2A.MI"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
    "id": "2026-12-18-comprar-lennar-tras-caer-un-5-5-por-sus-resultad",
    "fecha": "2026-12-18",
    "titulo": "Comprar Lennar tras caer un 5,5 % por sus resultados",
@@ -1470,5 +1483,5 @@
    }
   }
  },
- "generado": 1797592556
+ "generado": 1797597603
 }
