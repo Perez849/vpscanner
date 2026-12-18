@@ -38,6 +38,10 @@ class Checks(unittest.TestCase):
         self.assertTrue(np.allclose(self.m['weights'].sum(axis=1),1))
         self.assertTrue(all(x['end']==y['date'] for x,y in zip(r['periods'],r['periods'][1:])))
 
+    def test_benchmark(self):
+        r=simulate(self.p,self.m,self.dt[850],self.dt[-1])
+        self.assertAlmostEqual(r['periods'][0]['results'][2],self.p['y'].iloc[850].mean())
+        self.assertEqual(len(r['periods'][0]['syms']),5)
     def test_book(self):
         book={}
         now=datetime.fromisoformat(self.dt[215]+'T16:00:00+00:00')

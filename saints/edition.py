@@ -6,7 +6,7 @@ import json
 import urllib.request
 import numpy as np
 import pandas as pd
-from model import H, COST, N, EXPERTS, features, run
+from model import H, COST, N, EXPERTS, features, run, analogues
 from feed import fetch
 from universe import CONTEXT, UNIVERSE
 
@@ -120,6 +120,7 @@ def build(bars,ref,now,ledger,extra,preview=False):
     valid=p['valid'].iloc[-1]
     if not valid.iloc[top].all() or valid.sum()<.85*len(names):
         raise ValueError('Faltan datos de la última sesión')
+    cases=analogues(p,m)
     rows=[]
     for j,sym in enumerate(names):
         if not valid[sym]:
@@ -127,7 +128,7 @@ def build(bars,ref,now,ledger,extra,preview=False):
         name,group,kind=UNIVERSE[sym]
         line=p['c'][sym].tail(64)
         scores={k:round(float(m['scores'][k][-1,j])*100,1) for k in EXPERTS}
-        row=dict(s=sym,name=name,group=group,kind=kind,line=(line/line.iloc[0]*100).round(3).tolist(),
+        row=dict(s=sym,name=name,cases=cases.get(sym),group=group,kind=kind,line=(line/line.iloc[0]*100).round(3).tolist(),
                  score=round(float(m['scores'][route][-1,j])*100,2),experts=scores,
                  breadth=round(float(p['breadth'].iloc[-1]),5),pick=sym in picks,
                  mlHit=round(float(m['hit'].iloc[-1,j]),4),

@@ -9,7 +9,7 @@ H=15
 COST=.002
 N=5
 EXPERTS=['Tendencia','Persistencia','Rotación','Retroceso','Aprendizaje']
-NAMES=['Adaptativo','SPY']+EXPERTS
+NAMES=['Adaptativo','SPY','Universo']+EXPERTS
 
 def rank(x):
     return x.rank(axis=1,pct=True)
@@ -141,8 +141,11 @@ def simulate(p,models,first,last,active='Adaptativo'):
     legs=models['legs']
     stats={}
     matrix={}
+    # Control de selección. Una fracción igual por activo disponible en t.
+    # Si falta apertura, el hueco queda en efectivo, sin sustituir el valor.
+    eq=p['y'].where(p['valid']).fillna(0.).sum(axis=1)/p['valid'].sum(axis=1).clip(lower=1)
     for name in NAMES:
-        strategy=hold[:,None] if name=='SPY' else legs[name][1]
+        strategy=eq.values[:,None] if name=='Universo' else hold[:,None] if name=='SPY' else legs[name][1]
         net=strategy.mean(axis=1)
         if not np.isfinite(net[first:last-H+1]).all():
             raise ValueError('Resultado incompleto en '+name)
@@ -179,6 +182,10 @@ def simulate(p,models,first,last,active='Adaptativo'):
         for i in idx:
             if name=='SPY':
                 t=p['spy'].iloc[i+1:i+H+1].values/p['spy'].iloc[i]
+            elif name=='Universo':
+                ids=p['valid'].values[i]
+                parts=p['c'].values[i+1:i+H+1,ids]/p['o'].values[i+1,ids]-COST
+                t=np.where(np.isfinite(parts),parts,1.).mean(axis=1)
             else:
                 ids=legs[name][0][i]
                 t=(p['c'].values[i+1:i+H+1,ids]/p['o'].values[i+1,ids]).mean(axis=1)-COST
@@ -193,3 +200,31 @@ def run(p,last):
     reports={k:simulate(p,models,a,b) for k,a,b in [
         ('control','2018-01-02','2023-12-29'),('recent','2024-01-02',last),('full','2018-01-02',last)]}
     return models,reports
+
+def analogues(p,m):
+    """Una observación por bloque no solapado, como máximo. Estadística descriptiva."""
+    x=p['X']
+    start=p['c'].index.searchsorted('2018-01-02')
+    slots=np.arange(start,len(x)-H-1,H)
+    use=['Tendencia','Retroceso','Rotación','Aprendizaje','Adaptativo']
+    # Riesgo, posición en máximos, fuerza a 6 meses y puntuaciones de los expertos.
+    vector=np.stack([m['scores'][k] for k in use]+[x[:,:,j] for j in [1,9,12,13,23]],axis=2)
+    y=p['y'].values[slots]
+    matrix=vector[slots]
+    avail=p['valid'].values[slots]&np.isfinite(matrix).all(axis=2)
+    samples={}
+    for j,s in enumerate(p['c'].columns):
+        if not p['valid'].iloc[-1,j]:
+            continue
+        dist=np.mean((matrix-vector[-1,j])**2,axis=2)
+        dist[~avail]=np.inf
+        idx=np.argmin(dist,axis=1)
+        chosen=np.argsort(np.min(dist,axis=1))[:60]
+        values=y[chosen,idx[chosen]]
+        ok=np.isfinite(values)&np.isfinite(dist[chosen,idx[chosen]])
+        values=values[ok]
+        if len(values)<30:
+            continue
+        samples[s]=dict(n=len(values),win=int((values>0).sum()),better=int((values>p['ref'].values[slots[chosen[ok]]]).sum()),
+                        quantiles=np.quantile(values,[.1,.5,.9]).round(5).tolist())
+    return samples
