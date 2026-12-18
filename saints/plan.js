@@ -118,25 +118,17 @@ const Plan=(()=>{
   if(due)return ['Salida prevista al cierre','Termina el tramo '+due.part+' · '+time(at(due.exit))+'. La siguiente cesta depende de una nueva edición confirmada.']
   if(stale)return ['Datos pendientes','Faltan cierres recientes. Revisa los vencimientos y espera a que se actualice la edición.']
   if(!sizing(cfg).ok)return ['Revisar gastos','Las comisiones agotan el presupuesto del tramo.']
-  if(ready)return ['Cesta confirmada','Entrada simulada en la apertura del '+time(at(upcoming.entry,true))+'. Conserva el resto de tramos hasta su vencimiento.']
+  if(ready)return ['Cesta confirmada','Entrada simulada en la apertura del '+time(at(upcoming.entry,true))+'.'+(active.length?' Los tramos ya abiertos mantienen su fecha de salida.':'')]
   if(upcoming.signal<today||upcoming.signal===today&&Date.now()>=at(today))return ['Esperar confirmación','Sin lista confirmada para la próxima apertura. Si sigue faltando al abrir, este tramo se queda en efectivo.']
-  if(active.length)return ['Mantener el calendario','Hay '+active.length+(active.length===1?' tramo en curso.':' tramos en curso.')+' El cambio del ranking no adelanta la salida. Próxima señal del '+date(upcoming.signal,true)+'.']
+  if(active.length)return ['Mantener hasta el vencimiento','Hay '+active.length+(active.length===1?' tramo en curso.':' tramos en curso.')+' El cambio del ranking no adelanta la salida. Próxima señal del '+date(upcoming.signal,true)+'.']
   return ['Esperar al cierre','La próxima cesta se fija en la edición de cierre del '+date(upcoming.signal,true)+'. Hasta entonces, los candidatos pueden cambiar.']
  }
  const calendarData=()=>d.plan||{days:d.dates,confirmed:Object.fromEntries(d.tracking.snapshots.filter(x=>x.confirmed&&x.route==='Adaptativo').map(x=>[x.date,{stamp:x.stamp,Adaptativo:x.picks}]))}
  function teaser(){
+  if(!cfg.anchor&&!cfg.configured)return '<div class="planstrip"><div><div class="tag">Mi plan · Simulación</div><b>De la lista al calendario</b><p>Elige cómo repartir el dinero y comprueba cuándo entraría y saldría cada parte.</p></div>'+go('Plan','Crear mi plan en 3 pasos')+'</div>'
   const cal=calendar(calendarData(),cfg)
   const [status,desc]=notice(cal)
-  return '<div class="planstrip"><div><div class="tag">Plan · '+cfg.route+' · '+label(cfg.parts)+'</div><b>'+status+'</b><p>'+desc+'</p></div>'+go('Plan','Ver calendario y costes')+'</div>'
- }
- const field=(k,title,max,min=0)=>'<label>'+title+'<input type="number" step="any" min="'+min+'" max="'+max+'" required inputmode="decimal" id="budget-'+k+'" value="'+Number(cfg[k])+'"></label>'
- const choose=(k,title,vals,f)=>'<label>'+title+'<select id="budget-'+k+'" '+(cfg.anchor?'disabled':'')+'>'+vals.map(v=>'<option value="'+v+'" '+(cfg[k]===v?'selected':'')+'>'+f(v)+'</option>').join('')+'</select></label>'
- function editor(){
-  return '<form id="planform" class="card"><div class="planfields">'+
-   choose('route','Modelo',routes,x=>x)+choose('parts','Distribución',modes,x=>label(x))+
-   field('cash','Capital en USD',1e9,1)+field('flat','Fijo por orden · $',1e6)+field('rate','Variable por lado · %',20)+
-   '<button class="primary" type="submit">Recalcular</button></div><p class="note">Ejemplo editable en dólares. Incluye en el porcentaje la comisión variable, el deslizamiento y el cambio si se aplica en cada orden. Un 0,10 equivale a 10 puntos básicos por lado. Solo se guarda en este navegador.'+
-   (saved?'':' Almacenamiento bloqueado, los cambios se perderán al salir.')+(cfg.anchor?' Para cambiar de estrategia o frecuencia, termina primero el calendario local.':'')+'</p></form>'
+  return '<div class="planstrip"><div><div class="tag">Plan · '+cfg.route+' · '+label(cfg.parts)+'</div><b>'+status+'</b><p>'+desc+'</p></div>'+go('Plan','Ver mi calendario')+'</div>'
  }
  function agenda(cal){
   if(!cal)return '<section class="card space">Sin calendario disponible. Comprueba el reloj del dispositivo y el calendario de NYSE.</section>'
@@ -155,13 +147,13 @@ const Plan=(()=>{
    (ready&&!stale&&ok?'<h3>'+u.syms.map(s=>pick(s)?'<button class="gold" data-s="'+esc(s)+'">'+esc(s)+' ↗</button>':esc(s)).join(' · ')+'</h3>':'')+
    '<p class="note">'+(ok?'Presupuesto inicial de '+usd(part)+' por tramo, con '+k+' posiciones iguales de '+usd(ticket)+' tras gastos de entrada. Al renovar, se usa el saldo disponible del tramo.':'Los costes no dejan saldo invertible.')+' Las horas son de mercado. La edición de cierre se programa a las 23:17 de Madrid en días laborables.</p>'+
    (cfg.anchor?'<button class="link" data-plan="stop">Finalizar calendario local</button>':ok&&!stale?'<button class="primary" data-plan="start">Iniciar seguimiento simulado</button>':'')+
-   '<p class="note">La vista previa se desplaza con el mercado. Iniciar fija la fecha de señal en este dispositivo. Sin conexión al bróker, órdenes ni avisos externos.</p></section>'+
-   '<section class="card">'+head('Agenda de tramos',tag(interval(cfg.parts)))+
+   '<p class="note">'+(cfg.anchor?'Seguimiento simulado en este dispositivo. La selección de un tramo abierto se mantiene hasta su vencimiento.':'Hasta que pulses iniciar, las fechas son una vista previa. Iniciar fija el calendario en este navegador, sin enviar órdenes.')+'</p></section>'+
+   '<details id="agendaDetails" class="dayhelp" '+(cfg.anchor?'open':'')+'><summary>Calendario completo · '+interval(cfg.parts)+'</summary>'+
    '<div class="table planagenda"><table><thead><tr><th>Tramo</th><th>Estado</th><th>Señal</th><th>Apertura</th><th>Cierre 15</th><th>Cesta confirmada</th></tr></thead><tbody>'+
    rows.map(x=>'<tr><td data-key="Tramo">'+x.part+'</td><td data-key="Estado" class="'+(x.state==='En curso'?'up':'gold')+'">'+x.state+(active.includes(x)?' · '+x.age+'/15':'')+'</td><td data-key="Señal">'+date(x.signal)+'</td><td data-key="Apertura">'+time(at(x.entry,true)).replace(' Madrid','')+'</td><td data-key="Cierre 15">'+time(at(x.exit)).replace(' Madrid','')+'</td><td data-key="Cesta">'+esc(x.syms?.join(' · ')||'—')+'</td></tr>').join('')+
    '</tbody></table></div>'+(same.length?'<p class="note gold">Exposición repetida en '+esc(same.join(', '))+'. Cada tramo conserva su vencimiento.</p>':'')+
    (missed.length?'<p class="note down">Falta confirmación antes de la apertura en '+missed.length+' tramo(s). Se omiten hasta la siguiente rotación.</p>':'')+
-   '<p class="note">Horas de Madrid · <a class="gold" href="https://www.nyse.com/trade/hours-calendars">Calendario NYSE ↗</a>. Fechas previstas, sujetas a cambios. El registro general agrupa señales repetidas, mientras que el plan permite que un mismo activo aparezca en varios tramos.</p></section>'
+   '<p class="note">Horas de Madrid · <a class="gold" href="https://www.nyse.com/trade/hours-calendars">Calendario NYSE ↗</a>. Fechas previstas, sujetas a cambios. El registro general agrupa señales repetidas, mientras que el plan permite que un mismo activo aparezca en varios tramos.</p></details>'
  }
  function costs(){
   const {k}=sizing(cfg)
@@ -185,7 +177,7 @@ const Plan=(()=>{
   const other=cfg.route==='Adaptativo'?'Tendencia':'Adaptativo'
   const rival=scenarios(p,{...cfg,route:other},range,n)
   return '<div class="planreview"><h3>'+label(n)+' · efecto de la fecha de inicio</h3>'+
-   '<p class="note">'+(shift?'Toca una fecha para comparar. El color indica si superó a SPY.':'Hay una sola secuencia al escalonar a diario.')+' La simulación empieza con efectivo hasta la entrada.</p>'+shift+
+   '<p class="note">'+(shift?'Cada botón cambia únicamente la prueba histórica. Toca un inicio para comparar. El color indica si superó a SPY.':'Hay una sola secuencia al escalonar a diario.')+' La simulación empieza con efectivo hasta la entrada.</p>'+shift+
    '<div class="tag">Primera señal · '+date(p.days[a+i],true)+' · '+result.orders+' órdenes</div>'+
    '<div class="plansteps"><div><small>Saldo final neto</small><b>'+usd(cfg.cash*(1+result.total))+'</b></div><div><small>Gastos acumulados</small><b>'+usd(result.fees)+'</b></div><div><small>Caída máxima</small><b>'+pc(result.dd)+'</b></div></div>'+
    '<div class="chartbox">'+graph([base,spy,gross],p.days.slice(a,b+1),[cfg.route+' neto','SPY','Sin gastos'])+'</div>'+
@@ -213,64 +205,131 @@ const Plan=(()=>{
    '<div class="table"><table class="ranktable"><thead><tr><th>Plan</th><th>Neto día 0</th><th>Gastos día 0</th><th>Caída máx. día 0</th><th>Mediana neta</th><th>Inicios que baten a SPY</th></tr></thead><tbody>'+
    rows.map((g,i)=>'<tr class="'+(cfg.parts===modes[i]?'prime':'')+'"><td>'+label(modes[i])+'</td>'+(g?'<td>'+pct(g.tests[0].total)+'</td><td>'+usd(g.tests[0].fees,0)+'</td><td>'+pc(g.tests[0].dd)+'</td><td>'+pct(g.med)+'</td><td>'+g.wins+' de '+g.tests.length+'</td>':'<td colspan="5">Saldo insuficiente en algún inicio</td>')+'</tr>').join('')+'</tbody></table></div>'+
    lead+(active?'<div class="audit"><div class="tag">'+label(cfg.parts)+' · '+active.tests[0].orders+' órdenes en el periodo desde el día 0</div><p>La mediana de los inicios '+(active.med>ref?'superó':'no superó')+' a SPY. '+(active.tests.length>1?'Los resultados van de '+pc(Math.min(...active.tests.map(x=>x.total)))+' a '+pc(Math.max(...active.tests.map(x=>x.total)))+'.':'Con un tramo por sesión solo queda una fase del calendario.')+'</p></div>':'')+
-   '<p class="note">Día 0 es el primer cierre del intervalo. Desplazar el arranque cambia toda la secuencia de cestas. Un bloque tiene 15 inicios posibles, tres tramos tienen cinco y el reparto diario uno. Escoger el mejor después de verlo introduce sesgo. Los inicios se solapan.</p>'+
+   '<p class="note">El día 0 es el primer cierre del intervalo. Desplazar el arranque cambia toda la secuencia de cestas. Un bloque tiene 15 inicios posibles, tres tramos tienen cinco y el reparto diario uno. Escoger el mejor después de verlo introduce sesgo. Los inicios se solapan.</p>'+
    explanation(p,range,active)+
    '<details><summary>Cómo se calculan estas cifras</summary><p>Cada periodo empieza en efectivo. Se entra en la apertura posterior a la señal y se reinvierte cada tramo por separado. Todas las variantes terminan el mismo día, con las posiciones abiertas valoradas al cierre descontando una salida teórica. Cada año se reinicia desde su primera sesión disponible. Las caídas se miden a cierres diarios.</p><p>El precio de compra se ajusta al presupuesto descontando los gastos. Cada venta paga el fijo y el porcentaje sobre su importe. Estos importes sustituyen los 20 puntos básicos estándar de Modelo, que usa bloques completos para los inicios alternativos. SPY incorpora dividendos, sin costes. No hay impuestos, efecto EUR/USD ni restricción por acciones enteras. Hay sesgo de supervivencia y las señales reconstruidas pueden diferir de las publicadas.</p></details></section>'
  }
+ let step=cfg.anchor||cfg.configured?4:1,draft={...cfg},showTests=false
+ const guideButton=(to,caption,cls='link')=>'<button type="button" class="'+cls+'" data-guide="'+to+'">'+caption+'</button>'
+ const dayHelp=()=>'<details class="dayhelp"><summary>¿Es mejor empezar el día +3?</summary><p>El día 0 es el primer cierre de una prueba histórica. El día +3 prueba qué habría pasado al empezar tres sesiones después. Cambian los valores elegidos y todas las fechas siguientes. Saber qué calendario ganó al final no permite elegirlo de antemano.</p><p>En el plan se usa la cesta de la fecha indicada, con entrada simulada a la apertura siguiente. Esperar tres días para comprar la lista antigua sería otra estrategia.</p></details>'
+ function guide(){
+  const k=counts[draft.route]
+  const steps=['Modelo','Reparto','Gastos']
+  const choice=(value,t,ex,sub,selected)=>'<button type="button" data-choice="'+value+'" aria-pressed="'+selected+'" class="option"><span class="dot"></span><span><b>'+t+'</b><span>'+ex+'</span><small>'+sub+'</small></span></button>'
+  const times=n=>n===1?'Sesión 1':n===3?'Sesiones 1, 6 y 11':'Sesiones 1 a 15'
+  const example=n=>n===1?'Todo a la vez':n===3?'Un tercio cada 5 sesiones':'Una parte cada sesión'
+  let block=''
+  if(step===1){
+   block='<h1>¿Cómo quieres elegir los activos?</h1><p>Elige una regla para la simulación. Cada lista se mantiene 15 sesiones de bolsa, unas tres semanas.</p><div class="guideopts">'+
+    choice('Adaptativo','Adaptativo','Combina tendencia, persistencia, rotación sectorial, retrocesos y aprendizaje automático.','5 activos · 20 % del dinero de cada entrada por activo',draft.route==='Adaptativo')+
+    choice('Tendencia','Tendencia','Busca los activos que más han subido en 20 y 60 sesiones en relación con lo que fluctúan.','4 activos · 25 % del dinero de cada entrada por activo',draft.route==='Tendencia')+
+    '</div><p class="note">Ninguno gana siempre. La diferencia está en cómo elige los activos y cuántos incluye.</p>'
+  }else if(step===2){
+   block='<h1>¿Todo de golpe o por partes?</h1><p>Un tramo es una parte del dinero con su propia fecha de entrada y salida. Cada vez se usa la lista de ese momento. Los puntos dorados marcan los días de entrada.</p><div class="guideopts">'+modes.map(n=>choice(n,example(n),
+    '<span class="sessions" aria-hidden="true">'+Array.from({length:15},(_,j)=>'<i class="'+(j%(15/n)===0?'on':'')+'"></i>').join('')+'</span>'+times(n),
+    label(n)+' · '+(k*n*2)+' órdenes de compra y venta por ciclo',draft.parts===n)).join('')+
+    '</div><p class="note">'+(draft.parts===1?'Compras una sola cesta y la renuevas al vencer. Es la opción con menos comisiones fijas.':draft.parts===3?'Ejemplo con 9000 $ — la primera parte de 3000 $ entra el día 1 y sale al cierre del 15. La segunda entra el 6 y sale el 20. La tercera entra el 11 y sale el 25.':'Cada sesión se invierte 1/15 del capital inicial hasta completar la ronda. Desde la sesión 16 se reinvierte el saldo de la parte que acaba de vencer. Las tarifas fijas pueden absorber las ganancias.')+'</p>'
+  }else{
+   block='<h1>¿Cuánto cuesta simularlo?</h1><p>'+draft.route+' · '+label(draft.parts)+' · '+k+' activos por entrada. Prueba con las cifras de ejemplo o escribe las tuyas en dólares.</p>'+
+    '<div class="guidefees">'+moneyField('cash','Capital total en USD',1e9,1)+moneyField('flat','Fijo por orden en USD',1e6)+moneyField('rate','Variable por operación (%)',20)+'</div>'+
+    '<p class="note">Si pagas 1 $ por compra y 1 $ por venta, escribe 1 en el fijo. Si la parte variable es del 0,10 % por compra o venta, escribe 0,10. Incluye el cambio de divisa si se aplica por orden.</p><div id="previewCost" aria-live="polite">'+costPreview(draft)+'</div>'
+  }
+  return '<div class="guide"><div class="split"><div class="kicker">Mi plan · Paso '+step+' de 3</div>'+guideButton(4,cfg.configured?'Volver a mi plan':'Ver ejemplo ↗')+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(i<step?'filled':'')+'">'+s+'</span>').join('')+'</div><form id="planform" class="card">'+block+'<div class="actions">'+(step>1?guideButton(step-1,'← Atrás','secondary'):'')+'<button type="submit" class="primary">'+['Elegir reparto','Calcular gastos','Ver mi calendario'][step-1]+' →</button></div></form>'+dayHelp()+'<div class="note">Simulación sin órdenes reales. Los ajustes se guardan en este navegador.</div></div>'
+ }
+ const moneyField=(k,title,max,min=0)=>'<label>'+title+'<input type="number" step="any" min="'+min+'" max="'+max+'" required inputmode="decimal" id="budget-'+k+'" value="'+Number(draft[k])+'"></label>'
+ function costPreview(c){
+  const s=sizing(c)
+  if(!s.ok)return '<p class="down">Los gastos agotan este presupuesto. Revisa las cifras o reduce el número de tramos.</p>'
+  return '<div class="estimate"><div class="tag">Primera entrada · '+usd(s.part)+'</div><b>'+usd(s.ticket)+' por activo</b><p>Tras los gastos de compra, repartes el dinero entre '+s.k+' activos. A precios constantes, un ciclo completo de '+s.orders+' órdenes cuesta '+usd(s.cost*c.parts)+' ('+fmt(s.burden*100,2)+' % del capital).</p></div>'
+ }
+ function fees(){
+  const get=k=>Number(document.querySelector('#budget-'+k).value)
+  return {...draft,cash:get('cash'),rate:get('rate'),flat:get('flat')}
+ }
+ function openStep(n,scroll=true){
+  if((n===1&&step===4)||n===4)draft={...cfg}
+  step=n
+  render()
+  if(scroll)scrollTo(0,0)
+ }
  function renderPage(){
+  if(step<4)return '<div class="plan">'+guide()+'</div>'
   const cal=calendar(calendarData(),cfg)
-  return '<div class="plan">'+title('Mi plan de seguimiento','Simulación de 15 sesiones · '+cfg.route+' · '+label(cfg.parts)+' · '+interval(cfg.parts))+
-  editor()+'<div id="liveplan" aria-live="polite">'+agenda(cal)+'</div>'+costs()+results()+
-  '<section class="card">'+head('Reglas del plan',go('Modelo','Ver metodología'))+
-  [['01 · Antes de la entrada','Adaptativo combina cinco estrategias y escoge cinco activos al 20 % del tramo. Tendencia toma cuatro al 25 %. El reparto entre activos es igual, aunque las puntuaciones difieran. Un percentil alto no indica probabilidad de ganar.'],
-   ['02 · Al abrir el mercado','Solo cuenta la cesta publicada tras el cierre de la señal. Si falta la edición, se omite ese tramo. Si se pierde la apertura, el modelo no justifica perseguir el precio. Comprueba el capital disponible, la liquidez, los solapamientos, las restricciones de los ETF y las normas de operativa personal.'],
-   ['03 · Mientras sigue abierto','La sesión de entrada cuenta como la primera. Los cambios intradía son informativos. El modelo no ha validado salidas por ranking, stop ni objetivo. Si el riesgo no encaja, no inicies una posición por seguir la simulación.'],
-   ['04 · Al vencer','Se simula la venta al cierre de la sesión 15. El nuevo listado se conoce más tarde y se simula la compra en la apertura siguiente. Un valor repetido también suma gastos. Si no puedes replicar la cesta, la rentabilidad de ese tramo deja de ser comparable.']].map(([t,v])=>'<div class="line"><b>'+t+'</b><p class="note">'+v+'</p></div>').join('')+'</section></div>'
+  const topline='<div class="split planbar"><div><h2>'+cfg.route+' · '+label(cfg.parts)+'</h2><p class="note">'+usd(cfg.cash)+' · '+counts[cfg.route]+' activos · '+interval(cfg.parts)+'</p></div>'+guideButton(cfg.anchor?3:1,cfg.anchor?'Ajustar gastos':'Editar plan','secondary')+'</div>'
+  return '<div class="plan">'+topline+(saved?'':'<p class="warning">El navegador no ha podido guardar los cambios.</p>')+
+   '<div id="liveplan">'+agenda(cal)+'</div>'+dayHelp()+
+   '<div class="split compareline"><div><h3>¿Merece la pena escalonar?</h3><p class="note">Compara las tres formas de entrar con el mismo capital y tus gastos.</p></div>'+guideButton(5,showTests?'Ocultar comparación ↑':'Comparar resultados ↓','secondary')+'</div>'+
+   (showTests?'<div id="testregion">'+costs()+results()+'</div>':'')+rules()+'</div>'
+ }
+ function rules(){
+  return '<details class="dayhelp"><summary>Cómo se mantiene y renueva cada tramo</summary>'+
+   '<p><b>Al entrar.</b> Se usa la selección confirmada del cierre y se divide el presupuesto por igual entre los activos. Si falta la confirmación antes de la apertura, se omite ese tramo. Si pierdes la apertura, la simulación deja de representar tu operación.</p>'+
+   '<p><b>Mientras tanto.</b> La primera sesión es la de entrada. Aunque cambie la lista diaria, el tramo sigue abierto. Pueden coincidir valores en varios tramos. El modelo no ha validado salidas anticipadas por precio o por cambios en el ranking.</p>'+
+   '<p><b>Al salir.</b> El tramo vence al cierre de su sesión 15. La nueva lista llega más tarde y se simula la siguiente entrada en la próxima apertura. Se contabilizan los gastos de entrada y salida incluso si se repite un valor.</p>'+
+   '<p>La simulación asume fracciones de acciones. Comprueba riesgos, restricciones del intermediario y normas de operativa personal. No hay órdenes ni avisos externos.</p></details>'
  }
  document.addEventListener('input',e=>{
-  if(e.target.form?.id==='planform'){
+  if(e.target.form?.id==='planform'&&step===3){
    e.target.form.dataset.edited='1'
-   const start=document.querySelector('[data-plan="start"]')
-   if(start)start.textContent='Aplicar cambios antes de iniciar'
+   document.querySelector('#previewCost').innerHTML=e.target.form.checkValidity()?costPreview(fees()):'<p>Revisa los importes para ver el cálculo.</p>'
   }
  })
  document.addEventListener('submit',e=>{
   if(e.target.id!=='planform')return
   e.preventDefault()
-  const get=k=>document.querySelector('#budget-'+k).value
-  cfg={...cfg,route:get('route'),parts:+get('parts'),cash:+get('cash'),flat:+get('flat'),rate:+get('rate')}
-  phase=0;save();render()
+  if(step<3){openStep(step+1);return}
+  draft=fees()
+  if(!sizing(draft).ok)return
+  cfg={...draft,configured:true}
+  phase=0;showTests=false;save();openStep(4)
  })
  document.addEventListener('change',e=>{
   if(e.target.id==='planrange'){span=e.target.value;phase=0;render()}
-  if(e.target.id==='budget-route'||e.target.id==='budget-parts')e.target.form.requestSubmit()
  })
  document.addEventListener('click',e=>{
-  const offset=e.target.closest('button[data-offset]')
-  if(offset){phase=Number(offset.dataset.offset);render();return}
-  const btn=e.target.closest('button[data-plan]')
-  if(!btn)return
-  if(btn.dataset.plan==='start'){
-   const form=document.querySelector('#planform')
-   if(!form.reportValidity())return
-   if(form.dataset.edited){form.requestSubmit();return}
+  const b=e.target.closest('button')
+  if(!b)return
+  const {guide:g,choice,offset,plan}=b.dataset
+  if(g==='5'){
+   showTests=!showTests;render()
+   if(showTests)document.querySelector('#testregion')?.scrollIntoView({block:'start'})
+   return
+  }
+  if(g){
+   if(step===3&&document.querySelector('#planform')?.checkValidity())draft=fees()
+   openStep(Number(g));return
+  }
+  if(choice){
+   if(step===1&&routes.includes(choice))draft.route=choice
+   if(step===2&&modes.includes(+choice))draft.parts=+choice
+   render()
+   document.querySelector('[data-choice="'+choice+'"]')?.focus({preventScroll:true})
+   return
+  }
+  if(offset!=null){phase=Number(offset);render();return}
+  if(plan==='start'){
    const cal=calendar(calendarData(),cfg)
    if(!cal||cal.stale||!sizing(cfg).ok)return
-   cfg.anchor=cal.start
-  }else if(btn.dataset.plan==='stop'){
+   cfg.anchor=cal.start;cfg.configured=true
+  }else if(plan==='stop'){
    if(!confirm('¿Finalizar el seguimiento simulado en este navegador? Se conservarán el capital y las tarifas del ejemplo.'))return
    cfg.anchor=''
   }else return
-  save();render()
+  save();openStep(4)
  })
+ function enter(compare=false){
+  if(compare){step=4;showTests=true}
+  else if(cfg.anchor||cfg.configured){step=4;showTests=false}
+  else{step=1;draft={...cfg}}
+ }
  function refresh(){
   if(!d||document.hidden||dialog.open)return
   const box=document.querySelector('#liveplan')
-  if(box&&!document.querySelector('#planform')?.dataset?.edited){const html=agenda(calendar(calendarData(),cfg));if(box.innerHTML!==html)box.innerHTML=html}
+  if(box&&!document.querySelector('#planform')?.dataset?.edited){const html=agenda(calendar(calendarData(),cfg));if(box.dataset.last!==html){const open=document.querySelector('#agendaDetails')?.open;box.innerHTML=html;box.dataset.last=html;const next=document.querySelector('#agendaDetails');if(next&&open!=null)next.open=open}}
   const strip=document.querySelector('.planstrip')
   if(strip&&strip.outerHTML!==teaser())strip.outerHTML=teaser()
  }
  if(typeof window!=='undefined')setInterval(refresh,60000)
  document.addEventListener('visibilitychange',refresh)
- return {renderPage,teaser,calendar,test,scenarios,sizing,at}
+ return {renderPage,teaser,calendar,test,scenarios,sizing,at,enter,strategy:()=>cfg.route}
 })()

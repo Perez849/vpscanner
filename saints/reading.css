@@ -1,0 +1,96 @@
+/* Edición diaria */
+.daily h1{font-size:clamp(39px,4.35vw,64px);line-height:1.04;text-wrap:balance}
+.daily .copy p{max-width:min(550px,43vw)}
+.chapters,.readnav{display:flex;align-items:center;margin:26px 0;gap:12px}
+.chapters{border-bottom:1px solid var(--line);gap:26px}
+.chapters button{font-size:14px;color:var(--dim);padding:4px 0 12px;border-bottom:2px solid transparent}
+.chapters .active{color:var(--gold);border-color:var(--gold)}
+.chapters button:hover{color:var(--ink)}
+.readnav{border-bottom:1px solid var(--line);padding-bottom:18px}
+.morning{max-width:780px;margin:42px auto 28px}
+.morning h1{font:500 clamp(43px,5.25vw,72px)/1.02 var(--serif);letter-spacing:-.043em;margin:28px 0 16px;text-wrap:balance}
+.morning .standfirst{font:400 clamp(22px,2.1vw,28px)/1.39 var(--serif);color:#e2d6be}
+.morning .byline{font:11px/1.6 var(--mono);letter-spacing:.07em;color:var(--dim);padding:16px 0;border-block:1px solid var(--line);margin:23px 0}
+.morning section{margin:32px 0}
+.morning section h2{font-size:30px;margin-bottom:10px}
+.morning section p,.morning aside p{font-size:17px;line-height:1.78;color:#d0dcd7}
+.morning .quotes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:13px 0 0}
+.quotes button{font:12px var(--mono);color:var(--gold);padding:4px 0}
+.quotes button:hover{text-decoration:underline}
+.morning aside,.estimate{border-left:2px solid var(--gold);background:linear-gradient(90deg,#dfb77b0f,transparent);padding:20px 24px;margin:25px 0}
+.morning aside p,.estimate b{display:block;margin-top:8px}
+.morning select{max-width:100%}
+.moreinfo{margin-top:24px}
+.guide{max-width:800px;margin:36px auto}
+.guide h1{font-size:clamp(32px,3.8vw,46px);margin:0 0 12px;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:8px}
+.steps span{border-top:3px solid var(--line);padding-top:8px;font:12px var(--mono);color:var(--dim)}
+.steps span.filled{border-color:var(--gold);color:var(--gold)}
+.guide .card{padding:clamp(18px,3.3vw,38px)}
+.guide .card>p{font-size:16px}
+.guideopts{display:grid;gap:12px;margin:22px 0}
+.option{border:1px solid #385249;padding:19px;border-radius:10px;background:#0a1916;display:grid;grid-template-columns:19px 1fr;gap:12px;align-items:start;width:100%;line-height:1.5}
+.option:hover,.option[aria-pressed=true]{border-color:var(--gold);background:#e5bf7d09}
+.option b{font:500 24px/1.16 var(--serif);display:block;letter-spacing:-.03em;color:var(--ink);margin:0 0 6px}
+.option>span{color:#c3d2c9;font-size:15px}
+.option .dot{width:16px;height:16px;border:1px solid #61776e;border-radius:50%;margin-top:4px}
+.option[aria-pressed=true] .dot{background:var(--gold);box-shadow:inset 0 0 0 3px var(--panel);border-color:var(--gold)}
+.option small{display:block;color:var(--gold);font:12px/1.6 var(--mono);margin-top:8px}
+.sessions{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:10px 0;width:min(100%,400px)}
+.sessions i{height:7px;background:#32463f;border-radius:2px}
+.sessions .on{background:var(--gold)}
+.guide .actions{margin-top:20px;gap:12px;justify-content:flex-end}
+.guidefees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.guidefees label{font-size:13px;color:var(--dim)}
+.guidefees input{display:block;color:var(--ink);width:100%;margin-top:7px;font:16px var(--mono)}
+.estimate b{font:500 30px var(--serif);letter-spacing:-.03em}
+.estimate p,.compareline .note{font-size:14px;color:#c3d2c9;line-height:1.55;margin:5px 0 0}
+.dayhelp{margin:10px 0 0;padding:20px 0}
+.dayhelp summary,.moreinfo summary{color:var(--gold);font-size:15px}
+.dayhelp p{max-width:790px}
+.planbar .note{margin:6px 0}
+.compareline{padding:24px 0;border-top:1px solid var(--line);margin-bottom:10px}
+.plan .guide .note{font-size:14px}
+.plan .card details[open] summary,.plan .dayhelp[open] summary{margin-bottom:12px}
+#testregion{scroll-margin:20px}
+@media(max-width:880px){
+ .daily .copy p{max-width:90%}
+ .readnav{flex-wrap:wrap}
+ .chapters{margin-top:18px}
+ .morning{margin-top:25px}
+ .compareline{flex-wrap:wrap;gap:14px}
+ .guidefees{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .daily .copy p{max-width:100%}
+ .hero.daily h1{font-size:clamp(33px,9vw,45px);line-height:1.03}
+ .hero.daily .copy p{font-size:14px}
+ nav{font-size:14px}
+ .chapters{gap:9px;justify-content:space-between;margin-bottom:20px}
+ .chapters button{font-size:clamp(10px,2.95vw,13px)}
+ .readnav h2{font-size:30px}
+ .readnav .tabs button{padding:7px;font-size:11px}
+ .morning h1{font-size:39px;margin-top:20px}
+ .morning section h2{font-size:26px}
+ .morning section p,.morning aside p{font-size:16px;line-height:1.66}
+ .morning .standfirst{font-size:21px}
+ .morning aside,.estimate{padding:15px}
+ .morning .split{flex-wrap:wrap}
+ .morning select{font-size:14px}
+ .guide{margin:23px 0}
+ .guide .card>p,.guide .card .note{font-size:14px}
+ .guide .card{padding:15px}
+ .guide h1{font-size:31px}
+ .guideopts{gap:10px;margin:14px 0}
+ .option{padding:14px 12px;gap:8px;grid-template-columns:16px 1fr}
+ .option b{font-size:21px}
+ .option>span{font-size:14px}
+ .option small{font-size:11px}
+ .guide .actions button{min-height:44px;font-size:13px;padding:10px 12px;justify-content:center}
+ .guide .actions .primary{flex:1}
+ .guide .actions{gap:7px}
+ .guide .split{flex-wrap:wrap}
+ .planbar h2{font-size:26px}
+ .planbar{flex-wrap:wrap}
+ .dayhelp summary,.moreinfo summary{font-size:14px}
+}

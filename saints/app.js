@@ -49,11 +49,6 @@ function heat(limit=100){
  const field={day:'1 día',week:'5 días',month:'20 días'}
  return '<div class="section">'+head('Rotación sectorial',toggle('period',Object.values(field),field[period]))+'<div class="sector">'+sectors(period).slice(0,limit).map(r=>'<button data-s="'+r.s+'" class="tile" style="background:rgba('+(r[period]<0?'184,74,60':'39,150,108')+','+Math.min(.57,.11+Math.abs(r[period])*5)+')"><small>'+r.s+' ↗</small><b>'+r.group+'</b><span class="num">'+pct(r[period],2)+'</span></button>').join('')+'</div></div>'
 }
-function hero(){
- let b=d.rows[0].breadth,r=ref(),lead=sectors()[0],hed=r.day>.012&&b<.45?'Rebote fuerte,|fondo frágil.':r.day<-.012&&b<.45?'La presión|se extiende.':b<.4?'Pocos valores|marcan el paso.':b>.6&&r.day>0?'Las subidas|ganan terreno.':r.day<0&&b>.6?'Pausa en la|tendencia alcista.':'El mercado|busca dirección.'
- const desc='El '+r.name+' '+(r.day>=0?'avanza':'retrocede')+' un '+fmt(Math.abs(r.day)*100,2)+' % y '+fmt(b*100,0)+' de cada 100 activos superan su media de 50 sesiones. '+lead.group+' lidera los ETF a cinco sesiones ('+pc(lead.week)+').'
- return '<section class="hero"><div class="art">'+(cacheArt??=skyline())+'</div><div class="copy"><div class="kicker">'+d.stage+' &nbsp; / &nbsp; '+time(d.stamp)+'</div><h1>'+hed.split('|')[0]+'<br><i>'+hed.split('|')[1]+'</i></h1><p>'+desc+'</p><div class="actions"><button class="primary" data-tab="Mercados">Leer el informe <span>↗</span></button><button class="link" data-tab="Radar">Explorar el radar &nbsp;→</button></div></div></section>'
-}
 function changes(){
  const [a,b]=[...d.tracking.snapshots].reverse()
  if(!b)return ''
@@ -61,12 +56,8 @@ function changes(){
  const message=a.route!==b.route?'Nueva metodología · '+a.route:[add.length?'Entran <span class="up">'+add.join(', ')+'</span>':'',out.length?'Salen <span class="down">'+out.join(', ')+'</span>':''].filter(Boolean).join(' &nbsp; · &nbsp; ')
  return '<div class="split changes"><div><span class="tag">Desde '+time(b.stamp).replace(' Madrid','')+'</span> &nbsp; '+(message||'La selección se mantiene')+'</div>'+go('Seguimiento','Historial')+'</div>'
 }
-function markets(){
- let a=sectors(),r=ref(),qq=index('QQQ'),tl=index('TLT'),vix=index('^VIX')
- let blocks=[['Participación en la sesión','De los '+d.rows.length+' activos, '+d.rows.filter(x=>x.day>0).length+' avanzan. '+(qq?'El Nasdaq 100 '+(qq.day>r.day?'supera':'queda por detrás de')+' '+d.ref+' por '+fmt(Math.abs(qq.day-r.day)*100,2)+' puntos. ':'')+(r.day*r.month<0?'El movimiento diario va en sentido opuesto al mensual.':'El signo de la sesión coincide con el de las últimas 20.')],
- ['Liderazgo y rezagados',a[0].group+' ('+pc(a[0].week)+') y '+a[1].group+' ('+pc(a[1].week)+') lideran a cinco sesiones. '+a.at(-1).group+' queda en último lugar ('+pc(a.at(-1).week)+'). La distancia entre los extremos es de '+fmt((a[0].week-a.at(-1).week)*100)+' puntos.'],
- ['Riesgo y tipos',(vix?'El VIX marca '+fmt(vix.level,2)+' ('+pc(vix.day)+'). '+(vix.day>0?'Sube la volatilidad implícita de las opciones del S&P 500. ':'Cede la volatilidad implícita en el S&P 500. '):'')+(tl?'La deuda larga estadounidense (TLT) registra '+pc(tl.day)+'. '+(tl.day<0?'El descenso del bono es compatible con un repunte de rentabilidades, que encarece el descuento de flujos futuros.':'Las compras de duración favorecen al bono largo.'):'')]]
- return title('Informe de mercados',time(d.stamp)+' · Última sesión de '+d.ref+' del '+date(d.date,true))+news()+'<div class="section">'+blocks.map(([h,p],i)=>'<div class="story"><span class="num">0'+(i+1)+'</span><div><h3>'+h+'</h3><p>'+p+'</p></div></div>').join('')+'</div><div class="grid section"><div class="card">'+head('Mapa global')+'<div class="table"><table><thead><tr><th>Referencia</th><th>Nivel</th><th>1 día</th><th>5 días</th><th>20 días</th><th>Fecha</th></tr></thead><tbody>'+d.tape.map(t=>'<tr><td><button class="link" data-s="'+t.s+'">'+t.name+' ↗</button></td><td>'+fmt(t.level,t.s==='EURUSD=X'?4:2)+(t.s==='^TNX'?' %':'')+'</td><td>'+pct(t.day)+'</td><td>'+pct(t.week)+'</td><td>'+pct(t.month)+'</td><td>'+date(t.date)+'</td></tr>').join('')+'</tbody></table></div><p class="note">Variaciones relativas. SPY, QQQ, DIA, IWM, GLD, TLT y HYG son ETF de referencia. Los futuros pueden cambiar de contrato.</p></div><div>'+breadth()+'</div></div><div id="heat">'+heat()+'</div>'+turns()+'<section class="section">'+head('Catalizadores y agenda')+'<div class="actions space"><a class="link" href="https://www.bls.gov/schedule/news_release/">Empleo e inflación ↗</a><a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Reuniones de la Fed ↗</a><a class="link" href="https://www.bea.gov/news/schedule">PIB y PCE ↗</a></div></section>'
+function marketData(){
+ return digest()+'<div class="grid section"><div class="card">'+head('Mapa global')+'<div class="table"><table><thead><tr><th>Referencia</th><th>Nivel</th><th>1 día</th><th>5 días</th><th>20 días</th><th>Fecha</th></tr></thead><tbody>'+d.tape.map(t=>'<tr><td><button class="link" data-s="'+t.s+'">'+t.name+' ↗</button></td><td>'+fmt(t.level,t.s==='EURUSD=X'?4:2)+(t.s==='^TNX'?' %':'')+'</td><td>'+pct(t.day)+'</td><td>'+pct(t.week)+'</td><td>'+pct(t.month)+'</td><td>'+date(t.date)+'</td></tr>').join('')+'</tbody></table></div><p class="note">Variaciones relativas. SPY, QQQ, DIA, IWM, GLD, TLT y HYG son ETF de referencia. Los futuros pueden cambiar de contrato.</p></div><div>'+breadth()+'</div></div><section class="section">'+head('Catalizadores y agenda')+'<div class="actions space"><a class="link" href="https://www.bls.gov/schedule/news_release/">Empleo e inflación ↗</a><a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Reuniones de la Fed ↗</a><a class="link" href="https://www.bea.gov/news/schedule">PIB y PCE ↗</a></div></section>'
 }
 function matches(q,r){return (r.s+' '+r.group+' '+r.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())}
 function results(){
@@ -102,10 +93,10 @@ function tracking(){
  let p=d.tracking.positions,done=p.filter(x=>x.closed),ongoing=p.filter(x=>!x.closed),snaps=[...d.tracking.snapshots].reverse()
  let average=k=>done.reduce((sum,r)=>sum+r[k],0)/done.length
  let a=snaps[0],b=snaps[1],diff=(one,two)=>one.picks.filter(s=>!two.picks.includes(s)).join(', ')||'—'
- return title('Seguimiento','Registro prospectivo desde la publicación. Las ideas intradía pueden cambiar antes del cierre.')+
+ return title('Registro de señales','Aquí se guardan las selecciones generales publicadas. Tu calendario personal se consulta en Mi plan.')+
  '<div class="card">'+head('Desde la edición anterior')+(b?'<div class="text">Entran <b class="up">'+diff(a,b)+'</b> &nbsp; · &nbsp; Salen <b class="down">'+diff(b,a)+'</b><br>'+time(b.stamp)+' → '+time(a.stamp)+'</div>':'<p>Primera edición registrada.</p>')+
  '<div class="table space"><table><thead><tr><th>Hora en Madrid</th><th>Estado</th><th>Selección</th><th>Modelo</th></tr></thead><tbody>'+snaps.map(s=>'<tr><td>'+time(s.stamp)+'</td><td>'+(s.confirmed?'Cierre':'Provisional')+'</td><td>'+s.picks.map(t=>pick(t)?'<button data-s="'+t+'" class="link">'+t+'</button>':t).join(' · ')+'</td><td>'+(s.route||'Combinado anterior')+'</td></tr>').join('')+'</tbody></table></div></div>'+
- '<div class="card">'+head('Cartera simulada','<button class="link" data-action="csv">Exportar CSV ↓</button>')+
+ '<div class="card">'+head('Señales individuales','<button class="link" data-action="csv">Exportar CSV ↓</button>')+
  '<div class="stats">'+stat('En seguimiento',ongoing.length)+stat('Cerradas',done.length)+stat('Rentabilidad media',done.length?pct(average('net')):'—')+'</div>'+
  (p.length?'<div class="table"><table><thead><tr><th>Valor</th><th>Señal</th><th>Entrada</th><th>Sesiones</th><th>Neto</th><th>vs. '+d.ref+'</th><th>Estado</th></tr></thead><tbody>'+[...p].reverse().map(r=>'<tr><td>'+r.s+'</td><td>'+r.signal+'</td><td>'+(r.entry||'Pendiente')+'</td><td>'+(r.age||0)+' / 15</td><td>'+(r.age?pct(r.net):'—')+'</td><td>'+(r.age?pct(r.net-r.ref):'—')+'</td><td>'+(r.missing?'Sin actualizar':r.closed?'Cerrada':'Abierta')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">Todavía no hay señales confirmadas al cierre.</p>')+
  '<p class="note">Entrada teórica en la apertura posterior a la señal y salida al cierre de la sesión 15. Coste total estimado de 20 puntos básicos. Cada valor tiene una sola posición simultánea. Las medias cuentan operaciones cerradas, sin ponderar por capital.</p></div><div class="card">'+head('Mis favoritos',go('Radar','Explorar'))+(watch.size?list(d.rows.filter(r=>watch.has(r.s)),true):'<p>Usa la estrella junto a un activo para guardarlo en este navegador.</p>')+'</div>'
@@ -150,10 +141,10 @@ function csv(){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='saints-'+d.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function render(){
- $('#nav').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" '+(section===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join('')
+ $('#nav').innerHTML=navigation()
  tape()
  const stale=Date.now()-Date.parse(d.stamp)>12*36e5
- main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Han pasado más de 12 horas. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
+ main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Han pasado más de 12 horas. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
 }
 function route(tab){
  if(dialog.open)dialog.close()
@@ -170,7 +161,7 @@ document.addEventListener('click',e=>{
  }
  if(!button||!d)return
  let v=button.dataset
- if(v.tab){if(v.tab==='Radar')reset();route(v.tab)}
+ if(v.tab){if(v.tab==='Radar')reset();if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.compare==='cost');route(v.tab)}
  if(v.s){periodAsset=21;detail(v.s)}
  if(v.star){
   if(watch.has(v.star))watch.delete(v.star);else watch.add(v.star)

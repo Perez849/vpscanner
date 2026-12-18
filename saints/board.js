@@ -1,5 +1,5 @@
 // Portada y ficha rápida. Cada cifra deriva de la edición activa.
-let focusedSymbol='',view='Selección',spanView='Desde 2024',compare='Tendencia'
+let focusedSymbol='',view='',spanView='Desde 2024',compare='Tendencia'
 const viewField={Selección:'score',Tendencia:'trend',Giros:'turn',ETF:'score'}
 const factorNames={Tendencia:'impulso a 20 y 60 sesiones',Persistencia:'constancia del avance',Rotación:'liderazgo sectorial y aceleración',Retroceso:'corrección dentro de una tendencia',Aprendizaje:'patrones históricos del modelo estadístico'}
 function strength(r,high=true){
@@ -8,7 +8,7 @@ function strength(r,high=true){
 function focusPanel(r){
  let [key,pts]=strength(r),[weak,low]=strength(r,false)
  let prev=d.tracking.snapshots.at(-2)
- let alert=prev&&prev.route===d.route&&!prev.picks.includes(r.s)&&r.pick?'Nueva entrada':r.pick?(d.stage==='Cierre'?'Señal al cierre':'Provisional'):'Vigilancia'
+ let alert=['Selección','Tendencia'].includes(view)?(d.plan?.confirmed?.[d.date]?.[view==='Selección'?'Adaptativo':'Tendencia']?.includes(r.s)?'Cierre registrado':'Lista orientativa'):'Vigilancia'
  let a=[r.line,ref().line].map(y=>y.slice(-21)).map(v=>v.map(q=>q*100/v[0]))
  return '<div class="split"><div class="tag">En detalle · 20 sesiones</div>'+tag(alert,r.pick?'':'warn')+'</div><div class="split namebar"><h3>'+esc(r.name)+'</h3><span class="num">'+fmt(r.price,2)+' $</span></div>'+graph(a,d.dates.slice(-21),[r.s,d.ref])+
  '<div class="split line"><small>Diferencia frente a SPY</small><span class="num '+(r.excess>=0?'up':'down')+'">'+signed(100*r.excess,2)+' pp</span></div><p class="note"><b class="gold">Mayor respaldo</b> · '+factorNames[key]+' ('+fmt(pts,0)+'/100). <br><b class="dim">Menor respaldo</b> · '+factorNames[weak]+' ('+fmt(low,0)+'/100).</p><button class="link" data-s="'+r.s+'">Abrir tesis, niveles y riesgos ↗</button>'
@@ -19,8 +19,8 @@ function board(){
  if(!a.some(x=>x.s===focusedSymbol))focusedSymbol=a[0]?.s
  let note={Selección:'Cinco candidatos · 15 sesiones · '+d.route,Tendencia:'Cuatro líderes por rentabilidad ajustada al riesgo',Giros:'Aceleración semanal tras tres semanas negativas',ETF:'ETF sectoriales mejor clasificados por el modelo'}[view]
  let body=a.map(r=>'<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span><span class="opscore">'+fmt(r[f]*(f==='score'?1:100),1)+'<span class="track"><span style="width:'+r[f]*(f==='score'?1:100)+'%"></span></span></span></button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>').join('')
- return '<div class="section">'+head('Oportunidades',toggle('view',Object.keys(viewField),view))+'<div class="desk card"><div class="oplist"><div class="split"><span class="label">'+note+'</span>'+go('Radar','Todo el radar')+'</div><div class="opmain ophead label"><span>Activo</span><span class="opfactor">Mejor señal</span><span class="opspark">1 mes</span><span>5 días</span><span>Puntos</span></div>'+body+
- '<p class="note">Toca una fila para comparar con SPY. La puntuación ordena los activos por percentil. Un 100 indica el primer puesto.</p></div><div id="focusbox">'+(a.length?focusPanel(pick(focusedSymbol)):'Sin giros detectados.')+'</div></div></div>'
+ return '<div class="section">'+head('En el radar',toggle('view',Object.keys(viewField),view).replace('>Selección<','>Adaptativo<'))+'<div class="desk card"><div class="oplist"><div class="split"><span class="label">'+note+'</span>'+go('Radar','Todo el radar')+'</div><div class="opmain ophead label"><span>Activo</span><span class="opfactor">Mejor señal</span><span class="opspark">1 mes</span><span>5 días</span><span>Puntos</span></div>'+body+
+ '<p class="note">Toca un activo para compararlo con SPY. Los puntos indican posición en el ranking. Las fechas de entrada están en Mi plan.</p></div><div id="focusbox">'+(a.length?focusPanel(pick(focusedSymbol)):'Sin giros detectados.')+'</div></div></div>'
 }
 function digest(){
  const v=index('^VIX'),tn=index('^TNX'),r=ref(),q=index('QQQ'),hy=index('HYG'),usd=index('EURUSD=X')
@@ -32,19 +32,12 @@ function digest(){
  (tn?cell('Tesoro EE. UU. · 10 años',fmt(tn.level,2)+' %',signed(100*(tn.level-tn.level/(1+tn.day)),1)+' pb en el día'):'')+
  (usd?cell('EUR / USD',fmt(usd.level,4),pc(usd.day,2)+' en la sesión'):'')+'</div>'
 }
-function news(){
- if(!d.links?.length)return ''
- return '<div class="section">'+head('Prensa del día')+'<div class="tri">'+d.links.map(l=>'<a class="source" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer"><span class="tag">'+esc(l.source)+' ↗</span><h4>'+esc(l.title)+'</h4><small>'+time(l.stamp)+'</small></a>').join('')+'</div><p class="note">Titulares externos vía Google News. Los modelos usan precios y volumen.</p></div>'
-}
 function overview(){
  const r=d.reports.recent,stats=r.stats[d.route],spy=r.stats.SPY
  const groups=[...new Set(d.picks.map(s=>pick(s).group))]
  let max=-2,pair=''
  d.risk.corr.forEach((v,i)=>v.forEach((x,j)=>{if(j<i&&x>max){max=x;pair=d.picks[j]+' y '+d.picks[i]}}))
  return '<div class="section duo"><div class="card"><div class="split"><h3>Riesgo conjunto</h3>'+tag(groups.length+' grupos','warn')+'</div><p class="note">La pareja más correlacionada es '+pair+' ('+fmt(max,2)+'). '+(max>.75?'Sus movimientos se parecen mucho.':'La correlación puede variar en una caída.')+' La volatilidad anualizada de la cesta equiponderada en las últimas 60 sesiones es del '+fmt(d.risk.vol*100,1)+' %.</p>'+go('Seguimiento','Registro de señales')+'</div><div class="card"><div class="split"><h3>Prueba histórica</h3>'+tag('Desde 2024','warn')+'</div><p class="note">Rentabilidad simulada de '+pct(stats.total)+' frente al '+pct(spy.total)+' de SPY. La selección lo supera en '+stats.better+' de 15 calendarios de entrada. '+(r.ladder?'Con entradas escalonadas obtuvo '+pct(r.ladder.Adaptativo.total)+'. ':'')+(r.ci[0]<=0?'La ventaja estadística no está demostrada.':'Resultado exploratorio sujeto a sesgos.')+'</p>'+go('Modelo','Comparar estrategias')+'</div></div>'
-}
-function front(){
- return hero()+changes()+digest()+Plan.teaser()+'<section id="board">'+board()+'</section>'+overview()+'<div id="heat">'+heat(7)+'</div>'+news()
 }
 function samples(r){
  let a=r.cases
@@ -89,7 +82,7 @@ function model(){
   const t=s[k]
   return '<tr class="'+(k===d.route?'prime':'')+'"><td>'+k+'</td><td>'+pct(t.total)+'</td><td>'+pct(t.dailyDD)+'</td><td>'+(k==='SPY'||k==='Universo'?'—':fmt(100*t.hit)+' %')+'</td><td>'+fmt(100*t.positive)+' %</td><td>'+(k==='SPY'?'—':fmt(100*t.beat)+' %')+'</td></tr>'}).join('')+'</tbody></table></div>'+
  '<p class="note">'+win.length+' de '+trades.length+' posiciones adaptativas con beneficio. Ganancia media de los aciertos '+pct(avg(win))+', pérdida media del resto '+pct(avg(loss))+'. La frecuencia de batir a SPY se calcula por tramos completos.</p><p class="note">Una cesta equiponderada de todo el universo elegible obtuvo '+pct(s.Universo.total)+'. La diferencia de la selección fue de '+signed((pro.total-s.Universo.total)*100,1)+' puntos frente a esa cesta.</p></section>'+
- '<section class="card">'+head('¿Y si entro otro día?',go('Plan','Simular con mis gastos'))+'<p>El día 0 es el primer cierre del periodo. No hay un día óptimo conocido de antemano. Al desplazar el comienzo de 0 a 14 sesiones, el adaptativo gana a SPY en '+pro.better+' de los 15 calendarios. Elige un desplazamiento para ver ambos resultados.</p><div class="barpaths">'+pro.paths.map((v,i)=>'<button class="'+(v>=spy.paths[i]?'up':'down')+(p===i?' active':'')+'" data-path="'+i+'"><small>+'+i+'</small>'+signed((v-spy.paths[i])*100,0)+'</button>').join('')+'</div><div class="split"><span class="num">+'+p+' sesiones</span><span>Adaptativo '+pct(pro.paths[p])+' &nbsp; SPY '+pct(spy.paths[p])+'</span><span class="gold">'+signed(gain*100,1)+' pp</span></div><p class="note">Cada barra indica el exceso acumulado en puntos. Las ventanas terminan en su último bloque completo. El intervalo exploratorio del 95 % del exceso medio de la serie inicial va de '+signed(r.ci[0]*100,2)+' a '+signed(r.ci[1]*100,2)+' puntos por tramo, con 3.000 remuestreos de bloques de tres tramos.</p></section>'+
+ '<section class="card">'+head('¿Y si entro otro día?','<button class="link" data-tab="Plan" data-compare="cost">Simular con mis gastos ↗</button>')+'<p>El día 0 es el primer cierre de esta prueba. El día +3 inicia otra simulación tres sesiones después, con su propia selección. No indica que debas esperar tres días para comprar la cesta de hoy. Al desplazar el comienzo de 0 a 14 sesiones, el adaptativo gana a SPY en '+pro.better+' de los 15 calendarios. Elige un desplazamiento para ver ambos resultados.</p><div class="barpaths">'+pro.paths.map((v,i)=>'<button class="'+(v>=spy.paths[i]?'up':'down')+(p===i?' active':'')+'" data-path="'+i+'"><small>+'+i+'</small>'+signed((v-spy.paths[i])*100,0)+'</button>').join('')+'</div><div class="split"><span class="num">+'+p+' sesiones</span><span>Adaptativo '+pct(pro.paths[p])+' &nbsp; SPY '+pct(spy.paths[p])+'</span><span class="gold">'+signed(gain*100,1)+' pp</span></div><p class="note">Cada barra indica el exceso acumulado en puntos. Las ventanas terminan en su último bloque completo. El intervalo exploratorio del 95 % del exceso medio de la serie inicial va de '+signed(r.ci[0]*100,2)+' a '+signed(r.ci[1]*100,2)+' puntos por tramo, con 3.000 remuestreos de bloques de tres tramos.</p></section>'+
  staggered(r)+'<div class="duo space"><section class="card"><h3>Pesos de la edición actual</h3><p class="note">Los pesos varían con los resultados ya conocidos en cada fecha.</p>'+weights.map(([k,w])=>'<div class="split line"><span>'+k+'</span><span class="score">'+fmt(100*w)+' %<span class="track"><span style="width:'+100*w+'%"></span></span></span></div>').join('')+'</section>'+
  '<section class="card"><h3>La operación que cambió el resultado</h3><p class="note">En la primera versión, tendencia sin filtros ganó un 78,9 % frente al 45,5 % de la referencia. Solo batió a SPY en 23 de 49 tramos.</p><div class="audit"><div class="tag">Señal · 31 oct 2024</div><p class="note">Rocket Lab subió un 105,4 % neto y pesaba el 25 %. Si hubiera quedado plana, la rentabilidad acumulada habría bajado al 43,6 %.</p></div><p class="note">Este ejemplo pertenece al cálculo original sin dividendos. <a class="gold" href="https://github.com/Perez849/vpscanner/blob/main/saints/original.json">Ver las 196 operaciones ↗</a></p></section></div>'+
  '<div class="card space">'+head('Cómo funciona')+exp.map(([k,v])=>'<details><summary>'+k+'</summary><p>'+v+'</p></details>').join('')+'</div>'+

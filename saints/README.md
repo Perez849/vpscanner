@@ -2,11 +2,11 @@
 
 [Portada](https://perez849.github.io/vpscanner/) · [Comparador](https://perez849.github.io/vpscanner/#Modelo) · [Ediciones](https://github.com/Perez849/vpscanner/actions/workflows/saints.yml)
 
-El informe emplea precios de Yahoo Finance y presenta titulares con enlace y fecha de publicación a través de Google News. Los titulares no intervienen en el modelo. El escáner previo sigue disponible en [su propia página](https://perez849.github.io/vpscanner/scanner.html). No hay conexión al bróker. Los favoritos se guardan en el navegador.
+[Morning](https://perez849.github.io/vpscanner/#Mercados) reúne crónicas propias generadas por reglas a partir de las cotizaciones de Yahoo Finance y los cálculos del radar. Se conservan las últimas nueve ediciones y se sustituye la anterior si se repite la misma franja en la fecha de Madrid. Los datos del mercado estadounidense se comparan solo entre observaciones de la misma sesión. En la edición previa a la apertura, las lecturas nuevas de Asia, futuros y divisas requieren la fecha de Madrid de la edición. No se asignan causas a noticias ni se utilizan estos textos para puntuar activos. El escáner previo sigue disponible en [su propia página](https://perez849.github.io/vpscanner/scanner.html). No hay conexión al bróker. Los favoritos se guardan en el navegador.
 
 ## Lectura diaria
 
-La portada reúne referencias globales, amplitud, cambios de la selección y una comparativa interactiva de cada activo frente a SPY. El panel de oportunidades distingue cinco candidatos del modelo adaptativo, cuatro líderes de tendencia, recuperaciones semanales y ETF por sector. El percentil 100 indica el primer puesto del panel correspondiente. Los precios pueden llegar con retraso y el volumen de la sesión parcial está incompleto.
+Hoy muestra la lectura del mercado, la situación del plan y las listas de candidatos. Morning contiene la crónica, el mapa global y la rotación sectorial. Radar permite filtrar activos. Mi plan ofrece una guía de tres pasos, el calendario y acceso a las pruebas históricas y al registro general. El panel de oportunidades distingue cinco candidatos del modelo adaptativo, cuatro líderes de tendencia, recuperaciones semanales y ETF por sector. El percentil 100 indica el primer puesto del panel correspondiente. Los precios pueden llegar con retraso y el volumen de la sesión parcial está incompleto.
 
 Las fichas incluyen hasta 60 casos similares anteriores. Desde 2018 se toma un activo por cada bloque no solapado de 15 sesiones, siempre con resultado vencido antes del corte. Se ordenan por distancia cuadrática media en diez dimensiones normalizadas. Se emplean cinco puntuaciones, fuerza a seis meses, proximidad al máximo, volatilidad, beta y amplitud. No se usa el resultado futuro para buscar vecinos. Son referencias descriptivas que abarcan otros activos, sin calibración probabilística ni validación como señal independiente.
 
@@ -30,7 +30,7 @@ El [desglose original](original.json) permite reproducir las 196 posiciones de t
 
 ## Operación
 
-GitHub Actions programa tres ejecuciones a las 08:17, 16:17 y 23:17 de Madrid de lunes a viernes, con posibles retrasos. También admite ejecución manual. El sitio consulta las ediciones de Pages y la rama principal, elige la más reciente y revisa cambios cada cinco minutos cuando está visible. Una descarga incompleta puede impedir la edición. No se reemplaza una edición válida por un resultado fallido. Los titulares son opcionales. Un aviso identifica datos con más de 12 horas de antigüedad.
+GitHub Actions programa tres ejecuciones a las 08:17, 16:17 y 23:17 de Madrid de lunes a viernes, con posibles retrasos. También admite ejecución manual. El sitio consulta las ediciones de Pages y la rama principal, elige la más reciente y revisa cambios cada cinco minutos cuando está visible. Una descarga incompleta puede impedir la edición. No se reemplaza una edición válida por un resultado fallido. Un aviso identifica datos con más de 12 horas de antigüedad.
 
 Para reproducir el cálculo desde la raíz en un entorno de prueba con Python 3.12 y acceso a Internet, ejecuta los comandos siguientes. La ejecución actualiza la copia local de latest.json y ledger.json. Mantén el registro de producción separado de las pruebas.
 
@@ -48,7 +48,7 @@ Se diseñó al observar la dispersión de los calendarios. Divide el capital ini
 
 ### Mi Plan
 
-[Plan de seguimiento](https://perez849.github.io/vpscanner/#Plan) compara Adaptativo (cinco activos) con Tendencia (cuatro), en dólares. El usuario puede elegir una cesta cada 15 sesiones, tres tramos separados por cinco sesiones o quince tramos diarios. Cada tramo reinvierte su propio saldo y empieza con la misma fracción del presupuesto. Los importes de ejemplo son editables. La configuración y la fecha se conservan en el almacenamiento local del navegador. La web no envía órdenes.
+[Plan de seguimiento](https://perez849.github.io/vpscanner/#Plan) compara Adaptativo (cinco activos) con Tendencia (cuatro), en dólares. El usuario puede elegir una cesta cada 15 sesiones, tres tramos separados por cinco sesiones o quince tramos diarios. Cada tramo reinvierte su propio saldo y empieza con la misma fracción del presupuesto. Los importes de ejemplo son editables. La configuración y la fecha se conservan en el almacenamiento local del navegador. La web no envía órdenes. Las fechas alternativas solo afectan a la simulación histórica. El día +3 desplaza la primera señal tres sesiones y genera una nueva secuencia de cestas. Nunca retrasa tres días la ejecución de la cesta del día 0.
 
 La selección de cada tramo se fija con la primera edición confirmada del cierre y se toma en la apertura siguiente. Si falta la confirmación, el tramo permanece en efectivo hasta su turno siguiente. El registro conserva las cestas publicadas de ambas estrategias. Las filas activas indican el vencimiento teórico, sin presuponer que el usuario haya hecho operaciones. Se usan sesiones observadas de SPY y la [programación de NYSE](https://www.nyse.com/trade/hours-calendars) para los próximos vencimientos. Revisar la tabla de festivos y cierres anticipados de plan.js antes de octubre de 2028.
 
