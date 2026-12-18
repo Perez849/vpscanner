@@ -1428,6 +1428,32 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-18-comprar-micron-tras-caer-un-6-pese-a-batir",
+   "fecha": "2026-12-18",
+   "titulo": "Comprar Micron tras caer un 6 % pese a batir",
+   "tipo": "caido",
+   "valores": [
+    "MU"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
+  },
+  {
+   "id": "2026-12-18-comprar-mtu-aero-engines-tras-caer-un-9-por-su-p",
+   "fecha": "2026-12-18",
+   "titulo": "Comprar MTU Aero Engines tras caer un 9 % por su posible oferta por Melrose",
+   "tipo": "caido",
+   "valores": [
+    "MTX.DE"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
@@ -1483,5 +1509,5 @@
    }
   }
  },
- "generado": 1797597603
+ "generado": 1797624699
 }

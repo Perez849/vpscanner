@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-18-2030",
+  "cuando": "2026-12-18T20:30:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street sube por tercer día con los cruceros y Darden; Micron y Nike, a la baja",
+  "hoy": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja a 17,4, así que tampoco hay compra por miedo, ni en Wall Street ni mañana en Europa.",
+  "accion": "nada",
+  "vivas": 0
+ },
+ {
   "id": "2026-12-18-1255",
   "cuando": "2026-12-18T12:55:00Z",
   "tipo": "preapertura",

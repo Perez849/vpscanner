@@ -1,173 +1,163 @@
 {
- "actualizado": "2026-12-18T12:55:00Z",
+ "actualizado": "2026-12-18T20:30:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-18T12:55:00Z",
-  "tipo": "preapertura",
-  "titular": "Micron y Nike enfrían los futuros; *A2A se hunde* por las concesiones del agua",
+  "cuando": "2026-12-18T20:30:00Z",
+  "tipo": "cierre",
+  "titular": "Wall Street sube por tercer día con *los cruceros y Darden*; Micron y Nike, a la baja",
   "hoy": {
    "accion": "nada",
-   "texto": "Nada que comprar antes de la apertura: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo sigue en 20,4. Europa sube; en EE. UU. pesan Micron y Nike, y hoy vencen los derivados del trimestre, lo que suele traer mucho volumen al cierre."
+   "texto": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja a 17,4, así que tampoco hay compra por miedo, ni en Wall Street ni mañana en Europa."
   },
-  "pulso": "Europa sigue subiendo: el Euro Stoxx 50 gana un 0,7 % (6.094) y el Ibex en torno a un 0,5 %, con la subida de tipos del Banco de Japón al 1,5 % ya digerida. La excepción son las eléctricas italianas: A2A cae un 6 % por un cambio en las concesiones hidroeléctricas. En EE. UU., los futuros del Nasdaq-100 bajaban un 0,5 % y los del S&P 500 un 0,3 % a primera hora, según la prensa, porque Micron cae cerca de un 5 % antes de abrir pese a batir previsiones (Reuters lo atribuye a los controles a la exportación y a la demanda de China) y Nike entre un 2 % y un 3 % por unos resultados algo peores de lo esperado. Hoy es día de vencimiento trimestral de futuros y opciones.",
+  "pulso": "Wall Street sube por tercer día seguido: el S&P 500 gana un 1,1 % (727 en el SPY) a media hora del cierre y encamina su primera semana al alza de las tres últimas, después de haber llegado a estar casi un 12 % por debajo de su máximo a principios de semana, según la prensa. Tiran los resultados: los cruceros (Carnival +7,5 %, que sube su dividendo un 33 % y ve reservas con más antelación; Royal Caribbean +6,9 %; Norwegian +7,3 %) y Darden (+6,1 %, ventas algo por encima de lo esperado). Caen Micron (−6,4 %) y Nike (−5,1 %) tras sus resultados. El miedo (VIX) baja a 17,4. Europa cerró con el Euro Stoxx 50 +1,2 % (6.121) y el Ibex en torno a +0,9 %; en Fráncfort, MTU se hundió un 8,8 % por su posible oferta por Melrose.",
   "cambios": [
-   "Alertas: sin cambios desde la mañana (miden el cierre de ayer de Wall Street): los chips que subieron con el líder no se compran por contagio; Robinhood y Bloom Energy, sin noticia propia; el oro, cambio de contrato.",
-   "A2A (−6 %), atendida: la causa es una norma (concesiones hidroeléctricas); la lección «norma» es débil y no hay miedo alto. Descartada.",
-   "Stellantis (−5 %): sin noticia propia hoy; sigue cayendo en calma («caido»), como dice el barrido.",
-   "Europa: el Euro Stoxx 50 sube un 1,4 % en tres sesiones: nada que comprar por la lección «europa».",
-   "El resto del barrido (energía, bancos regionales, constructoras, medios y lujo europeos, defensa europea, biotecnología) no cambia desde la mañana."
+   "Alertas, EN VIVO: ninguna condición del entrenamiento activada hoy.",
+   "Radar: MTU Aero Engines (−8,8 %) y Micron (−6,4 %), descartadas («caido»). Nike (−5,1 %), por resultados: problema propio sin miedo alto («caido»). Los cruceros y Darden suben por resultados ya publicados: no se compran por contagio ni por lo que ya ha subido («obvio», «contagio»).",
+   "A2A (−4,7 % al cierre), descartada en la preapertura («norma», débil).",
+   "Barrido: Lennar (−19,7 % en veinte sesiones) y las constructoras (−7,5 % en cinco sesiones) siguen cayendo en calma, sin norma detrás. Bancos regionales (−12,6 % en veinte sesiones): sin hecho nuevo. Puma, defensa europea y biotecnología: sin cambios.",
+   "Europa: el Euro Stoxx 50 sube un 1,9 % en tres sesiones: nada que comprar por la lección «europa»."
   ],
   "radar": [
    {
-    "ind": "chips",
-    "texto": "Trump dejó abierta la venta a China de chips de IA de gama baja, según la prensa, mientras Lutnick comparecía en el Senado por el desvío de chips de Nvidia a China. No hay licencias nuevas concedidas."
+    "s": "CCL",
+    "texto": "Resultados: el consejero delegado dice que los clientes reservan sus cruceros con más antelación y sube el dividendo un 33 %, según la prensa."
    },
    {
-    "ind": "equipos para fabricar chips",
-    "texto": "Suben con los chips, por la misma puerta abierta a China."
+    "ind": "hoteles y cruceros",
+    "texto": "Suben con los resultados de Carnival (Royal Caribbean +6,9 %, Norwegian +7,3 %)."
    },
    {
-    "ind": "componentes electrónicos",
-    "texto": "Suben con los chips, por la misma puerta abierta a China."
+    "s": "DRI",
+    "texto": "Resultados: las ventas del trimestre de Olive Garden y LongHorn superan ligeramente lo esperado, según AP."
    },
    {
-    "ind": "ordenadores y almacenamiento",
-    "texto": "Suben con los chips; Micron batió previsiones tras el cierre y cae fuera de hora."
+    "ind": "restaurantes",
+    "texto": "Suben con Darden."
    },
    {
-    "ind": "banca de inversión e intermediarios",
-    "texto": "Suben con el mercado; sin noticia común encontrada."
+    "s": "APP",
+    "texto": "Sin noticia propia encontrada."
    },
    {
-    "s": "HOOD",
-    "texto": "Sin noticia propia encontrada; sube con el resto del mercado."
+    "s": "NUE",
+    "texto": "Sin noticia propia encontrada; sube con el resto del acero."
    },
    {
-    "s": "APO",
-    "texto": "Según la prensa, Apollo negocia con Goldman Sachs y Blackstone una financiación de 17.000 millones para que Anthropic compre chips de Nvidia; no está cerrada. Aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic."
-   },
-   {
-    "s": "NDSN",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
-   },
-   {
-    "s": "TKO",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
-   },
-   {
-    "s": "LYV",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+    "ind": "acero",
+    "texto": "Sin noticia propia encontrada."
    },
    {
     "s": "RL",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+    "texto": "Sin noticia propia encontrada; rebota tras caer ayer."
    },
    {
-    "s": "VRSN",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+    "s": "CSCO",
+    "texto": "Sin noticia propia encontrada; sigue la subida del mes (+38 %)."
    },
    {
-    "s": "WST",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+    "ind": "cable y satélite",
+    "texto": "Sin noticia propia encontrada."
    },
    {
-    "s": "STLD",
-    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+    "ind": "infraestructura de internet",
+    "texto": "Sin noticia propia encontrada."
    },
    {
-    "s": "LEN",
-    "texto": "Resultados: pedidos −20 %, margen bruto del 12,2 % y previsión del 11 %, por las hipotecas caras."
-   },
-   {
-    "ind": "material sanitario",
-    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
-   },
-   {
-    "ind": "televisión y radio",
-    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
-   },
-   {
-    "ind": "cine y entretenimiento",
-    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
-   },
-   {
-    "ind": "maquinaria industrial",
-    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
-   },
-   {
-    "ind": "aseguradoras generalistas",
-    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+    "s": "MTX.DE",
+    "texto": "Confirma que estudia una contraoferta por Melrose (GKN Aerospace), por la que unos fondos ofrecen hasta 705,4 peniques por acción, según dpa-AFX y Bloomberg; sin oferta en firme. Cierra a 302,10 € (−8,8 %), la peor del DAX."
    },
    {
     "s": "A2A.MI",
-    "texto": "Enmienda del Gobierno italiano a la Ley de Presupuestos que cambia las reglas de las concesiones hidroeléctricas al renovarlas; cae un 6 %, la peor del FTSE MIB, según Milano Finanza y Reuters."
+    "texto": "Enmienda del Gobierno italiano que cambia las concesiones hidroeléctricas al renovarlas, según Milano Finanza y Reuters."
    },
    {
     "s": "ENEL.MI",
-    "texto": "La misma enmienda sobre concesiones hidroeléctricas; sus grandes concesiones vencen en 2029, según Reuters."
+    "texto": "La misma enmienda sobre concesiones hidroeléctricas."
    },
    {
     "s": "HER.MI",
-    "texto": "Cae con el resto de eléctricas italianas por la enmienda sobre concesiones hidroeléctricas."
+    "texto": "La misma enmienda sobre concesiones hidroeléctricas."
    },
    {
-    "s": "STLAM.MI",
-    "texto": "Sin noticia propia encontrada hoy. Viene de mínimos históricos: el 16-dic cayó un 9 % por el retraso de pagos a proveedores tras parar plantas, según Teleborsa, y RBC y Barclays la rebajaron el 14-dic."
+    "ind": "eléctricas y gas",
+    "texto": "Las eléctricas italianas, por la enmienda sobre concesiones hidroeléctricas."
+   },
+   {
+    "s": "NKE",
+    "texto": "Resultados: ventas −11 % (unos 11.000 millones $) y 0,37 $ por acción, algo por debajo de lo esperado; mantiene que sus ventas bajarán este ejercicio."
+   },
+   {
+    "s": "MU",
+    "texto": "Cae pese a batir: Reuters lo atribuye a los controles a la exportación, a la demanda de China y a normas más duras para los centros de datos."
+   },
+   {
+    "s": "PODD",
+    "texto": "Sin noticia propia encontrada."
    },
    {
     "s": "FCC.MC",
     "texto": "Sin causa encontrada."
+   },
+   {
+    "s": "FRE.DE",
+    "texto": "Sin causa encontrada."
+   },
+   {
+    "ind": "constructoras de viviendas",
+    "texto": "Siguen cayendo tras los resultados de Lennar (pedidos −20 %, márgenes a la baja)."
+   },
+   {
+    "ind": "productos agrícolas",
+    "texto": "Sin noticia propia encontrada."
+   },
+   {
+    "ind": "casinos y juego",
+    "texto": "Sin noticia propia encontrada."
+   },
+   {
+    "ind": "alimentación y bebidas",
+    "texto": "Sin noticia propia encontrada."
    }
   ],
   "hechos": [
    {
-    "titulo": "Micron cae antes de abrir pese a batir",
-    "detalle": "Micron baja cerca de un 5 % antes de la apertura, según Reuters, que lo atribuye a los controles a la exportación, a una demanda más floja en China y a normas más duras para los centros de datos. Intel, AMD y Nvidia caían más de un 2 % antes de abrir. Los futuros del Nasdaq-100 cedían un 0,5 % y los del S&P 500 un 0,3 % a las 5:30 de Nueva York.",
-    "efecto": "Recogida de beneficios tras el mejor día en meses: no hay hecho nuevo que comprar ni vender.",
+    "titulo": "Tercer día de subidas en Wall Street",
+    "detalle": "El S&P 500 sube un 1,1 % a media hora del cierre y va camino de su primera semana al alza de las tres últimas; a principios de semana llegó a estar casi un 12 % por debajo de su máximo, según la prensa. El VIX baja a 17,4.",
+    "efecto": "El miedo se va: no hay compra por miedo.",
     "tono": "neutro",
     "temas": [
-     "ia",
-     "china"
+     "tipos"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Nike decepciona y mantiene su previsión",
-    "detalle": "Vendió unos 11.000 millones de dólares (−11 %), algo menos de lo esperado, y ganó 0,37 $ por acción (0,39 esperados); Converse cae un 27 %. Mantiene que en su ejercicio 2027 las ventas bajarán a un ritmo de un dígito alto. Cae entre un 2 % y un 3 % antes de abrir; en el año pierde más del 40 %, según la prensa.",
-    "efecto": "Problema propio sin miedo alto: no se compra («caido»).",
-    "tono": "riesgo",
+    "titulo": "Los cruceros vuelan con Carnival",
+    "detalle": "Carnival sube un 7,5 % (31,56 $) tras sus resultados: su consejero delegado dice que los clientes reservan con más antelación y sube el dividendo un 33 %. Royal Caribbean gana un 6,9 % y Norwegian un 7,3 %. Darden (Olive Garden) sube un 6,1 % con unas ventas algo mejores de lo esperado.",
+    "efecto": "Resultados publicados y ya en el precio: no se compran («obvio»).",
+    "tono": "oportunidad",
     "temas": [
      "consumo"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Italia cambia las concesiones hidroeléctricas y A2A se hunde",
-    "detalle": "Una enmienda del Gobierno a la Ley de Presupuestos cambia las reglas de las concesiones hidroeléctricas cuando se renuevan. A2A cae un 6,1 % (2,09 €), mínimos desde abril de 2025; Enel baja un 1,8 % y Hera un 1,3 %, según Milano Finanza y Reuters.",
-    "efecto": "Norma que castiga a un sector: lección débil y sin miedo alto. Descartada.",
+    "titulo": "Micron y Nike pagan sus resultados",
+    "detalle": "Micron cae un 6,4 % (804,56 $) pese a batir previsiones, por los controles a la exportación y la demanda de China, según Reuters. Nike baja un 5,1 % (32,29 $): ventas −11 % y beneficio algo peor de lo esperado.",
+    "efecto": "Problemas propios sin miedo alto: no se compran («caido»).",
     "tono": "riesgo",
     "temas": [
-     "tipos"
+     "ia",
+     "consumo"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Japón sube al 1,5 % y el mercado lo encaja",
-    "detalle": "El Banco de Japón subió un cuarto de punto, al 1,5 %, su nivel más alto en 31 años, por 7 votos a 2, y deja la puerta abierta a más subidas; el nuevo tipo se aplica desde el 21 de diciembre. El yen recortó su subida inicial y el Nikkei amplió ganancias, según CNBC.",
-    "efecto": "Estaba descontado: sin efecto en Europa.",
-    "tono": "neutro",
+    "titulo": "MTU se hunde por su posible oferta por Melrose",
+    "detalle": "MTU Aero Engines cierra a 302,10 € (−8,8 %), la peor del DAX, tras confirmar que estudia una contraoferta por Melrose (GKN Aerospace), por la que unos fondos ofrecen hasta 705,4 peniques por acción, según dpa-AFX y Bloomberg.",
+    "efecto": "El mercado castiga al posible comprador; sin oferta en firme, descartada.",
+    "tono": "riesgo",
     "temas": [
-     "tipos"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "Día de vencimiento trimestral",
-    "detalle": "Hoy vencen a la vez futuros y opciones sobre índices y acciones (las «tres brujas»), lo que suele concentrar volumen en la última hora de Wall Street. La Bolsa de Milán lo nota ya en una sesión débil, según Il Sole 24 Ore.",
-    "efecto": "Mueve precios sin cambiar nada de fondo.",
-    "tono": "neutro",
-    "temas": [
-     "tipos"
+     "defensa"
     ],
     "nuevo": true
    }
@@ -1615,6 +1605,34 @@
  "descartes": [
   {
    "fecha": "2026-12-18",
+   "titulo": "Comprar MTU Aero Engines tras caer un 9 % por su posible oferta por Melrose",
+   "por_que": "MTU cierra en Xetra a 302,10 € (−8,8 %), la peor del DAX y su quinta caída seguida, después de confirmar que estudia una contraoferta por Melrose, la dueña de GKN Aerospace, por la que unos fondos ofrecen hasta 705,4 peniques por acción, según dpa-AFX y Bloomberg. No hay oferta en firme. El mercado castiga al comprador por lo que pueda pagar. Es una caída por un problema propio y sin miedo alto (VIX 17,4): no se compra («caido»). Y una compra todavía por decidir no es un hecho consumado («decision»).",
+   "leccion": "«caido» y «decision».",
+   "tipo": "caido",
+   "valores": [
+    "MTX.DE"
+   ],
+   "temas": [
+    "defensa"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-18",
+   "titulo": "Comprar Micron tras caer un 6 % pese a batir",
+   "por_que": "Micron cae un 6,4 % (804,56 $) en la sesión, después de batir previsiones y prever más ventas de las esperadas. Reuters lo atribuye a los controles a la exportación, a una demanda más floja en China y a normas más duras para los centros de datos. Sin miedo alto, la caída de una grande no se compra («caido»), y en la tecnología el trasvase a las competidoras no ha funcionado («rival»).",
+   "leccion": "«caido» y «rival» (no vale en la tecnología).",
+   "tipo": "caido",
+   "valores": [
+    "MU"
+   ],
+   "temas": [
+    "ia"
+   ],
+   "nuevo": true
+  },
+  {
+   "fecha": "2026-12-18",
    "titulo": "Comprar A2A tras caer un 6 % por las concesiones hidroeléctricas",
    "por_que": "A2A cae un 6,1 % (2,09 €), la peor del FTSE MIB y en mínimos desde abril de 2025, después de que el Gobierno italiano metiese en la Ley de Presupuestos una enmienda que cambia las reglas de las concesiones hidroeléctricas al renovarlas, según Milano Finanza y Reuters. Arrastra a Enel (−1,8 %) y Hera (−1,3 %); a Enel e Iren les afectaría más tarde, porque sus grandes concesiones vencen en 2029. Es un sector castigado por una norma, y esa lección es débil: sola no da compra. Y sin miedo alto (VIX 20,4) la caída tampoco se compra («miedo»).",
    "leccion": "«norma» (débil) y «miedo» (sin miedo alto).",
@@ -1624,8 +1642,7 @@
    ],
    "temas": [
     "tipos"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-18",
@@ -2907,6 +2924,10 @@
   {
    "cuando": "2026-12-18T12:55:00Z",
    "resumen": "Preapertura del 18-dic. Sin ideas nuevas: VIX en 20,4. Europa sube (Euro Stoxx 50 +0,7 %); A2A cae un 6 % por las concesiones hidroeléctricas (descarte, «norma»); Micron y Nike pesan en los futuros; vencimiento trimestral."
+  },
+  {
+   "cuando": "2026-12-18T20:30:00Z",
+   "resumen": "Cierre del 18-dic. Nada que comprar: VIX en 17,4. Wall Street sube un 1,1 % por tercer día con los cruceros y Darden; Micron (−6,4 %) y MTU (−8,8 %, por su posible oferta por Melrose), descartadas; Nike cae un 5,1 %."
   }
  ],
  "temas": [
