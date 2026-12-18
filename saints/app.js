@@ -50,7 +50,7 @@ function heat(limit=100){
  return '<div class="section">'+head('Rotación sectorial',toggle('period',Object.values(field),field[period]))+'<div class="sector">'+sectors(period).slice(0,limit).map(r=>'<button data-s="'+r.s+'" class="tile" style="background:rgba('+(r[period]<0?'184,74,60':'39,150,108')+','+Math.min(.57,.11+Math.abs(r[period])*5)+')"><small>'+r.s+' ↗</small><b>'+r.group+'</b><span class="num">'+pct(r[period],2)+'</span></button>').join('')+'</div></div>'
 }
 function hero(){
- let b=d.rows[0].breadth,r=ref(),lead=sectors()[0],hed=r.day>.012&&b<.45?'Rebote fuerte,|fondo frágil.':r.day<-.012&&b<.45?'La presión|se extiende.':b<.4?'El mercado|pierde amplitud.':b>.6&&r.day>0?'Las subidas|ganan terreno.':r.day<0&&b>.6?'Pausa en la|tendencia alcista.':'El mercado|busca dirección.'
+ let b=d.rows[0].breadth,r=ref(),lead=sectors()[0],hed=r.day>.012&&b<.45?'Rebote fuerte,|fondo frágil.':r.day<-.012&&b<.45?'La presión|se extiende.':b<.4?'Pocos valores|marcan el paso.':b>.6&&r.day>0?'Las subidas|ganan terreno.':r.day<0&&b>.6?'Pausa en la|tendencia alcista.':'El mercado|busca dirección.'
  const desc='El '+r.name+' '+(r.day>=0?'avanza':'retrocede')+' un '+fmt(Math.abs(r.day)*100,2)+' % y '+fmt(b*100,0)+' de cada 100 activos superan su media de 50 sesiones. '+lead.group+' encabeza la semana entre los ETF analizados ('+pc(lead.week)+').'
  return '<section class="hero"><div class="art">'+(cacheArt??=skyline())+'</div><div class="copy"><div class="kicker">'+d.stage+' &nbsp; / &nbsp; '+time(d.stamp)+'</div><h1>'+hed.split('|')[0]+'<br><i>'+hed.split('|')[1]+'</i></h1><p>'+desc+'</p><div class="actions"><button class="primary" data-tab="Mercados">Leer el informe <span>↗</span></button><button class="link" data-tab="Radar">Explorar el radar &nbsp;→</button></div></div></section>'
 }
@@ -59,9 +59,16 @@ function news(){
  let n=d.news
  return '<div class="news"><div class="tag">Crónica · '+time(n.stamp)+'</div><h3>'+esc(n.title)+'</h3><p class="text">'+esc(n.brief)+'</p><p class="note">Fuente editorial · <a class="gold" href="https://github.com/Perez849/vpscanner/blob/main/data/ideas.json">VP Scanner ↗</a>. Actualización independiente del modelo. Contrasta los titulares antes de operar.</p></div>'
 }
+function changes(){
+ const [a,b]=[...d.tracking.snapshots].reverse()
+ if(!b)return ''
+ const add=a.picks.filter(s=>!b.picks.includes(s)),out=b.picks.filter(s=>!a.picks.includes(s))
+ const message=[add.length?'Entran <span class="up">'+add.join(', ')+'</span>':'',out.length?'Salen <span class="down">'+out.join(', ')+'</span>':''].filter(Boolean).join(' &nbsp; · &nbsp; ')
+ return '<div class="split changes"><div><span class="tag">Desde '+time(b.stamp).replace(' Madrid','')+'</span> &nbsp; '+(message||'La selección se mantiene')+'</div>'+go('Seguimiento','Historial')+'</div>'
+}
 function front(){
  let a=ordered().filter(r=>mini==='Todo'||r.kind===(mini==='ETF'?'ETF':'Acción')).slice(0,5)
- return hero()+'<section class="section grid"><div class="card">'+head('Selección de la mesa',toggle('mini',['Todo','Acciones','ETF'],mini))+'<div class="split"><span class="label">15 sesiones &nbsp; / &nbsp; '+(d.picks.length?d.picks.length+(d.stage==='Cierre'?' señales al cierre':' candidatos provisionales'):'Solo vigilancia')+'</span>'+go('Radar','Ver todos')+'</div>'+list(a)+'<div class="split line"><small>Puntuación relativa sobre 100 · Última sesión '+date(d.date)+'</small>'+go('Modelo','Ver validación')+'</div></div>'+breadth()+'</section><div class="section">'+head('Claves del día',go('Mercados','Informe completo'))+news()+'</div><div id="heat">'+heat(7)+'</div>'+turns()
+ return hero()+changes()+'<section class="section grid"><div class="card">'+head('Selección de la mesa',toggle('mini',['Todo','Acciones','ETF'],mini))+'<div class="split"><span class="label">15 sesiones &nbsp; / &nbsp; '+(d.picks.length?d.picks.length+(d.stage==='Cierre'?' señales al cierre':' candidatos provisionales'):'Solo vigilancia')+'</span>'+go('Radar','Ver todos')+'</div>'+list(a)+'<div class="split line"><small>Puntuación relativa sobre 100 · Última sesión '+date(d.date)+'</small>'+go('Modelo','Ver validación')+'</div></div>'+breadth()+'</section><div class="section">'+head('Claves del día',go('Mercados','Informe completo'))+news()+'</div><div id="heat">'+heat(7)+'</div>'+turns()
 }
 function markets(){
  let a=sectors(),r=ref(),qq=index('QQQ'),tl=index('TLT'),vix=index('^VIX'),m=d.macro
