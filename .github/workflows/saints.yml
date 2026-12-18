@@ -11,7 +11,7 @@ permissions:
   contents: write
 concurrency:
   group: saints-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   edition:
     runs-on: ubuntu-latest

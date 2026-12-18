@@ -64,5 +64,16 @@ class Checks(unittest.TestCase):
         bars[s]=bars[s].tail(125)
         self.assertFalse(features(bars,'SPY')['valid'][s].any())
         self.assertTrue(np.isfinite(self.m['scores']['Adaptativo'][-1]).all())
+    def test_feed_adjustments(self):
+        import feed
+        from unittest.mock import patch
+        from io import BytesIO
+        q={k:[100.]*200 for k in ['open','high','low','close','volume']}
+        obj={'chart':{'result':[dict(timestamp=list(range(1609459200,1609459200+200*86400,86400)),meta={'exchangeTimezoneName':'UTC'},
+               indicators=dict(quote=[q],adjclose=[{'adjclose':[90.]*200}]))]}}
+        with patch.object(feed,'CONTEXT',['SPY']), patch.object(feed,'UNIVERSE',{}), patch('urllib.request.urlopen',return_value=BytesIO(encode(obj).encode())):
+            bars=feed.fetch()['SPY']
+        self.assertAlmostEqual(bars.c.iloc[-1],90)
+        self.assertAlmostEqual(bars.raw.iloc[-1],100)
 if __name__=='__main__':
     unittest.main()

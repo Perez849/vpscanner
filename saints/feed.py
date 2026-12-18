@@ -1,4 +1,5 @@
 """Serie diaria ajustada para análisis y cierre nominal para la ficha."""
+import json
 import urllib.request
 from zoneinfo import ZoneInfo
 import pandas as pd
@@ -39,6 +40,8 @@ def fetch():
                     b[k]=b[k]*ratio
                 return s,b,result['meta'].get('exchangeTimezoneName') or 'America/New_York'
             except Exception as e:
+                if isinstance(e,(NameError,TypeError,AttributeError)):
+                    raise
                 if i==2:
                     print(s,type(e).__name__)
             time.sleep(2**i)
