@@ -155,7 +155,8 @@ def build(bars,ref,now,ledger,extra,preview=False):
     day=fit_score(df,c.index,len(c)-1,len(c)-1).loc[date].sort_values('score',ascending=False)
     if len(day)<.85*len(universe):
         raise ValueError('Faltan factores para demasiados activos')
-    report=validate(df,c)
+    # Una barra parcial no debe cerrar una cohorte histórica.
+    report=validate(df,c.iloc[:-1] if intra else c)
     route=choose(report['periods'])
     day=applied(day,route)
     picks=select(day,c,date,route)
@@ -172,7 +173,9 @@ def build(bars,ref,now,ledger,extra,preview=False):
                 reasons.append(why)
         if not reasons and s not in picks:
             reasons.append('Límite de cuatro ideas, sector repetido o correlación elevada')
-        row=dict(s=s,name=name,group=group,kind=kind,line=(100*line/line.iloc[0]).round(3).tolist(),
+        row=dict(s=s,name=name,group=group,kind=kind,price=round(float(line.iloc[-1]),2),
+                 resistance=round(float(bars[s].h.iloc[-21:-1].max()),2),
+                 average=round(float(line.tail(50).mean()),2),line=(100*line/line.iloc[0]).round(3).tolist(),
                  reasons=reasons,pick=s in picks)
         row.update({k:round(float(v),5 if k!='score' else 1) for k,v in r.items() if k not in ('alpha','net')})
         rows.append(row)
