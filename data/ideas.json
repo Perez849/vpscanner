@@ -1,28 +1,38 @@
 {
- "actualizado": "2026-12-17T20:25:00Z",
+ "actualizado": "2026-12-18T07:55:00Z",
  "inicio": "2026-12-16",
  "sesion": {
-  "cuando": "2026-12-17T20:25:00Z",
-  "tipo": "cierre",
-  "titular": "Wall Street se dispara un 3 % con los chips y el BCE sube al 2,75 %: *no se compra al cierre*",
+  "cuando": "2026-12-18T07:55:00Z",
+  "tipo": "mañana",
+  "titular": "Wall Street sube un 3,2 % y Micron cae tras batir; *Japón sube tipos* y el petróleo, a 90 $",
   "hoy": {
    "accion": "nada",
-   "texto": "Nada que comprar al cierre: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo se desploma (VIX 20,2) y lo que sube son chips por una puerta abierta a China y un ensayo intermedio de Moderna, nada consumado. Micron publica sus resultados después del cierre."
+   "texto": "Nada que comprar: la cartera sigue vacía y ninguna lección fuerte se activa. El miedo baja (VIX 20,4) y lo que se mueve son resultados de empresas (Micron, Lennar) y la puerta abierta de los chips a China, nada consumado."
   },
-  "pulso": "A media hora del cierre, el S&P 500 sube un 3,1 % (7.190), el Nasdaq-100 un 4,2 % y el Dow un 2,1 %. Nvidia gana un 12 % y AMD un 11 % después de que Trump dejase abierta la venta de chips de gama baja a China, según la prensa. El miedo cae a 20,2 (VIX, −15 %). El BCE subió los tipos al 2,75 %, como se esperaba, y Europa cerró con su segunda subida (Euro Stoxx 50 +1,7 %, Ibex +1,0 %). El bono a 10 años de EE. UU. sube al 4,97 % y el oro un 2,6 %.",
+  "pulso": "Wall Street cerró ayer con su mejor día en meses: S&P 500 +3,2 % (7.197), Nasdaq-100 +4,4 % y Dow +2,2 %, con Nvidia +11,8 % y AMD +11,6 %. Micron batió previsiones tras el cierre pero cae fuera de hora, entre un 4 % y un 8 % según la prensa. El Brent cerró en 89,7 $ (+4 %) por los ataques a petroleros en el Golfo y esta mañana cede hacia 87,5 $. El Banco de Japón subió los tipos a su nivel más alto en 31 años y el Nikkei gana un 1,2 %. El bono a 10 años de EE. UU. está en el 4,97 %. Europa cerró ayer con el Euro Stoxx 50 +1,7 % y el Ibex +1,0 % (18.838).",
   "cambios": [
-   "Alertas en vivo: Nvidia, AMD, Arm, Monolithic Power y Coherent suben entre un 10 % y un 12 % con los chips (descartadas); Seagate (+11,5 %) sigue con la memoria, ya descartada. Moderna (+13,7 %), descartada.",
-   "Alertas sin hecho: Robinhood (+10,8 %) y Bloom Energy (+11,1 %) suben con el resto del mercado sin una noticia propia que haya encontrado; sus competidoras no las siguen. No es idea.",
-   "Oro: +2,6 % en el futuro y +1,3 % en su fondo (GLD); las mineras lo recogen el mismo día («obvio»). No se compra.",
-   "Barrido: los sectores defensivos (alimentación −2,9 %, salud −2,5 %, constructoras −2,9 % frente al índice) quedan quietos mientras el mercado sube un 3 %: es rotación hacia la tecnología, no castigo. La energía (−7 % en cinco sesiones), la banca regional (−11 % en veinte) y las constructoras (−6,2 % en cinco) caen sin norma detrás y con el bono subiendo al 4,97 %: sin miedo alto no rebotan («caido», «segundo»).",
-   "Barrido Europa: Euronext (−3,6 %) y Deutsche Börse (−1,9 %) caen sin un hecho nuevo que haya encontrado. Puma (−25 % en veinte sesiones), en calma, no se compra. Defensa europea (+14,7 %) y biotecnología de EE. UU. (+12,4 %) en veinte sesiones: ya en el precio («tendencia»).",
+   "Alertas: Nvidia, AMD, Arm, Marvell, Monolithic Power, Coherent, Lumentum, Viavi, Super Micro y Seagate subieron entre un 10 % y un 13 % con los chips por la puerta abierta a China: ya descartadas ayer, y las que suben con el líder no se compran por contagio.",
+   "Alertas sin hecho: Robinhood (+12,1 %) y Bloom Energy (+10,5 %) subieron sin una noticia propia que haya encontrado. No es idea.",
+   "Petróleo: +4 % por los ataques a petroleros; no se compran petroleras ni se venden aerolíneas por el movimiento («obvio»). Oro: cambio de contrato del futuro, no se atiende.",
+   "Barrido: Lennar (−5,5 %), descartada. Las constructoras (−6 % en cinco sesiones) y la banca regional (−11,5 % en veinte) caen con el bono al 4,97 % y unos resultados flojos, sin norma detrás: sin miedo alto no rebotan («caido»). La energía (−7,2 % en cinco sesiones frente a un índice que sube con la tecnología) tampoco tiene norma detrás.",
+   "Barrido Europa: las bolsas (Euronext, Deutsche Börse) cayeron ayer sin hecho nuevo que haya encontrado. Puma, defensa europea y biotecnología de EE. UU.: sin cambios desde ayer («caido», «tendencia»).",
    "Europa: el Euro Stoxx 50 queda −0,4 % en tres sesiones y el Ibex −1,0 %: ni −3 % ni miedo alto («europa»)."
   ],
   "hechos": [
    {
-    "titulo": "Los chips disparan Wall Street por la puerta abierta a China",
-    "detalle": "Nvidia +12,1 % (138,14 $), AMD +10,6 % (502 $), Arm +11,0 %. Trump dejó abierta la venta a China de chips de IA de gama baja, según la prensa. En el Senado, Lutnick defendió a Comercio por el desvío de chips de Nvidia a China a través de Megaspeed y dijo que espera que una antigua directiva de esa empresa sea imputada «muy pronto»; según CBS, Trump quiere aprobar licencias del H200 y el Departamento de Estado se opone.",
-    "efecto": "Una puerta abierta, sin licencias concedidas: no es un hecho consumado.",
+    "titulo": "Micron bate y aun así cae fuera de hora",
+    "detalle": "Vendió 63.610 millones de dólares en el trimestre (+366 %), por encima de los 62.000 esperados, y ganó 39,93 $ por acción (38,44 esperados). Prevé 68.000 millones para el siguiente, poco más que el consenso (67.640), y amplía la recompra de acciones en 36.000 millones, según la prensa. Tras subir un 7,2 % en la sesión (859,81 $), cae entre un 4 % y un 8 % fuera de hora.",
+    "efecto": "El dato ya estaba en el precio; la memoria se toma un respiro.",
+    "tono": "neutro",
+    "temas": [
+     "ia"
+    ],
+    "nuevo": true
+   },
+   {
+    "titulo": "El mejor día de Wall Street en meses",
+    "detalle": "S&P 500 +3,19 % (7.196,6), Nasdaq-100 +4,39 %, Dow +2,21 % (48.973,8). Nvidia +11,8 % (137,77 $) después de que Trump dejase abierta la venta de chips de gama baja a China, según la prensa. El VIX cae a 20,4.",
+    "efecto": "Rebote sin hecho consumado; los defensivos se quedan atrás.",
     "tono": "neutro",
     "temas": [
      "ia",
@@ -31,44 +41,32 @@
     "nuevo": true
    },
    {
-    "titulo": "El BCE sube los tipos al 2,75 % y no se compromete a más",
-    "detalle": "Tercera subida del año: depósito 2,75 %, refinanciación 2,90 % y crédito 3,15 %, desde el 23 de diciembre. Lagarde, en su última reunión como presidenta, dijo que el choque de la energía por la guerra con Irán «ha resultado más persistente» y que decidirán reunión a reunión. La próxima, el 4 de febrero.",
-    "efecto": "Lo esperado: Europa sube un 1,7 %. Marzo queda abierto.",
-    "tono": "neutro",
+    "titulo": "Irán ataca más petroleros y el Brent roza los 90 $",
+    "detalle": "El Brent cierra en 89,66 $ (+4 %) y el WTI en 81,51 $. Al menos cinco petroleros fueron alcanzados en el Golfo y en Ormuz en un día, según los avisos de la agencia marítima británica UKMTO; la Guardia Revolucionaria anuncia una «nueva fase» en el control del estrecho. Esta mañana el Brent cede hacia 87,5 $.",
+    "efecto": "Vuelve la prima de guerra: encarece la energía de Europa y aleja las bajadas de tipos.",
+    "tono": "riesgo",
     "temas": [
-     "tipos",
      "iran"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Moderna sube por su vacuna contra el cáncer",
-    "detalle": "Con Merck, su vacuna personalizada más Keytruda superó un umbral intermedio de supervivencia sin enfermedad en un ensayo de fase 2 de cáncer de vejiga (210 pacientes), según las empresas, sin datos detallados. Llegó a subir más de un 20 % y queda en +13,7 %.",
-    "efecto": "Dato intermedio y sin cifras: descartado.",
-    "tono": "oportunidad",
-    "temas": [
-     "biotec",
-     "salud"
-    ],
-    "nuevo": true
-   },
-   {
-    "titulo": "El miedo cae a 20 y el bono sube al 4,97 %",
-    "detalle": "El VIX baja un 15 %, a 20,2, su nivel más bajo de la semana. El bono a 10 años de EE. UU. sube 0,08 puntos, al 4,97 %: el mercado sigue esperando que la Fed suba en enero. El oro gana un 2,6 %.",
-    "efecto": "Mercado tranquilo con tipos subiendo: no hay pánico que comprar.",
-    "tono": "neutro",
+    "titulo": "Lennar se hunde por pedidos y márgenes",
+    "detalle": "Pedidos −20 %, margen bruto 12,2 % y previsión del 11 %; ganó 0,79 $ por acción frente a 1,43 esperados. Cae un 5,5 % (66,09 $). La confianza de los constructores de EE. UU. (NAHB) está en 24.",
+    "efecto": "La vivienda de EE. UU. sufre con las hipotecas caras: descartada.",
+    "tono": "riesgo",
     "temas": [
      "tipos"
     ],
     "nuevo": true
    },
    {
-    "titulo": "Micron, después del cierre",
-    "detalle": "Prometió para el trimestre 61.500 millones de ventas (más o menos 1.500) y 38,15 $ por acción; el consenso espera unos 61.800 millones, según la prensa. Sube un 5,4 % hoy (845 $) y un 14 % en dos sesiones.",
-    "efecto": "Mucho ya en el precio antes del dato.",
+    "titulo": "Japón sube los tipos a su máximo en 31 años",
+    "detalle": "El Banco de Japón sube un cuarto de punto, por 7 votos a 2, y anticipa más subidas, según la prensa. La inflación de noviembre sin alimentos frescos es del 2,6 %; el yen cotiza cerca de 161,6 por dólar. El Nikkei sube un 1,2 % (60.482).",
+    "efecto": "Esperado: los mercados de Asia lo absorben.",
     "tono": "neutro",
     "temas": [
-     "ia"
+     "tipos"
     ],
     "nuevo": true
    }
@@ -1515,6 +1513,20 @@
  ],
  "descartes": [
   {
+   "fecha": "2026-12-18",
+   "titulo": "Comprar Lennar tras caer un 5,5 % por sus resultados",
+   "por_que": "Lennar cae un 5,5 % (66,09 $) con el mercado subiendo un 3 %: ganó 0,79 $ por acción frente a 1,43 esperados, sus pedidos bajan un 20 %, su margen bruto cae al 12,2 % (17,0 % hace un año) y prevé un 11 % para el próximo trimestre, por las hipotecas caras y la poca confianza de los compradores, según la prensa. La confianza de los constructores (NAHB) está en 24, su nivel más bajo en al menos catorce años, según la prensa. Es un problema propio sin miedo alto («caido»), y sus competidoras no suben (D.R. Horton −0,3 %, PulteGroup +0,4 %), así que no hay trasvase («rival»).",
+   "leccion": "«caido» y «rival» (las competidoras no suben).",
+   "tipo": "caido",
+   "valores": [
+    "LEN"
+   ],
+   "temas": [
+    "tipos"
+   ],
+   "nuevo": true
+  },
+  {
    "fecha": "2026-12-17",
    "titulo": "Comprar Moderna tras su avance en la vacuna contra el cáncer de vejiga",
    "por_que": "Moderna sube un 13,7 % (251 $) a media hora del cierre, después de llegar a ganar más de un 20 % por la mañana: su vacuna personalizada contra el cáncer, con el Keytruda de Merck, superó un umbral intermedio de supervivencia sin enfermedad en un ensayo de fase 2 con 210 pacientes de cáncer de vejiga, según las empresas. No han publicado datos detallados y el ensayo sigue hasta su análisis final. Es un resultado de una empresa, intermedio y ya en el precio («empresa», débil); sus competidoras caen, así que no hay arrastre que comprar («contagio»).",
@@ -1526,8 +1538,7 @@
    "temas": [
     "biotec",
     "salud"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-17",
@@ -1545,8 +1556,7 @@
    "temas": [
     "ia",
     "china"
-   ],
-   "nuevo": true
+   ]
   },
   {
    "fecha": "2026-12-17",
@@ -2775,6 +2785,10 @@
   {
    "cuando": "2026-12-17T20:25:00Z",
    "resumen": "Cierre del 17-dic. Nada que comprar al cierre: VIX en 20,2. Wall Street sube un 3 % con los chips por la puerta abierta a China (descarte); Moderna +14 % por un ensayo intermedio (descarte); el BCE sube al 2,75 %. Micron, tras el cierre."
+  },
+  {
+   "cuando": "2026-12-18T07:55:00Z",
+   "resumen": "Mañana del 18-dic. Sin ideas nuevas: VIX en 20,4. Wall Street sube un 3,2 % con los chips; Micron bate pero cae fuera de hora; Lennar se hunde por resultados (descarte); el Brent cierra en 89,7 $ por los ataques a petroleros; Japón sube tipos."
   }
  ],
  "temas": [
@@ -2782,8 +2796,8 @@
    "id": "iran",
    "titulo": "La guerra con Irán y el petróleo",
    "desde": "28 de febrero de 2026",
-   "actualizado": "2026-12-17",
-   "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel. El 16 de diciembre el Brent sube un 3,6 %, a 86,2 $, después de que la Guardia Revolucionaria asegurase que cuatro petroleros arden en Ormuz (no confirmado de forma independiente).",
+   "actualizado": "2026-12-18",
+   "que_pasa": "EE. UU. e Israel atacaron Irán el 28 de febrero. Desde entonces el estrecho de Ormuz, por donde pasa una quinta parte del petróleo del mundo, está restringido y el crudo lleva una prima de guerra. En diciembre esa prima se desinfla. La Cámara de Representantes votó limitar la guerra (213 a 208, sin fuerza de ley). Gadi Eisenkot sustituyó a Netanyahu, y la Agencia Internacional de la Energía prevé un excedente de petróleo. El WTI ha bajado de 82 a 77 dólares en una semana. Pero no hay alto el fuego. Trump amenaza con volver a la ofensiva «y acabarlo todo». Irán dice haber minado petroleros (EE. UU. lo niega) y prohíbe el paso desde el 1 de enero a los barcos que hagan escala en Israel. El 16 de diciembre el Brent sube un 3,6 %, a 86,2 $, después de que la Guardia Revolucionaria asegurase que cuatro petroleros arden en Ormuz (no confirmado de forma independiente). El 17 de diciembre al menos cinco petroleros son alcanzados en el Golfo y en Ormuz, según UKMTO, y el Brent cierra en 89,7 $ (+4 %).",
    "ganan": "Si sigue la guerra: petroleras (XOP), gas licuado (Cheniere) y defensa. Si llega la paz: aerolíneas, cruceros, químicas y Europa, que importa la energía.",
    "pierden": "Lo contrario en cada caso.",
    "en_precio": "Las petroleras (XOP) caen un 9 % en una semana y las aerolíneas suben un 10 % en un día: el mercado ya descuenta la posibilidad de la paz, no la paz.",
@@ -2838,8 +2852,8 @@
    "id": "ia",
    "titulo": "Cómo se paga la inteligencia artificial",
    "desde": "noviembre de 2026",
-   "actualizado": "2026-12-17",
-   "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030. La IA también mueve sectores que no son tecnología: las eléctricas que venden luz a centros de datos (Constellation y Vistra suben un 11 % en la semana del 3 de diciembre; Vistra firma con un campus de centros de datos en el oeste de Texas, y la luz cara para los hogares pone a estas compañías bajo la lupa de los reguladores), los centros de datos en bolsa (Equinix, American Tower) y, en contra, las empresas de servicios que la IA puede sustituir (Teleperformance, centros de llamadas). El fondo de medios y telecos de EE. UU. es, sobre todo, Meta y Alphabet. El 16 de diciembre Micron firma un acuerdo de 8.500 millones con Apple para fabricar memoria en EE. UU. y Jabil eleva a 27.600 millones su previsión de ventas por la IA: los proveedores de los centros de datos siguen vendiendo más.",
+   "actualizado": "2026-12-18",
+   "que_pasa": "Los centros de datos para la inteligencia artificial se construyen con deuda, y la subida de tipos la encarece. Nscale pausó un centro de 45.000 millones para Anthropic por falta de financiación (aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic). Nvidia avisó de retrasos en la financiación de sus clientes. Dell perdió un 14 % en dos sesiones y, según Reuters, Nvidia suspende envíos de algunos chips a China. Oracle, en cambio, bate previsiones, firma 42.000 millones en contratos y dice tener financiada su inversión hasta 2030. La IA también mueve sectores que no son tecnología: las eléctricas que venden luz a centros de datos (Constellation y Vistra suben un 11 % en la semana del 3 de diciembre; Vistra firma con un campus de centros de datos en el oeste de Texas, y la luz cara para los hogares pone a estas compañías bajo la lupa de los reguladores), los centros de datos en bolsa (Equinix, American Tower) y, en contra, las empresas de servicios que la IA puede sustituir (Teleperformance, centros de llamadas). El fondo de medios y telecos de EE. UU. es, sobre todo, Meta y Alphabet. El 16 de diciembre Micron firma un acuerdo de 8.500 millones con Apple para fabricar memoria en EE. UU. y Jabil eleva a 27.600 millones su previsión de ventas por la IA: los proveedores de los centros de datos siguen vendiendo más. El 17 de diciembre Micron vende 63.600 millones en el trimestre y prevé 68.000, poco más de lo esperado, y cae fuera de hora pese a batir.",
    "ganan": "Las empresas con caja propia y contratos firmados (Oracle dice estarlo; Broadcom bate).",
    "pierden": "Las nubes de alquiler endeudadas (CoreWeave, Nebius), los fabricantes de servidores (Dell) y los de equipos para fabricar chips (Applied Materials, Lam).",
    "en_precio": "El Nasdaq-100 (QQQ) está un 17 % por debajo de su máximo de los últimos tres meses, y los chips han caído con más fuerza.",
@@ -2863,8 +2877,8 @@
    "id": "tipos",
    "titulo": "La inflación y los bancos centrales que suben tipos",
    "desde": "otoño de 2026",
-   "actualizado": "2026-12-17",
-   "que_pasa": "La inflación de EE. UU. sigue en el 3,7 % y la subyacente en el 2,9 %. La Fed subió los tipos al 4,00–4,25 % el 9 de diciembre, prevé dos subidas más en 2027 y el mercado da alta probabilidad a otra en enero. El 15 de diciembre, los precios industriales de noviembre bajan un 0,1 % por la energía, pero sin ella suben un 0,4 %, el doble de lo esperado, según la prensa: la inflación de fondo no cede. El BCE decide el jueves 17 y el mercado da por hecha una subida de un cuarto de punto, hasta el 2,75 %; en España, la inflación de noviembre queda en el 4,0 % (subyacente, 2,6 %), según el INE. Quien más lo sufre es la banca regional de EE. UU.: con la curva de tipos casi plana gana menos prestando, y su índice ya cae más de un 20 % desde el verano, según Bloomberg. El bono a 10 años de EE. UU. está en el 4,84 %, 0,21 puntos menos que hace diez sesiones. Tipos más altos encarecen la deuda de todos y bajan lo que el mercado paga por el beneficio futuro. El 17 de diciembre el BCE sube el tipo de depósito al 2,75 %, desde el 23 de diciembre, sin comprometerse a más; el bono a 10 años de EE. UU. sube al 4,97 %.",
+   "actualizado": "2026-12-18",
+   "que_pasa": "La inflación de EE. UU. sigue en el 3,7 % y la subyacente en el 2,9 %. La Fed subió los tipos al 4,00–4,25 % el 9 de diciembre, prevé dos subidas más en 2027 y el mercado da alta probabilidad a otra en enero. El 15 de diciembre, los precios industriales de noviembre bajan un 0,1 % por la energía, pero sin ella suben un 0,4 %, el doble de lo esperado, según la prensa: la inflación de fondo no cede. El BCE decide el jueves 17 y el mercado da por hecha una subida de un cuarto de punto, hasta el 2,75 %; en España, la inflación de noviembre queda en el 4,0 % (subyacente, 2,6 %), según el INE. Quien más lo sufre es la banca regional de EE. UU.: con la curva de tipos casi plana gana menos prestando, y su índice ya cae más de un 20 % desde el verano, según Bloomberg. El bono a 10 años de EE. UU. está en el 4,84 %, 0,21 puntos menos que hace diez sesiones. Tipos más altos encarecen la deuda de todos y bajan lo que el mercado paga por el beneficio futuro. El 17 de diciembre el BCE sube el tipo de depósito al 2,75 %, desde el 23 de diciembre, sin comprometerse a más; el bono a 10 años de EE. UU. sube al 4,97 %. El 18 de diciembre el Banco de Japón sube los tipos a su máximo en 31 años. En EE. UU., Lennar recibe un 20 % menos de pedidos de viviendas por las hipotecas caras.",
    "ganan": "Quien tiene caja y cobra intereses.",
    "pierden": "Bancos regionales (−7,8 % frente al S&P 500 en veinte sesiones), inmobiliario, empresas endeudadas y valores de crecimiento caros.",
    "en_precio": "Las subidas anunciadas ya se descuentan; lo que mueve es la sorpresa.",
