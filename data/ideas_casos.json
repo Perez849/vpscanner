@@ -118,7 +118,7 @@
    ],
    "dada": false,
    "e5": -1.83,
-   "e20": null,
+   "e20": 2.9,
    "e60": null
   },
   {
@@ -131,7 +131,7 @@
    ],
    "dada": false,
    "e5": -1.83,
-   "e20": null,
+   "e20": 2.9,
    "e60": null
   },
   {
@@ -144,7 +144,7 @@
    ],
    "dada": false,
    "e5": -3.94,
-   "e20": null,
+   "e20": -11.52,
    "e60": null
   },
   {
@@ -159,7 +159,7 @@
    ],
    "dada": true,
    "e5": -9.53,
-   "e20": null,
+   "e20": -2.86,
    "e60": null,
    "conviccion": 3,
    "comprada": true
@@ -1045,7 +1045,7 @@
     "APP"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 3.11,
    "e20": null,
    "e60": null
   },
@@ -1058,7 +1058,7 @@
     "NEX.PA"
    ],
    "dada": false,
-   "e5": null,
+   "e5": 4.79,
    "e20": null,
    "e60": null
   },
@@ -1071,7 +1071,7 @@
     "TUI1.DE"
    ],
    "dada": false,
-   "e5": null,
+   "e5": -2.91,
    "e20": null,
    "e60": null
   },
@@ -1402,18 +1402,31 @@
    "e5": null,
    "e20": null,
    "e60": null
+  },
+  {
+   "id": "2026-12-18-comprar-lennar-tras-caer-un-5-5-por-sus-resultad",
+   "fecha": "2026-12-18",
+   "titulo": "Comprar Lennar tras caer un 5,5 % por sus resultados",
+   "tipo": "caido",
+   "valores": [
+    "LEN"
+   ],
+   "dada": false,
+   "e5": null,
+   "e20": null,
+   "e60": null
   }
  ],
  "resumen": {
   "dadas": {
-   "n": 2,
-   "e20": 8.64,
+   "n": 3,
+   "e20": 4.81,
    "aciertos": 2
   },
   "descartadas": {
-   "n": 5,
-   "e20": -1.83,
-   "aciertos": 4
+   "n": 8,
+   "e20": -1.86,
+   "aciertos": 5
   }
  },
  "calibracion": {
@@ -1446,8 +1459,8 @@
   "3": {
    "ideas": 2,
    "e20": {
-    "n": 0,
-    "media": null,
+    "n": 1,
+    "media": -2.86,
     "aciertos": 0
    },
    "e60": {
@@ -1457,5 +1470,5 @@
    }
   }
  },
- "generado": 1797538290
+ "generado": 1797579719
 }
