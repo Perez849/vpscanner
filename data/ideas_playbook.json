@@ -133,6 +133,14 @@
    "cifra": "Ensayo mensual 2002–2026, las 20 de más tendencia 12-1 frente a la media de su región. EE. UU., con los miembros de cada fecha: +0,1 puntos al mes (t 0,5); las 20 de peor tendencia, +0,5. Sin la corrección, las 10 primeras daban +1,6 (t 3,5): el espejismo. Las 10 de un modelo de árboles reentrenado cada enero con 30 variables de precio, volumen, industria y mercado: +0,5 al mes (t 1,6). Europa, sin poder corregir: +0,5 (t 2,6); con el VIX por debajo de 20, +0,8 (t 3,8), y por encima, nada."
   },
   {
+   "id": "noticias",
+   "veredicto": "no",
+   "fuerza": "fuerte",
+   "titulo": "Comprar por lo que dice una noticia",
+   "texto": "¿Se puede saber, leyendo la noticia, si el impacto en la acción será bueno? Medido con 457.000 días con noticia de 454 empresas del S&P 500 (cada una solo desde que entró en el índice), de 2010 a 2023, comprando al cierre del día siguiente. Se probaron tres lecturas del texto: contar palabras con un modelo que aprende cada año de los anteriores, el tono que asigna FinBERT (un modelo de lenguaje entrenado con textos financieros, que entiende frases como «bate previsiones pero la acción se hunde») y el tipo de noticia (subidas y bajadas de recomendación, resultados mejores o peores de lo esperado, previsiones, recompras, ampliaciones, compras, investigaciones, salida del consejero delegado). Ninguna predice lo que hace la acción en las 5, 20 o 60 sesiones siguientes. Lo que se publica de una empresa grande está en el precio al cierre del día siguiente. Lo único que se repite es que una buena noticia con la acción cayendo rebota algo, pero en este universo cualquier caída rebota parecido. Lo que sí parece predecir es el precio y el volumen alrededor de la noticia, y lo que elige son acciones volátiles y castigadas: el rebote de la lección del miedo, con casi todo el resultado en 2016 y 2020. Una noticia sirve para explicar un movimiento, no para anticiparlo.",
+   "cifra": "A 20 sesiones, frente al S&P 500 (todas las noticias: +0,22). Muy positivas según FinBERT: +0,08; muy negativas: +0,34 (mediana 0,0). Modelo del tono, el 3 % mejor puntuado: +0,13 (t 0,9). Modelo de palabras: correlación 0,008. Subida de recomendación: +0,36; bate estimaciones: +0,27. Subida de recomendación con la acción cayendo: +1,05 (t 3,1), +1,8 a 60 sesiones, frente a +0,8 de cualquier caída fuerte. Modelo de precio y volumen alrededor de la noticia, el 3 % mejor: +1,4 (t 3,2; mediana +0,7), con años negativos (2015) y +5,2 en 2020."
+  },
+  {
    "id": "opa",
    "veredicto": "no",
    "titulo": "«Tras esta compra, la siguiente será…» y «si esta avisa, las demás están baratas»",
