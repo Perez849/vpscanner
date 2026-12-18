@@ -6,7 +6,7 @@ import json
 import urllib.request
 import numpy as np
 import pandas as pd
-from model import H, COST, panel, fit_score, select, validate
+from model import H, COST, panel, fit_score, select, validate, choose, applied
 from universe import CONTEXT, UNIVERSE
 
 ROOT = Path(__file__).parent
@@ -33,11 +33,33 @@ def context(macro, ideas):
     return output
 
 def fetch():
-    from vp.data import fetch_many
-    raw,failures=fetch_many(list(CONTEXT)+list(UNIVERSE),rng='7y',workers=4,verbose=True)
+    # Igual que el escáner, pero aquí se conserva la sesión abierta.
+    from concurrent.futures import ThreadPoolExecutor
+    from vp.data import parse, HOSTS, URL, UA, span
+    from urllib.parse import quote
+    import time
+    def load(s):
+        for i in range(3):
+            try:
+                url=URL.format(host=HOSTS[i%2],sym=quote(s,safe=''),span=span('7y'))
+                req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json'})
+                with urllib.request.urlopen(req,timeout=18) as res:
+                    obj=json.load(res)
+                b=parse(obj)
+                if b is not None:
+                    return s,b,obj['chart']['result'][0]['meta'].get('exchangeTimezoneName') or 'America/New_York'
+            except Exception as e:
+                if i==2:
+                    print(s,type(e).__name__)
+            time.sleep(2**i)
+        return s,None,None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        raw=list(pool.map(load,list(CONTEXT)+list(UNIVERSE)))
     data={}
-    for s,b in raw.items():
-        dates=pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(NY).strftime('%Y-%m-%d')
+    for s,b,tz in raw:
+        if b is None:
+            continue
+        dates=pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(ZoneInfo(tz)).strftime('%Y-%m-%d')
         a=pd.DataFrame({k:b[k] for k in 'ohlcv'},index=dates)
         a=a[~a.index.duplicated(keep='last')].sort_index().dropna()
         if len(a)>180 and a.c.iloc[-1]>0:
@@ -62,13 +84,13 @@ def extras():
         s=None
     return context(m,s)
 
-def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed):
+def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='Combinado'):
     dates=bars[ref].index
     positions=ledger.setdefault('positions',[])
     snapshots=ledger.setdefault('snapshots',[])
     if snapshots and date<snapshots[-1]['date']:
         raise ValueError('Edición anterior a la ya publicada')
-    previous=snapshots[-1] if snapshots else {}
+    previous=snapshots[-1] if snapshots and snapshots[-1].get('route')==route else {}
     stamp=now.isoformat(timespec='minutes')
     scores={r['s']:r['score'] for r in rows}
     for r in rows:
@@ -91,12 +113,12 @@ def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed):
         def pnl(s):
             return bars[s].loc[dates[end],'c']/bars[s].loc[dates[start],'o']-1
         p.update(entry=dates[start],asof=dates[end],age=end-start+1,net=pnl(t)-COST,
-                 ref=pnl(ref),closed=end-start+1==H and (dates[end]<date or confirmed),missing=False)
+                 ref=pnl(ref),closed=end-start+1==H and (dates[end]<date or confirmed or date<now.astimezone(NY).date().isoformat()),missing=False)
     if confirmed:
         for t in picks:
             if not any(p['s']==t and (not p.get('closed') or p['signal']==date) for p in positions):
                 positions.append(dict(s=t,signal=date,stamp=stamp,score=scores[t],missing=False))
-    snap=dict(stamp=stamp,date=date,picks=picks,confirmed=confirmed,scores=scores,
+    snap=dict(route=route,stamp=stamp,date=date,picks=picks,confirmed=confirmed,scores=scores,
               top=[r['s'] for r in rows[:5]])
     ledger['snapshots']=(snapshots+[snap])[-90:]
     return dict(positions=positions,snapshots=[{k:v for k,v in x.items() if k!='scores'}
@@ -111,7 +133,7 @@ def build(bars,ref,now,ledger,extra,preview=False):
     intra=date==today and (ny.hour,ny.minute)<(16,20)
     if not preview and ((ny.hour,ny.minute)>=(10,0) and ny.weekday()<5 and date!=today):
         # Posible festivo o descarga incompleta. No se inicia un seguimiento.
-        print('Sin nueva sesión de referencia')
+        print('Sesión anterior o festivo')
     confirmed=not preview and date==today and not intra and ny.weekday()<5
     tape=[]
     for s,name in CONTEXT.items():
@@ -133,7 +155,10 @@ def build(bars,ref,now,ledger,extra,preview=False):
     day=fit_score(df,c.index,len(c)-1,len(c)-1).loc[date].sort_values('score',ascending=False)
     if len(day)<.85*len(universe):
         raise ValueError('Faltan factores para demasiados activos')
-    picks=select(day,c,date)
+    report=validate(df,c)
+    route=choose(report['periods'])
+    day=applied(day,route)
+    picks=select(day,c,date,route)
     rows=[]
     for s,r in day.iterrows():
         name,group,kind=UNIVERSE[s]
@@ -141,7 +166,7 @@ def build(bars,ref,now,ledger,extra,preview=False):
         reasons=[]
         for condition,why in [(r.score<66,'Puntuación inferior a 66'),(r.above<=0,'Bajo la media de 50 sesiones'),
            (r.excess<=0,'Fuerza relativa negativa'),(r.volatility>=.65,'Volatilidad anualizada elevada'),
-           (r.speed>=4.5,'Subida semanal demasiado acelerada'),(r.linear+r.trees<=0,'Previsión conjunta desfavorable'),
+           (r.speed>=4.5,'Subida semanal demasiado acelerada'),(route=='Combinado' and r.linear+r.trees<=0,'Previsión conjunta desfavorable'),
            (r.breadth<.25,'Amplitud inferior al 25 %')]:
             if condition:
                 reasons.append(why)
@@ -151,10 +176,9 @@ def build(bars,ref,now,ledger,extra,preview=False):
                  reasons=reasons,pick=s in picks)
         row.update({k:round(float(v),5 if k!='score' else 1) for k,v in r.items() if k not in ('alpha','net')})
         rows.append(row)
-    report=validate(df,c)
-    tracking=ledger_update(ledger,bars,ref,date,picks,rows,now,confirmed)
-    return dict(version=1,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
-                stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Preapertura',
+    tracking=ledger_update(ledger,bars,ref,date,picks,rows,now,confirmed,route)
+    return dict(version=2,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
+                stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
                 total=len(UNIVERSE) if not preview else len(universe),rows=rows,picks=picks,
                 dates=list(c.index[-64:]),tape=tape,report=report,tracking=tracking,**extra)
 

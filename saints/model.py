@@ -67,10 +67,25 @@ def fit_score(df, dates, i, end):
                        .09*test.turn+.08*test.flow+.04*test['squeeze']+.04*test.resilience)
     return test
 
-def select(day, c, date):
+def choose(history):
+    # Se excluye la última cohorte, incluso si termina justo en la fecha de decisión.
+    past=history[:-1][-16:]
+    if len(past)<12:
+        return 'Tendencia'
+    excess=np.array([r['ml']-max(0.,(r['ref']+r['simple'])/2) for r in past])
+    return 'Combinado' if excess.mean()>excess.std()/np.sqrt(len(past)) else 'Tendencia'
+
+def applied(day,route):
+    d=day.copy()
+    d['combined']=d.score
+    if route=='Tendencia':
+        d['score']=d.trend*100
+    return d.sort_values('score',ascending=False)
+
+def select(day, c, date,route='Combinado'):
     # El filtro permite no seleccionar nada. Una sola idea por temática.
     eligible = day[(day.score>=66)&(day.above>0)&(day.excess>0)&(day.volatility<.65)&
-                   (day.speed<4.5)&((day.linear+day.trees)>0)&(day.breadth>=.25)]
+                   (day.speed<4.5)&(((day.linear+day.trees)>0)|(route=='Tendencia'))&(day.breadth>=.25)]
     corr = c.loc[:date].tail(61).pct_change(fill_method=None).corr(min_periods=45)
     picks, groups = [],set()
     for s in eligible.sort_values('score',ascending=False).index:
@@ -85,7 +100,7 @@ def select(day, c, date):
 
 def validate(df,c):
     dates=c.index
-    start=max(170,len(dates)-H-1-3*252)
+    start=max(170,dates.searchsorted('2024-01-02')) if len(dates)>800 else 170
     results=[]
     for i in range(start,len(dates)-H,60):
         stop=min(i+60,len(dates)-H)
@@ -94,18 +109,20 @@ def validate(df,c):
             if date not in f.index.get_level_values(0):
                 continue
             d=f.loc[date]
-            picks=select(d,c,date)
+            ml=select(d,c,date)
+            route=choose(results)
+            picks=select(applied(d,route),c,date,route)
             sample=d.loc[picks]
             if sample.net.isna().any():
                 raise ValueError('Una selección histórica carece de precio de salida')
             ref=float((d.net-d.alpha).median())
             base=d.nlargest(4,'trend')
             results.append(dict(date=date,syms=picks,net=float(sample.net.mean()) if picks else 0.,
-                                ref=ref,simple=float(base.net.mean()),wins=int((sample.net>0).sum())))
+                                ref=ref,route=route,ml=float(d.loc[ml].net.mean()) if ml else 0.,simple=float(base.net.mean()),wins=int((sample.net>0).sum())))
     if not results:
         raise ValueError('Sin tramos evaluables')
-    a=np.array([[r[k] for k in ('net','ref','simple')] for r in results])
-    wealth=np.vstack([np.ones(3),np.cumprod(1+a,axis=0)])
+    a=np.array([[r[k] for k in ('net','ref','simple','ml')] for r in results])
+    wealth=np.vstack([np.ones(4),np.cumprod(1+a,axis=0)])
     dd=wealth/np.maximum.accumulate(wealth,axis=0)-1
     # Intervalo exploratorio por bloques de tres cohortes contiguas.
     rng=np.random.default_rng(42)
