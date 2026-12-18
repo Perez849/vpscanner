@@ -105,5 +105,24 @@ class Checks(unittest.TestCase):
         plan=planning(self.p,self.m,self.dt[-1],journal,True,'second')
         self.assertEqual(plan['confirmed'][self.dt[-1]]['stamp'],'first')
         self.assertEqual(len(plan['confirmed'][self.dt[-1]]['Tendencia']),4)
+    def test_brief(self):
+        book={}
+        sample=dict(stamp='2026-12-17T15:40+00:00',date='2026-12-17',stage='Intradiaria',ref='SPY',
+                    tape=[dict(s='SPY',day=.02,date='2026-12-17',week=.01)],
+                    rows=[dict(day=.01,above=-.1,kind='Acción') for _ in range(8)])
+        publish(sample,book)
+        self.assertIn('8 suben',sample['briefs'][0]['lead'])
+        sample.update(stage='Cierre',stamp='2026-12-17T22:17+00:00')
+        publish(sample,book)
+        self.assertIn('16:40',sample['briefs'][-1]['parts'][0]['title'])
+        sample.update(stage='Preapertura',stamp='2026-12-18T07:17+00:00')
+        sample['tape'].append(dict(s='ES=F',day=.04,date='2026-12-17'))
+        publish(sample,book)
+        self.assertNotIn('+4,00',encode(sample['briefs'][-1]))
+        sample['tape'][-1]['date']='2026-12-18'
+        publish(sample,book)
+        self.assertEqual(len(book['briefs']),3)
+        self.assertIn('+4,00',sample['briefs'][-1]['parts'][0]['text'])
+        self.assertNotIn('http',encode(sample['briefs']))
 if __name__=='__main__':
     unittest.main()

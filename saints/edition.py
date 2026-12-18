@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import json
-import urllib.request
+from morning import publish
 import numpy as np
 import pandas as pd
 from model import H, COST, N, EXPERTS, features, run, analogues
@@ -21,31 +21,6 @@ def encode(obj):
             return x.item()
         raise TypeError(type(x))
     return json.dumps(obj,ensure_ascii=False,allow_nan=False,default=cast,separators=(',',':'))
-
-def extras():
-    """Prensa externa fechada. Nunca se usa como etiqueta ni como señal."""
-    import xml.etree.ElementTree as ET
-    from email.utils import parsedate_to_datetime
-    import urllib.parse
-    links=[]
-    try:
-        search=urllib.parse.quote('("Wall Street" OR "S&P 500" OR Nasdaq OR "Reserva Federal" OR "Ibex 35") when:1d')
-        url='https://news.google.com/rss/search?q='+search+'&hl=es&gl=ES&ceid=ES:es'
-        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10) as res:
-            feed=ET.fromstring(res.read(2000000))
-        for item in feed.findall('.//item'):
-            link=item.findtext('link') or ''
-            if not link.startswith('https://news.google.com/'):
-                continue
-            stamp=parsedate_to_datetime(item.findtext('pubDate'))
-            source=item.findtext('source') or ''
-            title=(item.findtext('title') or '').removesuffix(' - '+source)
-            if title and source and not any(l['source']==source for l in links):
-                links.append(dict(title=title,source=source,url=link,stamp=stamp.isoformat()))
-        links.sort(key=lambda x:x['stamp'],reverse=True)
-    except Exception as e:
-        print('Sin titulares',type(e).__name__)
-    return dict(links=links[:6])
 
 def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='Adaptativo'):
     dates=bars[ref].index
@@ -87,7 +62,7 @@ def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='A
     return dict(positions=positions,snapshots=[{k:v for k,v in x.items() if k!='scores'}
         for x in ledger['snapshots'][-21:]])
 
-def build(bars,ref,now,ledger,extra,preview=False):
+def build(bars,ref,now,ledger,preview=False):
     ny=now.astimezone(NY)
     today=ny.date().isoformat()
     date=bars[ref].index[-1]
@@ -146,16 +121,18 @@ def build(bars,ref,now,ledger,extra,preview=False):
     corr=p['c'][picks].tail(61).pct_change(fill_method=None).corr()
     risk=dict(corr=corr.round(3).values.tolist(),vol=float(p['c'][picks].tail(61).pct_change(fill_method=None).mean(axis=1).std()*252**.5))
     plan=planning(p,m,p["c"].index[-2] if intra else date,ledger,confirmed,now.isoformat(timespec="minutes"))
-    return dict(plan=plan,version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
+    edition=dict(plan=plan,version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
                 stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
                 total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
-                reports=reports,weights=weights,risk=risk,tracking=tracking,**extra)
+                reports=reports,weights=weights,risk=risk,tracking=tracking)
+    publish(edition,ledger)
+    return edition
 
 def main():
     path=ROOT/'ledger.json'
     ledger=json.loads(path.read_text()) if path.exists() else {}
     bars=fetch()
-    edition=build(bars,'SPY',datetime.now(timezone.utc),ledger,extras())
+    edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
     data=encode(edition)
     path.write_text(encode(ledger))
     (ROOT/'latest.json').write_text(data)
