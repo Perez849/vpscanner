@@ -19,7 +19,7 @@ data.days=dates.slice(0,current+2)
 data.confirmed={'2026-12-18':{stamp:'2026-12-18T22:17Z',Tendencia:['PG','REGN','MCD','DIS'],Adaptativo:['AMGN','PANW','REGN','V','PG']}}
 fixture.date='2026-12-18'
 Date.now=()=>Date.parse('2026-12-18T22:40Z')
-for(const name of ['sky','regime','board','plan','reading','app'])vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
+for(const name of ['sky','delay','regime','board','plan','reading','app'])vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
 const click=dataset=>events.click[0]({target:{closest(){return {dataset}}}})
 const change=(id,value)=>events.change[0]({target:{id,value,checkValidity:()=>true}})
 const enter=(cash,entry)=>{
@@ -77,10 +77,10 @@ for(const route of ['Adaptativo','Tendencia']){
   for(const period of ['Desde 2024','2018–2023','Desde 2018','Año 2025']){
    change('planrange',period)
    let last=''
-   for(const i of [0,2,3,14]){
+   for(const i of [1,2,3,15]){
     click({offset:String(i)})
     const html=nodes['#planbody'].innerHTML
-    assert.match(html,new RegExp('Mismo inicio · D\\+'+i+'<'))
+    assert.match(html,new RegExp('Repartos · D\\+'+i+'<'))
     assert.match(html,/Capital final/)
     assert.doesNotMatch(html,/NaN|undefined|Infinity/)
     const chart=html.match(/<polyline [^>]+>/)[0]
@@ -93,15 +93,13 @@ for(const route of ['Adaptativo','Tendencia']){
 }
 change('planrange','Desde 2024')
 change('historyDay','2024-01-06')
-assert.match(nodes['#planbody'].innerHTML,/Mismo inicio · D\+4/)
-for(const r of Object.values(fixture.reports)){
- for(let i=0;i<15;i++){
-  const out=Plan.benchmark(r,i)
-  for(const k of ['SPY','Adaptativo','Tendencia'])assert.ok(out.includes(pc(r.stats[k].paths[i])))
- }
-}
+assert.match(nodes['#planbody'].innerHTML,/2024-01-08/)
+click({offset:'3'})
+click({useDelay:'3'})
+assert.equal(memory[key],changed)
+assert.ok(nodes['#planbody'].innerHTML.includes('D+3 · Compra'))
 data.confirmed['2026-12-18'].marks={Tendencia:{asof:'2027-01-12',gross:.1}}
 const renewed=Plan.calendar(data,after,Date.parse('2027-01-12T22:00Z')).upcoming
 assert.equal(renewed.capital,4400)
 assert.equal(renewed.ticket,880)
-console.log('Plan · cambio de modelo, preservación de cestas, capital, gastos, renovación, 96 gráficos y 45 calendarios estándar verificados')
+console.log('Plan · cambio de modelo, preservación de cestas, capital, gastos, renovación, 96 gráficos y señal congelada verificados')

@@ -197,8 +197,7 @@ document.addEventListener('click',e=>{
   $('#focusbox').innerHTML=focusPanel(pick(focusedSymbol))
   if(innerWidth<881)$('#focusbox').scrollIntoView({block:'nearest',behavior:'smooth'})
  }
- if(v.span){spanView=v.span;pathNumber=0;render()}
- if(v.path!=null){pathNumber=Number(v.path);render()}
+ if(v.span){spanView=v.span;render()}
  if(v.range){periodAsset={'1S':6,'1M':21,'3M':64}[v.range];detail(asset)}
  if(v.period){period={'1 día':'day','5 días':'week','20 días':'month'}[v.period];$('#heat').innerHTML=heat(section==='Portada'?7:100)}
 })

@@ -84,22 +84,13 @@ function regimePanel(){
  const sample=now.n?'En '+now.n+' periodos anteriores de 15 sesiones con ese perfil, Adaptativo ganó '+now.wins+' veces y Tendencia '+now.loss+'. La diferencia media de Adaptativo frente a Tendencia fue de '+signed(now.diff*100,2)+' puntos.':'No se han observado suficientes casos anteriores.'
  const record=a.signals?'El selector identificó al ganador en '+a.wins+' de los '+a.signals+' periodos en que tomó partido. En los restantes '+(a.n-a.signals)+' mantuvo el modelo anterior.':'El selector no ha emitido preferencias en el periodo.'
  return '<section class="card space"><div class="split"><h3>¿Conviene cambiar de modelo?</h3>'+tag('Experimento','warn')+'</div>'+
- '<p class="note"><b class="gold">'+(now.pick?'La regla favorece a '+now.pick:'Sin preferencia clara')+'</b> · Datos al '+date(p.days[i],true)+'. '+(Math.max(a.total,b.total)<=Math.max(a.base,b.base)?'Desde 2024, el selector quedó por detrás del mejor modelo fijo en el calendario D+0. ':'')+'Tu plan conserva el modelo que elegiste.</p>'+
+ '<p class="note"><b class="gold">'+(now.pick?'La regla favorece a '+now.pick:'Sin preferencia clara')+'</b> · Datos al '+date(p.days[i],true)+'. '+(Math.max(a.total,b.total)<=Math.max(a.base,b.base)?'Desde 2024, el selector quedó por detrás del mejor modelo fijo en la prueba de referencia. ':'')+'Tu plan conserva el modelo que elegiste.</p>'+
  '<details><summary>Ver la evidencia y los cambios simulados</summary>'+
  '<p>SPY está '+(now.state.high?'por encima':'por debajo o al nivel')+' de su media de 200 sesiones. Su volatilidad de 20 sesiones es '+(now.state.noisy?'mayor':'igual o inferior')+' a la de 252 sesiones. '+sample+' Estos recuentos no son probabilidades de éxito.</p>'+
- '<p><b>Prueba fija desde 2024 · D+0.</b> Del '+date(r.start,true)+' al '+date(r.end,true)+', un solo bloque. '+record+' SPY mantenido obtuvo '+pc(r.stats.SPY.total)+'.</p>'+
+ '<p><b>Prueba fija desde 2024 · entrada D+1.</b> Del '+date(r.start,true)+' al '+date(r.end,true)+', un solo bloque. '+record+' SPY mantenido obtuvo '+pc(r.stats.SPY.total)+'.</p>'+
  '<div class="table"><table><thead><tr><th>Modelo inicial</th><th>Fijo</th><th>Con cambios</th><th>Cambios</th><th>Supera a ambos¹</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
- '<p>¹ Número de inicios en que el selector superó a los dos modelos fijos. Cada uno de los 15 calendarios acaba en su último bloque completo. Se solapan. Las demás cifras de la tabla corresponden al primer calendario. Se descuentan 0,20 % de ida y vuelta por posición, sin tarifa fija ni impuestos.</p>'+
+ '<p>¹ Número de inicios en que el selector superó a los dos modelos fijos. Esta prueba del selector cambia las fechas de señal para comprobar su sensibilidad al calendario. Todas las compras se simulan siempre en D+1. Los calendarios se solapan. Las demás cifras de la tabla corresponden al primer calendario. Se descuentan 0,20 % de ida y vuelta por posición, sin tarifa fija ni impuestos.</p>'+
  '<p>En cada cierre de señal se revisan hasta 1260 sesiones previas. Solo se usan bloques de 15 sesiones ya vencidos antes del cierre, sin solapar y con el mismo perfil de mercado. Se exige un mínimo de 12 ejemplos, ganar al menos el 60 % de ellos y tener mejor retorno medio. Si falta alguna condición se mantiene el modelo anterior. Las reglas se han diseñado después de ver el histórico y aún no están validadas en tiempo real.</p></details></section>'
-}
-function historicalDates(range,offset){
- const days=d.plan?.days
- const i=days?.indexOf(range.start)
- if(!(i>=0)||!days[i+offset+15])return ''
- const start=i+offset
- const day=j=>new Date(days[j]+'T12:00Z').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Madrid'})
- return '<div class="audit space"><div class="tag">Solo simulación histórica · D+'+offset+'</div><p class="note">D+0 corresponde al '+day(i)+'. '+(offset?'D+'+offset+' vuelve a elegir los activos y desplaza todas las fechas posteriores. ':'')+'Tu calendario actual queda igual.</p></div><div class="plansteps">'+
-  [['Lista al cierre',start],['Compra en apertura',start+1],['Venta al cierre',start+15]].map(([label,j])=>'<div><small>'+label+'</small><b>'+day(j)+'</b></div>').join('')+'</div>'
 }
 function signalLabel(s){
  const published=d.plan?.confirmed?.[d.date]

@@ -17,9 +17,4 @@ for(let i=p.days.indexOf(r.start);i<p.days.length;i+=15){
  assert.ok(!s.until||s.until<p.days[i])
  if(s.pick)assert.ok(s.n>=12&&Math.max(s.wins,s.loss)/s.n>=.60)
 }
-global.d=d
-for(const [offset,signal,entry] of [[0,2,3],[3,5,8]]){
- const html=historicalDates({start:'2024-01-02'},offset)
- assert.ok(html.includes(' '+signal+' ene 2024')&&html.includes(' '+entry+' ene 2024'))
-}
-console.log('Selector · 15 calendarios por modelo, cortes históricos y fechas D+0 y D+3 verificados')
+console.log('Selector · 15 calendarios por modelo y cortes históricos verificados')
