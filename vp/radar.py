@@ -25,7 +25,6 @@ from . import europa, ideas
 UNI_US = 'data/universo_us.json'
 OUT = 'data/radar.json'
 BASE = 'data/radar_base.json'
-CARTERA = 'data/tendencia.json'
 MERCADO = {'us': 'SPY', 'eu': '^STOXX50E'}
 
 SECTOR_ES = {'Industrials': 'industria', 'Financials': 'finanzas', 'Information Technology': 'tecnología', 'Health Care': 'salud',
@@ -253,47 +252,8 @@ def leer(vivo: bool = False, workers: int = 8) -> Dict:
             c = [mk[r][k][0] for k in d]
             mkt[r] = {'sym': s, 'dia': d[-1], 'p': round(c[-1], 2), 'a1': round(100 * (c[-1] / c[-2] - 1), 2), 'a5': round(100 * (c[-1] / c[-6] - 1), 2), 'a20': round(100 * (c[-1] / c[-21] - 1), 2)}
     vprev = vx[vdias[-2]][0] if len(vdias) > 1 else None
-    for r in MERCADO:
-        rk = sorted((x for x in vals if x['r'] == r and x.get('t12') is not None), key=lambda x: -x['t12'])
-        for i, x in enumerate(rk):
-            x['rt'] = i + 1
     return {'cuando': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'vivo': vivo, 'abierta': {r: bool(abierta[r] and ult.get(r) == hoy) for r in abierta}, 'ultima': ult, 'mercado': mkt,
-            'vix': vix_hoy, 'vix_prev': vprev, 'n': len(vals), 'valores': vals, 'grupos': grupos(vals), 'tendencia': tendencia(vals)}
-
-
-TENDENCIA = {'n': 10, 'texto': 'Las 10 acciones de cada región que más han subido en doce meses sin contar el último (la «tendencia 12-1»), '
-             'compradas a final de mes y cambiadas cada mes. De 2002 a 2026, en este mismo universo, frente a la media de todas: '
-             'EE. UU. +1,9 puntos al mes (t 4,7; la mitad de los meses de cada acción, por encima de +1,2; +1,5 antes de julio de 2013 y +2,3 después; '
-             'gana el 64 % de los meses). Europa: +0,9 puntos al mes (t 3,7; mediana +0,5; +1,0 y +0,8 en las dos mitades; gana el 60 % de los meses). '
-             'El universo es el de hoy, que favorece a las empresas que acabaron bien; y en EE. UU. las 10 de peor tendencia también ganaron a la media, '
-             'así que parte de la ventaja es de las acciones que más se mueven. Es la regla de precios más sólida que hemos encontrado fuera del miedo, no una garantía.'}
-
-
-def tendencia(vals: List[Dict], n: int = TENDENCIA['n']) -> Dict[str, List[str]]:
-    """Las n de cada región con más tendencia 12-1. Pura."""
-    out = {}
-    for r in MERCADO:
-        rk = sorted((x for x in vals if x['r'] == r and x.get('t12') is not None), key=lambda x: -x['t12'])
-        out[r] = [x['s'] for x in rk[:n]]
-    return out
-
-
-def cartera(R: Dict, prev: Optional[Dict], hoy: Optional[str] = None) -> Dict:
-    """Cartera de tendencia del mes: se fija la primera vez que se mide en un mes nuevo (con el precio de ese día) y se guarda la historia. Pura."""
-    hoy = hoy or R['cuando'][:10]
-    mes = hoy[:7]
-    C = dict(prev or {'texto': TENDENCIA['texto'], 'meses': []})
-    C['texto'] = TENDENCIA['texto']
-    meses = list(C.get('meses', []))
-    if not meses or meses[-1]['mes'] != mes:
-        px = {x['s']: x['p'] for x in R['valores']}
-        e = {'mes': mes, 'desde': hoy, 'mercado': {r: (R['mercado'].get(r) or {}).get('sym') for r in MERCADO}, 'ref_mercado': {}, 'valores': {}}
-        for r in MERCADO:
-            e['valores'][r] = [{'s': s, 'p': px[s]} for s in R['tendencia'][r] if s in px]
-        e['ref_mercado'] = {r: (R['mercado'].get(r) or {}).get('p') for r in MERCADO}
-        meses.append(e)
-    C['meses'] = meses
-    return C
+            'vix': vix_hoy, 'vix_prev': vprev, 'n': len(vals), 'valores': vals, 'grupos': grupos(vals)}
 
 
 def destacados(R: Dict, k: int = 1, n: int = 12) -> Dict[str, List[Dict]]:
@@ -318,9 +278,6 @@ def informe(R: Dict, B: Optional[Dict] = None) -> str:
     for k, nom in ((1, 'HOY'), (5, 'SEMANA'), (20, 'MES')):
         G = sorted(R['grupos'], key=lambda g: g[f'f{k}'])
         L.append(f'  INDUSTRIAS {nom}: ' + ' · '.join(f"{g['ind']} ({g['r']}) {g[f'd{k}']:+.1f}" for g in G[::-1][:5]) + '  ||  ' + ' · '.join(f"{g['ind']} ({g['r']}) {g[f'd{k}']:+.1f}" for g in G[:5]))
-    for r in MERCADO:
-        px = {x['s']: x for x in R['valores']}
-        L.append(f'  TENDENCIA 12-1 ({r}): ' + ' · '.join(f"{s} {px[s]['t12']:+.0f} %" for s in R['tendencia'][r]))
     return '\n'.join(L)
 
 
@@ -333,9 +290,6 @@ def main(argv: List[str]) -> int:
     R = leer(vivo)
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(R, fh, ensure_ascii=False, separators=(',', ':'))
-    prev = json.load(open(CARTERA, encoding='utf-8')) if os.path.exists(CARTERA) else None
-    with open(CARTERA, 'w', encoding='utf-8') as fh:
-        json.dump(cartera(R, prev), fh, ensure_ascii=False, indent=1)
     B = json.load(open(BASE, encoding='utf-8')) if os.path.exists(BASE) else None
     print(informe(R, B))
     return 0
