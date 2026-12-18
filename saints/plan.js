@@ -230,11 +230,11 @@ const Plan=(()=>{
     label(n)+' · '+(k*n*2)+' órdenes de compra y venta por ciclo',draft.parts===n)).join('')+
     '</div><p class="note">'+(draft.parts===1?'Compras una sola cesta y la renuevas al vencer. Es la opción con menos comisiones fijas.':draft.parts===3?'Ejemplo con 9000 $ — la primera parte de 3000 $ entra el día 1 y sale al cierre del 15. La segunda entra el 6 y sale el 20. La tercera entra el 11 y sale el 25.':'Cada sesión se invierte 1/15 del capital inicial hasta completar la ronda. Desde la sesión 16 se reinvierte el saldo de la parte que acaba de vencer. Las tarifas fijas pueden absorber las ganancias.')+'</p>'
   }else{
-   block='<h1>¿Cuánto cuesta simularlo?</h1><p>'+draft.route+' · '+label(draft.parts)+' · '+k+' activos por entrada. Prueba con las cifras de ejemplo o escribe las tuyas en dólares.</p>'+
+   block='<h1>¿Qué gastos tendría la estrategia?</h1><p>'+draft.route+' · '+label(draft.parts)+' · '+k+' activos por entrada. Prueba con las cifras de ejemplo o escribe las tuyas en dólares.</p>'+
     '<div class="guidefees">'+moneyField('cash','Capital total en USD',1e9,1)+moneyField('flat','Fijo por orden en USD',1e6)+moneyField('rate','Variable por operación (%)',20)+'</div>'+
     '<p class="note">Si pagas 1 $ por compra y 1 $ por venta, escribe 1 en el fijo. Si la parte variable es del 0,10 % por compra o venta, escribe 0,10. Incluye el cambio de divisa si se aplica por orden.</p><div id="previewCost" aria-live="polite">'+costPreview(draft)+'</div>'
   }
-  return '<div class="guide"><div class="split"><div class="kicker">Mi plan · Paso '+step+' de 3</div>'+guideButton(4,cfg.configured?'Volver a mi plan':'Ver ejemplo ↗')+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(i<step?'filled':'')+'">'+s+'</span>').join('')+'</div><form id="planform" class="card">'+block+'<div class="actions">'+(step>1?guideButton(step-1,'← Atrás','secondary'):'')+'<button type="submit" class="primary">'+['Elegir reparto','Calcular gastos','Ver mi calendario'][step-1]+' →</button></div></form>'+dayHelp()+'<div class="note">Simulación sin órdenes reales. Los ajustes se guardan en este navegador.</div></div>'
+  return '<div class="guide"><div class="split"><div class="kicker">Mi plan · '+(cfg.anchor?'Gastos del plan':'Paso '+step+' de 3')+'</div>'+(cfg.anchor||cfg.configured?guideButton(4,'Cancelar edición'):step===1?guideButton(4,'Ver ejemplo ↗'):'')+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(i<step?'filled':'')+'">'+s+'</span>').join('')+'</div><form id="planform" class="card">'+block+'<div class="actions">'+(step>1&&!cfg.anchor?guideButton(step-1,'← Atrás','secondary'):'')+'<button type="submit" class="primary">'+['Elegir reparto','Calcular gastos','Ver mi calendario'][step-1]+' →</button></div></form>'+dayHelp()+'<div class="note">Simulación sin órdenes reales. Los ajustes se guardan en este navegador.</div></div>'
  }
  const moneyField=(k,title,max,min=0)=>'<label>'+title+'<input type="number" step="any" min="'+min+'" max="'+max+'" required inputmode="decimal" id="budget-'+k+'" value="'+Number(draft[k])+'"></label>'
  function costPreview(c){
@@ -247,7 +247,7 @@ const Plan=(()=>{
   return {...draft,cash:get('cash'),rate:get('rate'),flat:get('flat')}
  }
  function openStep(n,scroll=true){
-  if((n===1&&step===4)||n===4)draft={...cfg}
+  if((n===1&&step===4)||n===4||(cfg.anchor&&n===3))draft={...cfg}
   step=n
   render()
   if(scroll)scrollTo(0,0)
@@ -280,7 +280,7 @@ const Plan=(()=>{
   if(step<3){openStep(step+1);return}
   draft=fees()
   if(!sizing(draft).ok)return
-  cfg={...draft,configured:true}
+  cfg={...draft,configured:true,anchor:cfg.anchor}
   phase=0;showTests=false;save();openStep(4)
  })
  document.addEventListener('change',e=>{
@@ -296,10 +296,12 @@ const Plan=(()=>{
    return
   }
   if(g){
+   if(cfg.anchor&&Number(g)<3)return
    if(step===3&&document.querySelector('#planform')?.checkValidity())draft=fees()
    openStep(Number(g));return
   }
   if(choice){
+   if(cfg.anchor)return
    if(step===1&&routes.includes(choice))draft.route=choice
    if(step===2&&modes.includes(+choice))draft.parts=+choice
    render()
