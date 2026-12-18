@@ -440,6 +440,56 @@ table.x-tr tr.sig td:first-child{box-shadow:inset 4px 0 0 var(--go);padding-left
 .x-acc{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;color:#fff;background:var(--ink);white-space:nowrap}.x-acc.comprar{background:var(--go)}.x-acc.vender{background:var(--no)}.x-acc.vigilar{background:var(--hl);color:var(--ink)}
 @media (max-width:700px){.x-hoy{grid-template-columns:1fr}.x-hoy span{padding:10px 16px}.x-val{grid-template-columns:76px minmax(0,1fr)}.x-mini{grid-column:2}.x-ed{grid-template-columns:70px minmax(0,1fr)}.x-ed .x-acc,.x-ed .x-mono{grid-column:2;justify-self:start}.x-ed time{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.x-mast h1 .logo,.x-new,.x-tape div,.x-h1 span,.x-h1 em,.x-flow ol::after,.x-flow li::before,.x-live i,.x-st i,.x-val .mv,.x-stamp{animation:none}.x-h1 em{background-size:100% 100%}.x-rv{transform:none;transition:none}.x-dis h4::after{transition:none}}
+
+/* mapa, fichas y tendencia */
+.x-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px;font-family:var(--fm);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.x-crumb button{border:0;background:var(--ink2);color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}
+.x-crumb span{font-weight:700;padding:5px 2px}.x-crumb i,.x-wbc i{font-style:normal;color:var(--dim)}
+.x-map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--rule)}
+.x-mg{position:absolute;overflow:hidden;background:var(--bg);border-radius:4px}
+.x-mgh{position:absolute;left:0;top:0;right:0;height:18px;border:0;background:var(--ink);color:var(--bg);font:700 10.5px/18px var(--fm);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 6px;cursor:zoom-in;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.x-mgh span{opacity:.75;font-weight:400}.x-mgh:hover{background:var(--sapphire)}
+.x-mt{position:absolute;border:0;margin:0;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;line-height:1.05;text-align:center;transition:filter .12s,transform .12s;font-family:var(--fm)}
+.x-mt:hover,.x-mt:focus-visible{filter:brightness(1.12) saturate(1.15);z-index:2;outline:2px solid var(--ink);outline-offset:-2px}
+.x-mt b{font-weight:800;letter-spacing:-.01em}.x-mt small{font-size:10px;opacity:.9;margin-top:2px;white-space:nowrap}.x-mt b{white-space:nowrap}.x-mt em{font:600 11px/1.2 var(--fs,inherit);font-style:normal;opacity:.85;margin-top:4px;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x-spk.in{width:80%;height:26px;margin-top:6px}.x-spk.in path{stroke:currentColor!important;fill:none!important;opacity:.8}.x-spk.in path:first-child{display:none}
+.x-mleg{display:flex;align-items:center;gap:0;margin-top:8px;font-family:var(--fm);font-size:10.5px}
+.x-mleg span{flex:0 0 46px;height:16px;display:flex;align-items:center;justify-content:center}.x-mleg small{margin-left:10px;color:var(--sub)}
+.x-wbg{position:fixed;inset:0;background:#0007;backdrop-filter:blur(3px);z-index:60;animation:xfade .18s}
+.x-win{position:fixed;top:4vh;right:max(2vw,calc(50vw - 330px));width:min(640px,96vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 30px 80px #0008,0 0 0 1px var(--rule);z-index:61;animation:xpop .22s cubic-bezier(.2,.9,.3,1.2)}
+.x-win:focus{outline:none}
+@keyframes xfade{from{opacity:0}}@keyframes xpop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.x-wh{position:sticky;top:0;background:var(--card);padding:14px 18px 10px;border-bottom:1px solid var(--rule);z-index:1}
+.x-wh h3{margin:2px 40px 2px 0;font-size:23px;line-height:1.15}.x-wh .x-x{position:absolute;right:12px;top:10px}
+.x-wbc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-family:var(--fm);font-size:11px;margin-bottom:4px}
+.x-wbc button{border:0;background:var(--ink2);color:var(--ink);border-radius:999px;padding:3px 9px;cursor:pointer;font:inherit}.x-wbc span{font-weight:700}
+.x-lk{border:0;background:none;padding:0;color:var(--sapphire);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:2px}
+.x-wb{padding:12px 18px 20px}
+.x-wpx{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.x-wpx b{font-size:30px;font-family:var(--fm)}.x-wpx span{font-family:var(--fm);font-size:16px;font-weight:700}
+.x-badge{font-style:normal;font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;background:var(--amber);color:#111;padding:3px 8px;border-radius:999px}
+.x-spk{display:block;width:100%;height:90px;margin-top:8px}.x-wsp{font-size:10.5px;color:var(--dim);margin:2px 0 10px}
+.x-wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.x-wgrid div{border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.x-wgrid small{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.x-wgrid b{font-family:var(--fm);font-size:17px}.x-wgrid span{font-size:10.5px;opacity:.85}
+.x-wdl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:16px 0 4px;font-size:14.5px;line-height:1.45}.x-wdl dt{font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);padding-top:3px}.x-wdl dd{margin:0}
+.x-wh4{margin:18px 0 8px;font-size:15px}.x-wh4 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+.x-peers{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px}
+.x-peers button{border:0;border-radius:7px;padding:8px 4px;cursor:pointer;font-family:var(--fm);display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s}
+.x-peers button:hover{transform:translateY(-2px)}.x-peers small{font-size:10.5px}
+body.x-wopen{overflow:hidden}
+.x-tcol{min-width:0}.x-tsum{font-size:14px;margin:4px 0 8px}
+.x-tl2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.x-tl2 button{width:100%;display:grid;grid-template-columns:24px 1fr 80px 64px 74px;align-items:center;gap:8px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--rule);border-radius:8px;padding:7px 9px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;transition:box-shadow .12s,transform .12s}
+.x-tl2 button:hover{box-shadow:0 0 0 2px var(--ink);transform:translateX(2px)}
+.x-tn{font-family:var(--fm);font-weight:800;color:var(--dim);font-size:15px}.x-tb{min-width:0}.x-tb b{font-size:14px}.x-tb small{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-spk.mini{height:28px;margin:0}.x-tv{display:flex;flex-direction:column;align-items:flex-end;font-family:var(--fm)}.x-tv b{font-size:13.5px}.x-tv small{font-size:9.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.x-tcand{font-size:13px;color:var(--sub);margin:8px 0 0}
+button.x-rr{width:100%;display:grid;grid-template-columns:92px 1fr;gap:12px;border:0;border-bottom:1px solid var(--grid);background:none;padding:12px 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+button.x-rr:hover .x-rr-n{text-decoration:underline}.x-rr-n{font-size:15px}.x-rr-b{display:flex;flex-direction:column;gap:3px}
+.x-rgl li.x-rg{display:block;padding:0}.x-rgl .x-rg button{display:grid;grid-template-columns:64px 1fr;align-items:start;padding:9px 0;gap:10px;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:zoom-in;width:100%}
+@media (max-width:700px){.x-wgrid{grid-template-columns:repeat(2,1fr)}.x-wdl{grid-template-columns:1fr;gap:2px}.x-wdl dd{margin-bottom:8px}.x-win{top:auto;bottom:0;right:0;left:0;width:100%;max-height:88vh;border-radius:16px 16px 0 0;animation:xup .24s}
+.x-tl2 button{grid-template-columns:20px 1fr 58px 64px}.x-tl2 .x-spk.mini{display:none}.x-mleg span{flex-basis:36px}}
+@keyframes xup{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.x-win,.x-wbg{animation:none}.x-mt,.x-tl2 button,.x-peers button{transition:none}}
 </style>
 </head>
 <body>
@@ -517,7 +567,7 @@ async function init() {
   try { S.idx = await J('index.json'); S.cat = await J('catalog.json'); } catch (e) { S.idx = null; }
   try { S.ev = await J('evidence.json'); } catch (e) { S.ev = null; }
   try { S.ps = await J('plan_study.json'); } catch (e) { S.ps = null; }
-  for (const [k, f] of [['ideas', 'ideas.json'], ['idt', 'ideas_track.json'], ['idp', 'ideas_playbook.json'], ['idc', 'ideas_casos.json'], ['map', 'ideas_mapa.json'], ['eds', 'ediciones/index.json'], ['rad', 'radar.json'], ['rb', 'radar_base.json']]) { try { S[k] = (await J(f)) || null; } catch (e) { S[k] = null; } }
+  for (const [k, f] of [['ideas', 'ideas.json'], ['idt', 'ideas_track.json'], ['idp', 'ideas_playbook.json'], ['idc', 'ideas_casos.json'], ['map', 'ideas_mapa.json'], ['eds', 'ediciones/index.json'], ['rad', 'radar.json'], ['rb', 'radar_base.json'], ['tend', 'tendencia.json']]) { try { S[k] = (await J(f)) || null; } catch (e) { S[k] = null; } }
   window.addEventListener('resize', () => { if (S.view === 'chart') resize(); else if (S.view === 'ev') drawStrip(); });
   window.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', () => { const h = (location.hash || '').replace('#', ''); if (h) go(h); });                 // atrás/adelante del navegador y enlaces con #VALOR
@@ -886,7 +936,7 @@ function temaLinks(t, ideas, disc, facts) {                                   //
   return `<div class="x-tlk">${iv.map(i => `<div><span class="x-mono">Idea viva</span><a href="#ideas" data-idea="${esc(i.id)}">${esc(i.titulo)}</a></div>`).join('')}${hf.map(h => `<div><span class="x-mono">En el radar</span>${esc(h.titulo)}</div>`).join('')}${ds.map(d => `<div><span class="x-mono">Descartada ${fdate(d.fecha)}</span>${esc(d.titulo)}</div>`).join('')}</div>`;
 }
 /* ── panel de ideas: pestañas accesibles (termómetro, sectores, temas, descartes, marcador) en lugar de una página infinita ── */
-const PANEL = {tab: sessionStorage.getItem('xtab') || 'radar', reg: 'todos', per: 'd20', sel: null, desc: '', marc: '', rreg: 'todo', rper: '1'};
+const PANEL = {tab: sessionStorage.getItem('xtab') || 'mapa', reg: 'todos', per: 'd20', sel: null, desc: '', marc: '', rreg: 'todo', rper: '1', map: {reg: 'us', sec: null, ind: null, per: 1}, win: []};
 const PER = {d1: 'Hoy', d5: 'Semana', d20: 'Mes', d60: '3 meses'};
 const cap = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : '';
 const nfmt = (x, d = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d).replace('.', ',');
@@ -939,41 +989,179 @@ function temasHtml(D, ideas, disc, facts) {
       <div class="x-heat mini">${fs.map(f => `<button type="button" class="x-hc" data-sec="${esc(f.clave)}" data-goto="sec" style="${heat(f.rel.d20)}" aria-label="${esc(cap(f.sector))}, ${f.region}: ${f.rel.d20 == null ? 'sin dato' : nfmt(f.rel.d20) + ' puntos en el mes'}"><span>${esc(cap(f.sector))}</span><small>${f.region === 'Europa' ? 'EU' : 'EE. UU.'} · mes</small><b>${f.rel.d20 == null ? '—' : nfmt(f.rel.d20)}</b></button>`).join('')}</div>
       <p>${esc(t.que_pasa || '')}</p><dl>${[['Ganan', t.ganan], ['Pierden', t.pierden], ['En el precio', t.en_precio], ['Qué dice la evidencia', t.evidencia], ['Qué sería una idea', t.idea], ['Qué vigilar', t.vigilar]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd${r[0] === 'Qué sería una idea' ? ' class="idea"' : ''}>${esc(r[1])}</dd>`).join('')}</dl>${temaLinks(t, ideas, disc, facts)}</div></details>`; }).join('')}`;
 }
-function radarHtml(D) {                                                       // todo el universo ordenado por lo raro de su movimiento: el orden lo pone el dato
+/* ── radar: mapa interactivo del universo, ventanas por empresa (unas dentro de otras), ideas por tendencia y movimientos raros ── */
+const RG = {us: 'EE. UU.', eu: 'Europa'}, MKN = {us: 'S&P 500', eu: 'Euro Stoxx 50'};
+const MPER = {1: 'Hoy', 5: 'Semana', 20: 'Mes', 250: '12 meses'}, MSC = {1: 4, 5: 9, 20: 16, 250: 70};
+const pc1 = x => x == null ? '—' : nfmt(x) + ' %';
+function rcol(v, sc) {                                                        // color de una casilla del mapa: verde si gana a su mercado, rojo si pierde
+  if (v == null) return 'background:var(--ink2);color:var(--sub)';
+  const k = Math.min(1, Math.abs(v) / sc), pct = Math.round(14 + 76 * k);
+  return `background:color-mix(in srgb, var(${v >= 0 ? '--cu' : '--cd'}) ${pct}%, var(--card));color:${k > 0.45 ? '#fff' : 'var(--ink)'}`;
+}
+const RV = () => (S.rad && S.rad.valores) || [];
+const RBY = () => { if (!S._rby || S._rby.src !== S.rad) { const m = {}; RV().forEach(x => { m[x.s] = x; }); S._rby = {src: S.rad, m}; } return S._rby.m; };
+const mval = (x, k) => k === 250 ? x.a250 : x['d' + k];                     // hoy, semana y mes frente a su mercado; 12 meses, en precio
+function causas() { const C = {}; (((S.ideas && S.ideas.sesion) || {}).radar || []).forEach(c => { if (c.s) C['s:' + c.s] = c.texto; if (c.ind) C['i:' + c.ind] = c.texto; }); return C; }
+function sparkR(a, w = 300, h = 70, cls = '') {
+  if (!a || a.length < 3) return '';
+  const lo = Math.min(...a), hi = Math.max(...a), k = (hi - lo) || 1, X = i => (i / (a.length - 1)) * w, Y = v => 4 + (hi - v) / k * (h - 8);
+  const d = a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(''), up = a[a.length - 1] >= a[0];
+  return `<svg class="x-spk ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${w},${h}L0,${h}Z" fill="var(${up ? '--cu' : '--cd'})" opacity=".12"/><path d="${d}" fill="none" stroke="var(${up ? '--cu' : '--cd'})" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function squarify(items, x, y, w, h) {                                        // mapa de árbol «squarified»: rectángulos lo más cuadrados posible
+  const out = [], tot = items.reduce((a, b) => a + b.v, 0); if (!tot || w <= 0 || h <= 0) return out;
+  let rest = items.map(it => ({...it, a: it.v * w * h / tot})), rx = x, ry = y, rw = w, rh = h;
+  const worst = (row, side) => { const s = row.reduce((a, b) => a + b.a, 0), mx = Math.max(...row.map(r => r.a)), mn = Math.min(...row.map(r => r.a)); return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); };
+  while (rest.length) {
+    const side = Math.min(rw, rh); let row = [rest[0]], i = 1;
+    while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) { row.push(rest[i]); i++; }
+    const s = row.reduce((a, b) => a + b.a, 0);
+    if (rw >= rh) { const cw = s / rh; let cy = ry; row.forEach(r => { const hh = r.a / cw; out.push({...r, x: rx, y: cy, w: cw, h: hh}); cy += hh; }); rx += cw; rw -= cw; }
+    else { const ch = s / rw; let cx = rx; row.forEach(r => { const ww = r.a / ch; out.push({...r, x: cx, y: ry, w: ww, h: ch}); cx += ww; }); ry += ch; rh -= ch; }
+    rest = rest.slice(i);
+  }
+  return out;
+}
+const msize = x => Math.sqrt(Math.max(x.dv || 0, 1));                       // tamaño de cada empresa: el dinero que mueve al día (raíz, para que quepan todas)
+function mapaHtml() {
+  if (!S.rad) return '<p class="x-subp">El mapa todavía no se ha generado.</p>';
+  const M = PANEL.map, crumbs = [`<button type="button" data-mz="">${RG[M.reg]}</button>`];
+  if (M.sec) crumbs.push(`<button type="button" data-mz="sec">${esc(cap(M.sec))}</button>`);
+  if (M.ind) crumbs.push(`<span>${esc(cap(M.ind))}</span>`);
+  const seg = (key, opts, cur) => `<div class="x-seg" role="group">${Object.entries(opts).map(([v, l]) => `<button type="button" data-${key}="${v}" aria-pressed="${String(cur) === v}">${l}</button>`).join('')}</div>`;
+  return `<div class="x-ctl">${seg('mreg', RG, M.reg)}${seg('mper', MPER, M.per)}</div>
+  <p class="x-subp">Cada casilla es una empresa, del tamaño del dinero que mueve al día; el color, cuánto gana o pierde frente a su mercado (${M.per === 250 ? 'en doce meses, en precio' : MPER[M.per].toLowerCase()}). Toca un sector o una industria para entrar, y una empresa para abrir su ficha.</p>
+  <nav class="x-crumb" aria-label="Dónde estás en el mapa">${crumbs.join('<i>›</i>')}</nav>
+  <div class="x-map" id="rmap" role="group" aria-label="Mapa del mercado"></div>
+  <div class="x-mleg"><span style="${rcol(-MSC[M.per], MSC[M.per])}">${nfmt(-MSC[M.per], 0)}</span><span style="${rcol(-MSC[M.per] / 2, MSC[M.per])}"></span><span style="${rcol(0, MSC[M.per])}">0</span><span style="${rcol(MSC[M.per] / 2, MSC[M.per])}"></span><span style="${rcol(MSC[M.per], MSC[M.per])}">+${MSC[M.per]}</span><small>${M.per === 250 ? '% en doce meses' : 'puntos frente a su mercado'}</small></div>`;
+}
+function drawMap() {
+  const box = document.getElementById('rmap'); if (!box || !S.rad) return;
+  const M = PANEL.map, W = box.clientWidth, H = Math.max(420, Math.min(W < 600 ? 900 : 720, Math.round(W * (W < 600 ? 1.9 : 0.56)))); box.style.height = H + 'px';
+  let vs = RV().filter(x => x.r === M.reg);
+  const lvl = M.ind ? 'ind' : M.sec ? 'sec' : 'reg';
+  if (M.sec) vs = vs.filter(x => x.sec === M.sec);
+  if (M.ind) vs = vs.filter(x => x.ind === M.ind);
+  const key = lvl === 'reg' ? 'sec' : 'ind', groups = {};
+  vs.forEach(x => { (groups[x[key]] = groups[x[key]] || []).push(x); });
+  const G = Object.entries(groups).map(([g, xs]) => ({g, xs, v: xs.reduce((a, x) => a + msize(x), 0)})).sort((a, b) => b.v - a.v);
+  const sc = MSC[M.per], HD = lvl === 'ind' ? 0 : 18;
+  let html = '';
+  const tile = (t, big) => { const v = mval(t, M.per), lab = t.w > 34 && t.h > 15, pct = t.h > 30 && t.w > 50;
+    return `<button type="button" class="x-mt" data-win="${esc(t.s)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${Math.max(0, t.w - 1).toFixed(1)}px;height:${Math.max(0, t.h - 1).toFixed(1)}px;${rcol(v, sc)}" title="${esc(t.n)} · ${pc1(v)}" aria-label="${esc(t.n)}, ${v == null ? 'sin dato' : nfmt(v) + (M.per === 250 ? ' % en doce meses' : ' puntos frente a su mercado')}">${lab ? `<b style="font-size:${Math.max(9, Math.min(big ? 22 : 16, t.w / 5, t.h / 2.4)).toFixed(0)}px">${esc(t.s.replace(/\.(MC|PA|DE|AS|MI|BR|HE|LS|IR)$/, ''))}</b>` : ''}${pct ? `<small>${pc1(v)}</small>` : ''}${big && t.h > 90 && t.w > 120 ? `<em>${esc(t.n)}</em>${sparkR(t.sp, 120, 28, 'in')}` : ''}</button>`; };
+  if (lvl === 'ind') {
+    squarify(vs.map(x => ({...x, v: msize(x)})).sort((a, b) => b.v - a.v), 0, 0, W, H).forEach(t => { html += tile(t, true); });
+  } else {
+    squarify(G, 0, 0, W, H).forEach(g => {
+      const gv = g.xs.reduce((a, x) => a + (mval(x, M.per) || 0), 0) / g.xs.length;
+      html += `<div class="x-mg" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;width:${(g.w - 2).toFixed(1)}px;height:${(g.h - 2).toFixed(1)}px">`;
+      if (g.h > HD + 8 && g.w > 24) html += `<button type="button" class="x-mgh" data-mz="${lvl === 'reg' ? 'sec:' : 'ind:'}${esc(g.g)}" title="${esc(cap(g.g))} · ${g.xs.length} empresas · media ${pc1(gv)}">${esc(cap(g.g))} <span>${pc1(gv)}</span></button>`;
+      squarify(g.xs.map(x => ({...x, v: msize(x)})).sort((a, b) => b.v - a.v), 0, HD, g.w - 2, g.h - 2 - HD).forEach(t => { html += tile(t, false); });
+      html += '</div>';
+    });
+  }
+  box.innerHTML = html || '<p class="x-subp">Sin empresas en esta vista.</p>';
+}
+
+/* ventanas: la ficha de cada empresa, y dentro sus competidoras, que abren su propia ficha encima */
+function winHtml() {
+  const st = PANEL.win; if (!st.length) return '';
+  const by = RBY(), x = by[st[st.length - 1]]; if (!x) return '';
+  const C = causas(), cause = C['s:' + x.s] || C['i:' + x.ind], B = (S.rb && S.rb.celdas) || {}, c60 = x.k && B[x.k] && B[x.k]['60'];
+  const peers = RV().filter(p => p.ind === x.ind && p.r === x.r && p.s !== x.s).sort((a, b) => (b.dv || 0) - (a.dv || 0)).slice(0, 12);
+  const T = S.tend && S.tend.meses && S.tend.meses[S.tend.meses.length - 1], enT = T && (T.valores[x.r] || []).some(v => v.s === x.s);
+  const nreg = RV().filter(v => v.r === x.r && v.t12 != null).length, G = (S.rad.grupos || []).find(g => g.ind === x.ind && g.r === x.r);
+  const back = st.length > 1 ? `<nav class="x-wbc">${st.slice(0, -1).map((s, i) => `<button type="button" data-wback="${i}">${esc(s)}</button>`).join('<i>›</i>')}<i>›</i><span>${esc(x.s)}</span></nav>` : '';
+  return `<div class="x-wbg" data-wclose="1"></div><aside class="x-win" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(x.n)}" tabindex="-1">
+  <header class="x-wh">${back}<button type="button" class="x-x" data-wclose="1" aria-label="Cerrar">×</button>
+    <h3>${esc(x.n)}</h3><p class="x-mono">${esc(x.s)} · ${RG[x.r]} · <button type="button" class="x-lk" data-mgo="sec:${esc(x.sec)}|${x.r}">${esc(cap(x.sec))}</button> › <button type="button" class="x-lk" data-mgo="ind:${esc(x.ind)}|${x.r}|${esc(x.sec)}">${esc(cap(x.ind))}</button></p></header>
+  <div class="x-wb">
+    <div class="x-wpx"><b>${(x.p || 0).toLocaleString('es-ES', {maximumFractionDigits: 2})}</b><span class="${x.a1 >= 0 ? 'x-up' : 'x-dn'}">${pc1(x.a1)}</span>${enT ? '<em class="x-badge">En la cartera de tendencia</em>' : ''}</div>
+    ${sparkR(x.sp, 380, 90)}
+    <p class="x-mono x-wsp">Un año, cierre a cierre</p>
+    <div class="x-wgrid">${[[1, 'Hoy'], [5, 'Semana'], [20, 'Mes']].map(([k, l]) => `<div style="${rcol(x['d' + k], MSC[k])}"><small>${l}</small><b>${pc1(x['a' + k])}</b><span>${nfmt(x['d' + k])} vs ${MKN[x.r]}</span></div>`).join('')}<div style="${rcol(x.a250, 70)}"><small>12 meses</small><b>${pc1(x.a250)}</b><span>${x.dh != null ? nfmt(x.dh, 0) + ' % desde su máximo' : ''}</span></div></div>
+    <dl class="x-wdl">
+      <dt>Lo raro de hoy</dt><dd><b>${Math.abs(x.z1).toFixed(1).replace('.', ',')} veces</b> su movimiento normal${x.vr ? `, con ${x.vr.toFixed(1).replace('.', ',')} veces el volumen habitual` : ''}.</dd>
+      <dt>Por qué se mueve</dt><dd>${cause ? esc(cause) : '<i>Sin causa conocida en la última edición.</i>'}</dd>
+      <dt>Tendencia 12-1</dt><dd>${x.t12 != null ? `${nfmt(x.t12, 0)} % en doce meses sin el último: puesto <b>${x.rt}</b> de ${nreg} en ${x.r === 'us' ? 'EE. UU.' : 'Europa.'}${enT ? ' Está entre las 10 de la cartera de tendencia de este mes.' : x.rt <= 25 ? ' Cerca de entrar en la cartera de tendencia.' : ''}` : 'Sin un año de historia.'}</dd>
+      ${c60 ? `<dt>Casos parecidos</dt><dd>${esc(x.k.split('|').slice(1).join(', '))}: a 60 sesiones, mediana ${nfmt(c60.mediana)} puntos frente a lo normal y ganan el ${Math.round(c60.gana)} % (${c60.n.toLocaleString('es-ES')} casos).${c60.robusta ? ' <b class="x-up">Historial a favor.</b>' : ''}</dd>` : ''}
+      ${G ? `<dt>Su industria</dt><dd>${esc(cap(x.ind))}, ${G.n} empresas: hoy ${nfmt(G.d1)}, en la semana ${nfmt(G.d5)} y en el mes ${nfmt(G.d20)} puntos frente a su mercado.</dd>` : ''}
+    </dl>
+    ${peers.length ? `<h4 class="x-wh4">Competidoras <small>toca una para abrir su ficha encima</small></h4><div class="x-peers">${peers.map(p => `<button type="button" data-win="${esc(p.s)}" style="${rcol(p.d1, 4)}"><b>${esc(p.s.replace(/\.(MC|PA|DE|AS|MI|BR|HE|LS|IR)$/, ''))}</b><small>${pc1(p.a1)}</small></button>`).join('')}</div>` : ''}
+  </div></aside>`;
+}
+function winRender(focus) {
+  let box = document.getElementById('xwin');
+  if (!box) { box = document.createElement('div'); box.id = 'xwin'; document.body.appendChild(box); }
+  box.innerHTML = winHtml(); document.body.classList.toggle('x-wopen', PANEL.win.length > 0);
+  if (focus) { const w = box.querySelector('.x-win'); if (w) w.focus(); }
+}
+
+/* ideas por tendencia: la cartera del mes, en EE. UU. y en Europa */
+function tendHtml() {
+  const T = S.tend, by = RBY(); if (!T || !T.meses || !T.meses.length || !S.rad) return '<p class="x-subp">La cartera de tendencia todavía no se ha generado.</p>';
+  const cur = T.meses[T.meses.length - 1], prev = T.meses.length > 1 ? T.meses[T.meses.length - 2] : null;
+  const col = r => {
+    const L = cur.valores[r] || [], mk = S.rad.mercado[r], mref = cur.ref_mercado && cur.ref_mercado[r];
+    const rets = L.map(v => by[v.s] ? (by[v.s].p / v.p - 1) * 100 : null).filter(v => v != null), avg = rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : null;
+    const mret = mk && mref ? (mk.p / mref - 1) * 100 : null;
+    const cand = RV().filter(x => x.r === r && x.rt && x.rt > 10 && x.rt <= 15).sort((a, b) => a.rt - b.rt);
+    return `<section class="x-tcol"><h3 class="x-rh up">${RG[r]}</h3>
+      <p class="x-tsum">Desde el ${fdate(cur.desde)}: la cartera <b class="${avg >= 0 ? 'x-up' : 'x-dn'}">${pc1(avg)}</b> · ${MKN[r]} <b>${pc1(mret)}</b></p>
+      <ol class="x-tl2">${L.map((v, i) => { const x = by[v.s]; if (!x) return ''; const nu = prev && !(prev.valores[r] || []).some(p => p.s === v.s), since = (x.p / v.p - 1) * 100;
+        return `<li><button type="button" data-win="${esc(x.s)}"><span class="x-tn">${i + 1}</span><span class="x-tb"><b>${esc(x.n)}</b>${nu ? ' ' + NEW : ''}<small class="x-mono">${esc(x.s)} · ${esc(cap(x.ind))}</small></span>${sparkR(x.sp, 90, 30, 'mini')}<span class="x-tv"><b>${nfmt(x.t12, 0)} %</b><small>tendencia</small></span>${v.desde === undefined && cur.desde >= (x.dia || '') ? '<span class="x-tv"><b>—</b><small>entra hoy</small></span>' : `<span class="x-tv"><b class="${since >= 0 ? 'x-up' : 'x-dn'}">${pc1(since)}</b><small>desde que entró</small></span>`}</button></li>`; }).join('')}</ol>
+      ${cand.length ? `<p class="x-tcand"><b>Llamando a la puerta:</b> ${cand.map(x => `<button type="button" class="x-lk" data-win="${esc(x.s)}">${esc(x.n)}</button> (${x.rt}.º)`).join(' · ')}</p>` : ''}</section>`;
+  };
+  return `<p class="x-subp">Ideas que no dependen del miedo ni de una noticia: cada mes, las 10 acciones de cada región con más tendencia de doce meses (sin contar el último). Se fijan la primera vez que se mide el mes y se cambian el mes siguiente. Toca una para abrir su ficha.</p>
+  <div class="x-rcols">${col('us')}${col('eu')}</div>
+  <h3 class="x-subh">Qué dice la historia de esta regla</h3><p class="x-subp">${esc(T.texto || '')}</p>`;
+}
+
+/* movimientos raros: lo que más sube y lo que más cae frente a lo normal, e industrias que se mueven juntas */
+function movHtml() {
   const R = S.rad; if (!R || !R.valores) return '<p class="x-subp">El radar todavía no se ha generado.</p>';
-  const B = (S.rb && S.rb.celdas) || {}, k = PANEL.rper, reg = PANEL.rreg, C = {};
-  (((D && D.sesion) || {}).radar || []).forEach(c => { if (c.s) C['s:' + c.s] = c.texto; if (c.ind) C['i:' + c.ind] = c.texto; });
+  const B = (S.rb && S.rb.celdas) || {}, k = PANEL.rper, reg = PANEL.rreg, C = causas();
   const vs = R.valores.filter(x => reg === 'todo' || x.r === reg), z = x => x['z' + k];
   const up = vs.slice().sort((a, b) => z(b) - z(a)).slice(0, 8), dn = vs.slice().sort((a, b) => z(a) - z(b)).slice(0, 8), seen = new Set();
   const gs = (R.grupos || []).filter(g => reg === 'todo' || g.r === reg), f = g => g['f' + k];
   const gup = gs.slice().sort((a, b) => f(b) - f(a)).slice(0, 6), gdn = gs.slice().sort((a, b) => f(a) - f(b)).slice(0, 6);
-  const PL = {1: 'Hoy', 5: 'Semana', 20: 'Mes'}, plazo = {1: 'en la última sesión', 5: 'en cinco sesiones', 20: 'en veinte sesiones'}[k];
-  const RG = {us: 'EE. UU.', eu: 'Europa'}, MK = {us: 'S&P 500', eu: 'Euro Stoxx 50'};
-  const seg = (key, opts) => `<div class="x-seg" role="group" aria-label="${key === 'rreg' ? 'Región' : 'Plazo'}">${Object.entries(opts).map(([v, l]) => `<button type="button" data-${key}="${v}" aria-pressed="${String(PANEL[key]) === v}">${l}</button>`).join('')}</div>`;
-  const vx = R.vix_prev, miedo = vx != null && vx >= 28;
-  const casos = x => { const c = k === '1' && x.k && B[x.k] && B[x.k]['60']; if (!c) return '';
-    return `<p class="x-rc${c.robusta ? ' ok' : ''}" title="${esc(x.k.split('|').slice(1).join(', '))}: ${c.n.toLocaleString('es-ES')} casos desde ${S.rb.celdas[x.k].desde.slice(0, 4)}"><b>${c.robusta ? 'Historial a favor' : 'Casos parecidos'}</b> a 60 sesiones: mediana ${nfmt(c.mediana)} frente a lo normal · ganan ${Math.round(c.gana)} %</p>`; };
+  const plazo = {1: 'en la última sesión', 5: 'en cinco sesiones', 20: 'en veinte sesiones'}[k];
+  const seg = (key, opts) => `<div class="x-seg" role="group">${Object.entries(opts).map(([v, l]) => `<button type="button" data-${key}="${v}" aria-pressed="${String(PANEL[key]) === v}">${l}</button>`).join('')}</div>`;
   const row = x => { const own = C['s:' + x.s], inh = !own && C['i:' + x.ind], rep = inh && seen.has(x.ind); if (inh) seen.add(x.ind);
-    const cause = own || (rep ? `La misma causa que el resto de ${x.ind}.` : inh);
-    return `<li class="x-rr"><div class="x-rr-v" style="${heat(x['d' + k])}"><b>${nfmt(x['a' + k])} %</b><small>${nfmt(x['d' + k])} vs ${MK[x.r]}</small></div>
-      <div class="x-rr-b"><h4>${esc(x.n)} <small class="x-mono">${esc(x.s)} · ${esc(cap(x.ind))} · ${RG[x.r]}</small></h4>
-      <p class="x-rr-m"><b>${Math.abs(z(x)).toFixed(1).replace('.', ',')} veces</b> su movimiento normal${x.vr ? ` · volumen ${x.vr.toFixed(1).replace('.', ',')} veces el habitual` : ''}${x.dh > -2 ? ' · en máximos del año' : x.dh < -30 ? ` · ${nfmt(x.dh, 0)} % desde su máximo del año` : ''}</p>
-      ${cause ? `<p class="x-rr-c">${esc(cause)}</p>` : '<p class="x-rr-c none">Sin causa conocida en la última edición.</p>'}${casos(x)}</div></li>`; };
-  const grow = g => `<li class="x-rg"><span class="x-rg-v" style="${heat(g['d' + k])}">${nfmt(g['d' + k])}</span><span><b>${esc(cap(g.ind))}</b> <small class="x-mono">${RG[g.r]} · ${g.n} valores · ${g['am' + k]} % mejor que el mercado</small><br><small>${g.v.slice(0, 4).map(esc).join(' · ')}</small>${C['i:' + g.ind] ? `<br><span class="x-rr-c">${esc(C['i:' + g.ind])}</span>` : ''}</span></li>`;
-  const m = R.mercado || {};
-  return `<div class="x-ctl">${seg('rreg', {todo: 'Todo', us: 'EE. UU.', eu: 'Europa'})}${seg('rper', PL)}</div>
-  <p class="x-subp">${R.n} empresas (todo el S&amp;P 500 y ${R.valores.filter(x => x.r === 'eu').length} europeas), medidas igual: cuánto se han movido ${plazo} frente a su mercado, en veces su movimiento normal. Nadie elige qué sale aquí; el orden lo pone ese número. Datos del ${fdate((R.cuando || '').slice(0, 10))}${R.vivo ? ', con Wall Street abierto' : ''}.</p>
-  <div class="x-rmk"><span><small class="x-mono">S&amp;P 500${m.us ? ' · ' + fdate(m.us.dia) : ''}</small> ${m.us ? nfmt(m.us['a' + k]) + ' %' : '—'}</span><span><small class="x-mono">Euro Stoxx 50${m.eu ? ' · ' + fdate(m.eu.dia) : ''}</small> ${m.eu ? nfmt(m.eu['a' + k]) + ' %' : '—'}</span><span class="${miedo ? 'hot' : ''}"><small class="x-mono">Miedo (VIX)</small> ${vx != null ? vx.toFixed(1).replace('.', ',') : '—'}${miedo ? ' · compra por miedo activa' : ' · compra por miedo a partir de 28'}</span></div>
+    const cause = own || (rep ? `La misma causa que el resto de ${x.ind}.` : inh), c = k === '1' && x.k && B[x.k] && B[x.k]['60'];
+    return `<li class="x-rri"><button type="button" class="x-rr" data-win="${esc(x.s)}"><span class="x-rr-v" style="${rcol(x['d' + k], MSC[k])}"><b>${pc1(x['a' + k])}</b><small>${nfmt(x['d' + k])} vs ${MKN[x.r]}</small></span>
+      <span class="x-rr-b"><b class="x-rr-n">${esc(x.n)}</b><small class="x-mono">${esc(x.s)} · ${esc(cap(x.ind))} · ${RG[x.r]}</small>
+      <span class="x-rr-m"><b>${Math.abs(z(x)).toFixed(1).replace('.', ',')} veces</b> su movimiento normal${x.vr ? ` · volumen ${x.vr.toFixed(1).replace('.', ',')} veces el habitual` : ''}</span>
+      <span class="x-rr-c${cause ? '' : ' none'}">${cause ? esc(cause) : 'Sin causa conocida en la última edición.'}</span>${c ? `<span class="x-rc${c.robusta ? ' ok' : ''}"><b>${c.robusta ? 'Historial a favor' : 'Casos parecidos'}</b> a 60 sesiones: mediana ${nfmt(c.mediana)} · ganan ${Math.round(c.gana)} %</span>` : ''}</span></button></li>`; };
+  const grow = g => `<li class="x-rg"><button type="button" data-mgo="ind:${esc(g.ind)}|${g.r}|${esc(g.sec)}"><span class="x-rg-v" style="${rcol(g['d' + k], MSC[k])}">${nfmt(g['d' + k])}</span><span><b>${esc(cap(g.ind))}</b> <small class="x-mono">${RG[g.r]} · ${g.n} empresas · ${g['am' + k]} % mejor que su mercado</small><br><small>${g.v.slice(0, 4).map(esc).join(' · ')}</small>${C['i:' + g.ind] ? `<br><span class="x-rr-c">${esc(C['i:' + g.ind])}</span>` : ''}</span></button></li>`;
+  const vx = R.vix_prev, miedo = vx != null && vx >= 28, m = R.mercado || {}, kk = k === '1' ? 1 : +k;
+  return `<div class="x-ctl">${seg('rreg', {todo: 'Todo', us: 'EE. UU.', eu: 'Europa'})}${seg('rper', {1: 'Hoy', 5: 'Semana', 20: 'Mes'})}</div>
+  <p class="x-subp">${R.n} empresas medidas igual: cuánto se han movido ${plazo} frente a su mercado, en veces su movimiento normal. Nadie elige qué sale aquí; el orden lo pone ese número. Toca una para abrir su ficha.</p>
+  <div class="x-rmk"><span><small class="x-mono">S&amp;P 500${m.us ? ' · ' + fdate(m.us.dia) : ''}</small> ${m.us ? pc1(m.us['a' + kk]) : '—'}</span><span><small class="x-mono">Euro Stoxx 50${m.eu ? ' · ' + fdate(m.eu.dia) : ''}</small> ${m.eu ? pc1(m.eu['a' + kk]) : '—'}</span><span class="${miedo ? 'hot' : ''}"><small class="x-mono">Miedo (VIX)</small> ${vx != null ? vx.toFixed(1).replace('.', ',') : '—'}${miedo ? ' · compra por miedo activa' : ' · compra por miedo a partir de 28'}</span></div>
   <div class="x-rcols"><section><h3 class="x-rh up">Lo que más sube frente a lo normal</h3><ol class="x-rl">${up.map(row).join('')}</ol></section>
   <section><h3 class="x-rh dn">Lo que más cae frente a lo normal</h3><ol class="x-rl">${dn.map(row).join('')}</ol></section></div>
-  <h3 class="x-subh">Industrias que se mueven juntas</h3><p class="x-subp">Cuando suben o caen varias empresas del mismo negocio a la vez, hay algo de fondo. Ordenadas por la fuerza del movimiento del grupo, no por su tamaño.</p>
+  <h3 class="x-subh">Industrias que se mueven juntas</h3><p class="x-subp">Cuando suben o caen varias empresas del mismo negocio a la vez, hay algo de fondo. Toca una para verla en el mapa.</p>
   <div class="x-rcols"><ol class="x-rgl">${gup.map(grow).join('')}</ol><ol class="x-rgl">${gdn.map(grow).join('')}</ol></div>
-  <p class="x-subp">«Casos parecidos»: lo que hicieron en 26 años los movimientos del mismo tamaño, volumen y nivel de miedo en este mismo universo. Se da la mediana porque el universo es el de hoy y la media favorece a las que acabaron subiendo. Solo la caída con miedo alto tiene historial a favor.</p>`;
+  <p class="x-subp">«Casos parecidos»: lo que hicieron en 26 años los movimientos del mismo tamaño, volumen y nivel de miedo en este mismo universo. Se da la mediana porque el universo es el de hoy y la media favorece a las que acabaron subiendo.</p>`;
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-win],[data-wback],[data-wclose],[data-mz],[data-mgo],[data-mreg],[data-mper]'); if (!t) return;
+  const d = t.dataset, M = PANEL.map;
+  if (d.win) { e.preventDefault(); if (PANEL.win[PANEL.win.length - 1] !== d.win) PANEL.win.push(d.win); if (PANEL.win.length > 8) PANEL.win.shift(); winRender(true); return; }
+  if (d.wback !== undefined) { PANEL.win = PANEL.win.slice(0, +d.wback + 1); winRender(true); return; }
+  if (d.wclose) { PANEL.win = []; winRender(); return; }
+  if (d.mgo) { const [w, r, sec] = d.mgo.split('|'); M.reg = r; if (w.startsWith('sec:')) { M.sec = w.slice(4); M.ind = null; } else { M.ind = w.slice(4); M.sec = sec; } PANEL.win = []; winRender(); panelGo('mapa'); const p = document.getElementById('xpanel'); if (p) p.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  if (d.mz !== undefined) { if (d.mz === '') { M.sec = null; M.ind = null; } else if (d.mz === 'sec') { M.ind = null; } else if (d.mz.startsWith('sec:')) { M.sec = d.mz.slice(4); M.ind = null; } else if (d.mz.startsWith('ind:')) { M.ind = d.mz.slice(4); if (!M.sec) { const x = RV().find(v => v.ind === M.ind && v.r === M.reg); M.sec = x ? x.sec : null; } } panelGo('mapa'); return; }
+  if (d.mreg) { M.reg = d.mreg; M.sec = null; M.ind = null; panelGo('mapa'); return; }
+  if (d.mper) { M.per = +d.mper; panelGo('mapa'); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && PANEL.win.length) { PANEL.win.pop(); winRender(true); } });
+let _rmt; window.addEventListener('resize', () => { clearTimeout(_rmt); _rmt = setTimeout(drawMap, 120); });
+
 function panelHtml(D, ideas, disc, facts, live) {
-  const tabs = [['radar', 'Radar'], ['desc', 'Descartes'], ['marc', 'Marcador']];
-  PANEL.render = {radar: () => radarHtml(D), desc: () => PANEL.desc, marc: () => PANEL.marc};
-  if (!PANEL.render[PANEL.tab]) PANEL.tab = 'radar';
+  const tabs = [['mapa', 'Mapa'], ['tend', 'Tendencia'], ['radar', 'Movimientos'], ['desc', 'Descartes'], ['marc', 'Marcador']];
+  PANEL.render = {mapa: mapaHtml, tend: tendHtml, radar: movHtml, desc: () => PANEL.desc, marc: () => PANEL.marc};
+  if (!PANEL.render[PANEL.tab]) PANEL.tab = 'mapa';
   return `<section class="x-sec x-panel" id="xpanel"><div class="x-tabs" role="tablist" aria-label="Secciones del análisis">${tabs.map(([k, l]) => `<button type="button" role="tab" id="xt-${k}" aria-controls="xp" aria-selected="${PANEL.tab === k}" tabindex="${PANEL.tab === k ? 0 : -1}" data-tab="${k}">${l}</button>`).join('')}</div>
   <div class="x-tp" id="xp" role="tabpanel" aria-labelledby="xt-${PANEL.tab}" tabindex="0">${PANEL.render[PANEL.tab]()}</div></section>`;
 }
@@ -981,7 +1169,7 @@ function panelGo(tab, focus) {
   PANEL.tab = tab; sessionStorage.setItem('xtab', tab);
   const box = $('#xpanel'); if (!box) return;
   box.querySelectorAll('[role=tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-  const tp = $('#xp'); tp.setAttribute('aria-labelledby', 'xt-' + tab); tp.innerHTML = PANEL.render[tab]();
+  const tp = $('#xp'); tp.setAttribute('aria-labelledby', 'xt-' + tab); tp.innerHTML = PANEL.render[tab](); if (tab === 'mapa') drawMap();
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-tab],[data-reg],[data-per],[data-sec],[data-tema],[data-idea],[data-rreg],[data-rper]'); if (!t || !$('#xpanel')) return;
@@ -1047,7 +1235,7 @@ function renderIdeas() {
   ${camb.length ? `<div class="x-camb x-rv"><h4>${NEW} Qué ha cambiado desde la edición anterior</h4><ul>${camb.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
 
   <section class="x-sec">${secHead('<b>Exclusiva</b> · Ideas vivas', 'Pocas, razonadas <em>y con la salida escrita</em>', 'Cada idea nace de un hecho, no de un gráfico. Lleva su cadena lógica, lo que el precio ya ha recogido, qué tiene que pasar para entrar y qué hecho la rompe. No hay tope de ganancia: se sale cuando cambia el hecho que la sostenía.')}
-    ${live.length ? live.map(ideaCard).join('') : `<div class="x-none x-rv"><h3>Hoy no hay ninguna idea que merezca tu dinero.</h3><p>Ninguna regla que haya ganado en los ensayos se cumple hoy. Lo que sí se mueve, medido igual para todo el universo, está en el radar. <button type="button" class="x-tl" data-tab="radar">Ver el radar →</button></p></div>`}
+    ${live.length ? live.map(ideaCard).join('') : `<div class="x-none x-rv"><h3>Hoy no salta ninguna idea por noticia ni por miedo.</h3><p>Las ideas que no dependen del día están en la cartera de tendencia del mes: las diez acciones de EE. UU. y las diez de Europa con más fuerza en doce meses. <button type="button" class="x-tl" data-tab="tend">Ver la cartera de tendencia →</button></p></div>`}
   </section>
 
   ${facts.length ? `<section class="x-sec">${secHead('<b>Teletipo</b> · En el radar', 'Lo que está moviendo <em>el mercado</em>', 'Hechos de las últimas sesiones. Unos alimentan las ideas de arriba; otros todavía no dan para una idea, y se dice por qué.')}
@@ -1057,6 +1245,7 @@ function renderIdeas() {
 
   <p class="x-end">Esto no es una recomendación de inversión personalizada. Es un razonamiento público, con su registro, para que juzgues tú. Las noticias salen de búsquedas en prensa y pueden contener errores; los precios son de Yahoo Finance al último cierre. En <a href="#entrenamiento">Entrenamiento</a> está lo que se ha aprendido probando este tipo de ideas con hechos pasados.</p></div>`;
   aiStart(ses.pulso || '');
+  if (PANEL.tab === 'mapa') drawMap();
   const xb = $('#xback'); if (xb) xb.onclick = e => { e.preventDefault(); go('ideas'); };
 }
 /* hemeroteca: todas las ediciones guardadas; al abrir una se enseña tal como se publicó */
@@ -1086,7 +1275,7 @@ function renderArch() {
 
 function casosSec() {                                                         // lo que el propio diario ha dicho y lo que pasó después: es con lo que aprende
   const C = S.idc; if (!C || !C.casos || !C.casos.length) return '';
-  const NOM = {estructural: 'Hecho consumado', decision: 'Decisión anunciada', norma: 'Sector castigado por una norma', ataque: 'Ataque que obliga a gastar', demanda: 'Demanda contra un gigante', jefe: 'Cambio de jefe', bajista: 'Informe de un bajista', split: 'Split', indice: 'Entrada en el S&P 500', farmaco: 'Fármaco aprobado', huelga: 'Huelga o bloqueo', activista: 'Entra un activista', agricola: 'Materia prima agrícola', opa: 'Tras una compra', canario: 'Aviso de otra empresa', victima: 'Víctima de una novedad', susto: 'Susto de un día', obvio: 'Beneficiario evidente', tendencia: 'Sector en racha', panico: 'Pánico general', rival: 'Competencia del que tropieza', caido: 'Gigante caído', segundo: 'Segundo efecto', contagio: 'Buena noticia', empresa: 'Noticia de la propia empresa', miedo: 'Con el miedo alto', impulso_corto: 'Split o entrada en un índice', europa: 'Europa y España', fusion_rota: 'Fusión u OPA rota', aranceles: 'Aranceles', bruselas: 'Multa de Bruselas', recompra: 'Recompra de acciones', ventana: 'Cuánto tarde se llega'};
+  const NOM = {estructural: 'Hecho consumado', decision: 'Decisión anunciada', norma: 'Sector castigado por una norma', ataque: 'Ataque que obliga a gastar', demanda: 'Demanda contra un gigante', jefe: 'Cambio de jefe', bajista: 'Informe de un bajista', split: 'Split', indice: 'Entrada en el S&P 500', farmaco: 'Fármaco aprobado', huelga: 'Huelga o bloqueo', activista: 'Entra un activista', agricola: 'Materia prima agrícola', opa: 'Tras una compra', canario: 'Aviso de otra empresa', victima: 'Víctima de una novedad', susto: 'Susto de un día', obvio: 'Beneficiario evidente', tendencia: 'Sector en racha', tendencia12: 'Cartera de tendencia', panico: 'Pánico general', rival: 'Competencia del que tropieza', caido: 'Gigante caído', segundo: 'Segundo efecto', contagio: 'Buena noticia', empresa: 'Noticia de la propia empresa', miedo: 'Con el miedo alto', impulso_corto: 'Split o entrada en un índice', europa: 'Europa y España', fusion_rota: 'Fusión u OPA rota', aranceles: 'Aranceles', bruselas: 'Multa de Bruselas', recompra: 'Recompra de acciones', ventana: 'Cuánto tarde se llega'};
   const cell = v => v == null ? '<small class="t">pendiente</small>' : sgn(v);
   const rows = C.casos.slice().reverse().map(c => `<tr><td>${esc(c.titulo)}<small>${fdate(c.fecha)} · ${esc(NOM[c.tipo] || c.tipo || '')} · ${esc((c.valores || []).join(' '))}</small></td><td>${c.dada ? '<b style="color:var(--go)">dada</b>' : '<b style="color:var(--no)">descartada</b>'}</td><td>${cell(c.e5)}</td><td>${cell(c.e20)}</td><td>${cell(c.e60)}</td></tr>`).join('');
   const K = C.calibracion || {}, ks = Object.keys(K).sort(), med = ks.filter(k => K[k].e20 && K[k].e20.n);

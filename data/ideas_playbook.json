@@ -125,6 +125,14 @@
    "cifra": "22 fondos de sector, 2001–2026, frente al S&P 500. Los 3 más fuertes de los últimos 12 meses (sin el último): +0,3 % al mes (t 1,3; +0,3 % en 2001–2013 y +0,3 % en 2014–2026). Los de los últimos 3 meses: −0,4 % al mes (t −1,8). Un sector con +15 % en 6 meses: +0,5 % en los 3 meses siguientes (754 casos, gana el 51 %). Con +8 % en un mes sin tendencia previa: −1,6 % en 3 meses (409 casos). Hecho consumado comprado al día siguiente: +5,1 % en 20 sesiones (30 casos, t 2,5); cinco sesiones después, +1,7 % (t 0,9)."
   },
   {
+   "id": "tendencia12",
+   "veredicto": "dar",
+   "fuerza": "fuerte",
+   "titulo": "Las empresas con más tendencia de doce meses",
+   "texto": "Lo que no funciona con sectores enteros sí funciona empresa a empresa. Cada mes, se ordenan todas las acciones del universo (las 503 del S&P 500 y unas 235 europeas) por lo que han subido en doce meses sin contar el último, y se compran las 10 primeras de cada región hasta el mes siguiente. No depende del miedo ni de una noticia: es la idea que da la web todos los meses, en la pestaña Tendencia. El último mes se salta porque a un mes vista las acciones tienden a devolver parte de lo último que han hecho. Dos cautelas que no se pueden olvidar. La primera: el universo es el de hoy, así que las empresas que se hundieron y salieron del índice no están, y eso infla cualquier cifra. Por eso se da la mediana además de la media. La segunda: en EE. UU. las 10 de peor tendencia también ganaron a la media, así que parte de la ventaja es de las acciones que más se mueven, no solo de la tendencia. En Europa sí se separan bien las de más y las de menos tendencia. Los estudios publicados sobre esta regla (Daniel y Moskowitz, «Momentum crashes») sitúan sus peores meses a la salida de un pánico, como en la primavera de 2009, cuando lo que más había caído rebota de golpe: justo cuando la regla del miedo funciona mejor. Por eso las dos se complementan.",
+   "cifra": "Ensayo mensual 2002–2026 en el universo de hoy, compra al cierre de fin de mes, frente a la media de todas las acciones de su región. EE. UU., las 10 de más tendencia: +1,9 puntos al mes (t 4,7; mediana por acción +1,2; +1,5 en la primera mitad y +2,3 en la segunda; gana el 64 % de los meses). Con 20 acciones: +1,0 (t 3,3). Europa, las 10 de más tendencia: +0,9 puntos al mes (t 3,7; mediana +0,5; +1,0 y +0,8 en las dos mitades; gana el 60 % de los meses); las de más tendencia ganan a las de menos por +1,4 al mes (t 2,5). Sectores enteros (lección «tendencia»): nada."
+  },
+  {
    "id": "opa",
    "veredicto": "no",
    "titulo": "«Tras esta compra, la siguiente será…» y «si esta avisa, las demás están baratas»",
