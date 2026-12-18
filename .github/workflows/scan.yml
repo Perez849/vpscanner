@@ -1,6 +1,6 @@
 name: Escaneo diario
 
-# Tras el cierre de Wall Street (16:00 ET = 20:00/21:00 UTC) regenera los gráficos del laboratorio (data/charts, data/index.json y data/catalog.json) , el radar (data/radar.json) y la cartera de tendencia (data/tendencia.json).
+# Tras el cierre de Wall Street (16:00 ET = 20:00/21:00 UTC) regenera los gráficos del laboratorio (data/charts, data/index.json y data/catalog.json)  y el radar (data/radar.json).
 on:
   schedule:
     - cron: '45 22 * * 1-5'
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name  "vp-scanner-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/charts data/index.json data/catalog.json data/radar.json data/tendencia.json
+          git add data/charts data/index.json data/catalog.json data/radar.json
           if git diff --staged --quiet; then
             echo "Sin cambios."
           else
