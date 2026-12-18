@@ -12,7 +12,8 @@ function currentBrief(){
  return d.briefs?.at(-1)||{title:'La sesión en cifras',label:d.stage,session:d.date,stamp:d.stamp,lead:'SPY registra '+pc(ref().day,2)+'. Suben '+d.rows.filter(x=>x.day>0).length+' de los '+d.rows.length+' activos del radar.',parts:[],watch:'La crónica completa estará disponible con la siguiente edición.'}
 }
 function headline(t){
- const words=t.split(' '),m=words.findIndex((w,i)=>words.slice(0,i+1).join(' ').length>=t.length*.44)
+ const words=t.split(' '),comma=words.findIndex(w=>w.endsWith(','))
+ const m=comma>0?comma:words.findIndex((w,i)=>words.slice(0,i+1).join(' ').length>=t.length*.44)
  return esc(words.slice(0,m+1).join(' '))+'<br><i>'+esc(words.slice(m+1).join(' '))+'</i>'
 }
 function hero(){
