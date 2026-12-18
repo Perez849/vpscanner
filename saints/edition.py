@@ -6,7 +6,8 @@ import json
 import urllib.request
 import numpy as np
 import pandas as pd
-from model import H, COST, panel, fit_score, select, validate, choose, applied
+from model import H, COST, N, EXPERTS, features, run
+from feed import fetch
 from universe import CONTEXT, UNIVERSE
 
 ROOT = Path(__file__).parent
@@ -20,71 +21,32 @@ def encode(obj):
         raise TypeError(type(x))
     return json.dumps(obj,ensure_ascii=False,allow_nan=False,default=cast,separators=(',',':'))
 
-def context(macro, ideas):
-    output={}
-    if macro:
-        m=macro['current']
-        output['macro']=dict(phase=m['phase'],rating=m['call_strength'],probs=m['probs'],
-                             date=m['date'],stamp=macro['meta']['generated_utc'])
-    if ideas:
-        s=ideas['sesion']
-        output['news']=dict(stamp=s['cuando'],title=s['titular'].replace('*',''),brief=s['pulso'],
-                          facts=[{k:h.get(k,'') for k in ('titulo','detalle','efecto')} for h in s.get('hechos',[])[:6]])
-    return output
-
-def fetch():
-    # Igual que el escáner, pero aquí se conserva la sesión abierta.
-    from concurrent.futures import ThreadPoolExecutor
-    from vp.data import parse, HOSTS, URL, UA, span
-    from urllib.parse import quote
-    import time
-    def load(s):
-        for i in range(3):
-            try:
-                url=URL.format(host=HOSTS[i%2],sym=quote(s,safe=''),span=span('7y'))
-                req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json'})
-                with urllib.request.urlopen(req,timeout=18) as res:
-                    obj=json.load(res)
-                b=parse(obj)
-                if b is not None:
-                    return s,b,obj['chart']['result'][0]['meta'].get('exchangeTimezoneName') or 'America/New_York'
-            except Exception as e:
-                if i==2:
-                    print(s,type(e).__name__)
-            time.sleep(2**i)
-        return s,None,None
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        raw=list(pool.map(load,list(CONTEXT)+list(UNIVERSE)))
-    data={}
-    for s,b,tz in raw:
-        if b is None:
-            continue
-        dates=pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(ZoneInfo(tz)).strftime('%Y-%m-%d')
-        a=pd.DataFrame({k:b[k] for k in 'ohlcv'},index=dates)
-        a=a[~a.index.duplicated(keep='last')].sort_index().dropna()
-        if len(a)>180 and a.c.iloc[-1]>0:
-            data[s]=a
-    return data
-
 def extras():
-    m=s=None
+    """Prensa externa fechada. Nunca se usa como etiqueta ni como señal."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    import urllib.parse
+    links=[]
     try:
-        req=urllib.request.Request('https://raw.githubusercontent.com/Perez849/reloj-inversion/main/docs/data/data.json')
-        with urllib.request.urlopen(req,timeout=12) as res:
-            m=json.load(res)
-        context(m,None)
+        search=urllib.parse.quote('("Wall Street" OR "S&P 500" OR Nasdaq OR "Reserva Federal" OR "Ibex 35") when:1d')
+        url='https://news.google.com/rss/search?q='+search+'&hl=es&gl=ES&ceid=ES:es'
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10) as res:
+            feed=ET.fromstring(res.read(2000000))
+        for item in feed.findall('.//item'):
+            link=item.findtext('link') or ''
+            if not link.startswith('https://news.google.com/'):
+                continue
+            stamp=parsedate_to_datetime(item.findtext('pubDate'))
+            source=item.findtext('source') or ''
+            title=(item.findtext('title') or '').removesuffix(' - '+source)
+            if title and source and not any(l['source']==source for l in links):
+                links.append(dict(title=title,source=source,url=link,stamp=stamp.isoformat()))
+        links.sort(key=lambda x:x['stamp'],reverse=True)
     except Exception as e:
-        print('Macro no disponible',e)
-        m=None
-    try:
-        s=json.loads(Path('data/ideas.json').read_text())
-        context(None,s)
-    except Exception as e:
-        print('Noticias no disponibles',e)
-        s=None
-    return context(m,s)
+        print('Sin titulares',type(e).__name__)
+    return dict(links=links[:6])
 
-def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='Combinado'):
+def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='Adaptativo'):
     dates=bars[ref].index
     positions=ledger.setdefault('positions',[])
     snapshots=ledger.setdefault('snapshots',[])
@@ -117,7 +79,7 @@ def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='C
     if confirmed:
         for t in picks:
             if not any(p['s']==t and (not p.get('closed') or p['signal']==date) for p in positions):
-                positions.append(dict(s=t,signal=date,stamp=stamp,score=scores[t],missing=False))
+                positions.append(dict(s=t,route=route,signal=date,stamp=stamp,score=scores[t],missing=False))
     snap=dict(route=route,stamp=stamp,date=date,picks=picks,confirmed=confirmed,scores=scores,
               top=[r['s'] for r in rows[:5]])
     ledger['snapshots']=(snapshots+[snap])[-90:]
@@ -145,45 +107,46 @@ def build(bars,ref,now,ledger,extra,preview=False):
         tape.append(dict(s=s,name=name,date=a.index[-1],day=a.iloc[-1]/a.iloc[-2]-1,
                     week=a.iloc[-1]/a.iloc[-6]-1,month=a.iloc[-1]/a.iloc[-21]-1,
                     line=(100*a/a.iloc[0]).round(3).tolist(),dates=list(a.index),
-                    level=round(float(a.iloc[-1]),4)))
-    universe={s:b for s,b in bars.items() if s in UNIVERSE and b.index[-1]==date and len(b)>180
-              and b.c.iloc[-1]>2 and (b.v*b.c).iloc[-21:-1].median()>5e6
-              and b.index.intersection(bars[ref].index[-65:]).size==65}
-    if not preview and len(universe)<.85*len(UNIVERSE):
-        raise ValueError('Cobertura insuficiente, se conserva la última edición')
-    df,c=panel({**universe,ref:bars[ref]},ref)
-    day=fit_score(df,c.index,len(c)-1,len(c)-1).loc[date].sort_values('score',ascending=False)
-    if len(day)<.85*len(universe):
-        raise ValueError('Faltan factores para demasiados activos')
-    # Una barra parcial no debe cerrar una cohorte histórica.
-    report=validate(df,c.iloc[:-1] if intra else c)
-    route=choose(report['periods'])
-    day=applied(day,route)
-    picks=select(day,c,date,route)
+                    level=round(float(bars[s].iloc[-1].get('raw',a.iloc[-1])),4)))
+
+    if not preview and len(set(bars)&set(UNIVERSE))<len(UNIVERSE)*.95:
+        raise ValueError('Cobertura insuficiente')
+    p=features(bars,ref)
+    m,reports=run(p,p['c'].index[-2] if intra else date)
+    route='Adaptativo'
+    names=p['c'].columns
+    top=m['legs'][route][0][-1]
+    picks=list(names[top])
+    valid=p['valid'].iloc[-1]
+    if not valid.iloc[top].all() or valid.sum()<.85*len(names):
+        raise ValueError('Faltan datos de la última sesión')
     rows=[]
-    for s,r in day.iterrows():
-        name,group,kind=UNIVERSE[s]
-        line=c[s].tail(64)
-        reasons=[]
-        for condition,why in [(r.score<66,'Puntuación inferior a 66'),(r.above<=0,'Bajo la media de 50 sesiones'),
-           (r.excess<=0,'Fuerza relativa negativa'),(r.volatility>=.65,'Volatilidad anualizada elevada'),
-           (r.speed>=4.5,'Subida semanal demasiado acelerada'),(route=='Combinado' and r.linear+r.trees<=0,'Previsión conjunta desfavorable'),
-           (r.breadth<.25,'Amplitud inferior al 25 %')]:
-            if condition:
-                reasons.append(why)
-        if not reasons and s not in picks:
-            reasons.append('Límite de cuatro ideas, sector repetido o correlación elevada')
-        row=dict(s=s,name=name,group=group,kind=kind,price=round(float(line.iloc[-1]),2),
-                 resistance=round(float(bars[s].h.iloc[-21:-1].max()),2),
-                 average=round(float(line.tail(50).mean()),2),line=(100*line/line.iloc[0]).round(3).tolist(),
-                 reasons=reasons,pick=s in picks)
-        row.update({k:round(float(v),5 if k!='score' else 1) for k,v in r.items() if k not in ('alpha','net')})
+    for j,sym in enumerate(names):
+        if not valid[sym]:
+            continue
+        name,group,kind=UNIVERSE[sym]
+        line=p['c'][sym].tail(64)
+        scores={k:round(float(m['scores'][k][-1,j])*100,1) for k in EXPERTS}
+        row=dict(s=sym,name=name,group=group,kind=kind,line=(line/line.iloc[0]*100).round(3).tolist(),
+                 score=round(float(m['scores'][route][-1,j])*100,2),experts=scores,
+                 breadth=round(float(p['breadth'].iloc[-1]),5),pick=sym in picks,
+                 mlHit=round(float(m['hit'].iloc[-1,j]),4),
+                 mlRank=round(float(m['pred'].iloc[-1,j]),4))
+        for k in ('trend','turn','relative','flow','resilience','squeeze','near','medium','sector'):
+            row[k]=round(float(p['q'][k].iloc[-1,j]),5)
+        for k,frame in p['obs'].items():
+            value=frame.iloc[-1,j]
+            row[k]=round(float(value),5) if np.isfinite(value) else None
         rows.append(row)
+    rows.sort(key=lambda r:-r['score'])
+    weights=m['weights'].iloc[-1].to_dict()
     tracking=ledger_update(ledger,bars,ref,date,picks,rows,now,confirmed,route)
-    return dict(version=2,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
+    corr=p['c'][picks].tail(61).pct_change(fill_method=None).corr()
+    risk=dict(corr=corr.round(3).values.tolist(),vol=float(p['c'][picks].tail(61).pct_change(fill_method=None).mean(axis=1).std()*252**.5))
+    return dict(version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
                 stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
-                total=len(UNIVERSE) if not preview else len(universe),rows=rows,picks=picks,
-                dates=list(c.index[-64:]),tape=tape,report=report,tracking=tracking,**extra)
+                total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
+                reports=reports,weights=weights,risk=risk,tracking=tracking,**extra)
 
 def main():
     path=ROOT/'ledger.json'

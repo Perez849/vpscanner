@@ -6,9 +6,8 @@ import numpy as np
 from universe import UNIVERSE, CONTEXT
 
 def fetch():
-    # Igual que el escáner, pero aquí se conserva la sesión abierta.
+    # También se conserva la sesión en curso para la edición provisional.
     from concurrent.futures import ThreadPoolExecutor
-    from urllib.request import Request, urlopen
     HOSTS=('query1.finance.yahoo.com','query2.finance.yahoo.com')
     URL='https://{host}/v8/finance/chart/{sym}?{span}&interval=1d&includeAdjustedClose=true'
     UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36'
