@@ -92,5 +92,18 @@ class Checks(unittest.TestCase):
             ids=self.m['legs']['Adaptativo'][0][i]
             first.append((self.p['c'].iloc[865,ids]/self.p['o'].iloc[i+1,ids]).mean()-COST)
         self.assertAlmostEqual(a['curve'][1],np.mean(first))
+    def test_calendar_replay(self):
+        journal={}
+        plan=planning(self.p,self.m,self.dt[-2],journal,False,'x')
+        self.assertFalse(plan['confirmed'])
+        self.assertEqual(len(plan['paths']['Tendencia'][-1]),1)
+        self.assertEqual(plan['days'][-1],self.dt[-2])
+        for name in plan['paths']:
+            rets=np.array([v[-1]/1e7 for v in plan['paths'][name][850:1100]])
+            np.testing.assert_allclose(rets-COST,self.m['legs'][name][1][850:1100].mean(axis=1),atol=5.1e-8)
+        plan=planning(self.p,self.m,self.dt[-1],journal,True,'first')
+        plan=planning(self.p,self.m,self.dt[-1],journal,True,'second')
+        self.assertEqual(plan['confirmed'][self.dt[-1]]['stamp'],'first')
+        self.assertEqual(len(plan['confirmed'][self.dt[-1]]['Tendencia']),4)
 if __name__=='__main__':
     unittest.main()

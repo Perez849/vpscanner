@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from model import H, COST, N, EXPERTS, features, run, analogues
 from feed import fetch
+from planning import planning
 from universe import CONTEXT, UNIVERSE
 
 ROOT = Path(__file__).parent
@@ -144,7 +145,8 @@ def build(bars,ref,now,ledger,extra,preview=False):
     tracking=ledger_update(ledger,bars,ref,date,picks,rows,now,confirmed,route)
     corr=p['c'][picks].tail(61).pct_change(fill_method=None).corr()
     risk=dict(corr=corr.round(3).values.tolist(),vol=float(p['c'][picks].tail(61).pct_change(fill_method=None).mean(axis=1).std()*252**.5))
-    return dict(version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
+    plan=planning(p,m,p["c"].index[-2] if intra else date,ledger,confirmed,now.isoformat(timespec="minutes"))
+    return dict(plan=plan,version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
                 stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
                 total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
                 reports=reports,weights=weights,risk=risk,tracking=tracking,**extra)
