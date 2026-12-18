@@ -70,6 +70,92 @@
     ],
     "nuevo": true
    }
+  ],
+  "radar": [
+   {
+    "ind": "chips",
+    "texto": "Trump dejó abierta la venta a China de chips de IA de gama baja, según la prensa, mientras Lutnick comparecía en el Senado por el desvío de chips de Nvidia a China. No hay licencias nuevas concedidas."
+   },
+   {
+    "ind": "equipos para fabricar chips",
+    "texto": "Suben con los chips, por la misma puerta abierta a China."
+   },
+   {
+    "ind": "componentes electrónicos",
+    "texto": "Suben con los chips, por la misma puerta abierta a China."
+   },
+   {
+    "ind": "ordenadores y almacenamiento",
+    "texto": "Suben con los chips; Micron batió previsiones tras el cierre y cae fuera de hora."
+   },
+   {
+    "ind": "banca de inversión e intermediarios",
+    "texto": "Suben con el mercado; sin noticia común encontrada."
+   },
+   {
+    "s": "HOOD",
+    "texto": "Sin noticia propia encontrada; sube con el resto del mercado."
+   },
+   {
+    "s": "APO",
+    "texto": "Según la prensa, Apollo negocia con Goldman Sachs y Blackstone una financiación de 17.000 millones para que Anthropic compre chips de Nvidia; no está cerrada. Aviso: este periódico lo escribe Claude, un modelo de Anthropic, y no da ideas sobre Anthropic."
+   },
+   {
+    "s": "NDSN",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "TKO",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "LYV",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "RL",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "VRSN",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "WST",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "STLD",
+    "texto": "Sin noticia propia encontrada; cae mientras el S&P 500 sube un 3,2 %."
+   },
+   {
+    "s": "LEN",
+    "texto": "Resultados: pedidos −20 %, margen bruto del 12,2 % y previsión del 11 %, por las hipotecas caras."
+   },
+   {
+    "s": "A2A.MI",
+    "texto": "Sin causa encontrada todavía; la sesión europea sigue abierta."
+   },
+   {
+    "ind": "material sanitario",
+    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+   },
+   {
+    "ind": "televisión y radio",
+    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+   },
+   {
+    "ind": "cine y entretenimiento",
+    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+   },
+   {
+    "ind": "maquinaria industrial",
+    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+   },
+   {
+    "ind": "aseguradoras generalistas",
+    "texto": "Sin noticia común encontrada; se queda atrás en un día en que el dinero va a los chips."
+   }
   ]
  },
  "ideas": [
