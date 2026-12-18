@@ -1438,8 +1438,34 @@ def test_ideas_eventos():
     assert any('IDEA de pánico' in x and 'XRT' in x and 'Nasdaq-100' in x for x in a), a
     print('ok · ideas: grandes con sus competidoras («rival», «contagio» solo con miedo) y ventana tras un pánico (dos semanas) o un castigo con miedo alto (una semana)')
 
+def test_ideas_radar():
+    """Radar: cada valor frente a su mercado y su volatilidad normal; el grupo, por la fuerza conjunta; el tipo de movimiento, por tamaño, volumen y miedo."""
+    from vp import radar
+    import random
+    rnd = random.Random(7)
+    ds = [f'2026-{1 + i // 28:02d}-{1 + i % 28:02d}' for i in range(120)]
+    mk = {d: (100.0 * (1.001 ** i), 1e6) for i, d in enumerate(ds)}
+    pm, st = 100.0, {}
+    for i, d in enumerate(ds):
+        pm *= 1.001 * (1 + rnd.gauss(0, 0.01))                                  # sigue al mercado con un ruido del 1 % diario
+        st[d] = (pm, 1000.0)
+    last = ds[-1]
+    st[last] = (st[ds[-2]][0] * 1.001 * 1.08, 4000.0)                            # +8 % frente al mercado el último día, con cuatro veces el volumen
+    m = radar.medir(st, mk)
+    assert m['dia'] == last and abs(m['d1'] - 8.0) < 0.2 and m['z1'] > 4 and abs(m['vr'] - 4.0) < 1e-9, m
+    assert radar.medir(dict(list(st.items())[:50]), mk) is None                 # poca historia: no se mide
+    assert radar.celda('us', 8.0, 4.0, 30.0) == 'us|sube 5–10 %|volumen ≥3×|miedo alto'
+    assert radar.celda('eu', -12.0, None, 15.0) == 'eu|cae ≥10 %|volumen normal|calma' and radar.celda('us', 2.0, 1.0, 20.0) is None
+    vals = [{'s': s, 'r': 'us', 'sec': 'x', 'ind': 'chips', 'z1': z, 'z5': z, 'z20': z, 'd1': z, 'd5': z, 'd20': z, 'a1': z, 'a5': z, 'a20': z} for s, z in (('A', 3.0), ('B', 1.0), ('C', 2.0))]
+    vals.append({**vals[0], 's': 'D', 'ind': 'sola'})
+    g = radar.grupos(vals)
+    assert len(g) == 1 and g[0]['n'] == 3 and g[0]['v'][0] == 'A' and abs(g[0]['f1'] - 2.0 * 3 ** 0.5 / 1.8 ** 0.5) < 0.01 and g[0]['am1'] == 100, g
+    D = radar.destacados({'valores': vals}, 1, 2)
+    assert {x['s'] for x in D['suben']} == {'A', 'D'} and [x['s'] for x in D['caen']] == ['B', 'C'], D
+    print('ok · ideas: radar de todo el universo (movimiento frente a lo normal, grupos y tipos de movimiento)')
+
 ALL = [test_causality, test_candles_planted, test_breakouts_planted, test_figures_planted, test_forming_figures, test_spent_target_and_first_break, test_watchlist, test_catalog, test_plan, test_plan_rules, test_min_stop_and_forming, test_shapes_geometry,
-       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas, test_ideas_barrido, test_ideas_eventos]
+       test_data_parse, test_data_retries, test_lab_json, test_study_mechanics, test_controls_detect_planted_momentum, test_study_no_edge_on_random_walk, test_plan_study, test_outcome_counts_real_result, test_group_trades, test_combos_unique_valuedays, test_ml_pipeline, test_ml_features_causal, test_confluence_causal, test_context_experiment, test_search_sim, test_search_procedure, test_search_no_lookahead, test_search_confirm, test_universe_changes_and_survivorship, test_screen, test_track_and_clusters, test_fiab_model, test_cartera, test_web_ideas, test_ideas_score, test_ideas_casos, test_ideas_archivo, test_ideas_alertas, test_ideas_barrido, test_ideas_eventos, test_ideas_radar]
 
 if __name__ == '__main__':
     only = sys.argv[1:]                                                      # python tests/test_vp.py screen → solo las pruebas cuyo nombre contiene «screen»

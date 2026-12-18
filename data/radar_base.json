@@ -1,0 +1,1349 @@
+{
+ "nota": "A 20 y 60 sesiones, comprando al cierre del día siguiente, frente a lo normal de su región. El universo es el de hoy, así que favorece a las empresas que acabaron subiendo: por eso cuentan la mediana y el porcentaje que gana, no la media.",
+ "celdas": {
+  "us|cae 5–10 %|volumen normal|calma": {
+   "n": 5392,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 5392,
+    "media": 0.81,
+    "mediana": -0.18,
+    "gana": 49.2,
+    "t": 4.1,
+    "mitades": [
+     1.06,
+     0.74
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 5136,
+    "media": 4.12,
+    "mediana": 0.28,
+    "gana": 50.6,
+    "t": 4.7,
+    "mitades": [
+     3.37,
+     4.36
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae 5–10 %|volumen normal|miedo alto": {
+   "n": 8996,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 8996,
+    "media": 2.57,
+    "mediana": 0.44,
+    "gana": 51.2,
+    "t": 3.7,
+    "mitades": [
+     2.47,
+     2.86
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 8992,
+    "media": 5.13,
+    "mediana": -0.3,
+    "gana": 49.3,
+    "t": 3.1,
+    "mitades": [
+     5.44,
+     4.25
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae 5–10 %|volumen normal|miedo medio": {
+   "n": 11432,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 11432,
+    "media": 0.46,
+    "mediana": -0.2,
+    "gana": 49.5,
+    "t": 1.3,
+    "mitades": [
+     -0.22,
+     1.85
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 11303,
+    "media": 0.05,
+    "mediana": -1.83,
+    "gana": 46.2,
+    "t": 2.9,
+    "mitades": [
+     -2.43,
+     5.26
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae 5–10 %|volumen ≥3×|calma": {
+   "n": 2476,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 2476,
+    "media": -0.0,
+    "mediana": -0.5,
+    "gana": 46.4,
+    "t": 0.4,
+    "mitades": [
+     0.38,
+     -0.23
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 2460,
+    "media": 0.26,
+    "mediana": -0.78,
+    "gana": 47.3,
+    "t": 0.6,
+    "mitades": [
+     1.19,
+     -0.28
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae 5–10 %|volumen ≥3×|miedo alto": {
+   "n": 699,
+   "desde": "2000-04-13",
+   "20": {
+    "n": 699,
+    "media": 1.37,
+    "mediana": 0.04,
+    "gana": 50.1,
+    "t": 0.3,
+    "mitades": [
+     2.03,
+     -0.48
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 698,
+    "media": 4.85,
+    "mediana": 1.44,
+    "gana": 52.3,
+    "t": 1.2,
+    "mitades": [
+     5.31,
+     3.57
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae 5–10 %|volumen ≥3×|miedo medio": {
+   "n": 1869,
+   "desde": "2000-02-15",
+   "20": {
+    "n": 1869,
+    "media": 0.42,
+    "mediana": 0.2,
+    "gana": 50.8,
+    "t": 1.5,
+    "mitades": [
+     0.6,
+     0.15
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1859,
+    "media": 1.35,
+    "mediana": 0.13,
+    "gana": 50.7,
+    "t": 2.5,
+    "mitades": [
+     1.28,
+     1.47
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae ≥10 %|volumen normal|calma": {
+   "n": 291,
+   "desde": "2000-08-18",
+   "20": {
+    "n": 291,
+    "media": 1.68,
+    "mediana": -1.36,
+    "gana": 45.4,
+    "t": 2.1,
+    "mitades": [
+     -0.27,
+     2.11
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 250,
+    "media": 9.58,
+    "mediana": -0.82,
+    "gana": 48.0,
+    "t": 3.0,
+    "mitades": [
+     1.54,
+     11.74
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae ≥10 %|volumen normal|miedo alto": {
+   "n": 1296,
+   "desde": "2000-04-13",
+   "20": {
+    "n": 1296,
+    "media": 11.92,
+    "mediana": 5.05,
+    "gana": 57.8,
+    "t": 3.9,
+    "mitades": [
+     11.83,
+     12.29
+    ],
+    "robusta": true
+   },
+   "60": {
+    "n": 1296,
+    "media": 24.66,
+    "mediana": 7.33,
+    "gana": 58.6,
+    "t": 4.7,
+    "mitades": [
+     25.19,
+     22.53
+    ],
+    "robusta": true
+   }
+  },
+  "us|cae ≥10 %|volumen normal|miedo medio": {
+   "n": 1147,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 1147,
+    "media": 1.49,
+    "mediana": -1.96,
+    "gana": 44.7,
+    "t": 1.9,
+    "mitades": [
+     0.75,
+     4.05
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1133,
+    "media": 1.61,
+    "mediana": -4.15,
+    "gana": 45.5,
+    "t": 2.8,
+    "mitades": [
+     -2.97,
+     18.31
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae ≥10 %|volumen ≥3×|calma": {
+   "n": 1039,
+   "desde": "2000-08-18",
+   "20": {
+    "n": 1039,
+    "media": 0.36,
+    "mediana": -0.22,
+    "gana": 48.3,
+    "t": 1.4,
+    "mitades": [
+     -0.42,
+     0.75
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1011,
+    "media": 1.55,
+    "mediana": -0.34,
+    "gana": 49.0,
+    "t": 1.5,
+    "mitades": [
+     0.23,
+     2.22
+    ],
+    "robusta": false
+   }
+  },
+  "us|cae ≥10 %|volumen ≥3×|miedo alto": {
+   "n": 579,
+   "desde": "2000-04-13",
+   "20": {
+    "n": 579,
+    "media": 5.75,
+    "mediana": 1.45,
+    "gana": 55.3,
+    "t": 3.5,
+    "mitades": [
+     6.57,
+     3.21
+    ],
+    "robusta": true
+   },
+   "60": {
+    "n": 578,
+    "media": 16.72,
+    "mediana": 5.39,
+    "gana": 62.3,
+    "t": 3.6,
+    "mitades": [
+     15.67,
+     19.97
+    ],
+    "robusta": true
+   }
+  },
+  "us|cae ≥10 %|volumen ≥3×|miedo medio": {
+   "n": 1065,
+   "desde": "2000-02-15",
+   "20": {
+    "n": 1065,
+    "media": 0.17,
+    "mediana": -0.24,
+    "gana": 49.0,
+    "t": 1.7,
+    "mitades": [
+     -0.74,
+     1.56
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1052,
+    "media": 2.24,
+    "mediana": -0.1,
+    "gana": 49.7,
+    "t": 2.8,
+    "mitades": [
+     0.51,
+     4.94
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen normal|calma": {
+   "n": 6802,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 6802,
+    "media": 0.7,
+    "mediana": -0.26,
+    "gana": 48.9,
+    "t": 2.9,
+    "mitades": [
+     0.41,
+     0.84
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 6655,
+    "media": 2.4,
+    "mediana": -0.73,
+    "gana": 48.4,
+    "t": 3.9,
+    "mitades": [
+     1.82,
+     2.69
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen normal|miedo alto": {
+   "n": 9372,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 9372,
+    "media": 0.78,
+    "mediana": -0.8,
+    "gana": 47.4,
+    "t": 1.0,
+    "mitades": [
+     1.09,
+     -0.12
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 9350,
+    "media": 2.28,
+    "mediana": -2.03,
+    "gana": 45.7,
+    "t": 2.1,
+    "mitades": [
+     2.58,
+     1.4
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen normal|miedo medio": {
+   "n": 12756,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 12756,
+    "media": -0.14,
+    "mediana": -0.91,
+    "gana": 46.9,
+    "t": 2.1,
+    "mitades": [
+     -0.69,
+     0.96
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 12606,
+    "media": 0.4,
+    "mediana": -2.07,
+    "gana": 45.9,
+    "t": 4.5,
+    "mitades": [
+     -1.91,
+     5.16
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen ≥3×|calma": {
+   "n": 2238,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 2238,
+    "media": 0.59,
+    "mediana": 0.1,
+    "gana": 50.6,
+    "t": 2.1,
+    "mitades": [
+     0.54,
+     0.64
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 2231,
+    "media": 1.49,
+    "mediana": 0.16,
+    "gana": 50.6,
+    "t": 2.2,
+    "mitades": [
+     1.79,
+     1.22
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen ≥3×|miedo alto": {
+   "n": 454,
+   "desde": "2000-04-14",
+   "20": {
+    "n": 454,
+    "media": -1.2,
+    "mediana": -1.21,
+    "gana": 46.5,
+    "t": 0.4,
+    "mitades": [
+     -0.4,
+     -2.87
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 454,
+    "media": 1.48,
+    "mediana": -1.49,
+    "gana": 46.5,
+    "t": 1.0,
+    "mitades": [
+     2.26,
+     -0.15
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube 5–10 %|volumen ≥3×|miedo medio": {
+   "n": 1504,
+   "desde": "2000-02-17",
+   "20": {
+    "n": 1504,
+    "media": -0.06,
+    "mediana": -0.61,
+    "gana": 46.3,
+    "t": -0.4,
+    "mitades": [
+     0.11,
+     -0.41
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1499,
+    "media": 1.3,
+    "mediana": -0.66,
+    "gana": 48.1,
+    "t": 1.4,
+    "mitades": [
+     1.88,
+     0.07
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen normal|calma": {
+   "n": 569,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 569,
+    "media": 1.62,
+    "mediana": 0.73,
+    "gana": 50.8,
+    "t": 1.0,
+    "mitades": [
+     -0.5,
+     2.25
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 549,
+    "media": 8.6,
+    "mediana": 1.59,
+    "gana": 52.6,
+    "t": 3.1,
+    "mitades": [
+     4.22,
+     9.96
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen normal|miedo alto": {
+   "n": 2082,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 2082,
+    "media": 4.64,
+    "mediana": 0.77,
+    "gana": 51.5,
+    "t": 2.7,
+    "mitades": [
+     5.14,
+     2.61
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 2077,
+    "media": 10.28,
+    "mediana": 0.79,
+    "gana": 50.8,
+    "t": 3.2,
+    "mitades": [
+     10.65,
+     8.77
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen normal|miedo medio": {
+   "n": 1814,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 1814,
+    "media": -0.43,
+    "mediana": -1.99,
+    "gana": 44.9,
+    "t": 0.7,
+    "mitades": [
+     -1.12,
+     1.59
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1800,
+    "media": -1.31,
+    "mediana": -5.4,
+    "gana": 42.9,
+    "t": 2.7,
+    "mitades": [
+     -4.24,
+     7.66
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen ≥3×|calma": {
+   "n": 1250,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 1250,
+    "media": 0.61,
+    "mediana": -0.3,
+    "gana": 47.8,
+    "t": 1.3,
+    "mitades": [
+     -0.18,
+     1.07
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1234,
+    "media": 3.21,
+    "mediana": -0.03,
+    "gana": 49.9,
+    "t": 2.0,
+    "mitades": [
+     2.12,
+     3.85
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen ≥3×|miedo alto": {
+   "n": 450,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 450,
+    "media": 3.05,
+    "mediana": -0.7,
+    "gana": 48.2,
+    "t": 1.3,
+    "mitades": [
+     4.83,
+     -1.78
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 450,
+    "media": 8.25,
+    "mediana": 0.5,
+    "gana": 51.3,
+    "t": 2.2,
+    "mitades": [
+     8.2,
+     8.36
+    ],
+    "robusta": false
+   }
+  },
+  "us|sube ≥10 %|volumen ≥3×|miedo medio": {
+   "n": 1043,
+   "desde": "2000-02-16",
+   "20": {
+    "n": 1043,
+    "media": 1.21,
+    "mediana": -0.03,
+    "gana": 49.9,
+    "t": 2.5,
+    "mitades": [
+     1.41,
+     0.87
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1036,
+    "media": 2.88,
+    "mediana": -0.35,
+    "gana": 49.2,
+    "t": 2.7,
+    "mitades": [
+     1.89,
+     4.56
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen normal|calma": {
+   "n": 1690,
+   "desde": "2000-08-16",
+   "20": {
+    "n": 1690,
+    "media": 0.21,
+    "mediana": -0.52,
+    "gana": 47.6,
+    "t": -0.4,
+    "mitades": [
+     -0.27,
+     0.38
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1659,
+    "media": 88.29,
+    "mediana": -1.78,
+    "gana": 45.5,
+    "t": 1.0,
+    "mitades": [
+     -1.88,
+     119.73
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen normal|miedo alto": {
+   "n": 3465,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 3465,
+    "media": 2.61,
+    "mediana": 1.28,
+    "gana": 53.7,
+    "t": 2.2,
+    "mitades": [
+     2.76,
+     2.12
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 3465,
+    "media": 2.9,
+    "mediana": 0.95,
+    "gana": 52.3,
+    "t": 0.8,
+    "mitades": [
+     3.18,
+     1.94
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen normal|miedo medio": {
+   "n": 3309,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 3309,
+    "media": 0.02,
+    "mediana": -0.19,
+    "gana": 49.1,
+    "t": -0.1,
+    "mitades": [
+     -0.16,
+     0.29
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 3290,
+    "media": -0.15,
+    "mediana": -0.62,
+    "gana": 48.7,
+    "t": 0.1,
+    "mitades": [
+     -1.81,
+     2.29
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen ≥3×|calma": {
+   "n": 1001,
+   "desde": "2000-08-18",
+   "20": {
+    "n": 1001,
+    "media": 105.76,
+    "mediana": -0.16,
+    "gana": 48.6,
+    "t": 1.0,
+    "mitades": [
+     -1.1,
+     146.04
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 993,
+    "media": 138.59,
+    "mediana": -0.48,
+    "gana": 48.0,
+    "t": 1.0,
+    "mitades": [
+     -2.06,
+     192.19
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen ≥3×|miedo alto": {
+   "n": 372,
+   "desde": "2000-04-14",
+   "20": {
+    "n": 372,
+    "media": 0.14,
+    "mediana": 0.34,
+    "gana": 51.3,
+    "t": 1.2,
+    "mitades": [
+     0.87,
+     -1.45
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 372,
+    "media": 2.15,
+    "mediana": 1.85,
+    "gana": 55.1,
+    "t": 0.4,
+    "mitades": [
+     3.44,
+     -0.67
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae 5–10 %|volumen ≥3×|miedo medio": {
+   "n": 813,
+   "desde": "2000-02-17",
+   "20": {
+    "n": 813,
+    "media": -0.01,
+    "mediana": 0.11,
+    "gana": 50.4,
+    "t": -0.6,
+    "mitades": [
+     -0.54,
+     0.55
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 808,
+    "media": -0.82,
+    "mediana": -0.23,
+    "gana": 49.4,
+    "t": -0.6,
+    "mitades": [
+     -3.27,
+     1.8
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen normal|calma": {
+   "n": 122,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 122,
+    "media": -4.66,
+    "mediana": -2.86,
+    "gana": 35.2,
+    "t": -2.0,
+    "mitades": [
+     -4.73,
+     -4.59
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 121,
+    "media": -4.82,
+    "mediana": -4.24,
+    "gana": 38.0,
+    "t": -1.4,
+    "mitades": [
+     -6.02,
+     -3.68
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen normal|miedo alto": {
+   "n": 330,
+   "desde": "2000-04-14",
+   "20": {
+    "n": 330,
+    "media": 3.29,
+    "mediana": 0.18,
+    "gana": 50.6,
+    "t": 1.0,
+    "mitades": [
+     2.31,
+     6.79
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 330,
+    "media": 12.35,
+    "mediana": 4.57,
+    "gana": 56.7,
+    "t": 1.2,
+    "mitades": [
+     12.98,
+     10.11
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen normal|miedo medio": {
+   "n": 197,
+   "desde": "2000-01-05",
+   "20": {
+    "n": 197,
+    "media": -6.61,
+    "mediana": -1.27,
+    "gana": 45.7,
+    "t": -1.1,
+    "mitades": [
+     -7.89,
+     -3.7
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 197,
+    "media": -10.34,
+    "mediana": -4.24,
+    "gana": 43.1,
+    "t": -1.7,
+    "mitades": [
+     -13.7,
+     -2.68
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen ≥3×|calma": {
+   "n": 323,
+   "desde": "2000-08-23",
+   "20": {
+    "n": 323,
+    "media": -1.06,
+    "mediana": -0.65,
+    "gana": 47.1,
+    "t": -1.3,
+    "mitades": [
+     -3.14,
+     -0.64
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 317,
+    "media": -1.83,
+    "mediana": -1.57,
+    "gana": 43.5,
+    "t": -1.5,
+    "mitades": [
+     -5.53,
+     -1.06
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen ≥3×|miedo alto": {
+   "n": 174,
+   "desde": "2000-10-13",
+   "20": {
+    "n": 174,
+    "media": 2.84,
+    "mediana": 1.72,
+    "gana": 56.3,
+    "t": 0.1,
+    "mitades": [
+     4.33,
+     -2.14
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 173,
+    "media": 13.52,
+    "mediana": 6.21,
+    "gana": 57.2,
+    "t": 1.2,
+    "mitades": [
+     17.29,
+     0.56
+    ],
+    "robusta": false
+   }
+  },
+  "eu|cae ≥10 %|volumen ≥3×|miedo medio": {
+   "n": 291,
+   "desde": "2000-02-17",
+   "20": {
+    "n": 291,
+    "media": -0.12,
+    "mediana": -0.48,
+    "gana": 48.1,
+    "t": 0.5,
+    "mitades": [
+     0.27,
+     -0.42
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 285,
+    "media": 1.66,
+    "mediana": -0.21,
+    "gana": 49.5,
+    "t": 1.4,
+    "mitades": [
+     0.72,
+     2.43
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen normal|calma": {
+   "n": 2751,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 2751,
+    "media": -0.1,
+    "mediana": -0.63,
+    "gana": 46.6,
+    "t": -0.1,
+    "mitades": [
+     0.05,
+     -0.17
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 2723,
+    "media": -0.13,
+    "mediana": -1.15,
+    "gana": 46.5,
+    "t": 0.9,
+    "mitades": [
+     0.49,
+     -0.39
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen normal|miedo alto": {
+   "n": 3999,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 3999,
+    "media": 0.05,
+    "mediana": -0.57,
+    "gana": 48.0,
+    "t": -0.3,
+    "mitades": [
+     0.39,
+     -1.11
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 3995,
+    "media": 0.41,
+    "mediana": -1.6,
+    "gana": 46.4,
+    "t": -0.3,
+    "mitades": [
+     0.97,
+     -1.45
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen normal|miedo medio": {
+   "n": 4259,
+   "desde": "2000-01-04",
+   "20": {
+    "n": 4259,
+    "media": -0.66,
+    "mediana": -1.09,
+    "gana": 45.2,
+    "t": -1.7,
+    "mitades": [
+     -1.05,
+     -0.04
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 4242,
+    "media": 23.35,
+    "mediana": -1.96,
+    "gana": 44.6,
+    "t": 1.0,
+    "mitades": [
+     -3.53,
+     67.07
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen ≥3×|calma": {
+   "n": 1121,
+   "desde": "2000-08-18",
+   "20": {
+    "n": 1121,
+    "media": 0.03,
+    "mediana": -0.64,
+    "gana": 46.0,
+    "t": -1.3,
+    "mitades": [
+     0.74,
+     -0.53
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 1114,
+    "media": 216.8,
+    "mediana": -0.79,
+    "gana": 47.8,
+    "t": 1.0,
+    "mitades": [
+     1.44,
+     388.38
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen ≥3×|miedo alto": {
+   "n": 297,
+   "desde": "2000-05-04",
+   "20": {
+    "n": 297,
+    "media": -1.47,
+    "mediana": -1.16,
+    "gana": 45.1,
+    "t": -1.2,
+    "mitades": [
+     -1.59,
+     -1.19
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 295,
+    "media": -1.92,
+    "mediana": -1.02,
+    "gana": 44.7,
+    "t": -1.3,
+    "mitades": [
+     -1.47,
+     -2.96
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube 5–10 %|volumen ≥3×|miedo medio": {
+   "n": 780,
+   "desde": "2000-02-14",
+   "20": {
+    "n": 780,
+    "media": -1.82,
+    "mediana": -0.7,
+    "gana": 45.4,
+    "t": -1.2,
+    "mitades": [
+     -2.37,
+     -0.98
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 777,
+    "media": -1.31,
+    "mediana": -1.35,
+    "gana": 46.6,
+    "t": -0.3,
+    "mitades": [
+     -1.74,
+     -0.64
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen normal|calma": {
+   "n": 207,
+   "desde": "2000-08-15",
+   "20": {
+    "n": 207,
+    "media": -1.34,
+    "mediana": -1.4,
+    "gana": 44.0,
+    "t": -1.1,
+    "mitades": [
+     -2.61,
+     -0.43
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 206,
+    "media": -2.59,
+    "mediana": -1.85,
+    "gana": 43.7,
+    "t": -0.9,
+    "mitades": [
+     -4.18,
+     -1.45
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen normal|miedo alto": {
+   "n": 535,
+   "desde": "2000-04-06",
+   "20": {
+    "n": 535,
+    "media": 1.42,
+    "mediana": -1.86,
+    "gana": 44.5,
+    "t": -0.5,
+    "mitades": [
+     3.14,
+     -4.35
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 535,
+    "media": 10.44,
+    "mediana": -1.07,
+    "gana": 47.7,
+    "t": 1.0,
+    "mitades": [
+     15.52,
+     -6.6
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen normal|miedo medio": {
+   "n": 362,
+   "desde": "2000-01-07",
+   "20": {
+    "n": 362,
+    "media": -5.86,
+    "mediana": -2.35,
+    "gana": 41.2,
+    "t": -3.6,
+    "mitades": [
+     -6.27,
+     -4.98
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 361,
+    "media": -9.07,
+    "mediana": -7.25,
+    "gana": 37.4,
+    "t": -3.4,
+    "mitades": [
+     -12.34,
+     -1.97
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen ≥3×|calma": {
+   "n": 350,
+   "desde": "2000-09-01",
+   "20": {
+    "n": 350,
+    "media": -1.34,
+    "mediana": -0.9,
+    "gana": 48.0,
+    "t": -0.4,
+    "mitades": [
+     0.07,
+     -1.85
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 344,
+    "media": -2.75,
+    "mediana": -3.09,
+    "gana": 41.6,
+    "t": -1.2,
+    "mitades": [
+     -2.35,
+     -2.91
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen ≥3×|miedo alto": {
+   "n": 166,
+   "desde": "2000-04-14",
+   "20": {
+    "n": 166,
+    "media": -0.24,
+    "mediana": -1.03,
+    "gana": 48.2,
+    "t": -0.3,
+    "mitades": [
+     -1.86,
+     3.12
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 166,
+    "media": 0.75,
+    "mediana": -0.65,
+    "gana": 48.8,
+    "t": -0.4,
+    "mitades": [
+     1.61,
+     -1.03
+    ],
+    "robusta": false
+   }
+  },
+  "eu|sube ≥10 %|volumen ≥3×|miedo medio": {
+   "n": 325,
+   "desde": "2000-02-14",
+   "20": {
+    "n": 325,
+    "media": 0.32,
+    "mediana": -2.9,
+    "gana": 39.4,
+    "t": 0.5,
+    "mitades": [
+     3.26,
+     -2.49
+    ],
+    "robusta": false
+   },
+   "60": {
+    "n": 325,
+    "media": -1.41,
+    "mediana": -4.45,
+    "gana": 37.8,
+    "t": 0.4,
+    "mitades": [
+     -2.04,
+     -0.81
+    ],
+    "robusta": false
+   }
+  }
+ }
+}
