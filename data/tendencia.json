@@ -1,0 +1,103 @@
+{
+ "texto": "Las 10 acciones de cada región que más han subido en doce meses sin contar el último (la «tendencia 12-1»), compradas a final de mes y cambiadas cada mes. De 2002 a 2026, en este mismo universo, frente a la media de todas: EE. UU. +1,9 puntos al mes (t 4,7; la mitad de los meses de cada acción, por encima de +1,2; +1,5 antes de julio de 2013 y +2,3 después; gana el 64 % de los meses). Europa: +0,9 puntos al mes (t 3,7; mediana +0,5; +1,0 y +0,8 en las dos mitades; gana el 60 % de los meses). El universo es el de hoy, que favorece a las empresas que acabaron bien; y en EE. UU. las 10 de peor tendencia también ganaron a la media, así que parte de la ventaja es de las acciones que más se mueven. Es la regla de precios más sólida que hemos encontrado fuera del miedo, no una garantía.",
+ "meses": [
+  {
+   "mes": "2026-12",
+   "desde": "2026-12-18",
+   "mercado": {
+    "us": "SPY",
+    "eu": "^STOXX50E"
+   },
+   "ref_mercado": {
+    "us": 719.14,
+    "eu": 6071.32
+   },
+   "valores": {
+    "us": [
+     {
+      "s": "MRNA",
+      "p": 242.05
+     },
+     {
+      "s": "SNDK",
+      "p": 96.55
+     },
+     {
+      "s": "MU",
+      "p": 859.81
+     },
+     {
+      "s": "DELL",
+      "p": 349.76
+     },
+     {
+      "s": "AMD",
+      "p": 507.18
+     },
+     {
+      "s": "MPC",
+      "p": 353.0
+     },
+     {
+      "s": "VLO",
+      "p": 347.49
+     },
+     {
+      "s": "BE",
+      "p": 212.21
+     },
+     {
+      "s": "APA",
+      "p": 39.14
+     },
+     {
+      "s": "PSX",
+      "p": 241.44
+     }
+    ],
+    "eu": [
+     {
+      "s": "REP.MC",
+      "p": 26.95
+     },
+     {
+      "s": "STMPA.PA",
+      "p": 42.735
+     },
+     {
+      "s": "SPM.MI",
+      "p": 5.056
+     },
+     {
+      "s": "DHER.DE",
+      "p": 38.09
+     },
+     {
+      "s": "ORNBV.HE",
+      "p": 104.0
+     },
+     {
+      "s": "ENI.MI",
+      "p": 23.45
+     },
+     {
+      "s": "TEN.MI",
+      "p": 27.42
+     },
+     {
+      "s": "BAYN.DE",
+      "p": 54.74
+     },
+     {
+      "s": "MB.MI",
+      "p": 25.82
+     },
+     {
+      "s": "MEL.MC",
+      "p": 11.49
+     }
+    ]
+   }
+  }
+ ]
+}
