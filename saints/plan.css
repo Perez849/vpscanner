@@ -1,0 +1,42 @@
+.planstrip{border:1px solid #695537;border-radius:10px;padding:16px 21px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(115deg,#e4bf800c,transparent);margin:18px 0 0}
+.planstrip b{font:23px var(--serif);display:block;margin:4px 0}
+.planstrip p{font-size:13px;color:var(--dim);line-height:1.55}
+.planfields,.plansteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:14px;align-items:end}
+.planfields label{font-size:12px;color:var(--dim);line-height:1.4;min-width:0}
+.planfields input,.planfields select{display:block;color:var(--ink);width:100%;margin-top:7px;min-height:44px;font-size:16px}
+.planfields button{min-height:44px;justify-content:center}
+.plan .planstatus{background:linear-gradient(110deg,#142c26,var(--panel));border-color:#38564b}
+.planstatus h2{margin-top:16px}
+.planstatus>p{margin:11px 0 19px}
+.planstatus h3 button{font:inherit}
+.plansteps{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin:15px 0}
+.plansteps>div{border:1px solid var(--line);padding:17px;border-radius:8px;background:#08151385}
+.plansteps small{display:block;font:12px var(--mono);color:var(--gold);margin-bottom:8px}
+.plansteps b{font:500 clamp(14px,1.35vw,19px) var(--mono)}
+.plansteps p,.plan .card>.note:last-child{margin-bottom:0}
+.plansteps .chosen{border-color:var(--gold)}
+.plan .audit p{line-height:1.6;font-size:14px}
+@media(max-width:1100px){.planfields{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:13px}}
+@media(max-width:780px){.plansteps{grid-template-columns:1fr;gap:7px}.plansteps>div{padding:11px 13px}.plansteps small{margin-bottom:4px}.planstrip{align-items:flex-start;flex-direction:column;padding:15px}.planfields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.planfields input,.planfields select{padding:9px}.planstrip b{font-size:20px}.plan .title p{line-height:1.6}}
+#liveplan{margin-bottom:19px}
+.planreview{border-top:1px solid var(--line);margin:22px 0;padding-top:22px}
+.planvariants{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:7px;margin:18px 0}
+.planvariants button{display:grid;text-align:center;gap:5px;border-radius:6px;border:1px solid var(--line);background:#08151385;padding:10px 0;font:12px var(--mono)}
+.planvariants button[aria-pressed=true],.planvariants button:hover{border-color:var(--gold);background:#e4bf800f}
+.planvariants small{color:var(--dim);font-size:11px}
+.nowbox{border-left:2px solid var(--gold);padding-left:14px;margin-bottom:20px}
+.nowbox b{display:block;margin-top:6px}
+.plan input[type=number]{font-family:var(--mono)}
+.plan .chartbox{max-width:850px;margin:auto}
+@media(max-width:700px){
+ .planvariants{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .planvariants button{font-size:clamp(9px,2.6vw,12px)}
+ .planagenda table,.planagenda tbody,.planagenda tr{display:block;white-space:normal}
+ .planagenda thead{display:none}
+ .planagenda tr{border-top:1px solid var(--line);padding:10px 0}
+ .planagenda td{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:right;font-size:13px;border:0;padding:4px 0}
+ .planagenda td:before{content:attr(data-key);color:var(--dim);font-size:12px;white-space:nowrap}
+ .plan .ranktable td:first-child,.plan .ranktable th:first-child{position:sticky;left:0;background:var(--panel);padding-right:10px}
+ .planstatus .primary{justify-content:center;width:100%}
+ nav{gap:10px;font-size:clamp(10px,2.86vw,13px)}
+}

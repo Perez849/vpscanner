@@ -45,3 +45,15 @@ python -m http.server 8000
 ### Variante escalonada
 
 Se diseñó al observar la dispersión de los calendarios. Divide el capital inicial en 15 partes iguales. Cada día se invierte una fracción y se deja el resto en efectivo o invertido según su turno. Se reinvierte cada fracción al vencer sus 15 sesiones, incluyendo posibles repeticiones de activos. Se descuenta el coste completo al entrar. La cartera se valora a cierres diarios y las operaciones incompletas se marcan a mercado al terminar el mismo día que el calendario base. Los aciertos se miden sobre posiciones vencidas. Los tramos positivos se calculan sobre la cartera agregada cada 15 sesiones. Las dos medidas tienen denominadores distintos. Esta variante sigue siendo exploratoria. El seguimiento de cada señal única es un registro diferente.
+
+### Mi Plan
+
+[Plan de seguimiento](https://perez849.github.io/vpscanner/#Plan) compara Adaptativo (cinco activos) con Tendencia (cuatro), en dólares. El usuario puede elegir una cesta cada 15 sesiones, tres tramos separados por cinco sesiones o quince tramos diarios. Cada tramo reinvierte su propio saldo y empieza con la misma fracción del presupuesto. Los importes de ejemplo son editables. La configuración y la fecha se conservan en el almacenamiento local del navegador. La web no envía órdenes.
+
+La selección de cada tramo se fija con la primera edición confirmada del cierre y se toma en la apertura siguiente. Si falta la confirmación, el tramo permanece en efectivo hasta su turno siguiente. El registro conserva las cestas publicadas de ambas estrategias. Las filas activas indican el vencimiento teórico, sin presuponer que el usuario haya hecho operaciones. Se usan sesiones observadas de SPY y la [programación de NYSE](https://www.nyse.com/trade/hours-calendars) para los próximos vencimientos. Revisar la tabla de festivos y cierres anticipados de plan.js antes de octubre de 2028.
+
+El coste individual fijo F y el tipo proporcional r por lado sustituyen la hipótesis estándar del modelo. Con capital C y k activos, se invierte (C − kF) / (1 + r). Cada cierre valora la venta descontando r sobre el valor actual y kF. La comisión se descuenta una sola vez. Las comparaciones mantienen la misma fecha final, incluyendo el valor de liquidación teórico de los tramos parciales. Si un tramo no cubre gastos, se avisa de saldo insuficiente. Se asumen fracciones de acciones, sin compensación de órdenes repetidas, impuestos ni variaciones de divisa.
+
+Los 15, 5 o 1 inicios posibles se comparan dejando el capital en efectivo hasta que corresponde invertirlo. El periodo anual vuelve a comenzar con el capital inicial. El gráfico muestra la cartera neta, la bruta y SPY en base 100. Las señales históricas proceden de reconstrucciones, con sesgo de supervivencia. Estas simulaciones difieren del registro prospectivo de cestas confirmadas.
+
+Para probar los calendarios, importes y rotaciones desde la raíz, después de generar una edición con plan, ejecuta `node saints/test_plan.cjs`.

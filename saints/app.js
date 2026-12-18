@@ -1,5 +1,5 @@
 'use strict'
-const $=q=>document.querySelector(q), main=$('#main'), tabs=['Portada','Mercados','Radar','Seguimiento','Modelo']
+const $=q=>document.querySelector(q), main=$('#main'), tabs=['Portada','Plan','Mercados','Radar','Seguimiento','Modelo']
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const fmt=(x,n=1)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n})
 const signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n)
@@ -153,7 +153,7 @@ function render(){
  $('#nav').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" '+(section===t?'class="active" aria-current="page"':'')+'>'+t+'</button>').join('')
  tape()
  const stale=Date.now()-Date.parse(d.stamp)>12*36e5
- main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Han pasado más de 12 horas. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+({Portada:front,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
+ main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Han pasado más de 12 horas. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
 }
 function route(tab){
  if(dialog.open)dialog.close()
@@ -223,7 +223,7 @@ async function load(){
   let value=await res.json()
   if(value.version!==3||!value.rows?.length||!value.route||!value.tape.some(x=>x.s===value.ref))return
   if(!d||Date.parse(value.stamp)>Date.parse(d.stamp)){
-   if(dialog.open)return
+   if(dialog.open||document.querySelector('#planform')?.dataset?.edited)return
    d=value
    section=tabs.find(t=>location.hash==='#'+t)||'Portada'
    render()
