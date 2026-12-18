@@ -6,7 +6,7 @@
 
 ## Lectura diaria
 
-Hoy muestra la lectura del mercado, la situación del plan y las listas de candidatos. Morning contiene la crónica, el mapa global y la rotación sectorial. Radar permite filtrar activos. Mi plan ofrece una guía de tres pasos, el calendario y acceso a las pruebas históricas y al registro general. El panel de oportunidades distingue cinco candidatos del modelo adaptativo, cuatro líderes de tendencia, recuperaciones semanales y ETF por sector. El percentil 100 indica el primer puesto del panel correspondiente. Los precios pueden llegar con retraso y el volumen de la sesión parcial está incompleto.
+Hoy muestra la lectura del mercado, la situación del plan y las listas de candidatos. Morning contiene la crónica, el mapa global y la rotación sectorial. Radar permite filtrar activos. Mi plan reúne el editor de estrategia, el calendario con importes y el simulador interactivo. El registro distingue las entradas personales simuladas del archivo general de Adaptativo. El panel de oportunidades distingue cinco candidatos del modelo adaptativo, cuatro líderes de tendencia, recuperaciones semanales y ETF por sector. El percentil 100 indica el primer puesto del panel correspondiente. Los precios pueden llegar con retraso y el volumen de la sesión parcial está incompleto.
 
 Las fichas incluyen hasta 60 casos similares anteriores. Desde 2018 se toma un activo por cada bloque no solapado de 15 sesiones, siempre con resultado vencido antes del corte. Se ordenan por distancia cuadrática media en diez dimensiones normalizadas. Se emplean cinco puntuaciones, fuerza a seis meses, proximidad al máximo, volatilidad, beta y amplitud. No se usa el resultado futuro para buscar vecinos. Son referencias descriptivas que abarcan otros activos, sin calibración probabilística ni validación como señal independiente.
 
@@ -54,9 +54,13 @@ La selección de cada tramo se fija con la primera edición confirmada del cierr
 
 El coste individual fijo F y el tipo proporcional r por lado sustituyen la hipótesis estándar del modelo. Con capital C y k activos, se invierte (C − kF) / (1 + r). Cada cierre valora la venta descontando r sobre el valor actual y kF. La comisión se descuenta una sola vez. Las comparaciones mantienen la misma fecha final, incluyendo el valor de liquidación teórico de los tramos parciales. Si un tramo no cubre gastos, se avisa de saldo insuficiente. Se asumen fracciones de acciones, sin compensación de órdenes repetidas, impuestos ni variaciones de divisa.
 
-Los 15, 5 o 1 inicios posibles se comparan dejando el capital en efectivo hasta que corresponde invertirlo. El periodo anual vuelve a comenzar con el capital inicial. El gráfico muestra la cartera neta, la bruta y SPY en base 100. Las señales históricas proceden de reconstrucciones, con sesgo de supervivencia. Estas simulaciones difieren del registro prospectivo de cestas confirmadas.
+La pestaña Calendario permite elegir una de las próximas 15 aperturas. Al activar el plan se fija la fecha de señal y el navegador selecciona las listas de ese modelo. Cambiar solo el modelo o los gastos y aplicar conserva el calendario, las posiciones en curso y sus condiciones originales. Cambiar el capital, el reparto o la apertura inicia un calendario nuevo con ese presupuesto una vez que haya vencido la última parte anterior. Finalizar borra el seguimiento local tras confirmación. La selección de fechas en el simulador histórico es independiente.
 
-Para probar los calendarios, importes y rotaciones desde la raíz, después de generar una edición con plan, ejecuta `node saints/test_plan.cjs`.
+Cada cierre publicado almacena la lista original. El servidor calcula el rendimiento bruto de esa misma lista con las aperturas y cierres ajustados, sin reemplazar sus títulos por los de una reconstrucción posterior. El navegador aplica los costes personales y reinvierte el saldo de esa parte. Si falta la valoración se indica que el importe está pendiente. La fecha y las tarifas personales no se publican en GitHub.
+
+En el simulador se puede elegir D+0 a D+14 para cualquier reparto o un cierre histórico concreto. Cuando la fecha cae en un día sin sesión se usa el siguiente cierre. En el reparto diario y en tercios ciertos desplazamientos comparten compras posteriores, pero el capital inicial espera en efectivo hasta el comienzo elegido. El periodo anual vuelve a comenzar con el capital inicial. El gráfico muestra la cartera neta, la bruta, el otro modelo y SPY en base 100, con saldos en dólares al desplazar el cursor. Las señales históricas proceden de reconstrucciones, con sesgo de supervivencia. Estas simulaciones difieren del registro prospectivo de cestas confirmadas.
+
+Para probar los calendarios, importes y rotaciones desde la raíz, después de generar una edición con plan, ejecuta `node saints/test_plan.cjs` y `node saints/test_editor.cjs`.
 
 ### Selector experimental entre Adaptativo y Tendencia
 

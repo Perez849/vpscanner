@@ -40,3 +40,122 @@
  .planstatus .primary{justify-content:center;width:100%}
  nav{gap:10px;font-size:clamp(10px,2.86vw,13px)}
 }
+/* Un editor común para la agenda y la simulación. */
+.planbar{margin-bottom:20px;flex-wrap:wrap}
+.planbar .kicker{margin-bottom:9px}
+.workplan{display:grid;grid-template-columns:minmax(320px, .82fr) minmax(0,2fr);gap:20px;align-items:start}
+.workplan>*{min-width:0}
+.planedit{padding:21px}
+.planedit h3{font-size:25px}
+.pchoices{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#071513}
+.pchoices button{min-height:40px;padding:8px 15px;border-radius:6px;color:#bed0c6;text-align:center;font-size:14px;font-weight:550;line-height:1.28}
+.pchoices button small{display:block;color:inherit;font-weight:400;font-size:11px;margin-top:5px}
+.pchoices button[aria-pressed=true],.pchoices button:hover{background:#243e35;color:var(--gold);box-shadow:inset 0 0 0 1px #e4bf804d}
+.planedit .pchoices{margin:12px 0}
+.planedit .pchoices button{flex:1;padding:10px 4px;font-size:13px}
+.planedit .tag{margin-top:20px}
+.moneygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:17px 0}
+.moneygrid label:first-child{grid-column:1/-1}
+.planedit label,.datepick{font-size:12px;color:#b8c8c0}
+.moneygrid input,.datepick select,.datepick input{width:100%;margin-top:5px;font:16px var(--mono);color:var(--ink);padding:10px}
+.moneygrid label:first-child input{font-size:19px}
+.datepick{display:block;margin:14px 0 18px}
+.datepick select{font:inherit;font-size:16px;line-height:1.35}
+.planedit input:invalid{border-color:var(--red)}
+.entrybudget{padding:12px 15px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#e4bf800f,transparent)}
+.entrybudget small,.held small{display:block;font:12px/1.5 var(--mono)}
+.entrybudget b{display:block;font:500 26px/1.3 var(--serif);color:var(--gold);margin:5px 0}
+.entrybudget p,.ruletext{font-size:13px;line-height:1.55;color:#bbcfc5}
+.entrybudget details{font-size:12px;padding:9px 0 0;margin-top:10px}
+.entrybudget summary{color:var(--gold)}
+.planedit .actions{gap:14px}
+.planedit .primary{flex:1;justify-content:center}
+.planedit button:disabled{opacity:.5;cursor:default}
+.planedit .split{font-size:13px}
+.planedit .note:last-child{font-size:12px;margin:12px 0 0}
+.planstrip p+p{margin-top:7px;max-height:92px;overflow:auto}
+.planstatus h2{font-size:clamp(28px,2.25vw,37px)}
+.planstatus .plansteps>div{padding:14px 12px}
+.planstatus .plansteps b{font-size:clamp(13px,1vw,15px)}
+.planstatus .plansteps small{font-size:11px}
+.held,.allocation>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.held+.held,.allocation>div+div{border-top:1px solid var(--line)}
+.held>div:last-child{font:12px/1.6 var(--mono);text-align:right}
+.held small{margin-top:5px}
+.allocation span{font:14px var(--mono)}
+.ruletext{padding:16px 19px;margin-top:16px;border:1px solid #554b35;border-radius:10px;background:#e4bf8006}
+.ruletext b{display:block;color:var(--gold);margin-bottom:6px;font-size:14px}
+.planagenda td{font-size:12px}
+.planagenda td small{display:block;margin-top:4px}
+.planagenda td:last-child{white-space:normal;min-width:120px}
+.planagenda .link{font-size:12px}
+.workplan .split{flex-wrap:wrap}
+.simulation .planvariants{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:11px 0}
+.simulation .planvariants button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;min-height:42px}
+.planvariants button[aria-pressed=true]{background:#e4bf8014}
+.planvariants button[aria-pressed=true] small{color:var(--gold)}
+.simulation .datepick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.simulation .datepick input{width:auto;padding:6px 9px;margin:0;font-size:14px}
+.summarynums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.summarynums .stat{padding:12px;min-width:0}
+.summarynums .stat b{font-size:clamp(14px,1.3vw,19px);overflow-wrap:anywhere}
+.summarynums .stat:first-child b{color:var(--gold)}
+.quotestrip{display:flex;flex-wrap:wrap;gap:5px 14px;font:12px/1.5 var(--mono);margin:9px 0}
+.quotestrip b{color:var(--gold)}
+#scrub{width:100%;accent-color:var(--gold);padding:0;cursor:ew-resize}
+#planplot{padding:6px 0 16px}
+#planplot svg{cursor:crosshair}
+.scrollbook{max-height:420px}
+.scrollbook th{position:sticky;top:0;background:var(--panel)}
+@media(max-width:1100px){
+ .workplan{grid-template-columns:314px minmax(0,1fr);gap:13px}
+ .planedit{padding:16px}
+ .summarynums .stat{padding:9px}
+ .planstatus .plansteps{grid-template-columns:1fr;gap:5px}
+ .planstatus .plansteps>div{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px;flex-wrap:wrap}
+ .planstatus .plansteps small{margin:0}
+}
+@media(min-width:701px) and (max-width:1220px){
+ .planagenda table,.planagenda tbody,.planagenda tr{display:block;white-space:normal}
+ .planagenda thead{display:none}
+ .planagenda tr{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .planagenda td{border:0;padding:4px 0}
+ .planagenda td:before{content:attr(data-key);display:block;color:var(--dim);margin-bottom:4px}
+ .planagenda td:last-child{grid-column:1/-1}
+}
+@media(max-width:850px){
+ .workplan{grid-template-columns:1fr}
+ .planedit .pchoices button{padding:9px 3px}
+ .planedit .note,.planedit .tag{margin:10px 0}
+ .planbar .pchoices{width:100%}
+ .planbar .pchoices button{flex:1;white-space:nowrap;padding:9px 5px}
+ .planbar .pchoices button:last-child{flex:1.35}
+ .planbar{margin-bottom:12px}
+ .entrybudget{padding:9px 12px}
+ .moneygrid{margin:11px 0;gap:8px}
+ .planedit .datepick{margin:11px 0}
+ .held{align-items:flex-start;flex-direction:column}
+ .held>div:last-child{text-align:left}
+ .held br{display:none}
+ .held br:after{content:" "}
+ .planagenda td small{margin-top:0}
+ .simulation .planvariants button{display:grid;gap:4px}
+ .simulation .planvariants{gap:3px}
+}
+@media(max-width:560px){
+ .summarynums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summarynums .stat:first-child{grid-column:1/-1}
+ .summarynums .stat:first-child b{font-size:21px}
+ .planagenda td{font-size:12px;flex-wrap:wrap}
+ .planagenda td:last-child{justify-content:flex-end}
+ .planagenda td:last-child:before{margin-right:auto}
+ .simulation{padding:13px}
+ .simulation .planvariants button{font-size:clamp(9px,2.65vw,12px)}
+}
+.sim-switch{display:none}
+@media(max-width:850px){
+ .sim-switch{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0}
+ .sim-switch button{flex:1;padding:6px 4px;font-size:13px}
+ .sim-switch small{display:none}
+ #planbody{scroll-margin:10px}
+}

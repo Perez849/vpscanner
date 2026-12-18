@@ -33,8 +33,9 @@ function star(s){
 function list(a,wide=false){
  if(!a.length)return '<p class="empty">No hay activos que cumplan estos filtros.</p>'
  return '<div class="list '+(wide?'wide':'')+'"><div class="row head label"><span style="width:16px"></span><span class="asset">Activo</span><span class="explain">Lectura</span><span class="spark">1 mes</span><span class="move">Día</span><span class="score">Puntos</span><span class="arrow"></span></div>'+a.map(r=>{
- let sub=r.pick?(d.plan?.confirmed?.[d.date]?.Adaptativo?.includes(r.s)?'Cierre registrado':'Lista orientativa'):'Vigilancia'
- return '<div class="row">'+star(r.s)+'<button class="asset" data-s="'+r.s+'"><span class="seal '+(r.kind==='ETF'?'etf':'')+'">'+r.s.slice(0,2)+'</span><span><b>'+r.s+'</b><small>'+esc(r.name)+'</small></span></button><span class="explain"><span class="'+(r.pick?'up':'dim')+'">'+sub+'</span><small>'+esc(r.group)+'</small></span><span class="spark">'+spark(r.line)+'</span><span class="move num">'+pct(r.day)+'</span><span class="score">'+fmt(r.score,1)+'<span class="track"><span style="width:'+r.score+'%"></span></span></span><span class="arrow">›</span></div>'
+ const chosen=planList().includes(r.s)
+ let sub=chosen?(d.plan?.confirmed?.[d.date]?.[Plan.strategy()]?.includes(r.s)?'Cierre · '+Plan.strategy():'Provisional · '+Plan.strategy()):'Vigilancia'
+ return '<div class="row">'+star(r.s)+'<button class="asset" data-s="'+r.s+'"><span class="seal '+(r.kind==='ETF'?'etf':'')+'">'+r.s.slice(0,2)+'</span><span><b>'+r.s+'</b><small>'+esc(r.name)+'</small></span></button><span class="explain"><span class="'+(chosen?'up':'dim')+'">'+sub+'</span><small>'+esc(r.group)+'</small></span><span class="spark">'+spark(r.line)+'</span><span class="move num">'+pct(r.day)+'</span><span class="score">'+fmt(r.score,1)+'<span class="track"><span style="width:'+r.score+'%"></span></span></span><span class="arrow">›</span></div>'
  }).join('')+'</div>'
 }
 function ordered(){
@@ -60,8 +61,12 @@ function marketData(){
  return digest()+'<div class="grid section"><div class="card">'+head('Mapa global')+'<div class="table"><table><thead><tr><th>Referencia</th><th>Nivel</th><th>1 día</th><th>5 días</th><th>20 días</th><th>Fecha</th></tr></thead><tbody>'+d.tape.map(t=>'<tr><td><button class="link" data-s="'+t.s+'">'+t.name+' ↗</button></td><td>'+fmt(t.level,t.s==='EURUSD=X'?4:2)+(t.s==='^TNX'?' %':'')+'</td><td>'+pct(t.day)+'</td><td>'+pct(t.week)+'</td><td>'+pct(t.month)+'</td><td>'+date(t.date)+'</td></tr>').join('')+'</tbody></table></div><p class="note">Variaciones relativas. SPY, QQQ, DIA, IWM, GLD, TLT y HYG son ETF de referencia. Los futuros pueden cambiar de contrato.</p></div><div>'+breadth()+'</div></div><section class="section">'+head('Catalizadores y agenda')+'<div class="actions space"><a class="link" href="https://www.bls.gov/schedule/news_release/">Empleo e inflación ↗</a><a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Reuniones de la Fed ↗</a><a class="link" href="https://www.bea.gov/news/schedule">PIB y PCE ↗</a></div></section>'
 }
 function matches(q,r){return (r.s+' '+r.group+' '+r.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())}
+function planList(){
+ const route=Plan.strategy()
+ return d.plan?.confirmed?.[d.date]?.[route]||(route==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))
+}
 function results(){
- let a=d.rows.filter(r=>matches(query,r)&&(!onlyFav||watch.has(r.s))&&(!group||r.group===group)&&(filter==='Todo'||filter===r.kind||filter==='Selección'&&r.pick))
+ let a=d.rows.filter(r=>matches(query,r)&&(!onlyFav||watch.has(r.s))&&(!group||r.group===group)&&(filter==='Todo'||filter===r.kind||filter==='Selección'&&planList().includes(r.s)))
  a.sort((a,b)=>sort==='volatility'?a[sort]-b[sort]:(b[sort]??-999)-(a[sort]??-999))
  return '<div class="split"><span class="tag">'+a.length+' activos</span><button class="link" data-action="reset">Limpiar filtros</button></div>'+list(a,true)
 }
@@ -71,7 +76,7 @@ function turns(){
 }
 function radar(){
  const options=(pairs,key)=>Object.entries(pairs).map(([v,n])=>'<option value="'+esc(v)+'" '+(key===v?'selected':'')+'>'+esc(n)+'</option>').join('')
- return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="split">'+toggle('filter',['Todo','Selección','Acción','ETF'],filter)+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({score:'Mayor puntuación',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Mejora de puntuación'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
+ return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="split">'+toggle('filter',['Todo','Selección','Acción','ETF'],filter).replace('>Selección<','>'+Plan.strategy()+'<')+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({score:'Mayor puntuación',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Mejora de puntuación'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
 }
 function graph(lines,dates,labels,interactive=false){
  let values=lines.flat().concat([100]),lo=Math.min(...values),hi=Math.max(...values),range=hi-lo||1
@@ -93,7 +98,7 @@ function tracking(){
  let p=d.tracking.positions,done=p.filter(x=>x.closed),ongoing=p.filter(x=>!x.closed),snaps=[...d.tracking.snapshots].reverse()
  let average=k=>done.reduce((sum,r)=>sum+r[k],0)/done.length
  let a=snaps[0],b=snaps[1],diff=(one,two)=>one.picks.filter(s=>!two.picks.includes(s)).join(', ')||'—'
- return title('Registro de señales','Aquí se guardan las selecciones generales publicadas. Tu calendario personal se consulta en Mi plan.')+
+ return Plan.journal()+title('Registro general de Adaptativo','Este archivo muestra cambios en las listas diarias. Las entradas y salidas de tu simulación están en Mi plan.')+
  '<div class="card">'+head('Desde la edición anterior')+(b?'<div class="text">Entran <b class="up">'+diff(a,b)+'</b> &nbsp; · &nbsp; Salen <b class="down">'+diff(b,a)+'</b><br>'+time(b.stamp)+' → '+time(a.stamp)+'</div>':'<p>Primera edición registrada.</p>')+
  '<div class="table space"><table><thead><tr><th>Hora en Madrid</th><th>Estado</th><th>Selección</th><th>Modelo</th></tr></thead><tbody>'+snaps.map(s=>'<tr><td>'+time(s.stamp)+'</td><td>'+(s.confirmed?'Cierre':'Provisional')+'</td><td>'+s.picks.map(t=>pick(t)?'<button data-s="'+t+'" class="link">'+t+'</button>':t).join(' · ')+'</td><td>'+(s.route||'Combinado anterior')+'</td></tr>').join('')+'</tbody></table></div></div>'+
  '<div class="card">'+head('Señales individuales','<button class="link" data-action="csv">Exportar CSV ↓</button>')+
@@ -126,7 +131,7 @@ function detail(s){
  const confirmed=d.plan?.confirmed?.[d.date]
  const inTrend=isStock&&(confirmed?.Tendencia||d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s)).includes(s)
  const inAdaptive=confirmed?.Adaptativo?.includes(s)??r.pick
- const route=inTrend&&(view==='Tendencia'||!inAdaptive)?'Tendencia':inAdaptive?'Adaptativo':''
+ const route=inTrend&&((section==='Portada'?view:Plan.strategy())==='Tendencia'||!inAdaptive)?'Tendencia':inAdaptive?'Adaptativo':''
  modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(route?signalLabel(s):'Vigilancia',route&&confirmed?.[route]?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
  (isStock&&route?'<p class="note">'+signalHint(route)+'</p>':'')+
  '<div class="stats">'+stat('Día',pct(r.day,2))+stat('5 sesiones',pct(r.week,2))+stat('20 sesiones',pct(r.month,2))+'</div>'+
@@ -166,7 +171,7 @@ document.addEventListener('click',e=>{
  }
  if(!button||!d)return
  let v=button.dataset
- if(v.tab){if(v.tab==='Radar')reset();if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.compare==='cost');route(v.tab)}
+ if(v.tab){if(v.tab==='Radar')reset();if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.compare==='cost');route(v.tab);if(v.compare==='cost')document.querySelector('#planbody')?.scrollIntoView({block:'start'})}
  if(v.s){periodAsset=21;detail(v.s)}
  if(v.star){
   if(watch.has(v.star))watch.delete(v.star);else watch.add(v.star)
@@ -219,7 +224,7 @@ async function load(){
   let value=await res.json()
   if(value.version!==3||!value.rows?.length||!value.route||!value.tape.some(x=>x.s===value.ref))return
   if(!d||Date.parse(value.stamp)>Date.parse(d.stamp)){
-   if(dialog.open||document.querySelector('#planform')?.dataset?.edited)return
+   if(dialog.open||document.activeElement?.matches('#planform input, #planform select'))return
    d=value
    section=tabs.find(t=>location.hash==='#'+t)||'Portada'
    render()

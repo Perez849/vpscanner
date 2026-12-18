@@ -1,0 +1,107 @@
+// Desde la raíz, node saints/test_editor.cjs. Sin red, bróker ni navegador real.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const fixture=JSON.parse(fs.readFileSync('saints/latest.json'))
+const events={},nodes={},memory={}
+const key='saints-plan-v1'
+const initial={anchor:'2026-12-18',route:'Tendencia',parts:3,cash:12000,flat:0,rate:0,configured:true}
+memory[key]=JSON.stringify(initial)
+global.localStorage={getItem:k=>memory[k],setItem:(k,v)=>memory[k]=v}
+global.document={querySelector(q){return nodes[q]??={innerHTML:'',focus(){},checkValidity(){return true},dataset:{},setAttribute(){}}},addEventListener(k,f){(events[k]??=[]).push(f)}}
+global.addEventListener=global.setInterval=global.scrollTo=()=>{}
+global.location={hash:'#Plan'}
+global.window={SAINTS_EDITION:fixture}
+const dates=fixture.plan.days
+const current=dates.indexOf('2026-12-17')
+if(current<0)throw Error('La edición debe incluir diciembre de 2026')
+const history=structuredClone(fixture.plan)
+const data=fixture.plan
+data.days=dates.slice(0,current+2)
+data.confirmed={'2026-12-18':{stamp:'2026-12-18T22:17Z',Tendencia:['PG','REGN','MCD','DIS'],Adaptativo:['AMGN','PANW','REGN','V','PG']}}
+fixture.date='2026-12-18'
+Date.now=()=>Date.parse('2026-12-18T22:40Z')
+for(const name of ['sky','regime','board','plan','reading','app'])vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
+const click=dataset=>events.click[0]({target:{closest(){return {dataset}}}})
+const change=(id,value)=>events.change[0]({target:{id,value,checkValidity:()=>true}})
+const enter=(cash,entry)=>{
+ for(const [k,v] of Object.entries({cash,rate:0,flat:0}))document.querySelector('#budget-'+k).value=v
+ events.input[0]({target:{id:'budget-cash'}})
+ document.querySelector('[data-open-date]').dataset.openDate=entry
+ events.submit[0]({target:{id:'planform'},preventDefault(){}})
+}
+const read=()=>JSON.parse(memory[key])
+const body=()=>nodes['#main'].innerHTML
+assert.match(body(),/4 × 1000,00/)
+assert.match(body(),/21 dic/)
+assert.match(body(),/29 dic/)
+assert.match(body(),/6 ene/)
+assert.match(body(),/MCD/)
+click({strategy:'Adaptativo'})
+assert.match(body(),/5 × 800,00/)
+assert.equal(read().route,'Tendencia')
+click({plan:'discard'})
+assert.equal(Plan.strategy(),'Tendencia')
+Date.now=()=>Date.parse('2026-12-21T18:00Z')
+click({strategy:'Adaptativo'})
+enter(12000,'2026-12-29')
+assert.equal(Plan.strategy(),'Adaptativo')
+const after=read()
+assert.equal(after.anchor,initial.anchor)
+assert.equal(after.versions.length,2)
+assert.equal(after.versions[1].from,'2026-12-28')
+data.days.push('2026-12-21')
+data.confirmed['2026-12-21']={stamp:'2026-12-21T22:18Z',Tendencia:['A','B','C','D'],Adaptativo:['AA','BB','CC','DD','EE']}
+Date.now=()=>Date.parse('2026-12-22T17:00Z')
+let cal=Plan.calendar(data,after)
+assert.equal(cal.active.length,1)
+assert.equal(cal.active[0].route,'Tendencia')
+assert.deepEqual(cal.active[0].syms,['PG','REGN','MCD','DIS'])
+assert.equal(cal.active[0].ticket,1000)
+assert.equal(cal.upcoming.route,'Adaptativo')
+assert.equal(cal.upcoming.ticket,800)
+assert.equal(cal.upcoming.entry,'2026-12-29')
+click({parts:'1'})
+enter(15000,'2027-01-13')
+assert.equal(read().cash,15000)
+assert.equal(read().carry.length,1)
+cal=Plan.calendar(data,read())
+assert.equal(cal.active[0].exit,'2027-01-12')
+assert.equal(cal.upcoming.entry,'2027-01-13')
+assert.equal(cal.upcoming.ticket,3000)
+const changed=memory[key]
+fixture.plan=history
+click({mode:'history'})
+for(const route of ['Adaptativo','Tendencia']){
+ click({strategy:route})
+ for(const parts of ['1','3','15']){
+  click({parts})
+  for(const period of ['Desde 2024','2018–2023','Desde 2018','Año 2025']){
+   change('planrange',period)
+   let last=''
+   for(const i of [0,2,3,14]){
+    click({offset:String(i)})
+    const html=nodes['#planbody'].innerHTML
+    assert.match(html,new RegExp('Mismo inicio · D\\+'+i+'<'))
+    assert.match(html,/Capital final/)
+    assert.doesNotMatch(html,/NaN|undefined|Infinity/)
+    const chart=html.match(/<polyline [^>]+>/)[0]
+    assert.notEqual(chart,last)
+    last=chart
+    assert.equal(memory[key],changed)
+   }
+  }
+ }
+}
+change('planrange','Desde 2024')
+change('historyDay','2024-01-06')
+assert.match(nodes['#planbody'].innerHTML,/Mismo inicio · D\+4/)
+for(const r of Object.values(fixture.reports)){
+ for(let i=0;i<15;i++){
+  const out=Plan.benchmark(r,i)
+  for(const k of ['SPY','Adaptativo','Tendencia'])assert.ok(out.includes(pc(r.stats[k].paths[i])))
+ }
+}
+data.confirmed['2026-12-18'].marks={Tendencia:{asof:'2027-01-12',gross:.1}}
+const renewed=Plan.calendar(data,after,Date.parse('2027-01-12T22:00Z')).upcoming
+assert.equal(renewed.capital,4400)
+assert.equal(renewed.ticket,880)
+console.log('Plan · cambio de modelo, preservación de cestas, capital, gastos, renovación, 96 gráficos y 45 calendarios estándar verificados')
