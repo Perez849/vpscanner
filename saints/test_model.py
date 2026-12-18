@@ -1,0 +1,96 @@
+import unittest
+from edition import *
+from model import train, run_models, simulate
+
+def fixtures():
+    dates=pd.bdate_range('2020-01-01',periods=1150).strftime('%Y-%m-%d')
+    rng=np.random.default_rng(42)
+    bars={}
+    for s in ['SPY']+list(UNIVERSE)[::4]:
+        c=100*np.exp(np.cumsum(rng.normal(.001,.014,len(dates))))
+        bars[s]=pd.DataFrame(dict(o=c*.999,h=c*1.01,l=c*.98,c=c,v=1000000),index=dates)
+    return bars
+
+class Checks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.b=fixtures()
+        cls.dt=cls.b['SPY'].index
+        cls.p=features(cls.b,'SPY')
+        cls.m=run_models(cls.p,500)
+
+    def test_future(self):
+        changed=fixtures()
+        for b in changed.values():
+            b.loc[self.dt[1061]:,'c']*=1.5
+        after=run_models(features(changed,'SPY'),500)
+        for k in self.m['scores']:
+            np.testing.assert_allclose(self.m['scores'][k][1060],after['scores'][k][1060])
+        np.testing.assert_allclose(self.m['weights'].iloc[1060],after['weights'].iloc[1060])
+
+    def test_alignment(self):
+        s=self.p['c'].columns[0]
+        self.assertAlmostEqual(self.p['y'][s].iloc[150],self.b[s].c.iloc[165]/self.b[s].o.iloc[151]-1-COST)
+        self.assertTrue(self.p['y'].iloc[-H:].isna().all().all())
+        r=simulate(self.p,self.m,self.dt[850],self.dt[-1])
+        self.assertAlmostEqual(r['stats']['SPY']['total'],self.b['SPY'].loc[r['end'],'c']/self.b['SPY'].loc[r['start'],'c']-1)
+        self.assertEqual(len(r['stats']['Adaptativo']['paths']),15)
+        self.assertTrue(np.allclose(self.m['weights'].sum(axis=1),1))
+        self.assertTrue(all(x['end']==y['date'] for x,y in zip(r['periods'],r['periods'][1:])))
+
+    def test_benchmark(self):
+        r=simulate(self.p,self.m,self.dt[850],self.dt[-1])
+        self.assertAlmostEqual(r['periods'][0]['results'][2],self.p['y'].iloc[850].mean())
+        self.assertEqual(len(r['periods'][0]['syms']),5)
+    def test_book(self):
+        book={}
+        now=datetime.fromisoformat(self.dt[215]+'T16:00:00+00:00')
+        s=list(self.b)[1]
+        def step(i,verified,picks):
+            bars={k:b.iloc[:i+1] for k,b in self.b.items()}
+            return ledger_update(book,bars,'SPY',self.dt[i],picks,[dict(s=s,score=75)],now,verified)
+        self.assertFalse(step(200,False,[s])['positions'])
+        step(200,True,[s])
+        step(200,True,[s])
+        self.assertEqual(len(book['positions']),1)
+        p=step(205,False,[])['positions'][0]
+        self.assertFalse(p['closed'])
+        self.assertEqual(p['entry'],self.dt[201])
+        step(215,False,[])
+        self.assertFalse(p['closed'])
+        step(215,True,[])
+        self.assertTrue(p['closed'])
+        self.assertAlmostEqual(p['net'],self.b[s].c.iloc[215]/self.b[s].o.iloc[201]-1-COST)
+
+    def test_availability(self):
+        bars=fixtures()
+        s=list(bars)[1]
+        bars[s]=bars[s].tail(125)
+        self.assertFalse(features(bars,'SPY')['valid'][s].any())
+        self.assertTrue(np.isfinite(self.m['scores']['Adaptativo'][-1]).all())
+    def test_feed_adjustments(self):
+        import feed
+        from unittest.mock import patch
+        from io import BytesIO
+        q={k:[100.]*200 for k in ['open','high','low','close','volume']}
+        obj={'chart':{'result':[dict(timestamp=list(range(1609459200,1609459200+200*86400,86400)),meta={'exchangeTimezoneName':'UTC'},events={'dividends':{'event':dict(date=1609459200+10*86400,amount=1.0)}},
+               indicators=dict(quote=[q],adjclose=[{'adjclose':[90.]*200}]))]}}
+        with patch.object(feed,'CONTEXT',['SPY']), patch.object(feed,'UNIVERSE',{}), patch('urllib.request.urlopen',return_value=BytesIO(encode(obj).encode())):
+            bars=feed.fetch()['SPY']
+        self.assertAlmostEqual(bars.c.iloc[-1],101)
+        self.assertAlmostEqual(bars.c.iloc[9],100)
+        self.assertAlmostEqual(bars.c.iloc[10]/bars.o.iloc[10],1)
+        self.assertAlmostEqual(bars.raw.iloc[-1],100)
+    def test_sleeves(self):
+        from model import ladder
+        r=simulate(self.p,self.m,self.dt[850],self.dt[-1])
+        a=ladder(self.p,self.m,r)['Adaptativo']
+        self.assertEqual(len(a['curve']),len(r['periods'])+1)
+        self.assertEqual(a['trades'],(15*len(r['periods'])-14)*5)
+        first=[]
+        for i in range(850,865):
+            ids=self.m['legs']['Adaptativo'][0][i]
+            first.append((self.p['c'].iloc[865,ids]/self.p['o'].iloc[i+1,ids]).mean()-COST)
+        self.assertAlmostEqual(a['curve'][1],np.mean(first))
+if __name__=='__main__':
+    unittest.main()

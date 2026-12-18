@@ -24,7 +24,7 @@ jobs:
           ref: main
       - name: Copiar los datos de ideas a main
         run: |
-          if [ ! -f data/ideas.json ] || ! grep -q "function renderIdeas" index.html; then
+          if [ ! -f data/ideas.json ] || ! grep -q "function renderIdeas" scanner.html; then
             echo "main todavía no tiene la parte de ideas: no se publica nada."; exit 0
           fi
           git fetch -q origin "${GITHUB_REF_NAME}"
