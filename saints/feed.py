@@ -6,11 +6,28 @@ import pandas as pd
 import numpy as np
 from universe import UNIVERSE, CONTEXT
 
+def adjust(b,payouts,zone):
+    # Precios con splits del proveedor. Reinversión de cada distribución al
+    # cierre ex-dividendo. El factor de esa fecha cancela al entrar en apertura.
+    dates=pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(zone).date
+    cash={}
+    for event in payouts:
+        day=pd.Timestamp(event['date'],unit='s',tz='UTC').tz_convert(zone).date()
+        cash[day]=cash.get(day,0.)+round(float(event['amount']),6)
+    raw=b['c'].round(4)
+    div=np.array([cash.get(d,0.) for d in dates])
+    if np.any((div>0)&(~np.isfinite(raw)|(raw<=0))):
+        raise ValueError('Dividendo sin cierre')
+    scale=np.cumprod(1+np.divide(div,raw,out=np.zeros_like(div),where=div!=0))
+    b['raw']=raw
+    for k in 'ohlc':
+        b[k]=b[k].round(4)*scale
+
 def fetch():
     # También se conserva la sesión en curso para la edición provisional.
     from concurrent.futures import ThreadPoolExecutor
     HOSTS=('query1.finance.yahoo.com','query2.finance.yahoo.com')
-    URL='https://{host}/v8/finance/chart/{sym}?{span}&interval=1d&includeAdjustedClose=true'
+    URL='https://{host}/v8/finance/chart/{sym}?{span}&interval=1d&includeAdjustedClose=true&events=div%7CcapitalGains'
     UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36'
     def span(_):
         return f'period1=1262304000&period2={int(time.time())+86400}' 
@@ -28,16 +45,16 @@ def fetch():
                 q=z['quote'][0]
                 b={k:np.asarray(q[f],float) for k,f in zip('ohlcv',('open','high','low','close','volume'))}
                 b['t']=np.asarray(result['timestamp'])
-                adj=np.asarray(z['adjclose'][0]['adjclose'],float) if z.get('adjclose') else b['c']
+                zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
                 if s in UNIVERSE or s=='SPY':
-                    if not z.get('adjclose'):
-                        raise ValueError('Sin ajuste por dividendos')
-                ratio=adj/b['c']
-                if np.isnan(ratio[-1]):
-                    ratio[-1]=ratio[-2]
-                b['raw']=b['c'].copy()
-                for k in 'ohlc':
-                    b[k]=b[k]*ratio
+                    payouts=[]
+                    for key in ('dividends','capitalGains'):
+                        payouts.extend(result.get('events',{}).get(key,{}).values())
+                    if s=='SPY' and not payouts:
+                        raise ValueError('SPY sin historial de dividendos')
+                    adjust(b,payouts,zone)
+                else:
+                    b['raw']=b['c'].copy()
                 return s,b,result['meta'].get('exchangeTimezoneName') or 'America/New_York'
             except Exception as e:
                 if isinstance(e,(NameError,TypeError,AttributeError)):

@@ -73,11 +73,13 @@ class Checks(unittest.TestCase):
         from unittest.mock import patch
         from io import BytesIO
         q={k:[100.]*200 for k in ['open','high','low','close','volume']}
-        obj={'chart':{'result':[dict(timestamp=list(range(1609459200,1609459200+200*86400,86400)),meta={'exchangeTimezoneName':'UTC'},
+        obj={'chart':{'result':[dict(timestamp=list(range(1609459200,1609459200+200*86400,86400)),meta={'exchangeTimezoneName':'UTC'},events={'dividends':{'event':dict(date=1609459200+10*86400,amount=1.0)}},
                indicators=dict(quote=[q],adjclose=[{'adjclose':[90.]*200}]))]}}
         with patch.object(feed,'CONTEXT',['SPY']), patch.object(feed,'UNIVERSE',{}), patch('urllib.request.urlopen',return_value=BytesIO(encode(obj).encode())):
             bars=feed.fetch()['SPY']
-        self.assertAlmostEqual(bars.c.iloc[-1],90)
+        self.assertAlmostEqual(bars.c.iloc[-1],101)
+        self.assertAlmostEqual(bars.c.iloc[9],100)
+        self.assertAlmostEqual(bars.c.iloc[10]/bars.o.iloc[10],1)
         self.assertAlmostEqual(bars.raw.iloc[-1],100)
 if __name__=='__main__':
     unittest.main()
