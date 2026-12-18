@@ -2,6 +2,32 @@
 import numpy as np
 from model import H
 
+def entry_prices(p,first,stop,members,confirmed):
+    """Solo ventanas tras una señal, hasta D+15 y sus 14 cierres posteriores."""
+    close,op=p['c'],p['o']
+    symbols={s:i for i,s in enumerate(close.columns)}
+    tape=[]
+    until={}
+    for i,day in enumerate(close.index[first:stop+1]):
+        # Las listas de hoy solo habilitan precios de mañana en adelante.
+        prices={}
+        for symbol,end in list(until.items()):
+            if end<i:
+                del until[symbol]
+                continue
+            j=symbols.get(symbol)
+            if j is None:
+                continue
+            o=op.iat[first+i,j]
+            c=close.iat[first+i,j]
+            if np.isfinite(o) and np.isfinite(c) and min(o,c)>0:
+                prices[symbol]=[round(float(o)*1e6),round(float(c)*1e6)]
+        tape.append(prices)
+        for name,rows in members.items():
+            for symbol in (rows[i] if i<len(rows) else [])+confirmed.get(day,{}).get(name,[]):
+                until[symbol]=i+2*H-1
+    return tape
+
 def planning(p,models,last,ledger,confirmed,stamp):
     dates=p['c'].index
     first=dates.searchsorted('2018-01-02')
@@ -59,4 +85,5 @@ def planning(p,models,last,ledger,confirmed,stamp):
         confirmed_data[day]=dict(stamp=record['stamp'],marks=marks,
                                  **{key:record[key] for key in paths if key in record})
     return dict(days=list(dates[first:stop+1]),spy=p['spy'].values[first:stop+1].round(6).tolist(),
-                paths=paths,members=members,returns=returns,confirmed=confirmed_data)
+                paths=paths,members=members,returns=returns,confirmed=confirmed_data,
+                entryPrices=entry_prices(p,first,stop,members,confirmed_data))

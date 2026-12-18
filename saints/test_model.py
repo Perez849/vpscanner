@@ -120,6 +120,21 @@ class Checks(unittest.TestCase):
         self.assertIn('settled',journal['confirmedBaskets'][day])
         encode(plan)
 
+    def test_delayed_entries(self):
+        plan=planning(self.p,self.m,self.dt[-2],{},False,'test')
+        tape=plan['entryPrices']
+        self.assertEqual(len(tape),len(plan['days']))
+        self.assertEqual(tape[0],{})
+        for name in plan['members']:
+            i=1010
+            frozen=plan['members'][name][i]
+            for lag in (1,2,3,15):
+                ratio=[tape[i+lag+14][s][1]/tape[i+lag][s][0] for s in frozen]
+                actual=self.p['c'][frozen].iloc[i+lag+14]/self.p['o'][frozen].iloc[i+lag]
+                np.testing.assert_allclose(ratio,actual,atol=1e-6)
+                if lag==1:
+                    self.assertAlmostEqual(np.mean(ratio)-1,plan['paths'][name][i][14]/1e7,places=6)
+
     def test_brief(self):
         book={}
         sample=dict(stamp='2026-12-17T15:40+00:00',date='2026-12-17',stage='Intradiaria',ref='SPY',
