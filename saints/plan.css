@@ -277,3 +277,22 @@
  .charttitle select{padding:6px;font-size:12px}
  .plancontrols select{font-size:14px}
 }
+.strategybar{display:grid;grid-template-columns:1fr 2.9fr;gap:15px;margin-bottom:16px}
+.strategybar .pchoices{margin-top:7px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.strategybar .pchoices button{padding:5px;font-size:13px}
+.plancontrols.simplecontrols{grid-template-columns:1fr 1fr 1.25fr}
+.srperiod{display:grid;gap:5px;color:#bccfc6;font:12px var(--mono)}
+.srperiod select,.srperiod input{font:14px system-ui;color:var(--ink);background:#081815;border:1px solid #344d43;border-radius:6px;padding:8px;max-width:100%;color-scheme:dark}
+.labtools .actions{gap:20px;flex-wrap:wrap}
+.labtools{margin-bottom:20px}
+.labtools+.race .chart{max-width:900px;margin:auto}
+@media(max-width:980px){.strategybar{grid-template-columns:1fr}.plancontrols.simplecontrols{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+ .strategybar>div:last-child .pchoices{grid-template-columns:repeat(6,1fr);grid-auto-flow:row}
+ .strategybar>div:last-child button{grid-column:span 2;font-size:12px}
+ .strategybar>div:last-child button:nth-child(n+4){grid-column:span 3}
+ .labtools .actions,.charttitle .actions{display:flex;flex-wrap:wrap;gap:10px}
+ .bar nav{gap:5px;font-size:clamp(10px,2.85vw,14px);justify-content:space-between}
+ .simplecontrols>div:last-child{grid-column:1/-1}
+}
+@media(min-width:881px){.picked:has(>div:nth-child(5)){grid-template-columns:1.2fr 1fr 1fr 1fr 1fr}}

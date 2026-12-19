@@ -87,3 +87,17 @@ En cada señal clasifica SPY según su cierre frente a la media de 200 sesiones 
 La prueba comienza en 2024 con cada uno de los dos modelos de partida. Descuenta 0,20 % de coste completo por posición y rota solo al vencer cada bloque. La tabla usa D+1 como entrada y cuenta además en cuántos de los 15 calendarios se superó a las dos estrategias fijas. Los inicios se solapan y sus fechas finales pueden diferir. El diseño se hizo después de ver el histórico, con sesgo de supervivencia y sin validación prospectiva.
 
 Para comprobar que el selector solo utiliza información anterior y que los 15 calendarios fijos reproducen el informe, ejecuta `node saints/test_regime.cjs` desde la raíz.
+
+## Planes al 75 % y laboratorio de refugios
+
+[Mi plan](https://perez849.github.io/vpscanner/#Plan) compara Selector, Consenso, Tendencia 12 y dos versiones defensivas. Las reglas se mantienen fijas para poder seguirlas. Tres partes independientes, una decisión cada cinco sesiones, compra a la tercera apertura posterior y venta al decimoquinto cierre contando la entrada. El 75 % del saldo de la parte cubre dos posiciones iguales y las compras. Se conserva el resto sin remunerar. Las ventas tienen su propia comisión. Los importes admiten fracciones y excluyen fiscalidad, divisa y deslizamiento adicional.
+
+- Consenso suma puntos de Tendencia y Adaptativo de nueve sesiones antes. Cada puesto recibe 1 menos el índice de base cero dividido por la longitud. Se prefiere un grupo diferente en la segunda posición y los empates se resuelven alfabéticamente.
+- Selector sustituye el consenso por los dos mayores retrocesos relativos de esas listas desde la primera apertura posterior cuando la media de las 126 diferencias brutas ya vencidas antes de D+0 es positiva. Cada diferencia se limita a ±12 puntos. Las cestas diarias de evaluación se solapan.
+- Tendencia 12 conserva los dos primeros de la clasificación original. Entre origen y compra transcurren 9 + 3 sesiones.
+- Las versiones defensivas no abren la nueva parte cuando SPY no supera la media de 200 cierres. Se respetan las salidas existentes.
+- El registro guarda la primera decisión, la fecha de origen, los parámetros observados, la ejecución de GitHub y los precios. Una reconstrucción anterior a su publicación no cuenta como señal prospectiva.
+
+[Experimental](https://perez849.github.io/vpscanner/#Experimental) simula sustituir parte de la reserva por GLD, IEF, TLT o DBC. Exige retornos positivos a 63 y 126 sesiones. Los ordena por la media de ambos dividida por la volatilidad anualizada de las últimas 63 sesiones con mínimo del 1 %. Se simula la compra del ETF al cierre de D+3 y la salida con la cesta, incluso cuando toda la parte se habría quedado en efectivo. Incluye las dos comisiones. No modifica la suscripción. Los resultados dependen del calendario, universo actual, costes y parámetros explorados. No prueban rentabilidad futura.
+
+Las pruebas de Python comprueban la causalidad y la conservación de decisiones. El archivo test_strategies.cjs comprueba las cinco curvas, la rotación, el saldo y la suscripción después de recargar. Ejecutar desde la raíz tras generar la edición.

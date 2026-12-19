@@ -1,5 +1,5 @@
 'use strict'
-const $=q=>document.querySelector(q), main=$('#main'), tabs=['Portada','Plan','Mercados','Radar','Seguimiento','Modelo']
+const $=q=>document.querySelector(q), main=$('#main'), tabs=['Portada','Plan','Mercados','Radar','Seguimiento','Modelo',...(typeof Strategies==='undefined'?[]:['Experimental'])]
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const fmt=(x,n=1)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n})
 const signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n)
@@ -63,6 +63,7 @@ function marketData(){
 function matches(q,r){return (r.s+' '+r.group+' '+r.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())}
 function planList(){
  const route=Plan.strategy()
+ if(typeof Strategies!=='undefined'&&Strategies.routes.includes(route))return d.plan?.confirmed?.[d.date]?.[route]||[]
  return (d.plan?.confirmed?.[d.date]?.[route]||d.plan?.candidates?.[route]||(route==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))).slice(0,Plan.limit())
 }
 function results(){
@@ -97,7 +98,7 @@ function graph(lines,dates,labels,interactive=false,config={}){
   const style=config.colors?(chosen?'3.1':'1.65'):(k===0?'2.8':'1.75')
   out+='<polyline stroke-linejoin="round" fill="none" stroke="'+colors[k]+'" stroke-width="'+style+'" '+(config.colors&&labels[k]==='SPY'?'stroke-dasharray="5 4" ':'')+'points="'+v.map((q,i)=>x(i).toFixed(2)+','+y(q).toFixed(2)).join(' ')+'"/>'
  })
- return '<div class="legend">'+labels.map((l,i)=>config.colors&&l!=='SPY'?'<button type="button" class="linekey" data-limit="'+l.slice(4)+'" aria-pressed="'+(l===config.selected)+'" style="color:'+colors[i]+'">● '+esc(l)+'</button>':'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive===true?'id="plot"':'')+'>'+out+'<path '+(interactive?'id="'+(interactive==='plan'?'planpointer':'pointer')+'"':'')+' stroke="#bacbc0" opacity=".65"/></svg></div>'
+ return '<div class="legend">'+labels.map((l,i)=>config.colors&&!config.models&&l!=='SPY'?'<button type="button" class="linekey" data-limit="'+l.slice(4)+'" aria-pressed="'+(l===config.selected)+'" style="color:'+colors[i]+'">● '+esc(l)+'</button>':'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive===true?'id="plot"':'')+'>'+out+'<path '+(interactive?'id="'+(interactive==='plan'?'planpointer':'pointer')+'"':'')+' stroke="#bacbc0" opacity=".65"/></svg></div>'
 }
 function tracking(){
  let p=d.tracking.positions,done=p.filter(x=>x.closed),ongoing=p.filter(x=>!x.closed),snaps=[...d.tracking.snapshots].reverse()
@@ -159,7 +160,7 @@ function render(){
  $('#nav').innerHTML=navigation()
  tape()
  const stale=Plan.stale()
- main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Faltan datos de una sesión anterior o una edición de hoy. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
+ main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Faltan datos de una sesión anterior o una edición de hoy. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model,Experimental:()=>Strategies.labPage()})[section]()
 }
 function route(tab){
  if(dialog.open)dialog.close()
@@ -240,3 +241,5 @@ async function load(){
 }
 load()
 setInterval(()=>{if(!document.hidden&&!dialog.open)load()},300000)
+
+if(typeof Strategies!=='undefined')document.addEventListener('change',e=>Strategies.change(e.target))

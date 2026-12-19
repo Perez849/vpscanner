@@ -50,6 +50,31 @@ class Checks(unittest.TestCase):
         cls.p=features(cls.b,'SPY')
         cls.m=run_models(cls.p,500)
 
+    def test_decisions(self):
+        from plus import attach, signals, reserve, ASSETS
+        from copy import deepcopy
+        stamp=self.dt[-1]+'T22:17Z'
+        bars={s:b.assign(raw=b.c) for s,b in self.b.items()}
+        book={}
+        doc=planning(self.p,self.m,self.dt[-1],book,True,stamp)
+        baseline=signals(doc)
+        other=deepcopy(doc)
+        for i in range(1061,len(self.dt)):
+            other['spy'][i]*=.5
+            for pair in other['entryPrices'][i].values():
+                pair[1]*=2
+        self.assertEqual(signals(other)[:1061],baseline[:1061])
+        attach(doc,book,stamp,bars)
+        locked=deepcopy(book)
+        other['confirmed']=deepcopy(doc['confirmed'])
+        attach(other,book,'2027-01-01T22:17Z',bars)
+        self.assertEqual(book,locked)
+        self.assertEqual(other['plus'][-1],doc['plus'][-1])
+        verify(locked,book,doc)
+        reserve(doc,{s:bars['SPY'] for s in ASSETS})
+        self.assertEqual(set(doc['reserve']),set(ASSETS))
+        encode(doc)
+
     def test_future(self):
         changed=fixtures()
         for b in changed.values():

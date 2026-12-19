@@ -8,7 +8,7 @@ ROUTES=('Tendencia','Adaptativo')
 def origin(stamp):
     return dict(observed=stamp,run=os.getenv('GITHUB_RUN_ID'),code=os.getenv('GITHUB_SHA'))
 
-def record_fills(p,stop,journal,ledger,stamp):
+def record_fills(p,stop,journal,ledger,stamp,research=False):
     # La misma pareja (apertura, instrumento) comparte precios entre estrategias,
     # pero nunca identidad, orden de selección, presupuesto ni estado personal.
     closes=p['c']
@@ -23,7 +23,11 @@ def record_fills(p,stop,journal,ledger,stamp):
             raise ValueError('Señal publicada fuera del calendario '+day)
         i=dates.get_loc(day)
         names=sorted({s for route in ROUTES for s in signal.get(route,[])})
-        for j in range(i+1,min(stop,i+H)+1):
+        if research:
+            if 'research' not in signal or i+3>stop:
+                continue
+            names=sorted({s for group in signal['research']['row'][:3] for s in group})
+        for j in ([i+3] if research else range(i+1,min(stop,i+H)+1)):
             entry=dates[j]
             if signal.setdefault('entries',{}).setdefault(str(j-i),entry)!=entry:
                 raise ValueError('Cambio en las sesiones de entrada '+day)

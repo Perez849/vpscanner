@@ -5,7 +5,7 @@ global.addEventListener=()=>{}
 global.location={hash:''}
 global.window={SAINTS_EDITION:JSON.parse(fs.readFileSync('saints/latest.json'))}
 global.setInterval=()=>{};Date.now=()=>Date.parse(window.SAINTS_EDITION.stamp)
-for (const name of ['sky','delay','regime','board','plan','reading','app']) vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
+for (const name of ['sky','delay','regime','board','strategies','plan','reading','app']) vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
 vm.runInThisContext(`
 for(let t of tabs){
  section=t;render();console.log(t,main.innerHTML.length)

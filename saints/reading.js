@@ -1,5 +1,5 @@
-// Cabecera de cuatro destinos. Conserva los enlaces a las vistas históricas.
-const mainSections={Portada:'Hoy',Mercados:'Morning',Radar:'Radar',Plan:'Mi plan'}
+// Cabecera de cinco destinos. Conserva los enlaces a las vistas históricas.
+const mainSections={Portada:'Hoy',Mercados:'Morning',Radar:'Radar',Plan:'Mi plan',...(typeof Strategies==='undefined'?{}:{Experimental:'Experimental'})}
 let briefChoice='',marketPage='Crónica'
 function navigation(){
  const active=['Seguimiento','Modelo'].includes(section)?'Plan':section

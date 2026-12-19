@@ -145,6 +145,9 @@ def main():
         raise ValueError('Registro ausente o vacío')
     bars=fetch()
     edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
+    from plus import attach, reserve
+    attach(edition['plan'],ledger,edition['stamp'],bars)
+    reserve(edition['plan'],bars)
     verify(json.loads(original),ledger,edition['plan'])
     previous=json.loads((ROOT/'latest.json').read_text())['plan']['days']
     days=edition['plan']['days']

@@ -46,7 +46,7 @@ def fetch():
                 b={k:np.asarray(q[f],float) for k,f in zip('ohlcv',('open','high','low','close','volume'))}
                 b['t']=np.asarray(result['timestamp'])
                 zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
-                if s in UNIVERSE or s=='SPY':
+                if s in UNIVERSE or s in ('SPY','GLD','IEF','TLT','DBC'):
                     payouts=[]
                     for key in ('dividends','capitalGains'):
                         payouts.extend(result.get('events',{}).get(key,{}).values())
@@ -64,7 +64,7 @@ def fetch():
             time.sleep(2**i)
         return s,None,None
     with ThreadPoolExecutor(max_workers=4) as pool:
-        raw=list(pool.map(load,list(CONTEXT)+list(UNIVERSE)))
+        raw=list(pool.map(load,list(CONTEXT)+list(UNIVERSE)+(['IEF','DBC'] if 'GLD' in CONTEXT else [])))
     data={}
     for s,b,tz in raw:
         if b is None:
