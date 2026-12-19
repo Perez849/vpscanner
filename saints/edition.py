@@ -9,6 +9,7 @@ import pandas as pd
 from model import H, COST, N, EXPERTS, features, run, analogues
 from feed import fetch
 from planning import planning
+from tracebook import verify
 from universe import CONTEXT, UNIVERSE
 
 ROOT = Path(__file__).parent
@@ -92,9 +93,10 @@ def build(bars,ref,now,ledger,preview=False):
     route='Adaptativo'
     names=p['c'].columns
     top=m['legs'][route][0][-1]
-    picks=list(names[top])
+    locked=ledger.get('confirmedBaskets',{}).get(date,{})
+    picks=locked.get(route,list(names[top]))
     valid=p['valid'].iloc[-1]
-    if not valid.iloc[top].all() or valid.sum()<.85*len(names):
+    if not all(valid.get(s,False) for s in picks+locked.get('Tendencia',[])) or not valid.iloc[m['legs']['Tendencia'][0][-1]].all() or not valid.iloc[top].all() or valid.sum()<.85*len(names):
         raise ValueError('Faltan datos de la última sesión')
     cases=analogues(p,m)
     rows=[]
@@ -121,6 +123,12 @@ def build(bars,ref,now,ledger,preview=False):
     corr=p['c'][picks].tail(61).pct_change(fill_method=None).corr()
     risk=dict(corr=corr.round(3).values.tolist(),vol=float(p['c'][picks].tail(61).pct_change(fill_method=None).mean(axis=1).std()*252**.5))
     plan=planning(p,m,p["c"].index[-2] if intra else date,ledger,confirmed,now.isoformat(timespec="minutes"))
+    if confirmed:
+        signal=ledger['confirmedBaskets'][date]
+        if signal.get('source') and 'scores' not in signal:
+            signal['scores']={key:{sym:float(m['scores'][key][-1,names.get_loc(sym)]) for sym in signal[key]}
+                              for key in ('Tendencia','Adaptativo')}
+            signal['weights']=weights
     edition=dict(plan=plan,version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
                 stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
                 total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
@@ -130,9 +138,18 @@ def build(bars,ref,now,ledger,preview=False):
 
 def main():
     path=ROOT/'ledger.json'
-    ledger=json.loads(path.read_text()) if path.exists() else {}
+    # El registro ya existe en producción. Nunca reiniciarlo por una descarga parcial.
+    original=path.read_text()
+    ledger=json.loads(original)
+    if not ledger.get('confirmedBaskets'):
+        raise ValueError('Registro ausente o vacío')
     bars=fetch()
     edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
+    verify(json.loads(original),ledger,edition['plan'])
+    previous=json.loads((ROOT/'latest.json').read_text())['plan']['days']
+    days=edition['plan']['days']
+    if days[:len(previous)]!=previous:
+        raise ValueError('Revisión de sesiones ya publicadas, requiere revisión manual')
     data=encode(edition)
     path.write_text(encode(ledger))
     (ROOT/'latest.json').write_text(data)

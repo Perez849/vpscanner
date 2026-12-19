@@ -1,0 +1,74 @@
+"""Registro aditivo de señales y ejecuciones teóricas. Nunca recibe datos personales."""
+import os
+import math
+from model import H
+
+ROUTES=('Tendencia','Adaptativo')
+
+def origin(stamp):
+    return dict(observed=stamp,run=os.getenv('GITHUB_RUN_ID'),code=os.getenv('GITHUB_SHA'))
+
+def record_fills(p,stop,journal,ledger,stamp):
+    # La misma pareja (apertura, instrumento) comparte precios entre estrategias,
+    # pero nunca identidad, orden de selección, presupuesto ni estado personal.
+    closes=p['c']
+    dates=closes.index
+    if not dates.is_unique or not dates.is_monotonic_increasing:
+        raise ValueError('Sesiones inválidas')
+    fills=ledger.setdefault('fills',{})
+    raw=p['obs']['price']
+    observed=ledger.setdefault('observations',{})
+    for day,signal in sorted(journal.items()):
+        if day not in dates or day>dates[stop]:
+            raise ValueError('Señal publicada fuera del calendario '+day)
+        i=dates.get_loc(day)
+        names=sorted({s for route in ROUTES for s in signal.get(route,[])})
+        for j in range(i+1,min(stop,i+H)+1):
+            entry=dates[j]
+            if signal.setdefault('entries',{}).setdefault(str(j-i),entry)!=entry:
+                raise ValueError('Cambio en las sesiones de entrada '+day)
+            table=fills.setdefault(entry,{})
+            end=j+H-1
+            for symbol in names:
+                if symbol not in closes:
+                    continue
+                x=table.get(symbol)
+                if x and 'exit' in x:
+                    if end>stop or x['exit']!=dates[end]:
+                        raise ValueError('Cambio en la sesión de salida '+entry)
+                    continue
+                adj_open=p['o'].at[entry,symbol]
+                adj_close=closes.at[entry,symbol]
+                price=raw.at[entry,symbol]
+                if not all(math.isfinite(v) and v>0 for v in (adj_open,adj_close,price)):
+                    continue
+                if x is None:
+                    x=table[symbol]=dict(open=round(float(adj_open*price/adj_close),4),seen=stamp)
+                    observed.setdefault(stamp,origin(stamp))
+                if end<=stop:
+                    exit_day=dates[end]
+                    close=raw.at[exit_day,symbol]
+                    final=closes.at[exit_day,symbol]
+                    if not all(math.isfinite(v) and v>0 for v in (close,final)):
+                        continue
+                    # Mismo corte del proveedor para ambos extremos, incluso tras un split.
+                    # Conservar también la apertura que se observó en su día.
+                    x.update(exit=exit_day,close=float(close),basis=float(adj_open),
+                             adjusted=float(final),gross=float(final/adj_open-1),sealed=stamp)
+                    observed.setdefault(stamp,origin(stamp))
+    return fills
+
+def verify(old,new,plan):
+    def contains(a,b):
+        if isinstance(a,dict):
+            return isinstance(b,dict) and all(k in b and contains(v,b[k]) for k,v in a.items())
+        return a==b
+    for key in ('confirmedBaskets','fills','observations'):
+        if not contains(old.get(key,{}),new.get(key,{})):
+            raise ValueError('Modificación de un dato sellado en '+key)
+    for day,signal in new['confirmedBaskets'].items():
+        for route,n in [('Tendencia',4),('Adaptativo',5)]:
+            if len(set(signal[route]))!=n or len(signal[route])!=n or signal[route]!=plan['confirmed'][day][route]:
+                raise ValueError('Lista incompleta o alterada '+day)
+    if plan['fills']!=new['fills']:
+        raise ValueError('Faltan precios en la edición')

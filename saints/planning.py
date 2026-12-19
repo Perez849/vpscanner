@@ -1,6 +1,7 @@
 """Trayectorias brutas por cesta para simular los gastos en el navegador."""
 import numpy as np
 from model import H
+from tracebook import record_fills, origin
 
 def entry_prices(p,first,stop,members,confirmed):
     """Solo ventanas tras una señal, hasta D+15 y sus 14 cierres posteriores."""
@@ -57,7 +58,9 @@ def planning(p,models,last,ledger,confirmed,stamp):
             rows.append(np.rint((ratio.mean(axis=1)-1)*1e7).astype(int).tolist())
         paths[name]=rows
     if confirmed and last==dates[-1]:
-        journal.setdefault(last,dict(stamp=stamp,**basket))
+        if last not in journal:
+            journal[last]=dict(stamp=stamp,source=origin(stamp),**basket)
+    fills=record_fills(p,stop,journal,ledger,stamp)
     # Valorar exclusivamente los títulos de la primera lista publicada.
     # Conservar el rendimiento de vencimiento para planes de más de 50 sesiones.
     confirmed_data={}
@@ -82,8 +85,8 @@ def planning(p,models,last,ledger,confirmed,stamp):
                 marks[name]=dict(asof=dates[end],gross=float(ratios.mean()-1))
                 if end==i+H:
                     record.setdefault('settled',{})[name]=marks[name]
-        confirmed_data[day]=dict(stamp=record['stamp'],marks=marks,
+        confirmed_data[day]=dict(stamp=record['stamp'],marks=marks,entries=record.get('entries',{}),source=record.get('source'),
                                  **{key:record[key] for key in paths if key in record})
-    return dict(days=list(dates[first:stop+1]),spy=p['spy'].values[first:stop+1].round(6).tolist(),
+    return dict(fills=fills,observations=ledger['observations'],candidates=basket,days=list(dates[first:stop+1]),spy=p['spy'].values[first:stop+1].round(6).tolist(),
                 paths=paths,members=members,returns=returns,confirmed=confirmed_data,
                 entryPrices=entry_prices(p,first,stop,members,confirmed_data))

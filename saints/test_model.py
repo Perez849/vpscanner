@@ -12,6 +12,37 @@ def fixtures():
     return bars
 
 class Checks(unittest.TestCase):
+    def test_journal(self):
+        from tracebook import record_fills
+        from copy import deepcopy
+        days=self.dt
+        journal={}
+        for i in [-31,-30]:
+            journal[days[i]]=dict(stamp='first',Tendencia=list(self.p['c'].columns[:4]),
+                                   Adaptativo=list(self.p['c'].columns[:5]))
+        ledger={'confirmedBaskets':journal}
+        stop=len(days)-1
+        table=record_fills(self.p,stop-1,journal,ledger,'old')
+        sym=self.p['c'].columns[0]
+        self.assertNotIn('exit',table[days[-15]][sym])
+        old=deepcopy(ledger)
+        record_fills(self.p,stop,journal,ledger,'now')
+        self.assertEqual(len(table),16)
+        for day,signal in journal.items():
+            for lag in range(1,16):
+                i=days.get_loc(day)+lag
+                x=table[days[i]][sym]
+                self.assertEqual(signal['entries'][str(lag)],days[i])
+                self.assertEqual(x['exit'],days[i+14])
+                self.assertAlmostEqual(x['gross'],self.p['c'][sym].iloc[i+14]/self.p['o'][sym].iloc[i]-1)
+        plan=dict(fills=table,confirmed=journal)
+        verify(old,ledger,plan)
+        frozen=deepcopy(ledger)
+        record_fills({**self.p,'o':self.p['o']*2},stop,journal,ledger,'revision')
+        self.assertEqual(ledger,frozen)
+        table[days[-16]][sym]['gross']=100
+        with self.assertRaises(ValueError):
+            verify(frozen,ledger,plan)
     @classmethod
     def setUpClass(cls):
         cls.b=fixtures()
