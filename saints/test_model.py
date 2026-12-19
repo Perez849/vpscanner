@@ -50,6 +50,21 @@ class Checks(unittest.TestCase):
         cls.p=features(cls.b,'SPY')
         cls.m=run_models(cls.p,500)
 
+    def test_research_fills(self):
+        from tracebook import record_fills
+        rows=self.dt
+        i=len(rows)-21
+        symbols=list(self.p['c'].columns[:2])
+        journal={rows[i]:dict(research=dict(row=[symbols,symbols,symbols,True,0,False]))}
+        ledger={}
+        fills=record_fills(self.p,i+1,journal,ledger,'first',research=True)
+        self.assertEqual(list(fills),[rows[i+1]])
+        record_fills(self.p,i+17,journal,ledger,'last',research=True)
+        for k in (1,3):
+            for sym in symbols:
+                self.assertEqual(fills[rows[i+k]][sym]['exit'],rows[i+k+14])
+        self.assertEqual(fills[rows[i+1]][symbols[0]]['seen'],'first')
+
     def test_decisions(self):
         from plus import attach, signals, reserve, ASSETS
         from copy import deepcopy

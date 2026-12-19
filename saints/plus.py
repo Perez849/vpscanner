@@ -1,10 +1,10 @@
-"""Cestas cerradas D+3 a partir de listas de hace nueve sesiones y panel de reservas."""
+"""Cestas cerradas D+1 a partir de listas de hace nueve sesiones y panel de reservas."""
 import math
 from universe import UNIVERSE
 from tracebook import record_fills, origin
 
 ASSETS=('GLD','IEF','TLT','DBC')
-ROUTES=('Selector','Consenso','Tendencia 12','Selector defensivo','Consenso defensivo')
+ROUTES=('Selector','Consenso','Tendencia 10','Selector defensivo','Consenso defensivo')
 
 def signals(p):
     days,prices=p['days'],p['entryPrices']
@@ -38,6 +38,7 @@ def signals(p):
             result[i]=[a,b,trend[:2],gate,round(edge,10),edge>0]
             if fixed:
                 result[i]=fixed['row']
+        # Se conserva la señal de referencia original (evaluación D+3). La ejecución pasa a D+1.
         # La cesta que vence hoy solo puede decidir a partir de mañana.
         if i>=37:
             def ret(row):
@@ -63,8 +64,9 @@ def attach(p,ledger,stamp,bars):
         chosen=b if dip else a
         for key,row in zip(ROUTES,[chosen,a,t,chosen if on else [],a if on else []]):
             snap[key]=row
+        snap['Tendencia 12']=t  # Compatibilidad de las suscripciones y exportaciones D+3.
         # Estas cotizaciones también cubren las primeras nueve listas previas al alta.
-        for j in range(i+3,min(len(p['days']),i+18)):
+        for j in range(i+1,min(len(p['days']),i+18)):
             for s in set(a+b+t):
                 if s in p['entryPrices'][j]:
                     continue

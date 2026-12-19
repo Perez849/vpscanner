@@ -24,10 +24,10 @@ def record_fills(p,stop,journal,ledger,stamp,research=False):
         i=dates.get_loc(day)
         names=sorted({s for route in ROUTES for s in signal.get(route,[])})
         if research:
-            if 'research' not in signal or i+3>stop:
+            if 'research' not in signal or i+1>stop:
                 continue
             names=sorted({s for group in signal['research']['row'][:3] for s in group})
-        for j in ([i+3] if research else range(i+1,min(stop,i+H)+1)):
+        for j in ([j for j in (i+1,i+3) if j<=stop] if research else range(i+1,min(stop,i+H)+1)):
             entry=dates[j]
             if signal.setdefault('entries',{}).setdefault(str(j-i),entry)!=entry:
                 raise ValueError('Cambio en las sesiones de entrada '+day)
