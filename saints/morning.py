@@ -21,7 +21,7 @@ def write(edition,archive):
     when=datetime.fromisoformat(edition['stamp']).astimezone(MAD)
     morning=edition['stage'] in ('Preapertura','Último cierre')
     live=edition['stage']=='Intradiaria'
-    label='Morning' if morning else 'Intradiario' if live else 'Al cierre'
+    label='Último cierre' if edition['stage']=='Último cierre' else 'Morning' if morning else 'Intradiario' if live else 'Al cierre'
     same={k:v for k,v in tape.items() if v['date']==session}
     spy=same[edition['ref']]
     daily=spy['day']
@@ -57,7 +57,7 @@ def write(edition,archive):
     def add(h,body,syms=()):
         passages.append(dict(title=h,text=body,syms=list(syms)))
     fresh={k:v for k,v in tape.items() if v['date']==when.date().isoformat()}
-    if morning:
+    if morning and label=='Morning':
         pieces=[]
         keys=[]
         for k,name in [('^N225','El Nikkei 225'),('ES=F','El futuro del S&P 500'),('NQ=F','El futuro del Nasdaq 100'),('EURUSD=X','El euro frente al dólar')]:
@@ -143,7 +143,7 @@ def write(edition,archive):
         watch+='Si el índice retrocede y la participación aguanta, la debilidad sería menos general de lo que sugiere el titular.'
     if morning:
         lead='En la sesión estadounidense del '+stamp(session)+', '+lead[0].lower()+lead[1:]
-        if 'ES=F' in fresh:
+        if label=='Morning' and 'ES=F' in fresh:
             title='Los futuros '+('apuntan al alza' if fresh['ES=F']['day']>0 else 'ceden terreno' if fresh['ES=F']['day']<0 else 'abren sin cambios')
     return dict(label=label,stamp=edition['stamp'],session=session,day=daily,share=up/n,title=title,lead=lead,parts=passages,watch=watch)
 

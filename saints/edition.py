@@ -130,7 +130,7 @@ def build(bars,ref,now,ledger,preview=False):
                               for key in ('Tendencia','Adaptativo')}
             signal['weights']=weights
     edition=dict(plan=plan,version=3,route=route,stamp=now.isoformat(timespec='minutes'),date=date,ref=ref,
-                stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 else 'Preapertura',
+                stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 or ny.weekday()>=5 else 'Preapertura',
                 total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
                 reports=reports,weights=weights,risk=risk,tracking=tracking)
     publish(edition,ledger)

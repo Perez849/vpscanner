@@ -16,6 +16,7 @@ if(current<0)throw Error('La edición debe incluir diciembre de 2026')
 const history=structuredClone(fixture.plan)
 const data=fixture.plan
 data.days=dates.slice(0,current+2)
+data.fills={}
 data.confirmed={'2026-12-18':{stamp:'2026-12-18T22:17Z',Tendencia:['PG','REGN','MCD','DIS'],Adaptativo:['AMGN','PANW','REGN','V','PG']}}
 fixture.date='2026-12-18'
 Date.now=()=>Date.parse('2026-12-18T22:40Z')
@@ -99,7 +100,32 @@ click({useDelay:'3'})
 assert.equal(memory[key],changed)
 assert.ok(nodes['#planbody'].innerHTML.includes('D+3 · Compra'))
 data.confirmed['2026-12-18'].marks={Tendencia:{asof:'2027-01-12',gross:.1}}
+data.fills={'2026-12-21':Object.fromEntries(['PG','REGN','MCD','DIS'].map((s,i)=>[s,{open:100,exit:'2027-01-12',close:110,gross:[.20,.10,.10,0][i],sealed:'2027-01-12T22:00Z'}]))}
 const renewed=Plan.calendar(data,after,Date.parse('2027-01-12T22:00Z')).upcoming
 assert.equal(renewed.capital,4400)
 assert.equal(renewed.ticket,880)
 console.log('Plan · cambio de modelo, preservación de cestas, capital, gastos, renovación, 96 gráficos y señal congelada verificados')
+fixture.plan=data
+Date.now=()=>Date.parse('2026-12-22T17:00Z')
+click({mode:'agenda'})
+click({plan:'discard'})
+click({limit:'2'})
+assert.match(body(),/2 × 7500,00/)
+assert.equal(memory[key],changed)
+enter(15000,'2027-01-13')
+assert.equal(Plan.limit(),2)
+assert.equal(Plan.personalRows()[0].ticket,1000)
+assert.equal(Plan.personalRows()[0].syms.length,4)
+const ids=Plan.operations(Plan.personalRows()).map(x=>x.id)
+global.confirm=()=>true
+click({plan:'stop'})
+assert.equal(read().anchor,'')
+assert.equal(read().archive.length,1)
+assert.ok(Plan.validBackup(read()))
+assert.ok(!Plan.validBackup({...read(),archive:[{...read().archive[0],part:'<img>'}]}))
+assert.deepEqual(Plan.operations(Plan.personalRows()).map(x=>x.id),ids)
+assert.match(Plan.journal(),/Archivado en curso/)
+Date.now=()=>Date.parse('2027-01-12T22:15Z')
+assert.equal(Plan.operations(Plan.personalRows())[0].beneficio_usd,200)
+assert.equal(Plan.operations(Plan.publicRows(3)).length,18)
+console.log('Archivo al finalizar, copia, ID y cambio de tamaño verificados')

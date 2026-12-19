@@ -63,7 +63,7 @@ function marketData(){
 function matches(q,r){return (r.s+' '+r.group+' '+r.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())}
 function planList(){
  const route=Plan.strategy()
- return d.plan?.confirmed?.[d.date]?.[route]||(route==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))
+ return (d.plan?.confirmed?.[d.date]?.[route]||d.plan?.candidates?.[route]||(route==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))).slice(0,Plan.limit())
 }
 function results(){
  let a=d.rows.filter(r=>matches(query,r)&&(!onlyFav||watch.has(r.s))&&(!group||r.group===group)&&(filter==='Todo'||filter===r.kind||filter==='Selección'&&planList().includes(r.s)))
@@ -92,19 +92,19 @@ function graph(lines,dates,labels,interactive=false){
   out+='<text x="'+x(j)+'" y="214" text-anchor="'+(i===4?'end':i===0?'start':'middle')+'" font-size="12" fill="#abc0b6">'+date(dates[j])+(n>30&&dates[0].slice(0,4)!==dates.at(-1).slice(0,4)?' '+dates[j].slice(2,4):'')+'</text>'
  }
  lines.forEach((v,k)=>out+='<polyline stroke-linejoin="round" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k===0?2.8:1.75)+'" points="'+v.map((q,i)=>x(i).toFixed(2)+','+y(q).toFixed(2)).join(' ')+'"/>')
- return '<div class="legend">'+labels.map((l,i)=>'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive?'id="plot"':'')+'>'+out+'<path id="pointer" stroke="#bacbc0" opacity=".65"/></svg></div>'
+ return '<div class="legend">'+labels.map((l,i)=>'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive===true?'id="plot"':'')+'>'+out+'<path '+(interactive?'id="'+(interactive==='plan'?'planpointer':'pointer')+'"':'')+' stroke="#bacbc0" opacity=".65"/></svg></div>'
 }
 function tracking(){
  let p=d.tracking.positions,done=p.filter(x=>x.closed),ongoing=p.filter(x=>!x.closed),snaps=[...d.tracking.snapshots].reverse()
  let average=k=>done.reduce((sum,r)=>sum+r[k],0)/done.length
  let a=snaps[0],b=snaps[1],diff=(one,two)=>one.picks.filter(s=>!two.picks.includes(s)).join(', ')||'—'
- return Plan.journal()+title('Registro general de Adaptativo','Este archivo muestra cambios en las listas diarias. Las entradas y salidas de tu simulación están en Mi plan.')+
+ return '<div id="liveJournal">'+Plan.journal()+'</div><details class="moreinfo"><summary>Archivo auxiliar · cambios y valores únicos de Adaptativo</summary>'+
  '<div class="card">'+head('Desde la edición anterior')+(b?'<div class="text">Entran <b class="up">'+diff(a,b)+'</b> &nbsp; · &nbsp; Salen <b class="down">'+diff(b,a)+'</b><br>'+time(b.stamp)+' → '+time(a.stamp)+'</div>':'<p>Primera edición registrada.</p>')+
- '<div class="table space"><table><thead><tr><th>Hora en Madrid</th><th>Estado</th><th>Selección</th><th>Modelo</th></tr></thead><tbody>'+snaps.map(s=>'<tr><td>'+time(s.stamp)+'</td><td>'+(s.confirmed?'Cierre':'Provisional')+'</td><td>'+s.picks.map(t=>pick(t)?'<button data-s="'+t+'" class="link">'+t+'</button>':t).join(' · ')+'</td><td>'+(s.route||'Combinado anterior')+'</td></tr>').join('')+'</tbody></table></div></div>'+
- '<div class="card">'+head('Señales individuales','<button class="link" data-action="csv">Exportar CSV ↓</button>')+
+ '<div class="table space"><table><thead><tr><th>Hora en Madrid</th><th>Estado</th><th>Selección</th><th>Modelo</th></tr></thead><tbody>'+snaps.map(s=>'<tr><td>'+time(s.stamp)+'</td><td>'+(s.confirmed?'Cierre':d.plan?.confirmed?.[s.date]?.[s.route]&&Date.parse(s.stamp)>=Date.parse(d.plan.confirmed[s.date].stamp)?'Cierre registrado':'Provisional')+'</td><td>'+s.picks.map(t=>pick(t)?'<button data-s="'+t+'" class="link">'+t+'</button>':t).join(' · ')+'</td><td>'+(s.route||'Combinado anterior')+'</td></tr>').join('')+'</tbody></table></div></div>'+
+ '<div class="card">'+head('Adaptativo · sin repetir posiciones abiertas','<button class="link" data-action="csv">Solo valores únicos ↓</button>')+
  '<div class="stats">'+stat('En seguimiento',ongoing.length)+stat('Cerradas',done.length)+stat('Rentabilidad media',done.length?pct(average('net')):'—')+'</div>'+
- (p.length?'<div class="table"><table><thead><tr><th>Valor</th><th>Señal</th><th>Entrada</th><th>Sesiones</th><th>Neto</th><th>vs. '+d.ref+'</th><th>Estado</th></tr></thead><tbody>'+[...p].reverse().map(r=>'<tr><td>'+r.s+'</td><td>'+r.signal+'</td><td>'+(r.entry||'Pendiente')+'</td><td>'+(r.age||0)+' / 15</td><td>'+(r.age?pct(r.net):'—')+'</td><td>'+(r.age?pct(r.net-r.ref):'—')+'</td><td>'+(r.missing?'Sin actualizar':r.closed?'Cerrada':'Abierta')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">Todavía no hay señales confirmadas al cierre.</p>')+
- '<p class="note">Entrada teórica en la apertura posterior a la señal y salida al cierre de la sesión 15. Coste total estimado de 20 puntos básicos. Cada valor tiene una sola posición simultánea. Las medias cuentan operaciones cerradas, sin ponderar por capital.</p></div><div class="card">'+head('Mis favoritos',go('Radar','Explorar'))+(watch.size?list(d.rows.filter(r=>watch.has(r.s)),true):'<p>Usa la estrella junto a un activo para guardarlo en este navegador.</p>')+'</div>'
+ (p.length?'<div class="table"><table><thead><tr><th>Valor</th><th>Señal</th><th>Entrada</th><th>Sesiones</th><th>Neto</th><th>vs. '+d.ref+'</th><th>Estado</th></tr></thead><tbody>'+[...p].reverse().map(r=>'<tr><td>'+r.s+'</td><td>'+r.signal+'</td><td>'+(r.entry||'Pendiente')+'</td><td>'+(r.age||0)+' / 15</td><td>'+(r.age?pct(r.net):'—')+'</td><td>'+(r.age?pct(r.net-r.ref):'—')+'</td><td>'+(r.missing?'Sin actualizar':r.closed?'Cerrada':r.entry?'Abierta':'Pendiente')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">Todavía no hay señales confirmadas al cierre.</p>')+
+ '<p class="note">Entrada teórica en la apertura posterior a la señal y salida al cierre de la sesión 15. Coste total estimado de 20 puntos básicos. Cada valor tiene una sola posición simultánea. Las medias cuentan operaciones cerradas, sin ponderar por capital.</p></div></details><div class="card">'+head('Mis favoritos',go('Radar','Explorar'))+(watch.size?list(d.rows.filter(r=>watch.has(r.s)),true):'<p>Usa la estrella junto a un activo para guardarlo en este navegador.</p>')+'</div>'
 }
 const dialog=$('#detail'),body=$('#body')
 function modal(html){
@@ -129,7 +129,7 @@ function detail(s){
  series=series.map(a=>a.slice(-periodAsset)).map(a=>a.map(v=>v*100/a[0]))
  
  const confirmed=d.plan?.confirmed?.[d.date]
- const inTrend=isStock&&(confirmed?.Tendencia||d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s)).includes(s)
+ const inTrend=isStock&&(confirmed?.Tendencia||d.plan?.candidates?.Tendencia||d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s)).includes(s)
  const inAdaptive=confirmed?.Adaptativo?.includes(s)??r.pick
  const route=inTrend&&((section==='Portada'?view:Plan.strategy())==='Tendencia'||!inAdaptive)?'Tendencia':inAdaptive?'Adaptativo':''
  modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(route?signalLabel(s):'Vigilancia',route&&confirmed?.[route]?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
@@ -153,8 +153,8 @@ function csv(){
 function render(){
  $('#nav').innerHTML=navigation()
  tape()
- const stale=Date.now()-Date.parse(d.stamp)>12*36e5
- main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Han pasado más de 12 horas. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
+ const stale=Plan.stale()
+ main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Faltan datos de una sesión anterior o una edición de hoy. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model})[section]()
 }
 function route(tab){
  if(dialog.open)dialog.close()
@@ -222,11 +222,13 @@ async function load(){
   if(!res.ok)return
   let value=await res.json()
   if(value.version!==3||!value.rows?.length||!value.route||!value.tape.some(x=>x.s===value.ref))return
-  if(!d||Date.parse(value.stamp)>Date.parse(d.stamp)){
+  if(!value.plan?.days?.length||!value.plan.confirmed||!value.reports?.full||!value.tracking?.snapshots||!value.picks?.every(s=>value.rows.some(r=>r.s===s)))return
+  if(!d||value.date>=d.date&&Date.parse(value.stamp)>Date.parse(d.stamp)){
    if(dialog.open||document.activeElement?.matches('#planform input, #planform select'))return
+   const prior=d
    d=value
    section=tabs.find(t=>location.hash==='#'+t)||'Portada'
-   render()
+   try{render()}catch(error){d=prior;console.error(error);if(d)render()}
   }
  }))
  if(!d)main.innerHTML='<div class="empty">No se ha podido cargar la edición. <button class="link" onclick="load()">Reintentar</button></div>'
