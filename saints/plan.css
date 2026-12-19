@@ -159,3 +159,121 @@
  .sim-switch small{display:none}
  #planbody{scroll-margin:10px}
 }
+
+/* Un único comparador para el calendario, la gráfica y la suscripción. */
+.plan .planbar{margin-bottom:14px;gap:12px}
+.planbar h2{font-size:clamp(28px,3vw,40px);margin:0}
+.planbar .actions,.dayfooter .actions{gap:15px;flex-wrap:wrap}
+.plan .setup{padding:16px 21px 12px}
+.plancontrols{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;align-items:end;gap:18px}
+.plancontrols .label,.plancontrols label,.feesline label{font:12px/1.5 var(--mono);letter-spacing:0;text-transform:none;color:#b1c6bc}
+.plancontrols .pchoices,.plancontrols select{width:100%;margin-top:5px;height:44px;background:#081815;border:1px solid #344d43}
+.plancontrols .pchoices button{min-height:34px;padding:4px 6px;flex:1}
+.plancontrols select,.feesline input{display:block;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.setup details{margin:12px 0 0;padding:10px 0 0}
+.setup summary,.evidencenote summary{font-size:13px;font-weight:500;color:var(--gold)}
+.feesline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:12px}
+.feesline input{width:100%;margin-top:4px}
+.plan #planbody{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.plan #planbody .card+.card,.plan #planbody>details{margin-top:0}
+.racegrid,.evidence,.signup,.daygrid{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:start}
+.racegrid>*,.plancontrols>*,.signup>*,.daygrid>*,.topgrid,.evidence>*{min-width:0}
+.racegrid{align-items:center;margin-top:8px}
+.charttitle{flex-wrap:wrap;gap:8px}
+.charttitle h3{margin:0 0 4px}
+.charttitle small{font-size:12px;color:var(--dim)}
+.charttitle select{max-width:100%;font-size:14px}
+.race .chartbox{min-width:0;padding:0!important}
+.race .legend{align-items:center;gap:6px 12px}
+.linekey{padding:4px 2px;font:13px var(--mono)}
+.linekey[aria-pressed=true]{border-bottom:2px solid currentColor}
+.race .chart{max-width:100%;margin:0}
+.race .quotestrip{font-size:11px;gap:4px 10px;margin:2px 0;min-height:32px}
+.topgrid{overflow-x:auto;font-variant-numeric:tabular-nums}
+.topgrid table{width:100%;border-collapse:collapse;white-space:nowrap}
+.topgrid th,.topgrid td{padding:9px 5px;text-align:right;font-size:13px;letter-spacing:0}
+.topgrid th{font-size:12px;text-transform:none;font-weight:500}
+.topgrid td:first-child,.topgrid th:first-child{text-align:left}
+.topgrid td:first-child{padding-block:0}
+.topgrid .bench td{padding-block:10px;color:var(--dim)}
+.topgrid tr.chosen{background:#e4bf8014;box-shadow:inset 2px 0 var(--gold)}
+.topgrid tr[data-size-row]{cursor:pointer}
+.topgrid tr[data-size-row]:hover{background:#78bb991c}
+.topname{font:inherit;padding:12px 0;display:inline-flex;align-items:center}
+.topname[aria-pressed=true]{color:var(--gold);font-weight:600}
+.topgrid i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 6px 0 3px}
+.topgrid .bench i{height:2px;vertical-align:middle}
+.race .note,.evidence .note,.signup .note{font-size:12px;line-height:1.5;margin:10px 0 0}
+.picked{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-top:1px solid var(--line);margin-top:15px;padding-top:15px;gap:10px}
+.picked b,.picked small{display:block}
+.picked small{font:12px/1.5 var(--mono);color:var(--dim)}
+.picked b{font:500 clamp(20px,2.1vw,30px)/1.4 var(--serif);overflow-wrap:anywhere}
+.picked div:first-child b{color:var(--gold)}
+.evidence{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.evidence h3,.signup h3,.race h3{font-size:clamp(22px,2.1vw,30px)}
+.signup{background:linear-gradient(115deg,#20352c,#0d201b);border-color:#80673f;grid-template-columns:1.6fr 1fr;align-items:center}
+.signup h3{margin:8px 0}
+.signup p{font-size:14px;line-height:1.5;color:#c5d5cd;margin-top:6px}
+.signup b{color:var(--gold);font:15px var(--mono)}
+.signup .primary,.signup .secondary{justify-content:center;width:100%;margin-top:12px}
+.signup .primary:disabled{opacity:.55;cursor:default}
+.signup .datepick{margin:0}
+.signup .split{margin-top:9px}
+.plan #planbody .agenda10 .card+.card{margin-top:15px}
+.plan .simulation>summary{color:var(--ink);font:22px/1.3 var(--serif)}
+.plan .simulation[open]>summary{margin-bottom:14px}
+.plan .evidencenote{border:0;padding:0 3px}
+.todayplan{display:block;background:linear-gradient(122deg,#1d342a,#0d201c);border-color:#796541;margin:12px 0 20px}
+.daygrid{grid-template-columns:1fr 1fr}
+.todayplan .daygrid>div+div{padding-left:22px;border-left:1px solid #3b5648}
+.todayplan b{font-size:clamp(21px,2vw,29px);line-height:1.25}
+.todayplan p{color:#c6d9cd}
+.todayplan .daygrid strong{font:500 15px/1.6 var(--mono);color:var(--gold)}
+.dayfooter{border-top:1px solid #3b5648;padding-top:12px;margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap}
+@media(max-width:980px){
+ .plancontrols{grid-template-columns:1fr 1fr;gap:8px 12px}
+ .racegrid{grid-template-columns:1fr 1fr;gap:14px}
+ .topgrid td,.topgrid th{padding:8px 3px;font-size:12px}
+ .evidence{grid-template-columns:minmax(0,1fr)}
+ .evidence .topgrid table{max-width:700px}
+ .signup{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:780px){
+ .racegrid,.signup,.daygrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .todayplan .daygrid>div+div{border-left:0;border-top:1px solid #3b5648;padding:12px 0 0}
+ .plan .setup,.plan .race,.evidence .card{padding:13px}
+ .plancontrols label,.plancontrols .label,.feesline label{font-size:11px}
+ .plancontrols .pchoices button{font-size:12px;padding:3px}
+ .picked{grid-template-columns:1fr 1fr;gap:7px}
+ .picked small{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ .plan .planbar{gap:6px}
+ .planbar .secondary{padding:3px 0;color:var(--gold);background:none;border:none;font-size:13px}
+ .planbar .kicker{display:none}
+ .feesline{grid-template-columns:1fr 1fr;gap:9px}
+ .feesline label:first-child{grid-column:1/-1}
+ .feesline input,.plancontrols select{font-size:16px}
+ .plancontrols>div:first-child,.plancontrols>div:last-child{grid-column:1/-1}
+ .plancontrols>div:last-child{display:flex;align-items:center;gap:10px}
+ .plancontrols>div:last-child .label{white-space:nowrap}
+ .plancontrols .pchoices{height:40px;padding:2px;margin-top:2px}
+ .plancontrols select{height:40px;padding:5px;margin-top:2px}
+ .race .legend{gap:2px 9px}
+ .linekey{font-size:12px}
+ .race .quotestrip{font-size:10px}
+ .plan #planbody{margin-top:10px;gap:12px}
+ .race .chart svg text{font-size:16px}
+ .race .chart svg{overflow:hidden}
+ .setup summary{font-size:12px}
+ .topgrid th{font-size:11px}
+ .topname{padding:12px 0}
+ .topgrid i{margin:0 4px;width:6px;height:6px}
+}
+@media(max-width:420px){
+ .topgrid td,.topgrid th{padding-inline:3px;font-size:11px}
+ .topgrid td:first-child{min-width:61px}
+ .evidence .topgrid td,.evidence .topgrid th{font-size:10.5px}
+ .charttitle h3{font-size:20px}
+ .charttitle small{font-size:10px}
+ .charttitle select{padding:6px;font-size:12px}
+ .plancontrols select{font-size:14px}
+}

@@ -6,7 +6,7 @@ function navigation(){
  return Object.entries(mainSections).map(([k,name])=>'<button data-tab="'+k+'" '+(active===k?'class="active" aria-current="page"':'')+'>'+name+'</button>').join('')
 }
 function myLinks(){
- return '<div class="chapters">'+[['Plan','Mi plan'],['Seguimiento','Registro de señales'],['Modelo','Modelos y pruebas']].map(([k,v])=>'<button data-tab="'+k+'" class="'+(k===section?'active':'')+'">'+v+'</button>').join('')+'</div>'
+ return '<div class="chapters">'+[['Plan','Comparar planes'],['Seguimiento','Mi historial'],['Modelo','Modelos y pruebas']].map(([k,v])=>'<button data-tab="'+k+'" class="'+(k===section?'active':'')+'">'+v+'</button>').join('')+'</div>'
 }
 function currentBrief(){
  return d.briefs?.at(-1)||{title:'La sesión en cifras',label:d.stage,session:d.date,stamp:d.stamp,lead:'SPY registra '+pc(ref().day,2)+'. Suben '+d.rows.filter(x=>x.day>0).length+' de los '+d.rows.length+' activos del radar.',parts:[],watch:'La crónica completa estará disponible con la siguiente edición.'}
@@ -22,7 +22,7 @@ function hero(){
 }
 function front(){
  if(!view)view=Plan.strategy()==='Tendencia'?'Tendencia':'Selección'
- return hero()+Plan.teaser()+'<section id="board">'+board()+'</section>'+
+ return (Plan.subscribed()?Plan.teaser()+hero():hero()+Plan.teaser())+'<section id="board">'+board()+'</section>'+
  '<details class="moreinfo"><summary>Riesgo e historial de la selección adaptativa</summary>'+changes()+overview()+'</details>'
 }
 function reading(){

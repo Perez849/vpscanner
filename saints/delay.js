@@ -168,7 +168,8 @@ const Delay=(()=>{
   const net=(ratio,k)=>((budget-c.flat*k)*ratio*(1-r)/(1+r)-c.flat*k)/budget-1
   return Array.from({length:max},(_,i)=>{
    const k=i+1,conf={...c,limit:k===max?0:k}
-   const runs=shifts.map((x,j)=>k===max?base[j]:portfolio(p,conf,x,c.parts,lag))
+   const curve=[100]
+   const runs=shifts.map((x,j)=>j===0?portfolio(p,conf,x,c.parts,lag,curve):k===max?base[j]:portfolio(p,conf,x,c.parts,lag))
    const paired=runs.map((x,j)=>x&&base[j]?x.total-base[j].total:null).filter(Number.isFinite)
    const gross=portfolio(p,{...conf,rate:0,flat:0},range,c.parts,lag)
    const diffs=set.rows.map(x=>{
@@ -176,7 +177,7 @@ const Delay=(()=>{
     return net(average(arm.ratios.slice(0,k)),k)-net(arm.gross,max)
    })
    const mean=average(diffs)
-   return {k,sim:runs[0],gross,wins:paired.filter(x=>x>1e-10).length,n:paired.length,
+   return {k,curve,sim:runs[0],gross,wins:paired.filter(x=>x>1e-10).length,n:paired.length,
     mean,ci:uncertainty(diffs,mean),samples:diffs.length}
   })
  }

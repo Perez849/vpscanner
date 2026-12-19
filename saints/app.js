@@ -78,9 +78,9 @@ function radar(){
  const options=(pairs,key)=>Object.entries(pairs).map(([v,n])=>'<option value="'+esc(v)+'" '+(key===v?'selected':'')+'>'+esc(n)+'</option>').join('')
  return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="split">'+toggle('filter',['Todo','Selección','Acción','ETF'],filter).replace('>Selección<','>'+Plan.strategy()+'<')+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({score:'Mayor puntuación',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Mejora de puntuación'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
 }
-function graph(lines,dates,labels,interactive=false){
+function graph(lines,dates,labels,interactive=false,config={}){
  let values=lines.flat().concat([100]),lo=Math.min(...values),hi=Math.max(...values),range=hi-lo||1
- let colors=['#e5bf7d','#75d9b4','#91a9e3','#e59282'],n=dates.length
+ let colors=config.colors||['#e5bf7d','#75d9b4','#91a9e3','#e59282'],n=dates.length
  let x=i=>50+543*i/Math.max(n-1,1),y=v=>188-169*(v-lo)/range
  let out='<svg viewBox="0 0 605 224" role="img" aria-label="Evolución en base 100">'
  for(let i=0;i<5;i++){
@@ -91,8 +91,13 @@ function graph(lines,dates,labels,interactive=false){
   const j=Math.round(i*(n-1)/4)
   out+='<text x="'+x(j)+'" y="214" text-anchor="'+(i===4?'end':i===0?'start':'middle')+'" font-size="12" fill="#abc0b6">'+date(dates[j])+(n>30&&dates[0].slice(0,4)!==dates.at(-1).slice(0,4)?' '+dates[j].slice(2,4):'')+'</text>'
  }
- lines.forEach((v,k)=>out+='<polyline stroke-linejoin="round" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k===0?2.8:1.75)+'" points="'+v.map((q,i)=>x(i).toFixed(2)+','+y(q).toFixed(2)).join(' ')+'"/>')
- return '<div class="legend">'+labels.map((l,i)=>'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive===true?'id="plot"':'')+'>'+out+'<path '+(interactive?'id="'+(interactive==='plan'?'planpointer':'pointer')+'"':'')+' stroke="#bacbc0" opacity=".65"/></svg></div>'
+ const sequence=lines.map((_,k)=>k).sort((a,b)=>Number(labels[a]===config.selected)-Number(labels[b]===config.selected))
+ sequence.forEach(k=>{
+  const v=lines[k],chosen=labels[k]===config.selected
+  const style=config.colors?(chosen?'3.1':'1.65'):(k===0?'2.8':'1.75')
+  out+='<polyline stroke-linejoin="round" fill="none" stroke="'+colors[k]+'" stroke-width="'+style+'" '+(config.colors&&labels[k]==='SPY'?'stroke-dasharray="5 4" ':'')+'points="'+v.map((q,i)=>x(i).toFixed(2)+','+y(q).toFixed(2)).join(' ')+'"/>'
+ })
+ return '<div class="legend">'+labels.map((l,i)=>config.colors&&l!=='SPY'?'<button type="button" class="linekey" data-limit="'+l.slice(4)+'" aria-pressed="'+(l===config.selected)+'" style="color:'+colors[i]+'">● '+esc(l)+'</button>':'<span style="color:'+colors[i]+'">● '+esc(l)+'</span>').join('')+'</div><div class="chart" '+(interactive===true?'id="plot"':'')+'>'+out+'<path '+(interactive?'id="'+(interactive==='plan'?'planpointer':'pointer')+'"':'')+' stroke="#bacbc0" opacity=".65"/></svg></div>'
 }
 function tracking(){
  let p=d.tracking.positions,done=p.filter(x=>x.closed),ongoing=p.filter(x=>!x.closed),snaps=[...d.tracking.snapshots].reverse()
@@ -171,7 +176,7 @@ document.addEventListener('click',e=>{
  }
  if(!button||!d)return
  let v=button.dataset
- if(v.tab){if(v.tab==='Radar')reset();if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.compare==='cost');route(v.tab);if(v.compare==='cost')document.querySelector('#planbody')?.scrollIntoView({block:'start'})}
+ if(v.tab){if(v.tab==='Radar')reset();if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.compare==='cost');route(v.tab);if(v.compare==='cost'){const panel=$('#waitStudy');if(panel){panel.open=true;panel.scrollIntoView({block:'start'})}}}
  if(v.s){periodAsset=21;detail(v.s)}
  if(v.star){
   if(watch.has(v.star))watch.delete(v.star);else watch.add(v.star)
@@ -224,7 +229,7 @@ async function load(){
   if(value.version!==3||!value.rows?.length||!value.route||!value.tape.some(x=>x.s===value.ref))return
   if(!value.plan?.days?.length||!value.plan.confirmed||!value.reports?.full||!value.tracking?.snapshots||!value.picks?.every(s=>value.rows.some(r=>r.s===s)))return
   if(!d||value.date>=d.date&&Date.parse(value.stamp)>Date.parse(d.stamp)){
-   if(dialog.open||document.activeElement?.matches('#planform input, #planform select'))return
+   if(dialog.open||document.activeElement?.matches('#planform input, #planform select, #allocation select, #planrange'))return
    const prior=d
    d=value
    section=tabs.find(t=>location.hash==='#'+t)||'Portada'

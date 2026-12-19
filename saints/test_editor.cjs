@@ -27,7 +27,7 @@ const enter=(cash,entry)=>{
  for(const [k,v] of Object.entries({cash,rate:0,flat:0}))document.querySelector('#budget-'+k).value=v
  events.input[0]({target:{id:'budget-cash'}})
  document.querySelector('[data-open-date]').dataset.openDate=entry
- events.submit[0]({target:{id:'planform'},preventDefault(){}})
+ events.submit[0]({target:{id:'planform'},submitter:{hasAttribute:k=>k==='data-open-date'},preventDefault(){}})
 }
 const read=()=>JSON.parse(memory[key])
 const body=()=>nodes['#main'].innerHTML
@@ -70,7 +70,7 @@ assert.equal(cal.upcoming.entry,'2027-01-13')
 assert.equal(cal.upcoming.ticket,3000)
 const changed=memory[key]
 fixture.plan=history
-click({mode:'history'})
+
 for(const route of ['Adaptativo','Tendencia']){
  click({strategy:route})
  for(const parts of ['1','3','15']){
@@ -96,7 +96,7 @@ change('planrange','Desde 2024')
 change('historyDay','2024-01-06')
 assert.match(nodes['#planbody'].innerHTML,/2024-01-08/)
 click({offset:'3'})
-click({useDelay:'3'})
+
 assert.equal(memory[key],changed)
 assert.ok(nodes['#planbody'].innerHTML.includes('D+3 · Compra'))
 data.confirmed['2026-12-18'].marks={Tendencia:{asof:'2027-01-12',gross:.1}}
@@ -107,10 +107,10 @@ assert.equal(renewed.ticket,880)
 console.log('Plan · cambio de modelo, preservación de cestas, capital, gastos, renovación, 96 gráficos y señal congelada verificados')
 fixture.plan=data
 Date.now=()=>Date.parse('2026-12-22T17:00Z')
-click({mode:'agenda'})
+
 click({plan:'discard'})
 click({limit:'2'})
-assert.match(body(),/2 × 7500,00/)
+assert.match(nodes['#planbody'].innerHTML,/2 × 7500,00/)
 assert.equal(memory[key],changed)
 enter(15000,'2027-01-13')
 assert.equal(Plan.limit(),2)
