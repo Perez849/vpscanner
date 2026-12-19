@@ -34,7 +34,8 @@ function list(a,wide=false){
  if(!a.length)return '<p class="empty">No hay activos que cumplan estos filtros.</p>'
  return '<div class="list '+(wide?'wide':'')+'"><div class="row head label"><span style="width:16px"></span><span class="asset">Activo</span><span class="explain">Lectura</span><span class="spark">1 mes</span><span class="move">Día</span><span class="score">Puntos</span><span class="arrow"></span></div>'+a.map(r=>{
  const chosen=planList().includes(r.s)
- let sub=chosen?(d.plan?.confirmed?.[d.date]?.[Plan.strategy()]?.includes(r.s)?'Cierre · '+Plan.strategy():'Provisional · '+Plan.strategy()):'Vigilancia'
+ const chosenModel=homeModel()
+ let sub=chosen?(radarSignal(chosenModel).locked?'Cierre · ':'Provisional · ')+chosenModel:'Vigilancia'
  return '<div class="row">'+star(r.s)+'<button class="asset" data-s="'+r.s+'"><span class="seal '+(r.kind==='ETF'?'etf':'')+'">'+r.s.slice(0,2)+'</span><span><b>'+r.s+'</b><small>'+esc(r.name)+'</small></span></button><span class="explain"><span class="'+(chosen?'up':'dim')+'">'+sub+'</span><small>'+esc(r.group)+'</small></span><span class="spark">'+spark(r.line)+'</span><span class="move num">'+pct(r.day)+'</span><span class="score">'+fmt(r.score,1)+'<span class="track"><span style="width:'+r.score+'%"></span></span></span><span class="arrow">›</span></div>'
  }).join('')+'</div>'
 }
@@ -62,13 +63,18 @@ function marketData(){
 }
 function matches(q,r){return (r.s+' '+r.group+' '+r.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())}
 function planList(){
- const route=Plan.strategy()
- if(typeof Strategies!=='undefined'&&Strategies.routes.includes(route))return d.plan?.confirmed?.[d.date]?.[route]||[]
- return (d.plan?.confirmed?.[d.date]?.[route]||d.plan?.candidates?.[route]||(route==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))).slice(0,Plan.limit())
+ const names=radarSignal(homeModel()).names
+ return Plan.subscribed()?names.slice(0,Plan.limit()):names
 }
 function results(){
  let a=d.rows.filter(r=>matches(query,r)&&(!onlyFav||watch.has(r.s))&&(!group||r.group===group)&&(filter==='Todo'||filter===r.kind||filter==='Selección'&&planList().includes(r.s)))
  a.sort((a,b)=>sort==='volatility'?a[sort]-b[sort]:(b[sort]??-999)-(a[sort]??-999))
+ if(filter==='Selección'){
+  const x=radarSignal(homeModel())
+  if(x.pending||x.cash)return '<p class="note">'+x.status+' · '+date(x.day,true)+' · '+radarExplanation(x)+'</p>'
+  const order=planList()
+  a.sort((r,t)=>order.indexOf(r.s)-order.indexOf(t.s))
+ }
  return '<div class="split"><span class="tag">'+a.length+' activos</span><button class="link" data-action="reset">Limpiar filtros</button></div>'+list(a,true)
 }
 function turns(){
@@ -77,7 +83,7 @@ function turns(){
 }
 function radar(){
  const options=(pairs,key)=>Object.entries(pairs).map(([v,n])=>'<option value="'+esc(v)+'" '+(key===v?'selected':'')+'>'+esc(n)+'</option>').join('')
- return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="split">'+toggle('filter',['Todo','Selección','Acción','ETF'],filter).replace('>Selección<','>'+Plan.strategy()+'<')+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({score:'Mayor puntuación',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Mejora de puntuación'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
+ return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="split">'+toggle('filter',['Todo','Selección','Acción','ETF'],filter).replace('>Selección<','>'+homeModel()+'<')+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({score:'Mayor puntuación',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Mejora de puntuación'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
 }
 function graph(lines,dates,labels,interactive=false,config={}){
  let values=lines.flat().concat([100]),lo=Math.min(...values),hi=Math.max(...values),range=hi-lo||1
@@ -134,11 +140,10 @@ function detail(s){
  if(isStock){series.push(ref().line);labels.push(d.ref)}
  series=series.map(a=>a.slice(-periodAsset)).map(a=>a.map(v=>v*100/a[0]))
  
- const confirmed=d.plan?.confirmed?.[d.date]
- const inTrend=isStock&&(confirmed?.Tendencia||d.plan?.candidates?.Tendencia||d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s)).includes(s)
- const inAdaptive=confirmed?.Adaptativo?.includes(s)??r.pick
- const route=inTrend&&((section==='Portada'?view:Plan.strategy())==='Tendencia'||!inAdaptive)?'Tendencia':inAdaptive?'Adaptativo':''
- modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(route?signalLabel(s):'Vigilancia',route&&confirmed?.[route]?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
+ const preferred=section==='Portada'&&radarModels().includes(view)?view:homeModel()
+ const route=isStock&&[preferred,homeModel(),...radarModels()].find(k=>radarSignal(k).names.includes(s))
+ const snap=route?radarSignal(route):null
+ modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(snap?(snap.locked?'Cierre · ':'Provisional · ')+route:'Vigilancia',snap?.locked?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
  (isStock&&route?'<p class="note">'+signalHint(route)+'</p>':'')+
  '<div class="stats">'+stat('Día',pct(r.day,2))+stat('5 sesiones',pct(r.week,2))+stat('20 sesiones',pct(r.month,2))+'</div>'+
  '<div class="split">'+toggle('range',['1S','1M','3M'],{6:'1S',21:'1M',64:'3M'}[periodAsset])+'<small>Base 100 · desliza sobre el gráfico</small></div><div class="chartbox">'+graph(series,dates,labels,true)+'<div class="chartoutput" id="readout"></div></div>'+
@@ -218,7 +223,7 @@ document.addEventListener('change',e=>{
  if($('#results'))$('#results').innerHTML=results()
 })
 document.addEventListener('keydown',e=>{if(d&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}})
-addEventListener('popstate',()=>{if(!d)return;section=tabs.find(t=>location.hash==='#'+t)||'Portada';dialog.close();render()})
+addEventListener('popstate',()=>{if(!d)return;section=tabs.find(t=>location.hash==='#'+t)||'Portada';if(section==='Portada')view='';dialog.close();render()})
 async function load(){
  let local=window.SAINTS_EDITION
  let sources=local?[]:['saints/latest.json',raw]

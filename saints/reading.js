@@ -21,7 +21,7 @@ function hero(){
  return '<section class="hero daily"><div class="art">'+(cacheArt??=skyline())+'</div><div class="copy"><div class="kicker">'+esc(a.label)+' &nbsp; / &nbsp; '+time(a.stamp)+'</div><h1>'+headline(title)+'</h1><p>'+esc(a.lead)+'</p><div class="actions"><button class="primary" data-tab="Mercados">Leer la crónica <span>→</span></button><button class="link" data-tab="Radar">Explorar el radar ↗</button></div></div></section>'
 }
 function front(){
- if(!view)view=Plan.strategy()==='Tendencia'?'Tendencia':'Selección'
+ if(!view)view=homeModel()
  return (Plan.subscribed()?Plan.teaser()+hero():hero()+Plan.teaser())+'<section id="board">'+board()+'</section>'+
  '<details class="moreinfo"><summary>Riesgo e historial de la selección adaptativa</summary>'+changes()+overview()+'</details>'
 }

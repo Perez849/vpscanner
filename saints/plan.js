@@ -261,15 +261,16 @@ const Plan=(()=>{
    '<div class="dayfooter"><span>'+(x.n?'Realizado · '+usd(x.realized)+' en '+x.n+' cestas':'Sin cestas cerradas')+(x.marked&&!x.waiting?' · Abierto al '+date(x.asof)+' · '+usd(x.open):'')+(x.missing||x.waiting?' · Valoración pendiente':'')+'</span>'+
    '<div class="actions">'+(legacy(cfg)?go('Plan','Actualizar al 100 % y D+1'):'')+go('Seguimiento','Mi historial')+go('Plan','Gestionar plan')+'</div></div></section>'
  }
- function context(route){
-  if(!cfg.anchor)return 'Sin plan activo. El radar se actualiza a diario. '
-  if(route!==cfg.route)return 'Estás explorando otro modelo. Tu plan sigue en '+cfg.route+'. '
+ function context(route,day=d.date,cash=false,pending=false){
+  if(!cfg.anchor)return 'Sin plan activo. Elige uno en Mi plan para seguirlo.'
+  if(route!==cfg.route)return 'Estás explorando. Tu suscripción sigue en '+cfg.route+'.'
   const cal=calendar(calendarData(),cfg)
-  if(!cal)return ''
-  if(cal.upcoming.signal===d.date)return 'Tu plan usa los primeros '+count(cfg)+' del cierre confirmado. Las cestas abiertas mantienen su vencimiento. '
-  const pending=cal.items.find(x=>x.signal===d.date&&at(x.entry,true)>Date.now()&&x.route===route)
-  if(pending)return 'Esta lista corresponde a la apertura del '+date(pending.entry,true)+'. '
-  return 'Tu próxima entrada usa la lista del '+date(cal.upcoming.signal,true)+'. '
+  if(!cal)return 'Consulta tu calendario en Mi plan.'
+  const u=cal.upcoming
+  if(u.signal!==day)return 'Tu próximo turno usa la lista del '+date(u.signal,true)+'.'
+  if(cash)return 'Coincide con tu turno de la parte '+u.part+'.'
+  if(pending||!cal.ready||cal.stale||u.ticket==null)return 'Consulta el estado de la parte '+u.part+' en Mi plan antes de interpretar una entrada.'
+  return 'Tu parte '+u.part+' usa el Top '+count(cfg)+' de esta lista el '+date(u.entry,true)+'.'
  }
  function ledger(rows){
   if(!rows.length)return ''

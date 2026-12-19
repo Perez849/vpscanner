@@ -35,3 +35,37 @@ for (const k of Object.keys(viewField)){
 }
 console.log('Todos los calendarios, comparadores y pestañas superados')
 `)
+vm.runInThisContext(`
+{
+ const day=d.plan.days.at(-1), record={stamp:day+'T22:00Z',Selector:['COST','DUK'],Consenso:['COST','CRWD'],'Tendencia 10':['PG','COST'],'Selector defensivo':[],'Consenso defensivo':[],Adaptativo:['AMGN','REGN','PANW','PG','V'],Tendencia:['PG','REGN','MCD','DIS'],research:{stamp:day+'T22:00Z',row:[[],[],[],false,0,true]}}
+ d.plan.confirmed[day]=record;d.date=day;d.stage='Cierre'
+ const verify=(q,name)=>{if(!q)throw Error(name)}
+ section='Portada'
+ view='';front()
+ verify(view==='Selector','Modelo sin suscripción')
+ const saved={...Plan}
+ Plan.subscribed=()=>true
+ for(const k of radarModels()){
+  Plan.strategy=()=>k
+  view='';front()
+  verify(view===k,'Suscripción '+k)
+  const html=board()
+  const symbols=Array.from(html.matchAll(/data-focus="([^"]+)"/g),x=>x[1])
+  verify(symbols.join()===record[k].join(),k+' · orden')
+  verify(html.includes('data-view="'+k+'" aria-pressed="true"'),k+' · pestaña')
+  if(!symbols.length)verify(html.includes('Mantener en efectivo')&&!html.includes('Sin resultados'),k+' · efectivo')
+  else{
+   detail(symbols[0])
+   verify(body.innerHTML.includes('Cierre · '+k),k+' · ficha')
+  }
+ }
+ Object.assign(Plan,saved)
+ view='Selector'
+ d.date=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)
+ d.stage='Intradiaria'
+ verify(board().includes('Lista del último cierre')&&board().includes('data-focus="DUK"'),'Intradiaria')
+ delete record.Selector
+ verify(!board().includes('data-focus=')&&board().includes('Esperando confirmación'),'Pendiente sin sustitución')
+ console.log('Radar · siete modelos, fichas, orden, liquidez, intradía y falta de señal verificados')
+}
+`)

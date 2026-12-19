@@ -92,16 +92,7 @@ function regimePanel(){
  '<p>¹ Número de inicios en que el selector superó a los dos modelos fijos. Esta prueba del selector cambia las fechas de señal para comprobar su sensibilidad al calendario. Todas las compras se simulan siempre en D+1. Los calendarios se solapan. Las demás cifras de la tabla corresponden al primer calendario. Se descuentan 0,20 % de ida y vuelta por posición, sin tarifa fija ni impuestos.</p>'+
  '<p>En cada cierre de señal se revisan hasta 1260 sesiones previas. Solo se usan bloques de 15 sesiones ya vencidos antes del cierre, sin solapar y con el mismo perfil de mercado. Se exige un mínimo de 12 ejemplos, ganar al menos el 60 % de ellos y tener mejor retorno medio. Si falta alguna condición se mantiene el modelo anterior. Las reglas se han diseñado después de ver el histórico y aún no están validadas en tiempo real.</p></details></section>'
 }
-function signalLabel(s){
- const published=d.plan?.confirmed?.[d.date]
- const matches=['Adaptativo','Tendencia'].filter(m=>published?.[m]?.includes(s))
- if(matches.length)return 'Cierre · '+matches.join(' y ')
- return published?'Fuera del cierre':'Lista provisional'
-}
 function signalHint(route){
- const recorded=d.plan?.confirmed?.[d.date]?.[route]
- const day=date(d.date,true)
- if(recorded)return 'Lista confirmada de '+route+' del '+day+' · '+esc(recorded.join(' · '))+'. Solo se usa si ese cierre coincide con la fecha de señal de tu tramo.'
- if(d.stage==='Preapertura'||d.stage==='Último cierre')return 'Últimos precios del '+day+'. Sin lista confirmada para esa sesión. Consulta el calendario antes de interpretar este ranking.'
- return 'Lista provisional del '+day+'. Los precios y el volumen pueden cambiar hasta el cierre. La web espera al menos hasta las 16:20 de Nueva York para confirmar la lista. La edición de cierre está programada para las 23:17 de Madrid.'
+ const x=radarSignal(route)
+ return esc(route)+' · '+date(x.day,true)+' · '+esc(x.names.join(' · '))+'. '+radarExplanation(x)+' '+Plan.context(route,x.day,x.cash,x.pending)
 }

@@ -1,28 +1,69 @@
-// Portada y ficha rápida. Cada cifra deriva de la edición activa.
+// Portada. La selección publicada y las cotizaciones pueden tener fechas diferentes.
 let focusedSymbol='',view='',spanView='Desde 2024',compare='Tendencia'
-const viewField={Selección:'score',Tendencia:'trend',Giros:'turn',ETF:'score'}
+const viewField={Selector:null,Consenso:null,'Tendencia 10':null,'Selector defensivo':null,'Consenso defensivo':null,Adaptativo:'score',Tendencia:'trend',Giros:'turn',ETF:'score'}
+const radarModels=()=>Object.keys(viewField).filter(k=>!['Giros','ETF'].includes(k)).map(k=>k==='Tendencia 10'&&Plan.subscribed()&&Plan.strategy()==='Tendencia 12'?'Tendencia 12':k)
+const homeModel=()=>Plan.subscribed()?Plan.strategy():'Selector'
+function radarSignal(key){
+ const p=d.plan,advanced=!['Adaptativo','Tendencia'].includes(key)
+ const day=advanced&&d.stage==='Intradiaria'&&p?.days?.at(-1)<d.date?p.days.at(-1):d.date
+ const snap=p?.confirmed?.[day],raw=snap?.[key]??(key==='Tendencia 10'?snap?.['Tendencia 12']:null)
+ const locked=Array.isArray(raw)
+ const names=locked?raw:advanced?[]:p?.candidates?.[key]||(key==='Adaptativo'?d.picks:d.rows.slice().sort((x,y)=>y.trend-x.trend).slice(0,4).map(x=>x.s))
+ const cash=locked&&!names.length&&key.endsWith('defensivo')
+ const pending=!names.length&&!cash
+ const status=cash?'Liquidez':pending?'Pendiente':locked?'Cierre confirmado':'Provisional'
+ return {key,day,names,cash,pending,locked,advanced,status,rec:snap?.research}
+}
+function radarExplanation(x){
+ if(x.pending)return 'Falta la lista confirmada de este modelo. Se mostrará cuando se publique el cierre.'
+ if(x.cash)return 'SPY no superó su media de 200 sesiones. Este modelo mantiene en efectivo la nueva parte. Las posiciones anteriores conservan sus salidas.'
+ if(!x.locked)return 'La lista puede cambiar hasta que se confirme el cierre.'
+ const origin=x.rec?.sourceDay?' del '+date(x.rec.sourceDay):''
+ if(x.key.startsWith('Selector'))return x.rec?.row?.[5]?'Retroceso · Los dos candidatos más rezagados de las listas'+origin+'.':'Consenso · El Selector utiliza la clasificación conjunta de las listas'+origin+'.'
+ if(x.key.startsWith('Consenso'))return 'Combinación de las posiciones en los rankings de Adaptativo y Tendencia'+origin+'.'
+ if(x.advanced)return 'Los dos primeros de la lista de Tendencia'+origin+'.'
+ return x.key==='Tendencia'?'Avance a 20 y 60 sesiones ajustado por volatilidad.':'Clasificación conjunta de los cinco factores de Adaptativo.'
+}
+function radarTabs(){
+ const buttons=radarModels().map(k=>{
+  const x=radarSignal(k),mine=Plan.subscribed()&&Plan.strategy()===k
+  const label=x.pending||x.cash?x.status:x.names.length<=2?x.names.join(' · '):x.names.length+' valores'
+  return '<button type="button" data-view="'+k+'" aria-pressed="'+(k===view)+'" class="'+(k===view?'active':'')+'"><b>'+k+'</b><small>'+(mine?'Mi plan · ':'')+esc(label)+'</small></button>'
+ }).join('')
+ return '<div class="shead"><h2>En el radar</h2><div class="radarExplore"><span class="label">Explorar</span>'+toggle('view',['Giros','ETF'],view)+'</div></div><div class="radarModels" role="group" aria-label="Modelos">'+buttons+'</div>'
+}
 const factorNames={Tendencia:'impulso a 20 y 60 sesiones',Persistencia:'constancia del avance',Rotación:'liderazgo sectorial y aceleración',Retroceso:'corrección dentro de una tendencia',Aprendizaje:'patrones históricos del modelo estadístico'}
 function strength(r,high=true){
  return Object.entries(r.experts).sort((a,b)=>(high?-1:1)*(a[1]-b[1]))[0]
 }
 function focusPanel(r){
  let [key,pts]=strength(r),[weak,low]=strength(r,false)
- let prev=d.tracking.snapshots.at(-2)
- let alert=['Selección','Tendencia'].includes(view)?(d.plan?.confirmed?.[d.date]?.[view==='Selección'?'Adaptativo':'Tendencia']?.includes(r.s)?'Cierre registrado':'Lista orientativa'):'Vigilancia'
+ const stamp=radarModels().includes(view)?radarSignal(view):null
+ const alert=stamp?stamp.status+' · '+date(stamp.day):'Vigilancia'
  let a=[r.line,ref().line].map(y=>y.slice(-21)).map(v=>v.map(q=>q*100/v[0]))
- return '<div class="split"><div class="tag">En detalle · 20 sesiones</div>'+tag(alert,r.pick?'':'warn')+'</div><div class="split namebar"><h3>'+esc(r.name)+'</h3><span class="num">'+fmt(r.price,2)+' $</span></div>'+graph(a,d.dates.slice(-21),[r.s,d.ref])+
+ return '<div class="split"><div class="tag">En detalle · 20 sesiones</div>'+tag(alert,stamp?.locked?'':'warn')+'</div><div class="split namebar"><h3>'+esc(r.name)+'</h3><span class="num">'+fmt(r.price,2)+' $</span></div>'+graph(a,d.dates.slice(-21),[r.s,d.ref])+
  '<div class="split line"><small>Diferencia frente a SPY</small><span class="num '+(r.excess>=0?'up':'down')+'">'+signed(100*r.excess,2)+' pp</span></div><p class="note"><b class="gold">Mayor respaldo</b> · '+factorNames[key]+' ('+fmt(pts,0)+'/100). <br><b class="dim">Menor respaldo</b> · '+factorNames[weak]+' ('+fmt(low,0)+'/100).</p><button class="link" data-s="'+r.s+'">Abrir tesis, niveles y riesgos ↗</button>'
 }
 function board(){
- const f=viewField[view]
- const modelName=view==='Tendencia'?'Tendencia':'Adaptativo'
- const locked=d.plan?.confirmed?.[d.date]?.[modelName]||d.plan?.candidates?.[modelName]
- let a=['Selección','Tendencia'].includes(view)&&locked?.length?locked.map(pick).filter(Boolean):view==='Selección'?d.picks.map(pick):view==='ETF'?sectors('score').slice(0,5):d.rows.filter(r=>view!=='Giros'||(r.week>0&&r.week>r.month)).sort((a,b)=>b[f]-a[f]).slice(0,view==='Tendencia'?4:5)
- if(!a.some(x=>x.s===focusedSymbol))focusedSymbol=a[0]?.s
- let note={Selección:'Cinco activos · 15 sesiones · '+d.route,Tendencia:'Cuatro líderes por rentabilidad ajustada al riesgo',Giros:'Aceleración semanal tras tres semanas negativas',ETF:'ETF sectoriales mejor clasificados por el modelo'}[view]
- let body=a.map((r,j)=>'<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+(['Selección','Tendencia'].includes(view)&&modelName===Plan.strategy()&&j<Plan.limit()?'Top '+(j+1)+' · ':'')+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span><span class="opscore">'+fmt(r[f]*(f==='score'?1:100),1)+'<span class="track"><span style="width:'+r[f]*(f==='score'?1:100)+'%"></span></span></span></button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>').join('')
- return '<div class="section">'+head('En el radar',toggle('view',Object.keys(viewField),view).replace('>Selección<','>Adaptativo<'))+(['Selección','Tendencia'].includes(view)?'<p class="note">'+Plan.context(view==='Tendencia'?'Tendencia':'Adaptativo')+signalHint(view==='Tendencia'?'Tendencia':'Adaptativo')+'</p>':'')+'<div class="desk card"><div class="oplist"><div class="split"><span class="label">'+note+'</span>'+go('Radar','Todo el radar')+'</div><div class="opmain ophead label"><span>Activo</span><span class="opfactor">Mejor señal</span><span class="opspark">1 mes</span><span>5 días</span><span>Puntos</span></div>'+body+
- '<p class="note">Toca un activo para compararlo con SPY. Los puntos indican posición en el ranking. Las fechas de entrada están en Mi plan.</p></div><div id="focusbox">'+(a.length?focusPanel(pick(focusedSymbol)):'Sin giros detectados.')+'</div></div></div>'
+ if(!view)view=homeModel()
+ const model=radarModels().includes(view)?radarSignal(view):null
+ const f=viewField[view],mine=model&&Plan.subscribed()&&view===Plan.strategy()
+ const rows=model?model.names.map(pick).filter(Boolean):view==='ETF'?sectors('score').slice(0,5):d.rows.filter(r=>r.week>0&&r.week>r.month).sort((a,b)=>b.turn-a.turn).slice(0,5)
+ if(!rows.some(x=>x.s===focusedSymbol))focusedSymbol=rows[0]?.s||''
+ const note=model?view+' · '+model.status+' · '+date(model.day,true):view==='Giros'?'Aceleración semanal tras tres semanas negativas':'ETF sectoriales · Ranking de Adaptativo'
+ const hint=model?'<p class="note radarHint">'+radarExplanation(model)+' '+(model.day!==d.date?'Lista del último cierre. Precios del '+date(d.date)+'. ':'')+Plan.context(view,model.day,model.cash,model.pending)+'</p>':'<p class="note radarHint">Exploración del mercado · Esta vista no modifica las señales de tu plan.</p>'
+ const header='<div class="section">'+radarTabs()+hint
+ const missing=model?.names.filter(s=>!pick(s))||[]
+ const unavailable=missing.length?'<p class="note">Sin cotización en esta edición · '+esc(missing.join(' · '))+'</p>':''
+ const title='<div class="split"><span class="label">'+note+'</span>'+go('Radar','Todo el radar')+'</div>'
+ if(!rows.length)return header+'<div class="card radarEmpty">'+title+'<h3>'+(model?.cash?'Mantener en efectivo':model?.pending?'Esperando confirmación':model?'Faltan cotizaciones':'Sin resultados')+'</h3>'+unavailable+go('Plan','Ver mi calendario')+'</div></div>'
+ const body=rows.map(r=>{
+  const pos=model?model.names.indexOf(r.s)+1:0
+  const rank=model?'<span class="opscore">#'+pos+'</span>':'<span class="opscore">'+fmt(r[f]*(f==='score'?1:100),1)+'</span>'
+  return '<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+(mine&&pos<=Plan.limit()?'Mi Top · ':'')+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span>'+rank+'</button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>'
+ }).join('')
+ return header+'<div class="desk card"><div class="oplist">'+title+'<div class="opmain ophead label"><span>Activo</span><span class="opfactor">Factor destacado</span><span class="opspark">1 mes</span><span>5 días</span><span>'+(model?'Puesto':'Puntos')+'</span></div>'+body+unavailable+
+ '<p class="note">Toca un activo para compararlo con SPY. '+(model?'El puesto sigue el orden de '+view+'. La fecha de tu próxima entrada está en Mi plan.':'')+'</p>'+go('Plan','Ver mi plan')+'</div><div id="focusbox">'+focusPanel(pick(focusedSymbol))+'</div></div></div>'
 }
 function digest(){
  const v=index('^VIX'),tn=index('^TNX'),r=ref(),q=index('QQQ'),hy=index('HYG'),usd=index('EURUSD=X')
@@ -49,9 +90,9 @@ function samples(r){
 function thesis(r){
  let [k,high]=strength(r),[weak,low]=strength(r,false)
  return '<h3>Lectura de los modelos</h3><p class="note">Destaca por '+factorNames[k]+' ('+fmt(high,1)+'/100). El menor respaldo procede de '+factorNames[weak]+' ('+fmt(low,1)+'/100). '+reason(r)+'</p>'+
- '<div class="stats">'+stat('Percentil',fmt(r.score))+stat('Vol. anual',fmt(r.volatility*100)+' %')+stat('Beta 60 días',fmt(r.beta,2))+'</div>'+
- '<h4>Qué vigilar</h4><p class="note">'+(r.pick?'Caería fuera de la cesta si deja de figurar entre los cinco primeros.':'Su clasificación actual no entra entre los cinco primeros.')+' El mínimo de diez sesiones está a '+pc(r.support,2)+' (≈ '+fmt(r.price*(1+r.support),2)+' USD). '+(r.volatility>.5?'La volatilidad anualizada supera el 50 %. ':'')+'Los niveles son referencias y no activan órdenes.</p>'+
- samples(r)+'<h4 class="space">Desglose de la señal</h4><p class="note">Peso en el modelo y percentil del activo en cada estrategia.</p>'+Object.entries(r.experts).map(([k,x])=>'<div class="line split"><span>'+k+' <small> · '+fmt(100*d.weights[k])+' %</small></span><span class="score">'+fmt(x)+'<span class="track"><span style="width:'+x+'%"></span></span></span></div>').join('')+
+ '<div class="stats">'+stat('Percentil adaptativo',fmt(r.score))+stat('Vol. anual',fmt(r.volatility*100)+' %')+stat('Beta 60 días',fmt(r.beta,2))+'</div>'+
+ '<h4>Qué vigilar</h4><p class="note">El mínimo de diez sesiones está a '+pc(r.support,2)+' (≈ '+fmt(r.price*(1+r.support),2)+' USD). '+(r.volatility>.5?'La volatilidad anualizada supera el 50 %. ':'')+'Los niveles son referencias y no activan órdenes.</p>'+
+ samples(r)+'<h4 class="space">Factores de Adaptativo</h4><p class="note">Peso en el modelo y percentil del activo en cada estrategia.</p>'+Object.entries(r.experts).map(([k,x])=>'<div class="line split"><span>'+k+' <small> · '+fmt(100*d.weights[k])+' %</small></span><span class="score">'+fmt(x)+'<span class="track"><span style="width:'+x+'%"></span></span></span></div>').join('')+
  '<p class="note">El aprendizaje automático sitúa al activo en el percentil '+fmt(100*r.mlRank,0)+' por retorno relativo y '+fmt(100*r.mlHit,0)+' por posibilidad de terminar en positivo. Son posiciones en el ranking, no probabilidades.'+(r.delta!=null?' Cambio de '+signed(r.delta)+' puntos desde la edición anterior.':'')+'</p><div class="actions">'+go('Modelo','Ver validación')+'<a class="link" href="https://finance.yahoo.com/quote/'+encodeURIComponent(r.s)+'/">Cotización y noticias ↗</a></div>'
 }
 
