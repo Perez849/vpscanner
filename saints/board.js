@@ -16,7 +16,7 @@ function radarSignal(key,fromDay=''){
 }
 function radarExplanation(x){
  if(x.pending)return 'Falta la lista confirmada de este modelo. Se mostrará cuando se publique el cierre.'
- if(x.cash)return 'SPY no superó su media de 200 sesiones. Este modelo mantiene en efectivo la nueva parte. Las posiciones anteriores conservan sus salidas.'
+ if(x.cash)return 'SPY no superó su media de 200 sesiones. Si es tu fecha de decisión, el capital permanece en efectivo durante 15 sesiones.'
  if(!x.locked)return 'La lista puede cambiar hasta que se confirme el cierre.'
  const origin=x.rec?.sourceDay?' del '+date(x.rec.sourceDay):''
  if(x.key.startsWith('Selector')&&x.rec?.row?.[5]==null)return 'Pareja confirmada. Falta el detalle de la regla aplicada.'
@@ -103,7 +103,7 @@ function basketRisk(rows){
 function overview(x){
  const mine=Plan.subscribed()&&Plan.strategy()===x.key,names=selectedNames(x)
  const risk=basketRisk(names.map(pick))
- const msg=x.pending?'Falta la señal. El riesgo de esta cesta todavía no se puede calcular.':x.cash?'La nueva parte queda en efectivo. Otras partes pueden seguir invertidas.':!risk?'Faltan precios para calcular el riesgo de toda la cesta.':''
+ const msg=x.pending?'Falta la señal. El riesgo de esta cesta todavía no se puede calcular.':x.cash?'Esta señal deja el capital en efectivo durante el ciclo.':!risk?'Faltan precios para calcular el riesgo de toda la cesta.':''
  const stats=msg?'<p class="note">'+msg+'</p>':
   '<div class="stats">'+stat('Vol. anualizada',fmt(100*risk.vol,1)+' %')+stat('Peso por valor',fmt(100/names.length,1)+' %')+stat('Grupos',risk.groups)+'</div><p class="note">'+
   (risk.pair?'Mayor correlación entre '+risk.pair.names+' ('+fmt(risk.pair.corr,2)+'). ':names.length===1?'Un solo valor concentra toda la parte. ':'Correlación no disponible. ')+

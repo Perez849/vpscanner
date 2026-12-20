@@ -175,9 +175,9 @@ const Plan=(()=>{
  function status(cal){
   if(!cal)return ['Calendario pendiente','Comprueba la fecha del dispositivo y espera la siguiente edición.']
   const {upcoming:u,due,active,ready,stale}=cal
-  if(due)return ['Vence la parte '+due.part+' al cierre',esc(due.syms.join(' · '))+' · '+fullTime(due.exit)+'. Las otras partes conservan sus fechas.']
+  if(due)return ['Vence la cesta al cierre',esc(due.syms.join(' · '))+' · '+fullTime(due.exit)+'.']
   if(stale)return ['Faltan datos de cierre','Revisa las fechas de salida y espera la actualización antes de interpretar una entrada.']
-  if(u.parked)return ['Mantener en efectivo la parte '+u.part,'SPY no superó su media de 200 sesiones. Este turno no genera órdenes. Las otras partes conservan sus salidas.']
+  if(u.parked)return ['Mantener en efectivo','SPY no superó su media de 200 sesiones. Este ciclo no genera órdenes.']
   if(!u.syms&&!u.blocked&&!u.late&&u.signal<cal.today)return ['Sin lista confirmada del '+date(u.signal),'Si sigue faltando al abrir el '+date(u.entry)+', esta parte se queda en efectivo hasta su turno siguiente.']
   if(u.late)return ['Entrada omitida','El cierre anterior se registró después de esta apertura.']
   if(u.blocked)return ['Saldo insuficiente','La parte '+u.part+' no cubre los gastos de las órdenes.']
@@ -306,7 +306,7 @@ const Plan=(()=>{
    '<section class="card"><div class="split"><h3>Calendario de tu capital</h3>'+tag(usd(draft.cash)+' iniciales')+'</div>'+
    '<p class="note">Cada fila muestra una entrada y su vencimiento. El día de compra es la sesión 1. Horas de Madrid.</p>'+ledger([...active,...rows])+
    (same.length?'<p class="note gold">'+esc(same.join(', '))+' se repite. Cada compra mantiene su propia fecha de venta.</p>':'')+
-   '<p class="note">La lista se fija al cierre indicado y se mantiene hasta la apertura elegida. Una parte puede tener la siguiente lista preparada mientras sigue invertida. Su saldo se reutiliza solo después de vender. Si falta confirmación en la apertura, se omite esa entrada.</p>'+
+   '<p class="note">La lista se fija al cierre indicado y se mantiene hasta la apertura elegida. El saldo vuelve a estar disponible al vender. Si se repite un valor en la nueva cesta, la venta y la siguiente compra tienen comisión. Si falta confirmación en la apertura, se omite esa entrada.</p>'+
    (history.length?'<details><summary>Entradas anteriores · '+history.length+'</summary>'+ledger(history.slice().reverse())+'</details>':'')+'</section>'
  }
  function ranges(p){
@@ -459,19 +459,20 @@ const Plan=(()=>{
  }
  function allocation(p){
   const c=draft,s=sizing(c),u=p.cal?.upcoming
+  const cycle=u?.ticket!=null?2*count(u)*Costs.charge(u,u.ticket,Costs.spot(d.plan)):null
   if(err||!s.ok)return '<p class="warning" role="alert">'+(err||'Este reparto no cubre los gastos. Revisa las comisiones o elige menos partes.')+'</p>'
   const active=cfg.anchor&&!dirty()
   const dateMenu=p.options?'<label class="datepick">Cierre de selección<select id="startDay"><option value="">'+(cfg.anchor&&p.active&&!p.reset?'Mantener · '+date(p.active.upcoming.signal,true):'Primer cierre disponible')+'</option>'+p.options.filter(day=>at(p.fresh.days[p.fresh.days.indexOf(day)+c.lag],true)>Date.now()).map(day=>'<option value="'+day+'" '+(day===pickDay?'selected':'')+'>'+date(day,true)+'</option>').join('')+'</select></label>':''
   const changeText=p.reset?'Nuevo calendario con el capital indicado. '+(p.active.active.length?'Arranca después de la última venta pendiente. ':''):'El cambio se aplica desde la próxima entrada. Las posiciones anteriores mantienen sus condiciones.'
   if(advanced(c)&&!d.plan?.plus)return '<p>La suscripción estará disponible cuando se publique la primera edición completa.</p>'
-  const upcoming=u?.parked?'<p>Decisión del '+date(u.signal,true)+' · Sin órdenes. La parte '+u.part+' queda en efectivo.</p>':u?'<p>'+date(u.signal,true)+' · '+(u.syms?esc(u.syms.join(' · ')):'Lista pendiente')+'<br>Apertura '+fullTime(u.entry,true)+' · Salida '+fullTime(u.exit)+'</p>':'<p class="warning">Elige un cierre disponible.</p>'
+  const upcoming=u?.parked?'<p>Decisión del '+date(u.signal,true)+' · Sin órdenes. El capital queda en efectivo.</p>':u?'<p>'+date(u.signal,true)+' · '+(u.syms?esc(u.syms.join(' · ')):'Lista pendiente')+'<br>Apertura '+fullTime(u.entry,true)+' · Salida '+fullTime(u.exit)+'</p>':'<p class="warning">Elige un cierre disponible.</p>'
   const ctrl=active?'<div class="split"><span class="up">Plan suscrito</span><button type="button" class="link" data-plan="stop">Finalizar</button></div><button class="secondary" data-tab="Portada">Ver en Hoy →</button>':
    '<button type="submit" form="planform" data-open-date="'+(u?.entry||'')+'" class="primary" '+(!u||p.cal.stale?'disabled':'')+'>'+(cfg.anchor?'Actualizar mi suscripción':'Suscribir este plan')+'</button>'
   return '<section class="card signup"><div><div class="kicker">'+(active?'Suscripción activa':'Tu selección · vista previa')+'</div><h3>'+short(c)+'</h3>'+
    '<b>'+usd(c.cash)+' iniciales · '+(u?.parked?'Sin compra':u?.ticket!=null?count(u)+' × '+usd(u.ticket):'Saldo pendiente')+'</b>'+upcoming+
-   (advanced(c)?'<p class="note">'+usd(c.cash/2)+' de presupuesto inicial por valor, incluida la compra. Hasta la salida, las listas diarias no generan órdenes.</p>':'')+
+   (advanced(c)?'<p class="note">'+usd(c.cash/2)+' de presupuesto inicial por valor si hay entrada, comisión incluida. Las listas diarias entre dos decisiones no generan órdenes.</p>':'')+
    '<p class="note">En cada compra y cada venta se cobra el mayor entre el porcentaje y el mínimo. Se usa el EUR/USD de la sesión cuando está disponible y el último cambio en los demás casos. Estimación para próximas órdenes a '+fmt(Costs.spot(d.plan),4)+' $ por euro.'+(c.rate&&c.minEUR?' El mínimo se aplica hasta '+fmt(100*c.minEUR/c.rate,2)+' € por orden.':'')+'</p>'+
-   '<p class="note">Señal '+interval(c.parts)+' · '+(advanced(c)?'Hasta ':'')+s.orders+' órdenes por ciclo completo · '+usd(s.cost*c.parts)+' de gastos a precios constantes.</p>'+
+   '<p class="note">Señal '+interval(c.parts)+' · '+(u?.parked?'0 órdenes y 0 $ de gastos en este ciclo.':s.orders+' órdenes por ciclo completo · '+(c.parts===1&&cycle==null?'Gastos pendientes del saldo.':usd(c.parts===1?cycle:s.cost*c.parts)+' de gastos a precios y cambio constantes.'))+'</p>'+
    (cfg.anchor&&dirty()?'<p class="note gold">'+changeText+'</p>':'')+'</div><div>'+dateMenu+ctrl+
    '<p class="note">Seguimiento simulado en este navegador. Sin órdenes ni avisos externos.</p></div></section>'+
    (noticeText?'<p class="note gold" role="status">'+noticeText+'</p>':'')
@@ -669,7 +670,7 @@ const Plan=(()=>{
   if(e.target.id==='planrange'){span=e.target.value;historyStart='';redraw()}
   if(e.target.id==='plusPeriod'){plusPeriod=e.target.value;plusDay='';redraw();return}
   if(e.target.id==='plusDay'){plusDay=e.target.value;redraw();return}
-  if(e.target.id==='planParts'){draft.parts=Number(e.target.value);noticeText='';redraw();return}
+  if(e.target.id==='planParts'&&!advanced(draft)){draft.parts=Number(e.target.value);noticeText='';redraw();return}
   if(e.target.id==='entryLag'){
    draft.lag=Number(e.target.value)
    noticeText='Revisa la fecha de la lista, la apertura y el cierre de venta.'
@@ -713,7 +714,7 @@ const Plan=(()=>{
   if(plan){draft=proposal(cfg);pickDay='';err=''}
   if(routes.includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=1}
   if(limit&&Number.isInteger(+limit)&&+limit>=1&&+limit<=counts[draft.route])draft.limit=+limit===counts[draft.route]?0:+limit
-  if(modes.includes(+parts))draft.parts=+parts
+  if(!advanced(draft)&&modes.includes(+parts))draft.parts=+parts
   if(limit||parts){
    redraw()
    document.querySelectorAll?.('#planform [data-limit]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.limit===count(draft))))
