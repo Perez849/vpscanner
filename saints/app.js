@@ -69,7 +69,7 @@ function results(){
  let a=ordered().filter(r=>matches(query,r)&&(!onlyFav||watch.has(r.s))&&(!group||r.group===group)&&(filter==='Todo'||filter===r.kind||filter==='Selección'&&names.includes(r.s)))
  if(sort!=='model')a.sort((a,b)=>sort==='volatility'?a[sort]-b[sort]:(b[sort]??-999)-(a[sort]??-999))
  const missing=names.filter(s=>!pick(s))
- const note='<p class="note">'+esc(x.key)+' · '+x.status+' · '+date(x.day,true)+' · '+(names.length?esc(names.join(' · '))+'. ':'')+radarExplanation(x)+(missing.length?' Sin cotización para '+esc(missing.join(' · '))+'.':'')+'</p>'
+ const note='<p class="note">'+esc(x.key)+' · '+x.status+' · '+date(x.day,true)+' · '+(names.length?esc(names.join(' · '))+'. ':'')+radarExplanation(x)+(missing.length?' Sin cotización para '+esc(missing.join(' · '))+'.':'')+' '+(typeof Methods==='undefined'?'':Methods.guideLink(x.key,'Entender '+x.key))+'</p>'
  if(filter==='Selección'&&(x.pending||x.cash))return note
  return note+'<div class="split"><span class="tag">'+a.length+' activos</span><button class="link" data-action="reset">Limpiar filtros</button></div>'+list(a,true)
 }
@@ -119,7 +119,9 @@ function reason(r){
  let lead=r.excess>0?'supera a ':'queda por debajo de '
  return esc(r.name)+' '+lead+d.ref+' en '+fmt(Math.abs(r.excess)*100,2)+' puntos a 20 sesiones. Cotiza un '+fmt(100*Math.abs(r.above),1)+' % '+(r.above>0?'por encima':'por debajo')+' de la media de 50 sesiones. '+(r.turn>.75?'El impulso semanal está entre los más fuertes del universo.':r.turn<.25?'El impulso semanal se ha debilitado frente al ritmo mensual.':'La aceleración semanal está en la zona intermedia.')+' '+(r.rawflow>0?'Los cierres ponderados por volumen se concentran en la mitad superior del rango diario.':'La presión de volumen no confirma una acumulación clara.')
 }
-function detail(s){
+let assetContext={}
+function detail(s,source={}){
+ assetContext=source
  let r=pick(s)||index(s)
  if(!r)return
  asset=s
@@ -127,11 +129,16 @@ function detail(s){
  if(isStock){series.push(ref().line);labels.push(d.ref)}
  series=series.map(a=>a.slice(-periodAsset)).map(a=>a.map(v=>v*100/a[0]))
  
- const preferred=currentModel()
- const route=isStock&&!(section==='Portada'&&['ETF','Giros'].includes(view))&&radarSignal(preferred).names.includes(s)?preferred:null
- const snap=route?radarSignal(route):null
+ const preferred=source.sourceModel||currentModel()
+ const signal=radarSignal(preferred,source.origin)
+ const route=isStock&&(source.origin||!(section==='Portada'&&['ETF','Giros'].includes(view)))&&signal.names.includes(s)?preferred:null
+ const snap=route?signal:null
+ const fromPlan=!!source.origin
+ const limit=fromPlan?Number(source.count):section==='Plan'?Plan.sizing(Plan.budget()).k:undefined
  modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(snap?(snap.locked?'Cierre · ':'Provisional · ')+route:'Vigilancia',snap?.locked?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
- (isStock&&route?'<p class="note">'+signalHint(route)+'</p>':'')+
+ (fromPlan?'<p class="note">Cesta del '+date(source.origin,true)+' · '+esc(preferred)+'. Los precios y el perfil corresponden a la edición actual.</p>':'')+
+ (snap&&typeof Methods!=='undefined'?Methods.explain(snap,s,limit):'')+
+ (snap&&!fromPlan?'<p class="note">'+signalHint(route)+'</p>':'')+
  '<div class="stats">'+stat('Día',pct(r.day,2))+stat('5 sesiones',pct(r.week,2))+stat('20 sesiones',pct(r.month,2))+'</div>'+
  '<div class="split">'+toggle('range',['1S','1M','3M'],{6:'1S',21:'1M',64:'3M'}[periodAsset])+'<small>Base 100 · desliza sobre el gráfico</small></div><div class="chartbox">'+graph(series,dates,labels,true)+'<div class="chartoutput" id="readout"></div></div>'+
  (isStock?(r.price?'<div class="stats">'+stat('Último · USD',fmt(r.price,2))+stat('Media 50',fmt(r.average,2))+stat('Máx. 20 previas',fmt(r.resistance,2))+'</div>':'')+thesis(r,route,snap):'<p class="note">Última observación del '+date(r.date,true)+'. Fuente de precios · Yahoo Finance.</p>'))
@@ -178,13 +185,14 @@ document.addEventListener('click',e=>{
   }
   if(v.tab==='Seguimiento')Plan.openJournal(v.publicModel)
   if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.preview);route(v.tab);}
- if(v.s){periodAsset=21;detail(v.s)}
+ if(v.s){periodAsset=21;detail(v.s,v)}
  if(v.star){
   if(watch.has(v.star))watch.delete(v.star);else watch.add(v.star)
   try{localStorage.setItem('saints-watch',JSON.stringify([...watch]))}catch{}
   button.outerHTML=star(v.star)
   render()
  }
+ if(v.method)modal(Methods.guide(v.method))
  if(v.action==='search')search()
  if(v.action==='close')dialog.close()
  if(v.action==='csv')csv()
@@ -208,7 +216,7 @@ document.addEventListener('click',e=>{
   if(innerWidth<881)$('#focusbox').scrollIntoView({block:'nearest',behavior:'smooth'})
  }
  
- if(v.range){periodAsset={'1S':6,'1M':21,'3M':64}[v.range];detail(asset)}
+ if(v.range){periodAsset={'1S':6,'1M':21,'3M':64}[v.range];detail(asset,assetContext)}
  if(v.period){period={'1 día':'day','5 días':'week','20 días':'month'}[v.period];$('#heat').innerHTML=heat(section==='Portada'?7:100)}
 })
 document.addEventListener('input',e=>{
@@ -216,6 +224,7 @@ document.addEventListener('input',e=>{
  if(e.target.id==='find')$('#found').innerHTML=list(ordered().filter(r=>matches(e.target.value,r)).slice(0,12))
 })
 document.addEventListener('change',e=>{
+ if(e.target.id==='methodPicker'){modal(Methods.guide(e.target.value));$('#methodPicker').focus({preventScroll:true});return}
  if(e.target.id==='radarModel'){radarKey=e.target.value;reset();filter='Selección';render();return}
  if(e.target.id==='studyModel'){studyKey=e.target.value;studyDraft=studyKey===Plan.budget().route;studyStart='';render();return}
  if(e.target.id==='studyPeriod'){spanView=e.target.value;studyStart='';render();return}

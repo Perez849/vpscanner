@@ -5,7 +5,7 @@ global.addEventListener=()=>{}
 global.location={hash:''}
 global.window={SAINTS_EDITION:JSON.parse(fs.readFileSync('saints/latest.json'))}
 global.setInterval=()=>{};Date.now=()=>Date.parse(window.SAINTS_EDITION.stamp)
-for (const name of ['sky','delay','regime','board','strategies','plan','reading','app']) vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
+for (const name of ['sky','delay','regime','methods','board','strategies','plan','reading','app']) vm.runInThisContext(fs.readFileSync('saints/'+name+'.js','utf8'))
 vm.runInThisContext(`
 for(let t of tabs){
  section=t;render();console.log(t,main.innerHTML.length)
@@ -34,6 +34,40 @@ for (const k of Object.keys(viewField)){
  }
 }
 console.log('Todos los calendarios, comparadores y pestañas superados')
+`)
+vm.runInThisContext(`
+{
+ const ok=(q,name)=>{if(!q)throw Error('Guía · '+name)}
+ for(const k of radarModels()){
+  const page=Methods.guide(k),x=radarSignal(k)
+  ok(page.includes('Guía de los siete métodos')&&page.includes('Qué puede salir mal')&&!/NaN|undefined|Infinity/.test(page),k)
+  for(const s of x.names){
+   if(!pick(s))continue
+   view=k;section='Portada';focusedSymbol=s
+   ok(board().includes('¿Por qué '+s),k+' · portada')
+   detail(s)
+   ok(body.innerHTML.includes('¿Por qué '+s),k+' · ficha')
+  }
+ }
+ const day='2026-12-18',record=d.plan.confirmed[day]
+ if(record?.research?.sourceDay==='2026-12-07'&&record.Selector?.join()==='COST,DUK'&&record.Consenso?.join()==='COST,CRWD'){
+  const x=radarSignal('Selector',day),a=Methods.explain(x,'DUK')
+  ok(a.includes('DUK y no V')&&a.includes('n.º 3 de Tendencia')&&a.includes('8 dic'),'origen y comparación')
+  const b=Methods.explain(radarSignal('Consenso',day),'CRWD')
+  ok(b.includes('orden alfabético')&&b.includes('comparte grupo con COST'),'empate y grupo')
+  ok(Methods.explain(radarSignal('Tendencia 10',day),'PG').includes('y no DUK'),'lista de origen')
+  ok(Methods.trace({...x,names:['V','DUK']})===null,'respetar el registro')
+  ok(Methods.trace({...x,rec:null})===null,'no inventar una decisión')
+  const gate=radarSignal('Selector defensivo',day)
+  ok(gate.cash&&Methods.gate(gate).includes('efectivo'),'filtro defensivo')
+ }
+ const basic=radarSignal('Adaptativo')
+ if(basic.names.length>=2&&Methods.trace(basic)){
+  ok(Methods.explain(basic,basic.names[0],1).includes('y no '+basic.names[1]),'el Top acorta la lista')
+  ok(Methods.explain(basic,basic.names[1],1).includes('Queda fuera'),'posición fuera del Top')
+ }
+ console.log('Guía, fichas, listas de origen, empates, filtro defensivo y Top verificados')
+}
 `)
 vm.runInThisContext(`
 {

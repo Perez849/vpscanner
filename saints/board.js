@@ -3,12 +3,12 @@ let focusedSymbol='',view='',spanView='Desde 2024',compare='Tendencia'
 const viewField={Selector:null,Consenso:null,'Tendencia 10':null,'Selector defensivo':null,'Consenso defensivo':null,Adaptativo:'score',Tendencia:'trend',Giros:'turn',ETF:'week'}
 const radarModels=()=>Object.keys(viewField).filter(k=>!['Giros','ETF'].includes(k)).map(k=>k==='Tendencia 10'&&Plan.subscribed()&&Plan.strategy()==='Tendencia 12'?'Tendencia 12':k)
 const homeModel=()=>Plan.subscribed()?Plan.strategy():typeof Strategies==='undefined'?'Adaptativo':'Selector'
-function radarSignal(key){
+function radarSignal(key,fromDay=''){
  const p=d.plan,advanced=!['Adaptativo','Tendencia'].includes(key)
- const day=advanced&&d.stage==='Intradiaria'&&p?.days?.at(-1)<d.date?p.days.at(-1):d.date
+ const day=fromDay||(advanced&&d.stage==='Intradiaria'&&p?.days?.at(-1)<d.date?p.days.at(-1):d.date)
  const snap=p?.confirmed?.[day],raw=snap?.[key]
  const locked=Array.isArray(raw)&&(!advanced||Number.isFinite(Date.parse(snap?.research?.stamp)))
- const names=locked?raw:advanced?[]:p?.candidates?.[key]||(key==='Adaptativo'?d.picks||[]:[])
+ const names=locked?raw:advanced||fromDay?[]:p?.candidates?.[key]||(key==='Adaptativo'?d.picks||[]:[])
  const cash=locked&&!names.length&&key.endsWith('defensivo')
  const pending=!names.length&&!cash
  const status=cash?'Liquidez':pending?'Pendiente':locked?'Cierre confirmado':'Provisional'
@@ -42,8 +42,8 @@ function focusPanel(r){
  const stamp=radarModels().includes(view)?radarSignal(view):null
  const alert=stamp?stamp.status+' · '+date(stamp.day):'Vigilancia'
  let a=[r.line,ref().line].map(y=>y.slice(-21)).map(v=>v.map(q=>q*100/v[0]))
- return '<div class="split"><div class="tag">En detalle · 20 sesiones</div>'+tag(alert,stamp?.locked?'':'warn')+'</div><div class="split namebar"><h3>'+esc(r.name)+'</h3><span class="num">'+fmt(r.price,2)+' $</span></div>'+graph(a,d.dates.slice(-21),[r.s,d.ref])+
- '<div class="split line"><small>Diferencia frente a SPY</small><span class="num '+(r.excess>=0?'up':'down')+'">'+signed(100*r.excess,2)+' pp</span></div><p class="note"><b class="gold">Factor más alto</b> · '+factorNames[key]+' ('+fmt(pts,0)+'/100). <br><b class="dim">Factor más bajo</b> · '+factorNames[weak]+' ('+fmt(low,0)+'/100).</p><button class="link" data-s="'+r.s+'">Abrir tesis, niveles y riesgos ↗</button>'
+ return '<div class="split"><div class="tag">En detalle · 20 sesiones</div>'+tag(alert,stamp?.locked?'':'warn')+'</div><div class="split namebar"><h3>'+esc(r.name)+'</h3><span class="num">'+fmt(r.price,2)+' $</span></div>'+(stamp&&typeof Methods!=='undefined'?Methods.explain(stamp,r.s):'')+graph(a,d.dates.slice(-21),[r.s,d.ref])+
+ '<div class="split line"><small>Diferencia frente a SPY</small><span class="num '+(r.excess>=0?'up':'down')+'">'+signed(100*r.excess,2)+' pp</span></div>'+(stamp?'':'<p class="note"><b class="gold">Factor más alto</b> · '+factorNames[key]+' ('+fmt(pts,0)+'/100). <br><b class="dim">Factor más bajo</b> · '+factorNames[weak]+' ('+fmt(low,0)+'/100).</p>')+'<button class="link" data-s="'+r.s+'">Abrir ficha y niveles ↗</button>'
 }
 function boardContents(){
  if(!view)view=homeModel()
@@ -52,7 +52,7 @@ function boardContents(){
  const rows=model?model.names.map(pick).filter(Boolean):view==='ETF'?sectors('week').slice(0,5):d.rows.filter(r=>r.week>0&&r.week>r.month).sort((a,b)=>b.turn-a.turn).slice(0,5)
  if(!rows.some(x=>x.s===focusedSymbol))focusedSymbol=rows[0]?.s||''
  const note=model?view+' · '+model.status+' · '+date(model.day,true):view==='Giros'?'Aceleración semanal tras tres semanas negativas':'ETF sectoriales · Mayor rentabilidad a 5 sesiones'
- const hint=model?'<p class="note radarHint">'+radarExplanation(model)+' '+(model.day!==d.date?'Lista del último cierre. Precios del '+date(d.date)+'. ':'')+Plan.context(view,model.day,model.cash,model.pending)+'</p>':'<p class="note radarHint">Exploración del mercado · Esta vista no modifica las señales de tu plan.</p>'
+ const hint=model?'<p class="note radarHint">'+radarExplanation(model)+' '+(model.day!==d.date?'Lista del último cierre. Precios del '+date(d.date)+'. ':'')+Plan.context(view,model.day,model.cash,model.pending)+' '+(typeof Methods==='undefined'?'':Methods.guideLink(view,'Guía de los métodos'))+'</p>':'<p class="note radarHint">Exploración del mercado · Esta vista no modifica las señales de tu plan.</p>'
  const header='<div class="section">'+radarTabs()+hint
  const missing=model?.names.filter(s=>!pick(s))||[]
  const unavailable=missing.length?'<p class="note">Sin cotización en esta edición · '+esc(missing.join(' · '))+'</p>':''
@@ -64,7 +64,7 @@ function boardContents(){
   return '<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+(mine&&pos<=Plan.limit()?'Mi Top · ':'')+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span>'+rank+'</button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>'
  }).join('')
  return header+'<div class="desk card"><div class="oplist">'+title+'<div class="opmain ophead label"><span>Activo</span><span class="opfactor">Perfil del activo</span><span class="opspark">1 mes</span><span>5 días</span><span>'+(model?'Puesto':view==='ETF'?'1 día':'Giro')+'</span></div>'+body+unavailable+
- '<p class="note">Toca un activo para compararlo con SPY. '+(model?'El puesto sigue el orden de '+view+'. La fecha de tu próxima entrada está en Mi plan.':'')+'</p>'+go('Plan','Ver mi plan')+'</div><div id="focusbox">'+focusPanel(pick(focusedSymbol))+'</div></div></div>'
+ '<p class="note">Toca un activo para ver por qué se eligió y compararlo con SPY. '+(model?'El puesto sigue el orden de '+view+'. La fecha de tu próxima entrada está en Mi plan.':'')+'</p>'+go('Plan','Ver mi plan')+'</div><div id="focusbox">'+focusPanel(pick(focusedSymbol))+'</div></div></div>'
 }
 function digest(){
  const v=index('^VIX'),tn=index('^TNX'),r=ref(),q=index('QQQ'),hy=index('HYG'),usd=index('EURUSD=X')
@@ -162,7 +162,7 @@ function model(){
   '<p>'+(advanced?Strategies.explainer(route)+' Se usan listas de hace nueve sesiones.':route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
   '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+fmt(c.flat,2)+' $ + '+fmt(c.rate,3)+' % por orden · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · Salida al cierre de la sesión 15.</p>'+
   (advanced&&Plan.subscribed()&&Plan.savedTerms().lag===3&&(Strategies.routes.includes(Plan.savedTerms().route)||Plan.savedTerms().route==='Tendencia 12')?'<p class="note">Prueba al 100 % y D+1. La suscripción anterior conserva sus condiciones.</p>':'')+
-  '<div class="actions"><button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
+  '<div class="actions">'+Methods.guideLink(key,'Guía de los métodos')+'<button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
  if(a<first||a>=b)return intro+'<p class="note">Revisa la fecha de inicio.</p>'
  const curve=[100],book=[]
  const x=advanced?Strategies.simulate(p,c,a,b,route):Delay.portfolio(p,c,{start:p.days[a],end:p.days[b]},c.parts,c.lag,curve,book)

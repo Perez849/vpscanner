@@ -130,3 +130,33 @@
  #main .tools label{width:100%}
  #main .tools label select{flex:1}
 }
+
+/* Guía de métodos y motivos de cada selección */
+.methodLink{font-size:14px;line-height:1.55;text-align:left}
+#planform .methodLink{margin:0 0 12px}
+.choiceWhy,.methodExample{border:1px solid #37544a;border-radius:12px;padding:17px;margin:16px 0;background:#142e26;min-width:0}
+#focusbox .choiceWhy{background:#0d211d;padding:15px;margin-bottom:12px}
+.choiceWhy h4,.methodBook h4{font-size:17px;line-height:1.32;margin:0;color:var(--ink);font-weight:550}
+.choiceWhy p,.methodBook p{font-size:15px;line-height:1.58;margin:8px 0 12px;color:#c5d4ce}
+.choiceWhy summary,.methodBook summary{font-size:14px;color:var(--gold);line-height:1.45}
+.choiceWhy details,.methodBook details{border-top:1px solid var(--line);padding:11px 0}
+.methodBook label{display:flex;align-items:center;gap:12px;color:var(--dim);flex-wrap:wrap;font-size:14px}
+.methodBook select{flex:1;min-width:0;max-width:100%;font-size:16px}
+.methodBook .guideLead{font:400 25px/1.26 News,serif;color:var(--gold);margin:24px 0 13px}
+.methodBook h3{margin:24px 0 12px}
+.methodExample h3{margin:0 0 14px}
+.methodExample b,.methodExample .kicker{color:var(--gold)}
+.methodBook .lesson{display:grid;grid-template-columns:30px 1fr;gap:13px;border-top:1px solid var(--line);padding-top:17px}
+.lesson>span{display:grid;place-items:center;background:#28453c;color:var(--gold);width:29px;height:29px;font:14px var(--mono);border-radius:50%}
+.methodTable{max-width:100%;margin:12px 0;overflow:auto}
+.methodTable td,.methodTable th{font-size:12px;padding:9px 10px}
+.methodTable tr.prime td{color:var(--gold);background:#d7b5750b}
+.methodBook .actions{margin-top:16px;justify-content:space-between}
+#detail:has(.methodBook) .close{position:sticky;top:0;float:right}
+@media(max-width:600px){
+ .choiceWhy,.methodExample{padding:13px}
+ .methodBook .guideLead{font-size:22px}
+ .methodBook label select{flex-basis:100%}
+ .methodBook .lesson{gap:9px}
+ .methodTable td,.methodTable th{padding:8px 6px}
+}

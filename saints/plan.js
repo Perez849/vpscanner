@@ -169,7 +169,7 @@ const Plan=(()=>{
   return {active,options,fresh,c,reset:!!active&&!same,cal:calendar(data,c,now)}
  }
  const fullTime=(day,open=false)=>time(at(day,open))
- const names=syms=>syms.map(s=>pick(s)?'<button class="link" data-s="'+esc(s)+'">'+esc(s)+' ↗</button>':esc(s)).join(' · ')
+ const names=(syms,x)=>syms.map(s=>pick(s)?'<button type="button" class="link" data-s="'+esc(s)+'" data-origin="'+esc(x.signal)+'" data-source-model="'+esc(x.route)+'" data-count="'+x.syms.length+'">'+esc(s)+' ↗</button>':esc(s)).join(' · ')
  const short=x=>x.route+(legacy(x)?' · 75 % anterior':' · 100 %')+' · Top '+count(x)+' · '+label(x.parts)+' · D+'+(x.lag||1)
  function status(cal){
   if(!cal)return ['Calendario pendiente','Comprueba la fecha del dispositivo y espera la siguiente edición.']
@@ -245,14 +245,14 @@ const Plan=(()=>{
   const bought=active.filter(x=>x.entry===today)
   const canShow=ready&&!stale&&u.ticket!=null
   const x=recap(cal)
-  const symbols=t=>'<strong>'+esc(t.syms.join(' · '))+'</strong>'
+  const symbols=t=>'<strong title="'+esc(t.syms.join(' · '))+'">'+names(t.syms,t)+'</strong>'
   const title=due?'Vender al cierre de hoy':bought.length?'Entrada simulada en la apertura de hoy':canShow&&u.entry===today?'Comprar en la apertura de hoy':active.length?'Mantener · sin compra hoy':'Esperar · sin compra hoy'
   const source=canShow?'Lista fija del '+date(u.signal)+' · D+'+u.lag:'Cierre de selección · '+date(u.signal)
   const action=due?'<p>'+symbols(due)+' · Parte '+due.part+' · '+fullTime(due.exit)+'</p>':''
   const entered=bought.map(t=>'<p>'+symbols(t)+' · '+usd(t.ticket)+' por valor · Venta el '+fullTime(t.exit)+'.</p>').join('')
   const hold=active.filter(t=>t!==due&&t.entry!==today)
   const positions=hold.map(t=>'<p>Parte '+t.part+' · '+symbols(t)+' · Venta '+fullTime(t.exit)+'</p>').join('')
-  const next=u.parked?'<p>La parte '+u.part+' sigue en efectivo. SPY por debajo o en su media de 200 sesiones. Próxima revisión el '+date(cal.items[cal.items.indexOf(u)+1].signal,true)+'.</p>':canShow?symbols(u)+'<p>'+usd(u.ticket)+' por valor · Parte '+u.part+'<br>Venta '+fullTime(u.exit)+'</p>':
+  const next=u.parked?'<p>La parte '+u.part+' sigue en efectivo. SPY por debajo o en su media de 200 sesiones. Próxima revisión el '+date(cal.items[cal.items.indexOf(u)+1].signal,true)+'.</p>':canShow?symbols(u)+'<p>Toca un valor para ver por qué se eligió.</p><p>'+usd(u.ticket)+' por valor · Parte '+u.part+'<br>Venta '+fullTime(u.exit)+'</p>':
    '<p>'+(stale?'Falta una actualización de cierre. No hay señal operativa disponible.':u.blocked?'Saldo insuficiente para las comisiones.':u.ticket==null?'Esperar el saldo de la venta anterior.':u.signal<today?'Sin confirmación. Si falta al abrir se omite la compra.':'Esperar la lista definitiva. Se omite la compra si falta al abrir.')+'</p>'
   return '<section class="planstrip todayplan"><div class="daygrid"><div><div class="kicker">Mi plan suscrito · Simulación</div><b>'+title+'</b>'+action+entered+
    (hold.length>2?'<details><summary>'+hold.length+' partes en cartera</summary>'+positions+'</details>':positions)+
@@ -281,7 +281,7 @@ const Plan=(()=>{
      cell('Presupuesto',x.capital==null?'Saldo al vencer':usd(x.capital)+(x.settled!=null?'<small>Final '+usd(x.settled)+'</small>':''))+
      cell('Por activo',x.parked?'Sin orden':x.ticket==null?'Pendiente':count(x)+' × '+usd(x.ticket))+
      cell('Lista al cierre',date(x.signal))+cell('Apertura',x.parked?'—':fullTime(x.entry,true).replace(' Madrid',''))+
-     cell('Cierre 15',x.parked?'—':fullTime(x.exit).replace(' Madrid',''))+cell('Cesta',x.syms?names(x.syms):'—')+'</tr>'
+     cell('Cierre 15',x.parked?'—':fullTime(x.exit).replace(' Madrid',''))+cell('Cesta',x.syms?names(x.syms,x):'—')+'</tr>'
    }).join('')+'</tbody></table></div>'
  }
  function agenda(p){
@@ -298,9 +298,9 @@ const Plan=(()=>{
   const dates=u.parked?[['Filtro activado',date(u.signal,true)],['Turno en efectivo',date(u.entry,true)],['Siguiente decisión',date(rows[1].signal,true)]]:[['D+0 · Lista fija',fullTime(u.signal)],['D+'+u.lag+' · Compra',fullTime(u.entry,true)],['Venta al cierre 15',fullTime(u.exit)]]
   return '<section class="card planstatus" data-next-entry="'+u.entry+'"><div class="split"><div class="tag">'+(cfg.anchor&&!dirty()?'Plan activo · simulación':'Vista previa · sin aplicar')+'</div>'+tag(u.route,'warn')+'</div>'+
    '<h2>'+title+'</h2><p>'+note+'</p>'+reason+
-   (active.length?'<div class="nowbox"><div class="tag">Ya en cartera · seguimiento simulado</div>'+active.map(x=>'<div class="held"><div>'+names(x.syms)+'<small>'+esc(x.route)+' · Parte '+x.part+' · Sesión '+x.age+'/15'+(x.capital!=null?' · '+usd(x.capital):'')+'</small></div><div>Salida <br>'+fullTime(x.exit)+'</div></div>').join('')+'</div>':'')+
+   (active.length?'<div class="nowbox"><div class="tag">Ya en cartera · seguimiento simulado</div>'+active.map(x=>'<div class="held"><div>'+names(x.syms,x)+'<small>'+esc(x.route)+' · Parte '+x.part+' · Sesión '+x.age+'/15'+(x.capital!=null?' · '+usd(x.capital):'')+'</small></div><div>Salida <br>'+fullTime(x.exit)+'</div></div>').join('')+'</div>':'')+
    '<div class="tag">Próximo turno · Parte '+u.part+' de '+draft.parts+'</div><div class="plansteps">'+dates.map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('')+'</div>'+
-   (ready&&!stale?'<div class="allocation">'+u.syms.map(s=>'<div>'+names([s])+'<span>'+(u.ticket!=null?usd(u.ticket):'Pendiente')+'</span></div>').join('')+'</div>':'')+
+   (ready&&!stale?'<div class="allocation">'+u.syms.map(s=>'<div>'+names([s],u)+'<span>'+(u.ticket!=null?usd(u.ticket):'Pendiente')+'</span></div>').join('')+'</div>':'')+
    '<p class="note">'+(u.parked?'El saldo se conserva sin gastos.':u.ticket==null?'El importe de la renovación depende del saldo al vencimiento.':usd(u.capital)+' disponibles para '+count(u)+(count(u)===1?' activo de ':' activos de ')+usd(u.ticket)+' y '+usd(u.capital*risk(u)-count(u)*u.ticket)+' de gastos de compra.'+(legacy(u)?' En efectivo quedan '+usd(u.capital*.25)+'.':''))+'</p></section>'+
    '<section class="card"><div class="split"><h3>Calendario de tu capital</h3>'+tag(usd(draft.cash)+' iniciales')+'</div>'+
    '<p class="note">Cada fila corresponde a una parte de tu dinero. El día de compra es la sesión 1. Horas de Madrid.</p>'+ledger([...active,...rows])+
@@ -446,6 +446,7 @@ const Plan=(()=>{
    '<div class="strategybar"><div><div class="kicker">Personalizables</div>'+choices('strategy',[['Adaptativo','Adaptativo',''],['Tendencia','Tendencia','']],c.route)+'</div>'+
    (extra.length?'<div><div class="kicker">100 % por parte · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
    (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' El modelo parte de listas de hace nueve sesiones y fija la pareja al cierre. Compra en la apertura siguiente (D+1) con el 100 % de la parte que toca, gastos incluidos. Cada cinco sesiones otra parte recibe su propia pareja. Pueden coincidir los dos valores, uno o ninguno. Cada compra vence por separado al cierre de la sesión 15.</p>':'')+
+   (typeof Methods==='undefined'?'':Methods.guideLink(c.route,'Cómo funciona '+c.route+' · Guía de los métodos'))+
    '<div class="plancontrols simplecontrols" '+(advanced(c)?'style="display:none"':'')+'>'+
    '<label>Comprar en<select id="entryLag">'+Array.from({length:15},(_,j)=>'<option value="'+(j+1)+'" '+(c.lag===j+1?'selected':'')+'>D+'+(j+1)+' · '+(j+1)+'.ª apertura</option>').join('')+'</select></label>'+
    '<label>Reparto<select id="planParts">'+modes.map(n=>'<option value="'+n+'" '+(n===c.parts?'selected':'')+'>'+label(n)+'</option>').join('')+'</select></label>'+
