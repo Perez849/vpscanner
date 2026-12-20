@@ -67,7 +67,7 @@ def verify(old,new,plan):
         if isinstance(a,dict):
             return isinstance(b,dict) and all(k in b and contains(v,b[k]) for k,v in a.items())
         return a==b
-    for key in ('confirmedBaskets','fills','observations'):
+    for key in ('confirmedBaskets','fills','observations','rotation'):
         if not contains(old.get(key,{}),new.get(key,{})):
             raise ValueError('Modificación de un dato sellado en '+key)
     for day,signal in new['confirmedBaskets'].items():

@@ -163,6 +163,43 @@ def execution_data(plan,bars,previous):
                 if q.o>0 and q.c>0 and np.isfinite(q.o+q.c):
                     prices[sym]=[round(float(q.o)*1e6),round(float(q.c)*1e6)]
 
+def rotation_prices(plan,ledger,bars,stamp):
+    """Primera apertura observada y retorno ajustado entre aperturas consecutivas."""
+    from tracebook import origin
+    days=bars['SPY'].index
+    fx=bars.get('EURUSD=X')
+    tape=ledger.setdefault('rotation',{})
+    for i in range(1,len(days)):
+        entry=days[i]
+        signal=plan['confirmed'].get(days[i-1],{})
+        prior=plan['confirmed'].get(days[i-16],{}) if i>=16 else {}
+        new=signal.get('Selector',[])
+        old=prior.get('Selector',[])
+        if not (new or old):
+            continue
+        row=tape.setdefault(entry,dict(quotes={}))
+        if not row.get('fx') and fx is not None:
+            quotes=fx.c.loc[:entry].dropna()
+            if len(quotes) and quotes.iloc[-1]>0:
+                row['fx']=round(float(quotes.iloc[-1]),6)
+        for sym in sorted(set(new+old)):
+            prices=bars.get(sym)
+            if sym in row['quotes'] or prices is None or entry not in prices.index:
+                continue
+            q=prices.loc[entry]
+            if not (min(q.o,q.raw,q.c)>0 and np.isfinite(q.o+q.raw+q.c)):
+                continue
+            item=dict(open=round(float(q.o*q.raw/q.c),4),seen=stamp)
+            if sym in old:
+                start=days[i-15]
+                if start not in prices.index or not (prices.at[start,'o']>0):
+                    continue
+                item.update(start=start,ratio=float(q.o/prices.at[start,'o']))
+            row['quotes'][sym]=item
+            ledger.setdefault('observations',{}).setdefault(stamp,origin(stamp))
+    plan['rotation']=tape
+
+
 def main():
     path=ROOT/'ledger.json'
     # El registro ya existe en producción. Nunca reiniciarlo por una descarga parcial.
@@ -175,6 +212,7 @@ def main():
     from plus import attach, reserve
     attach(edition['plan'],ledger,edition['stamp'],bars)
     reserve(edition['plan'],bars)
+    rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
     verify(json.loads(original),ledger,edition['plan'])
     previous=json.loads((ROOT/'latest.json').read_text())['plan']
     execution_data(edition['plan'],bars,previous)

@@ -28,6 +28,24 @@ class Checks(unittest.TestCase):
         self.assertEqual(prices[41],{})
         self.assertEqual(plan['plus'][0],signal)
 
+    def test_rotation(self):
+        from copy import deepcopy
+        days=pd.bdate_range('2026-01-02',periods=17).strftime('%Y-%m-%d')
+        prices=pd.DataFrame(dict(o=range(100,117),c=100,raw=100),index=days)
+        bars={s:prices for s in ('SPY','X','Y','Z','EURUSD=X')}
+        plan=dict(confirmed={days[0]:dict(Selector=['X','Y']),days[15]:dict(Selector=['Y','Z'])})
+        ledger={}
+        rotation_prices(plan,ledger,bars,'a')
+        row=plan['rotation'][days[16]]['quotes']
+        self.assertEqual(set(row),{'X','Y','Z'})
+        self.assertEqual(row['X']['ratio'],116/101)
+        self.assertEqual(row['Y']['start'],days[1])
+        self.assertNotIn('ratio',row['Z'])
+        original=deepcopy(ledger)
+        prices.loc[days[16],'o']=222
+        rotation_prices(plan,ledger,bars,'b')
+        self.assertEqual(ledger,original)
+
     def test_journal(self):
         from tracebook import record_fills
         from copy import deepcopy
