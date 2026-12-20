@@ -1,6 +1,6 @@
 # Auditoría de The Many Saints of Wall St. · 19 de diciembre de 2026
 
-[Mi plan](https://perez849.github.io/vpscanner/#Plan) · [Registro](https://perez849.github.io/vpscanner/#Seguimiento) · [Ejecuciones](https://github.com/Perez849/vpscanner/actions/workflows/saints.yml)
+[Mi plan](https://perez849.github.io/vpscanner/#Plan) · [Registro](https://perez849.github.io/vpscanner/#Seguimiento) · [Ejecuciones](https://github.com/Perez849/vpscanner/actions/workflows/saints-editions.yml)
 
 ## Qué cambia
 
@@ -49,7 +49,7 @@ El seguimiento es una simulación. La web no recibe ejecuciones del bróker. No 
 
 ## Pruebas
 
-Desde la raíz, con las dependencias de la [automatización](../.github/workflows/saints.yml) y Node moderno, ejecutar lo siguiente.
+Desde la raíz, con las dependencias de la [automatización](../.github/workflows/saints-editions.yml) y Node moderno, ejecutar lo siguiente.
 
 ```bash
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python saints/test_model.py

@@ -1,6 +1,6 @@
 # The Many Saints of Wall St.
 
-[Portada](https://perez849.github.io/vpscanner/) · [Comparador](https://perez849.github.io/vpscanner/#Modelo) · [Ediciones](https://github.com/Perez849/vpscanner/actions/workflows/saints.yml)
+[Portada](https://perez849.github.io/vpscanner/) · [Comparador](https://perez849.github.io/vpscanner/#Modelo) · [Ediciones](https://github.com/Perez849/vpscanner/actions/workflows/saints-editions.yml)
 
 [Morning](https://perez849.github.io/vpscanner/#Mercados) reúne crónicas propias generadas por reglas a partir de las cotizaciones de Yahoo Finance y los cálculos del radar. Se conservan las últimas nueve ediciones y se sustituye la anterior si se repite la misma franja en la fecha de Madrid. Los datos del mercado estadounidense se comparan solo entre observaciones de la misma sesión. En la edición previa a la apertura, las lecturas nuevas de Asia, futuros y divisas requieren la fecha de Madrid de la edición. No se asignan causas a noticias ni se utilizan estos textos para puntuar activos. El escáner previo sigue disponible en [su propia página](https://perez849.github.io/vpscanner/scanner.html). No hay conexión al bróker. Los favoritos se guardan en el navegador.
 

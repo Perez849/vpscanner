@@ -159,7 +159,7 @@ function render(){
  $('#nav').innerHTML=navigation()
  tape()
  const stale=Plan.stale()
- main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Faltan datos de una sesión anterior o una edición de hoy. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model,Experimental:()=>Strategies.labPage()})[section]()
+ main.innerHTML=(stale?'<div class="warning">Última edición disponible · '+time(d.stamp)+'. Faltan datos de una sesión anterior o una edición de hoy. <a href="https://github.com/Perez849/vpscanner/actions/workflows/saints-editions.yml">Consultar actualización ↗</a></div>':'')+(['Plan','Seguimiento','Modelo'].includes(section)?myLinks():'')+({Portada:front,Plan:Plan.renderPage,Mercados:markets,Radar:radar,Seguimiento:tracking,Modelo:model,Experimental:()=>Strategies.labPage()})[section]()
 }
 function route(tab){
  if(dialog.open)dialog.close()

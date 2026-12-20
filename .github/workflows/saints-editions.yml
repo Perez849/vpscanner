@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, saints-wall-st]
-    paths: ['saints/*.py', '.github/workflows/saints.yml']
+    paths: ['saints/*.py', '.github/workflows/saints-editions.yml']
 permissions:
   contents: write
 concurrency:
