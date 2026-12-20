@@ -119,3 +119,14 @@
  .radarExplore>.label{display:none}
  .radarHint{font-size:13px;margin:12px 0}
 }
+
+#selectionRisk .line,.tools,#main .tools label{flex-wrap:wrap}
+#selectionRisk .line b{overflow-wrap:anywhere}
+#selectionRisk .stats .stat b{font-size:clamp(17px,2.1vw,25px)}
+#main .tools label{display:flex;align-items:center;gap:8px;max-width:100%;color:var(--dim)}
+#main .tools select{max-width:100%;min-width:0}
+@media(max-width:650px){
+ #selectionRisk .duo{grid-template-columns:1fr}
+ #main .tools label{width:100%}
+ #main .tools label select{flex:1}
+}

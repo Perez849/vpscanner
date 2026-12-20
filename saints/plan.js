@@ -9,7 +9,7 @@ const Plan=(()=>{
  const routes=['Adaptativo','Tendencia',...extra], modes=[1,3,15], counts={Adaptativo:5,Tendencia:4,'Tendencia 12':2}
  for(const k of extra)counts[k]=2
  const count=c=>Number.isInteger(c.limit)&&c.limit>0&&c.limit<counts[c.route]?c.limit:counts[c.route]
- const defaults={limit:0,lag:1,route:routes[0],parts:1,cash:10000,flat:1,rate:0.1,anchor:''}
+ const defaults={limit:0,lag:1,route:extra[0]||routes[0],parts:extra.length?3:1,cash:10000,flat:1,rate:0.1,anchor:''}
  const id='saints-plan-v1'
  let cfg={...defaults},saved=true,span='Desde 2024',historyStart=''
  try{
@@ -22,7 +22,7 @@ const Plan=(()=>{
   try{
    const next=JSON.parse(e.newValue)
    if(!validBackup(next))return
-   cfg=next;draft=proposal(cfg);pickDay='';err='';noticeText='Se actualizó el plan desde otra pestaña.'
+   openJournal();cfg=next;draft=proposal(cfg);pickDay='';err='';noticeText='Se actualizó el plan desde otra pestaña.'
    if(d){view='';render()}
   }catch{}
  })
@@ -104,9 +104,9 @@ const Plan=(()=>{
    const slot=((j-origin)%15)/step
    const snap=data.confirmed[signal]
    const stamp=advanced(v)?snap?.research?.stamp:snap?.stamp
-   const published=snap?.[v.route]??(v.route==='Tendencia 10'?snap?.['Tendencia 12']:null)
+   const published=snap?.[v.route]
    const raw=stamp&&Date.parse(stamp)<at(entry,true)?published?.slice(0,count(v)):null
-   const parked=advanced(v)&&raw?.length===0
+   const parked=advanced(v)&&v.route.endsWith('defensivo')&&raw?.length===0
    const syms=raw?.length?raw:null
    const mark=settlement(data,signal,entry,exit,syms,v)
    const capital=balances[slot]
@@ -290,7 +290,7 @@ const Plan=(()=>{
   const {upcoming:u,active,ready,stale,items}=cal
   const [title,note]=status(cal)
   const rec=advanced(u)?d.plan?.confirmed?.[u.signal]?.research:null
-  const reason=rec?'<p class="note">Listas de origen del '+date(rec.sourceDay,true)+' · Decisión del '+date(u.signal,true)+(u.route.startsWith('Selector')?' · '+(rec.row?.[5]?'Retroceso':'Consenso')+' (ventaja media del retroceso en 126 cestas vencidas '+pc(rec.row?.[4]||0,2)+')':'')+(u.route.endsWith('defensivo')?' · SPY '+(rec.row?.[3]?'por encima de':'en o por debajo de')+' la media de 200 sesiones':'')+'.</p>':''
+  const reason=rec?.sourceDay?'<p class="note">Listas de origen del '+date(rec.sourceDay,true)+' · Decisión del '+date(u.signal,true)+(u.route.startsWith('Selector')?' · '+(rec.row?.[5]?'Retroceso':'Consenso')+' (ventaja media del retroceso en 126 cestas vencidas '+pc(rec.row?.[4]||0,2)+')':'')+(u.route.endsWith('defensivo')?' · SPY '+(rec.row?.[3]?'por encima de':'en o por debajo de')+' la media de 200 sesiones':'')+'.</p>':''
   const rows=items.slice(items.indexOf(u),items.indexOf(u)+draft.parts)
   const history=items.filter(x=>x.state==='Cerrado'||x.state==='Omitido'||x.state==='Saldo pendiente'||(x.parked&&at(x.entry,true)<=Date.now())||(x.state==='Sin saldo'&&at(x.entry,true)<=Date.now()))
   const held=active.flatMap(x=>x.syms)
@@ -436,16 +436,6 @@ const Plan=(()=>{
   document.querySelector('#quotestrip').innerHTML=quote(j)
   document.querySelector('#scrub').value=j
  }
- function delayLink(){
-  if(advanced(draft))return '<section class="card space"><h3>'+draft.route+'</h3><p>'+Strategies.explainer(draft.route)+'</p>'+go('Plan','Comparar planes al 100 %')+'</section>'
-  const route=draft.route
-  const bounds=d.plan&&ranges(d.plan)[spanView]
-  const m=!err&&sizing(draft).ok&&d.plan?.entryPrices&&Delay.compare(d.plan,draft,bounds,3)
-  return '<section class="card space">'+head('La misma cesta, otra apertura',tag(route+' · Top '+count(draft)))+
-   '<p>La lista queda fijada al cierre D+0. En D+1 se compra en la primera apertura y en D+3 en la tercera. Cada compra se mantiene 15 sesiones.</p>'+
-   (m?'<div class="stats">'+stat('D+1 · media neta',pct(m.arms[0].mean,2))+stat('D+3 · media neta',pct(m.arms[2].mean,2))+stat('D+3 más barato',pc(m.arms[2].cheap))+'</div><p class="note">'+m.rows.length+' listas históricas solapadas · Gastos de Mi plan · Media por operación. La referencia de abajo usa la primera apertura y costes estándar.</p>':'')+
-   '<button class="link" data-tab="Plan" data-compare="cost">Comparar aperturas y número de valores en Mi plan ↗</button></section>'
- }
  function choices(field,values,selected){
   return '<div class="pchoices">'+values.map(([k,name,caption])=>'<button type="button" aria-pressed="'+(k===selected)+'" data-'+field+'="'+k+'">'+name+(caption?'<small>'+caption+'</small>':'')+'</button>').join('')+'</div>'
  }
@@ -491,7 +481,7 @@ const Plan=(()=>{
    (changed?'<button class="link" data-plan="discard">'+(legacy(cfg)?'Restablecer vista previa':'Deshacer')+'</button>':'')+'<button class="secondary" data-jump="allocation">'+(cfg.anchor?'Ver suscripción':'Ver mi selección')+' ↓</button></div>'
  }
  function publicRows(lag){
-  const p=calendarData(),days=calendar(p,{...defaults,lag})?.days||p.days
+  const p=calendarData(),days=calendar(p,{...defaults,route:routes[0],parts:1,lag})?.days||p.days
   const rows=[]
   for(const [signal,snap] of Object.entries(p.confirmed).reverse()){
    const i=days.indexOf(signal)
@@ -499,12 +489,12 @@ const Plan=(()=>{
    const entry=snap.entries?.[lag]||days[i+lag],exit=days[i+lag+14]
    for(const route of routes){
     if(extra.includes(route)){
-     if(lag!==1||!snap.research||Date.parse(snap.research.stamp)>=at(entry,true))continue
-     if(snap[route]?.length===0)rows.push({signal,entry,exit,route,lag,state:'Liquidez',parked:true})
+     if(lag!==1||!Number.isFinite(Date.parse(snap.research?.stamp)))continue
+     if(route.endsWith('defensivo')&&snap[route]?.length===0)rows.push({signal,entry,exit,route,lag,state:'Liquidez',parked:true})
     }
     for(const [j,s] of (snap[route]||[]).entries()){
      const x=p.fills?.[entry]?.[s]
-     const state=!entry?'Sin calendario':Date.parse(snap.stamp)>=at(entry,true)?'Omitido':Date.now()<at(entry,true)?'Previsto':x?.exit===exit&&exit?'Cerrado':exit&&Date.now()>=at(exit)?'Falta cierre':x?'En curso':'Falta apertura'
+     const state=!entry?'Sin calendario':Date.parse(extra.includes(route)?snap.research.stamp:snap.stamp)>=at(entry,true)?'Omitido':Date.now()<at(entry,true)?'Previsto':x?.exit===exit&&exit?'Cerrado':exit&&Date.now()>=at(exit)?'Falta cierre':x?'En curso':'Falta apertura'
      rows.push({signal,entry,exit,route,lag,state,rank:j+1,syms:[s]})
     }
    }
@@ -555,16 +545,24 @@ const Plan=(()=>{
   return '<div class="table scrollbook"><table><thead><tr><th>Valor · puesto</th><th>Modelo</th><th>Señal</th><th>Compra</th><th>Salida prevista</th><th>Apertura</th><th>Cierre</th><th>Bruto</th>'+(personal?'<th>Neto</th><th>Resultado</th>':'')+'<th>Estado</th><th>ID</th></tr></thead><tbody>'+
    operations(rows).map(r=>'<tr><td>'+esc(r.valor||'—')+(r.puesto?' · '+r.puesto:'')+'</td><td>'+esc(r.modelo)+' · D+'+r.demora+'</td><td>'+r.senal+'</td><td>'+(r.compra||'—')+'</td><td>'+(r.venta_prevista||'—')+'</td><td>'+value(r.apertura)+'</td><td>'+value(r.cierre)+'</td><td>'+(r.bruto_pct==null?'—':pct(r.bruto_pct/100,2))+'</td>'+(personal?'<td>'+(r.neto_pct==null?'—':pct(r.neto_pct/100,2))+'</td><td>'+value(r.beneficio_usd)+'</td>':'')+'<td>'+esc(r.estado)+'</td><td>'+esc(r.id)+'</td></tr>').join('')+'</tbody></table></div>'
  }
- let auditLag=0
+ let auditLag=0,auditModel=''
+ function openJournal(key){
+  auditModel=routes.includes(key)?key:''
+  auditLag=0
+ }
  function journal(){
-  const lag=auditLag||(legacy(cfg)?1:cfg.lag),rows=publicRows(lag),mine=personalRows()
+  const key=auditModel||(cfg.anchor?proposal(cfg).route:extra[0]||routes[0])
+  const fixed=extra.includes(key)
+  const lag=fixed?1:auditLag||(cfg.anchor&&cfg.route===key?cfg.lag:1)
+  const rows=publicRows(lag).filter(t=>key==='Todos'||t.route===key),mine=personalRows()
+  const picker='<label>Modelo <select id="auditModel">'+[...extra,...routes.slice(0,2),'Todos'].map(k=>'<option '+(key===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'
   const personal='<section class="card space"><div class="split"><h3>Mis operaciones simuladas · activas y archivadas</h3>'+go('Plan','Ver calendario')+'</div>'+
     (mine.length?traceTable(mine,true)+'<button class="link" data-log="mine">Mis operaciones en CSV ↓</button>':'<p class="note">Aquí aparecerá cada posición desde su apertura.</p>')+
     '<p class="note">Este historial es local. Antes de borrar datos o cambiar de dispositivo, guarda una copia con tus ajustes. Finalizar archiva el plan y deja de generar compras. Las posiciones abiertas al finalizar conservan su vencimiento teórico.</p>'+
     '<div class="actions"><button class="link" data-log="backup">Guardar copia JSON ↓</button>'+(!cfg.anchor&&!cfg.archive?.length?'<label class="link">Restaurar copia <input id="restorePlan" type="file" accept=".json"></label>':'')+'</div></section>'
-  return (saved?'':'<p class="warning">No se pudo guardar. Descarga una copia JSON antes de salir.</p>')+teaser()+(cfg.anchor?progress(calendar(calendarData(),cfg)):'')+personal+'<section class="card space"><div class="split"><h3>Señales confirmadas · planes de tres partes en D+1</h3><select id="auditLag" aria-label="Demora del registro">'+Array.from({length:15},(_,j)=>'<option value="'+(j+1)+'" '+(lag===j+1?'selected':'')+'>D+'+(j+1)+'</option>').join('')+'</select></div>'+
-   '<p class="note">Cada cierre conserva el orden original. Cada aparición cuenta por separado, incluso si un valor se repite. Son escenarios teóricos sin comisiones. Los precios se registran tras el cierre de la sesión y el retorno incluye ajustes por dividendos y desdoblamientos.</p>'+
-   traceTable(rows.slice(0,180),false)+'<p class="note">Últimas '+Math.min(rows.length,180)+' de '+rows.length+' señales por demora. El archivo incluye todo el registro desde la primera confirmación.</p><button class="link" data-log="all">Todas las señales · D+1 a D+15 en CSV ↓</button></section>'
+  return (saved?'':'<p class="warning">No se pudo guardar. Descarga una copia JSON antes de salir.</p>')+teaser()+(cfg.anchor?progress(calendar(calendarData(),cfg)):'')+personal+'<section class="card space"><h3>Señales confirmadas · '+key+'</h3><div class="tools">'+picker+'<select id="auditLag" '+(fixed?'disabled ':'')+' aria-label="Demora del registro">'+Array.from({length:fixed?1:15},(_,j)=>'<option value="'+(j+1)+'" '+(lag===j+1?'selected':'')+'>D+'+(j+1)+'</option>').join('')+'</select></div>'+
+   '<p class="note">'+(key==='Todos'&&lag>1?'Para esta demora solo hay registros de Adaptativo y Tendencia. ':'')+'Cada cierre conserva la lista completa y el orden original. Cada aparición cuenta por separado, incluso si un valor se repite. Son escenarios teóricos sin comisiones. Los precios se registran tras el cierre de la sesión y el retorno incluye ajustes por dividendos y desdoblamientos.</p>'+
+   traceTable(rows.slice(0,180),false)+'<p class="note">Últimas '+Math.min(rows.length,180)+' de '+rows.length+' registros de esta vista. La descarga incluye todos los modelos y sus demoras disponibles.</p><button class="link" data-log="all">Todas las señales · D+1 a D+15 en CSV ↓</button>'+(key==='Adaptativo'&&d.tracking?.positions?.length?'<button class="link" data-action="csv">Archivo de Adaptativo · valores únicos en CSV ↓</button>':'')+'</section>'
  }
  function validBackup(c){
   const dateOK=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))
@@ -584,7 +582,7 @@ const Plan=(()=>{
    const copy=JSON.parse(await file.text())
    if(copy.format!=='saints-local-2'||!validBackup(copy.plan))throw Error()
    if(!confirm('¿Restaurar en este navegador la simulación y los ajustes de la copia?'))return
-   cfg=copy.plan;draft=proposal(cfg);pickDay='';err='';save();render()
+   openJournal();cfg=copy.plan;draft=proposal(cfg);pickDay='';err='';save();render()
    if(!saved)alert('No se pudo guardar la copia en el navegador.')
   }catch{alert('Copia incompatible o dañada. Revisa el archivo JSON.')}
  }
@@ -655,12 +653,13 @@ const Plan=(()=>{
   }
   cfg={...p.c,subscribed:cfg.anchor?cfg.subscribed:new Date(Date.now()).toISOString(),uid:cfg.anchor?(cfg.uid||'local'):(globalThis.crypto?.randomUUID?.()||String(Date.now()))}
   save()
-  draft=proposal(cfg);pickDay='';view='';focusedSymbol=''
+  openJournal();draft=proposal(cfg);pickDay='';view='';focusedSymbol=''
   noticeText=!saved?'No se pudo guardar. Exporta una copia desde Seguimiento.':'Plan aplicado. La portada y las próximas señales siguen este calendario en este navegador.'
   if(saved&&typeof history!=='undefined'&&typeof history.pushState==='function')route('Portada')
   else {render();scrollTo(0,0)}
  })
  document.addEventListener('change',e=>{
+  if(e.target.id==='auditModel'){auditModel=e.target.value;auditLag=0;render();document.querySelector('#auditModel')?.focus();return}
   if(e.target.id==='auditLag'){auditLag=Number(e.target.value);render();return}
   if(e.target.id==='restorePlan'){restore(e.target.files[0]);return}
   if(e.target.id==='planrange'){span=e.target.value;historyStart='';redraw()}
@@ -716,8 +715,18 @@ const Plan=(()=>{
    document.querySelectorAll?.('#planform [data-limit]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.limit===count(draft))))
   }else render()
  })
- function enter(compare=false){
-  if(compare){draft.lag=1;span=spanView;historyStart=''}
+ function studyDates(route){
+  return advanced({route})?{period:plusPeriod,start:plusDay}:{period:span,start:historyStart}
+ }
+ function enter(route){
+  if(routes.includes(route)&&route!==draft.route&&!err){
+   draft={...draft,route,parts:extra.includes(route)?3:1,lag:1,limit:0}
+   pickDay='';noticeText=''
+  }
+  if(route&&route===draft.route){
+   if(advanced(draft)){plusPeriod=spanView;plusDay=studyStart}
+   else{span=ranges(d.plan)[spanView]?spanView:'Desde 2024';historyStart=studyStart}
+  }
  }
  function refresh(){
   if(!d||document.hidden||dialog.open)return
@@ -736,5 +745,5 @@ const Plan=(()=>{
  }
  if(typeof window!=='undefined')setInterval(refresh,60000)
  document.addEventListener('visibilitychange',refresh)
- return {renderPage,teaser,recap,subscribed:()=>!!cfg.anchor,stale,journal,operations,publicRows,personalRows,validBackup,calendar,test,sizing,at,enter,delayLink,context,limit:()=>count(cfg),strategy:()=>cfg.route,budget:()=>({...cfg,...(!err?draft:{})})}
+ return {savedTerms:()=>({...cfg}),ranges,openJournal,renderPage,teaser,recap,subscribed:()=>!!cfg.anchor,stale,journal,operations,publicRows,personalRows,validBackup,calendar,test,sizing,at,enter,studyDates,context,limit:()=>count(cfg),strategy:()=>cfg.route,budget:()=>({...cfg,...(!err?draft:{})})}
 })()

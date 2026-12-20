@@ -183,12 +183,12 @@ const Strategies=(()=>{
   return '<section class="card race"><div class="split charttitle"><h3>100 % por parte · D+1</h3><div class="actions">'+menu+'</div></div><div class="racegrid"><div>'+chart+'</div><div class="topgrid"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+cells+'</tbody></table><p class="note">Toca un modelo para ver su calendario. Rentabilidad acumulada desde el '+date(p.days[a],true)+' hasta el '+date(p.days[b],true)+'.</p></div></div>'+
    '<div class="picked"><div><small>Saldo simulado</small><b>'+money(x.net)+'</b></div><div><small>'+(b-a>=252?'Anualizada':'En el periodo')+'</small><b>'+pc(b-a>=252?(1+x.total)**(252/(b-a))-1:x.total)+'</b></div><div><small>Frente a SPY</small><b>'+signed((x.total-spy.total)*100)+' pp</b></div><div><small>Cestas positivas</small><b>'+x.wins+' / '+x.closed+'</b></div><div><small>En efectivo</small><b>'+x.cashTurns+' turnos</b></div></div>'+
    '<p class="note">Se incluyen las posiciones abiertas a valor neto de venta. Los gastos reflejan órdenes ya efectuadas. SPY se mantiene sin comisiones. '+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':'')+'Los importes admiten fracciones. Las posiciones repetidas pueden concentrar el riesgo. Rentabilidad anualizada con 252 sesiones. Sin impuestos, cambio ni deslizamiento adicional. El universo actual tiene sesgo de supervivencia.</p>'+repeats(x)+stability(p,c,a,b,routes)+history(p,x)+'</section>'+
-   '<details class="card simulation"><summary>Rentabilidad por años y validación histórica</summary><div class="table"><table><thead><tr><th>Año</th><th>'+c.route+'</th><th>SPY</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+years+'</tbody></table></div><p class="note">Cada año reinicia el capital y el calendario. Último año parcial. La gráfica superior mantiene una única cuenta continua.</p>'+evidence()+'</details>'
+   '<details class="card simulation"><summary>Rentabilidad por años y validación histórica</summary><div class="table"><table><thead><tr><th>Año</th><th>'+c.route+'</th><th>SPY</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+years+'</tbody></table></div><p class="note">Cada año reinicia el capital y el calendario. Último año parcial. La gráfica superior mantiene una única cuenta continua.</p>'+evidence(c.route)+'</details>'
  }
- function evidence(){
-  return '<p class="note">La comparación mantiene la regla original de selección y cambia la ejecución a la primera apertura. El Selector compara las dos reglas con sus últimas 126 cestas de referencia vencidas, simuladas con la demora original de tres sesiones. Cada parte activa utiliza el 100 % de su saldo, gastos incluidos. Resultados hipotéticos sobre el universo actual. Consulta Experimental para comparar el riesgo de modificar la exposición.</p>'
+ function evidence(key){
+  return '<p class="note">La comparación mantiene la regla original de selección y cambia la ejecución a la primera apertura. '+(key.startsWith('Selector')?'Para elegir la regla, el Selector compara las últimas 126 cestas vencidas de cada alternativa, simuladas con tres sesiones de demora. La compra del plan se simula en D+1. ':'')+'Cada parte activa utiliza el 100 % de su saldo, gastos incluidos. Resultados hipotéticos sobre el universo actual. Consulta Experimental para comparar el riesgo de modificar la exposición.</p>'
  }
- let base=routes[3],portion=50,period='Desde 2020'
+ let base='',portion=50,period='Desde 2020'
  function change(el){
   if(el.id==='labBase')base=el.value
   else if(el.id==='labShare')portion=Number(el.value)
@@ -212,6 +212,7 @@ const Strategies=(()=>{
    '<p class="note">La primera cifra indica qué pasaría si hubiera una decisión ese día. La prueba no cambia tu suscripción ni tiene en cuenta el porcentaje de refugios. Las reglas se han elegido después de observar datos históricos y pueden fallar.</p>'+history(p,vary)+'</section>'
  }
  function labPage(){
+  if(!base)base=homeModel().startsWith('Consenso')?routes[4]:routes[3]
   const p=d.plan,c=Plan.budget(),last=p.days.length-1
   const heading=title('Exposición y refugios','Dos pruebas independientes. Compara cuánto invertir en cada turno y qué hacer con el efectivo de un turno defensivo. Ninguna cambia tu suscripción.')
   let end=last
@@ -242,5 +243,5 @@ const Strategies=(()=>{
     '<p class="note">Cada cinco sesiones se revisa una de tres partes. Se exige rentabilidad positiva a 63 y 126 sesiones. Gana la media de ambas dividida por la volatilidad anualizada de las últimas 63 sesiones. Sin candidato, se conserva efectivo. Acciones a la apertura de D+1. Solo si el filtro deja la parte en efectivo, el refugio puede entrar al cierre de D+1. Venta de ambos al cierre de la sesión 15. Se pagan ambas órdenes incluso si se repite el activo. Precios ajustados en USD, sin impuestos, cambio de moneda ni deslizamiento adicional. Oro, renta fija y materias primas también pueden perder valor.</p></section>'+
     '<section class="card space"><h3>Año a año · reiniciando la cartera</h3><div class="table"><table><thead><tr><th>Año</th><th>Efectivo</th><th>Refugios</th><th>Diferencia</th><th>Caída de ambos</th></tr></thead><tbody>'+annual+'</tbody></table></div><p class="note">Último año parcial. Prueba exploratoria. Cambiar parámetros después de ver los resultados aumenta el riesgo de sobreajuste.</p></section>'
  }
- return {routes,panel,picks,rank,dynamic,simulate,benchmark,explainer,labPage,change}
+ return {periods,history,routes,panel,picks,rank,dynamic,simulate,benchmark,explainer,labPage,change}
 })()

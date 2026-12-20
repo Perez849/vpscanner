@@ -59,13 +59,58 @@ vm.runInThisContext(`
    verify(body.innerHTML.includes('Cierre · '+k),k+' · ficha')
   }
  }
+ // Aislar el modelo en cada pantalla, incluso al cambiar de pestaña sin recargar.
+ Plan.limit=()=>5
+ for(const key of radarModels()){
+  Plan.strategy=()=>key
+  section='Portada';view=key
+  const screen=front()
+  verify(screen.includes('Riesgo e historial · '+key)&&!screen.includes('selección adaptativa'),key+' · riesgo')
+  const risk=screen.split('id="selectionRisk"')[1]
+  verify(record[key].length?risk.includes(record[key].join(' · ')):risk.includes('efectivo')&&!risk.includes('Vol. anualizada'),key+' · cesta')
+  section='Mercados';marketPage='Mercados'
+  verify(markets().includes('data-tab="Modelo">'+key+' '),key+' · Morning')
+  section='Radar';radarKey=key;filter='Selección'
+  const html=results()
+  verify(!/NaN|undefined|Infinity/.test(html),key+' · radar')
+  verify(Array.from(html.matchAll(/data-s="([^"]+)"/g),x=>x[1]).join()===record[key].join(),key+' · lista')
+  if(record[key].length){
+   verify(ordered()[0].s===record[key][0],key+' · búsqueda')
+   detail(ordered()[0].s)
+   verify(body.innerHTML.includes('Puesto · '+key),key+' · puesto')
+   verify(body.innerHTML.includes('Factores de Adaptativo')===(key==='Adaptativo'),key+' · ficha aislada')
+  }
+  section='Seguimiento';Plan.openJournal(key)
+  const log=tracking()
+  verify(log.includes('Señales confirmadas · '+key+'<')&&!log.includes('Archivo auxiliar'),key+' · historial')
+  section='Modelo';studyKey=key;spanView='Desde 2024'
+  const test=model()
+  verify(test.includes(key+' frente a SPY')&&!/NaN|undefined|Infinity/.test(test),key+' · prueba histórica')
+  verify(test.includes('Tramos del adaptativo')===(key==='Adaptativo'),key+' · referencia')
+ }
+ section='Portada';view='Tendencia';Plan.strategy=()=>view;Plan.limit=()=>1
+ const solo=board().split('id="selectionRisk"')[1]
+ verify(solo.includes('PG')&&!solo.includes('REGN')&&!solo.includes('Mayor correlación'), 'Top 1')
+ verify(!basketRisk([pick('PG'),null]),'Sin cotizaciones no hay riesgo parcial')
+ const series=Array.from({length:61},(_,i)=>100+i%2)
+ const same=basketRisk([{s:'a',line:series},{s:'b',line:series}])
+ verify(Math.abs(same.pair.corr-1)<1e-8&&same.vol>0,'Correlación')
+ for(const v of ['ETF','Giros']){view=v;verify(!board().includes('selectionRisk'),v+' exploración')}
+ view='Selector';Plan.limit=()=>2
+ const before=d.plan.days.at(-2),prev=d.plan.confirmed[before]
+ d.plan.confirmed[before]={Selector:['COST','CRWD'],research:record.research}
+ verify(board().includes('Aparecen DUK. Dejan la lista CRWD'),'Cambios del mismo modelo')
+ if(prev)d.plan.confirmed[before]=prev
+ else delete d.plan.confirmed[before]
+ Plan.openJournal();studyKey='';radarKey='';filter='Todo'
+ console.log('Siete modelos · riesgo, Morning, Radar, búsqueda, fichas, historial y resultados verificados')
  Object.assign(Plan,saved)
  view='Selector'
  d.date=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)
  d.stage='Intradiaria'
  verify(board().includes('Lista del último cierre')&&board().includes('data-focus="DUK"'),'Intradiaria')
  delete record.Selector
- verify(!board().includes('data-focus=')&&board().includes('Esperando confirmación'),'Pendiente sin sustitución')
+ verify(!board().includes('data-focus=')&&!board().includes('Vol. anualizada')&&board().includes('Esperando confirmación'),'Pendiente sin sustitución')
  console.log('Radar · siete modelos, fichas, orden, liquidez, intradía y falta de señal verificados')
 }
 `)

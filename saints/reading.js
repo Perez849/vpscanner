@@ -22,8 +22,7 @@ function hero(){
 }
 function front(){
  if(!view)view=homeModel()
- return (Plan.subscribed()?Plan.teaser()+hero():hero()+Plan.teaser())+'<section id="board">'+board()+'</section>'+
- '<details class="moreinfo"><summary>Riesgo e historial de la selección adaptativa</summary>'+changes()+overview()+'</details>'
+ return (Plan.subscribed()?Plan.teaser()+hero():hero()+Plan.teaser())+'<section id="board">'+board()+'</section>'
 }
 function reading(){
  const archive=[...(d.briefs||[])].reverse()
