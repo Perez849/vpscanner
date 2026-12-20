@@ -39,9 +39,9 @@ const muted=M.simulate(fixture2,{cash,flat,rate},200,220,'Selector defensivo')
 assert.equal(muted.net,cash);assert.equal(muted.orders,0)
 const mixed=M.simulate(fixture2,{cash,flat,rate},200,220,'Selector defensivo',.5)
 assert.equal(mixed.book[0].items[0].sym,'GLD')
-assert.equal(mixed.book[0].items[0].amount,2000)
+assert.equal(mixed.book[0].items[0].amount,6000)
 assert.equal(mixed.book[0].items[0].open,301)
-assert.equal(mixed.book[0].value,2000+2000*315/301)
+assert.equal(mixed.book[0].value,6000+6000*315/301)
 p.days=p.days.slice(0,start+1);p.confirmed={[day]:snap};p.fills={};fixture.date=day
 for(const route of ['Selector','Selector defensivo']){
  delete memory[key]
@@ -49,21 +49,21 @@ for(const route of ['Selector','Selector defensivo']){
  u.event.click[0]({target:{closest:()=>({dataset:{strategy:route}})}})
  assert.match(u.html(),/data-open-date="2026-12-21"/)
  assert.doesNotMatch(u.html(),/NaN|undefined|Infinity/)
- for(const [k,v] of Object.entries({cash,rate,flat}))u.doc.querySelector('#budget-'+k).value=v
+ for(const [k,v] of Object.entries({cash,rate,flat,minEUR:0}))u.doc.querySelector('#budget-'+k).value=v
  u.doc.querySelector('[data-open-date]').dataset.openDate=entry
  u.event.submit[0]({target:{id:'planform'},submitter:{hasAttribute:()=>true},preventDefault(){}})
  const conf=JSON.parse(memory[key]),v=browser('#Portada')
- assert.equal(conf.route,route);assert.equal(conf.lag,1);assert.equal(conf.parts,3)
+ assert.equal(conf.route,route);assert.equal(conf.lag,1);assert.equal(conf.parts,1)
  assert.ok(v.plan.validBackup(conf));assert.equal(v.plan.strategy(),route)
  const first=v.plan.calendar(p,conf,now).upcoming
  if(route==='Selector'){
-  assert.match(v.html(),/PG · REGN/);assert.equal(first.ticket,2000)
+  assert.match(v.html(),/PG · REGN/);assert.equal(first.ticket,6000)
   p.fills[entry]=Object.fromEntries(snap.Selector.map(s=>[s,{exit,gross:.1,sealed:exit+'T22:00Z'}]))
   const cal=v.plan.calendar(p,conf,Date.parse('2027-01-15T08:00Z'))
-  assert.equal(cal.items[0].settled,4400);assert.equal(cal.items[3].capital,4400)
+  assert.ok(Math.abs(cal.items[0].settled-13200)<1e-8);assert.equal(cal.items[1].capital,cal.items[0].settled)
  }else{
   assert.match(v.html(),/Sin compra/);assert.equal(first.ticket,null);assert.equal(first.state,'Liquidez')
-  assert.equal(v.plan.calendar(p,conf,now).items[3].capital,4000)
+  assert.equal(v.plan.calendar(p,conf,now).items[1].capital,12000)
  }
 }
 const old={cash,flat,rate,parts:3,lag:3,anchor:day,route:'Selector'}
@@ -89,3 +89,19 @@ assert.equal(q.active.map(x=>x.exit).join(','),'2027-01-12,2027-01-20,2027-01-27
 snap.research.stamp='2026-12-21T15:00Z'
 assert.equal(prior.plan.calendar(p,c,Date.parse('2026-12-21T16:00Z')).items[0].state,'Omitido')
 console.log('Cinco curvas, rotación, liquidez, saldo retenido, suscripción y recarga verificados')
+// Cada orden paga su propio mínimo y al vender se usa el tipo de la salida.
+const actual={cash:20000,parts:1,flat:0,rate:.2,minEUR:23,route:'Selector',lag:1}
+const px=Array.from({length:216},()=>({X:[100e6,100e6],Y:[100e6,100e6]}))
+px[215]={X:[100e6,200e6],Y:[100e6,80e6]}
+const data16={entryPrices:px,plus:[],eurUsd:Array(216).fill(1.1)}
+data16.plus[200]=[['X','Y']]
+data16.eurUsd[215]=1.2
+const outcome=M.simulate(data16,actual,200,215,'Selector')
+const single=10000-23*1.1,paid=2*23*1.1+2*single*.002+23*1.2
+assert.ok(Math.abs(outcome.fees-paid)<1e-8)
+assert.ok(Math.abs(outcome.net-(single*2.8-2*single*.002-23*1.2))<1e-8)
+assert.equal(outcome.orders,4)
+assert.ok(!prior.plan.validBackup({...actual,anchor:'',minEUR:-1}))
+assert.ok(Math.abs(prior.plan.sizing({...actual,cash:30000},1,1.1).cost-119.760479)<1e-5)
+assert.equal(prior.plan.sizing(actual,1,1.1).ticket,single)
+assert.equal(prior.plan.sizing({...actual,cash:50},1,1.1).ok,false)

@@ -30,7 +30,7 @@ assert.equal(curves(ui.body()),5)
 assert.match(ui.body(),/PG · REGN/)
 assert.match(ui.body(),/data-open-date="2026-12-23"/)
 assert.equal(memory[key],undefined)
-for(const [k,v] of Object.entries({cash:10000,flat:0,rate:0}))ui.doc.querySelector('#budget-'+k).value=v
+for(const [k,v] of Object.entries({cash:10000,flat:0,rate:0,minEUR:0}))ui.doc.querySelector('#budget-'+k).value=v
 const submit=()=>ui.event.submit[0]({target:{id:'planform'},submitter:{hasAttribute:()=>true},preventDefault(){}})
 ui.doc.querySelector('[data-open-date]').dataset.openDate='2026-12-21'
 submit()

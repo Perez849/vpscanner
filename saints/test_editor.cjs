@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const fixture=JSON.parse(fs.readFileSync('saints/latest.json'))
 const events={},nodes={},memory={}
 const key='saints-plan-v1'
-const initial={anchor:'2026-12-18',route:'Tendencia',parts:3,cash:12000,flat:0,rate:0,configured:true}
+const initial={anchor:'2026-12-18',route:'Tendencia',parts:3,cash:12000,flat:0,rate:0,minEUR:0,configured:true}
 memory[key]=JSON.stringify(initial)
 global.localStorage={getItem:k=>memory[k],setItem:(k,v)=>memory[k]=v}
 global.document={querySelector(q){return nodes[q]??={innerHTML:'',focus(){},checkValidity(){return true},dataset:{},setAttribute(){}}},addEventListener(k,f){(events[k]??=[]).push(f)}}
@@ -24,7 +24,7 @@ for(const name of ['sky','delay','regime','board','plan','reading','app'])vm.run
 const click=dataset=>events.click[0]({target:{closest(){return {dataset}}}})
 const change=(id,value)=>events.change[0]({target:{id,value,checkValidity:()=>true}})
 const enter=(cash,entry)=>{
- for(const [k,v] of Object.entries({cash,rate:0,flat:0}))document.querySelector('#budget-'+k).value=v
+ for(const [k,v] of Object.entries({cash,rate:0,flat:0,minEUR:0}))document.querySelector('#budget-'+k).value=v
  events.input[0]({target:{id:'budget-cash'}})
  document.querySelector('[data-open-date]').dataset.openDate=entry
  events.submit[0]({target:{id:'planform'},submitter:{hasAttribute:k=>k==='data-open-date'},preventDefault(){}})

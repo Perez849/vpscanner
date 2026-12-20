@@ -4,12 +4,13 @@ const Plan=(()=>{
  const advanced=c=>extra.includes(c.route)||c.route==='Tendencia 12'
  const legacy=c=>advanced(c)&&c.lag===3
  const risk=c=>legacy(c) ? .75 : 1
- const proposal=c=>legacy(c)?{...c,route:c.route==='Tendencia 12'?'Tendencia 10':c.route,lag:1}:{...c}
+ const previous=c=>legacy(c)||c.minEUR==null||advanced(c)&&c.parts!==1
+ const proposal=c=>previous(c)?{...c,parts:1,flat:0,rate:.2,minEUR:23,route:c.route==='Tendencia 12'?'Tendencia 10':c.route,lag:advanced(c)?1:c.lag}:{...c}
  let plusPeriod='Desde 2020',plusDay=''
  const routes=['Adaptativo','Tendencia',...extra], modes=[1,3,15], counts={Adaptativo:5,Tendencia:4,'Tendencia 12':2}
  for(const k of extra)counts[k]=2
  const count=c=>Number.isInteger(c.limit)&&c.limit>0&&c.limit<counts[c.route]?c.limit:counts[c.route]
- const defaults={limit:0,lag:1,route:extra[0]||routes[0],parts:extra.length?3:1,cash:10000,flat:1,rate:0.1,anchor:''}
+ const defaults={limit:0,lag:1,route:extra[0]||routes[0],parts:1,cash:30000,flat:0,rate:.2,minEUR:23,anchor:''}
  const id='saints-plan-v1'
  let cfg={...defaults},saved=true,span='Desde 2024',historyStart=''
  try{
@@ -29,11 +30,11 @@ const Plan=(()=>{
  const usd=(v,n=2)=>fmt(v,n)+' $'
  const label=n=>({1:'Todo a la vez',3:'En 3 partes',15:'En 15 partes'})[n]
  const interval=n=>n===15?'cada sesión':'cada '+15/n+' sesiones'
- function sizing(c,n=c.parts){
-  const k=count(c),part=c.cash/n,r=c.rate/100
-  const ticket=Math.max(0,(part*risk(c)/k-c.flat)/(1+r))
-  const cost=2*k*(c.flat+ticket*r)
-  return {k,part,ticket,cost,orders:2*k*n,burden:cost/part,ok:advanced(c)?ticket>2*c.flat:cost<part}
+ function sizing(c,n=c.parts,q=Costs.spot(typeof d==="undefined"?null:d?.plan)){
+  const k=count(c),part=c.cash/n
+  const ticket=Costs.ticket(c,part*risk(c)/k,q)
+  const cost=2*k*Costs.charge(c,ticket,q)
+  return {k,part,ticket,cost,orders:2*k*n,burden:cost/part,ok:ticket>0&&Costs.proceeds(c,ticket,q)>0}
  }
  const test=Delay.portfolio
  const shortDays=new Set(['2026-11-27','2026-12-24','2027-11-26','2028-07-03','2028-11-24'])
@@ -52,7 +53,7 @@ const Plan=(()=>{
   if(!syms?.length)return null
   if(data.fills)return Delay.settled(data,signal,entry,exit,syms)
   const prior=data.confirmed[signal]?.marks?.[v.route]
-  if(!v.limit&&prior?.asof===exit&&data.days.indexOf(signal)+1===data.days.indexOf(entry))return prior
+  if(!v.minEUR&&!v.limit&&prior?.asof===exit&&data.days.indexOf(signal)+1===data.days.indexOf(entry))return {...prior,ratios:Array(syms.length).fill(1+prior.gross)}
   return Delay.settled(data,signal,entry,exit,syms)
  }
  function calendar(data,c,now=Date.now()){
@@ -90,7 +91,7 @@ const Plan=(()=>{
    const x=current({...old,legacy:true})
    const mark=settlement(data,x.signal,x.entry,x.exit,x.syms,x)
    if(x.syms&&x.ticket!=null&&mark?.asof===x.exit&&Number.isFinite(mark.gross)){
-    x.settled=x.capital*(1-risk(x))+count(x)*(x.ticket*(1+mark.gross)*(1-x.rate/100)-x.flat)
+    x.settled=x.capital*(1-risk(x))+Costs.value(x,x.ticket,mark.ratios,Costs.fx(data,data.days.indexOf(x.exit)))
    }
    if(x.settled!=null)delete x.settledPending
    if(x.blocked)x.state='Sin saldo'
@@ -110,18 +111,18 @@ const Plan=(()=>{
    const syms=raw?.length?raw:null
    const mark=settlement(data,signal,entry,exit,syms,v)
    const capital=balances[slot]
-   const size=capital==null?null:sizing({...v,cash:capital},1)
+   const size=capital==null?null:sizing({...v,cash:capital},1,Costs.fx(data,data.days.indexOf(entry)))
    const blocked=!parked&&!!size&&!size.ok
    const late=!parked&&available[slot]>at(entry,true)
    const unknown=!parked&&capital==null&&now>=at(entry,true)
    const settled=!late&&syms&&size?.ok&&mark?.asof===exit&&Number.isFinite(mark.gross)
-     ?capital*(1-risk(v))+size.k*(size.ticket*(1+mark.gross)*(1-v.rate/100)-v.flat):null
+     ?capital*(1-risk(v))+Costs.value(v,size.ticket,mark.ratios,Costs.fx(data,data.days.indexOf(exit))):null
    if(!late&&size?.ok&&syms){
     balances[slot]=settled==null?null:Math.max(0,settled)
     available[slot]=mark?.sealed||0
    }
    else if(now<at(entry,true)&&!blocked&&!parked)balances[slot]=null
-   const x=current({uid:c.uid||"local",signal,entry,exit,lag,limit:v.limit||0,unknown,late,syms:blocked||unknown||late?null:syms,part:slot+1,route:v.route,flat:v.flat,rate:v.rate,
+   const x=current({uid:c.uid||"local",signal,entry,exit,lag,limit:v.limit||0,unknown,late,syms:blocked||unknown||late?null:syms,part:slot+1,route:v.route,flat:v.flat,rate:v.rate,minEUR:v.minEUR||0,
     capital,parked,ticket:!parked&&size?.ok?size.ticket:null,blocked,settled,repeat:j>=origin+15})
    if(blocked)x.state='Sin saldo'
    items.push(x)
@@ -136,8 +137,8 @@ const Plan=(()=>{
   return {items,active,upcoming,due,ready,first,stale,start:days[origin],today,days}
  }
  const calendarData=()=>d.plan||{days:d.dates,confirmed:{}}
- const fields=['limit','lag','route','parts','cash','flat','rate']
- const terms=c=>({limit:c.limit||0,route:c.route,flat:c.flat,rate:c.rate})
+ const fields=['limit','lag','route','parts','cash','flat','rate','minEUR']
+ const terms=c=>({limit:c.limit||0,route:c.route,flat:c.flat,rate:c.rate,minEUR:c.minEUR||0})
  const change=(c,from)=>({...terms(c),from})
  let draft=proposal(cfg),pickDay='',feesOpen=false,err='',noticeText='',probe=null
  const dirty=()=>!!pickDay||fields.some(k=>draft[k]!==cfg[k])
@@ -211,7 +212,7 @@ const Plan=(()=>{
    if(i<0){waiting++;continue}
    const ratios=x.syms.map(s=>p.entryPrices?.[last]?.[s]?.[1]/p.entryPrices?.[i]?.[s]?.[0])
    if(!ratios.every(v=>Number.isFinite(v)&&v>0)){waiting++;continue}
-   live.push(ratios.reduce((sum,r)=>sum+x.ticket*r*(1-x.rate/100)-x.flat,0)-x.capital*risk(x))
+   live.push(Costs.value(x,x.ticket,ratios,Costs.fx(p,last))-x.capital*risk(x))
   }
   closed.sort((a,b)=>a.day.localeCompare(b.day))
   const series=[]
@@ -252,14 +253,14 @@ const Plan=(()=>{
   const entered=bought.map(t=>'<p>'+symbols(t)+' · '+usd(t.ticket)+' por valor · Venta el '+fullTime(t.exit)+'.</p>').join('')
   const hold=active.filter(t=>t!==due&&t.entry!==today)
   const positions=hold.map(t=>'<p>Parte '+t.part+' · '+symbols(t)+' · Venta '+fullTime(t.exit)+'</p>').join('')
-  const next=u.parked?'<p>La parte '+u.part+' sigue en efectivo. SPY por debajo o en su media de 200 sesiones. Próxima revisión el '+date(cal.items[cal.items.indexOf(u)+1].signal,true)+'.</p>':canShow?symbols(u)+'<p>Toca un valor para ver por qué se eligió.</p><p>'+usd(u.ticket)+' por valor · Parte '+u.part+'<br>Venta '+fullTime(u.exit)+'</p>':
+  const next=u.parked?'<p>La parte '+u.part+' sigue en efectivo. SPY por debajo o en su media de 200 sesiones. Próxima revisión el '+date(cal.items[cal.items.indexOf(u)+1]?.signal||u.exit,true)+'.</p>':canShow?symbols(u)+'<p>Toca un valor para ver por qué se eligió.</p><p>'+usd(u.ticket)+' por valor · Parte '+u.part+'<br>Venta '+fullTime(u.exit)+'</p>':
    '<p>'+(stale?'Falta una actualización de cierre. No hay señal operativa disponible.':u.blocked?'Saldo insuficiente para las comisiones.':u.ticket==null?'Esperar el saldo de la venta anterior.':u.signal<today?'Sin confirmación. Si falta al abrir se omite la compra.':'Esperar la lista definitiva. Se omite la compra si falta al abrir.')+'</p>'
   return '<section class="planstrip todayplan"><div class="daygrid"><div><div class="kicker">Mi plan suscrito · Simulación</div><b>'+title+'</b>'+action+entered+
    (hold.length>2?'<details><summary>'+hold.length+' partes en cartera</summary>'+positions+'</details>':positions)+
    (!active.length?'<p>'+short(cfg)+' · '+usd(cfg.cash)+' iniciales</p>':'<p>'+short(cfg)+'</p>')+
    '</div><div><div class="kicker">'+source+'</div><b>'+(u.parked?'Sin compra':canShow?'Compra':'Apertura prevista')+' · '+fullTime(u.entry,true)+'</b>'+next+'</div></div>'+
    '<div class="dayfooter"><span>'+(x.n?'Realizado · '+usd(x.realized)+' en '+x.n+' cestas':'Sin cestas cerradas')+(x.marked&&!x.waiting?' · Abierto al '+date(x.asof)+' · '+usd(x.open):'')+(x.missing||x.waiting?' · Valoración pendiente':'')+'</span>'+
-   '<div class="actions">'+(legacy(cfg)?go('Plan','Actualizar al 100 % y D+1'):'')+go('Seguimiento','Mi historial')+go('Plan','Gestionar plan')+'</div></div></section>'
+   '<div class="actions">'+(previous(cfg)?go('Plan','Pasar a una parte y mínimo de 23 €'):'')+go('Seguimiento','Mi historial')+go('Plan','Gestionar plan')+'</div></div></section>'
  }
  function context(route,day=d.date,cash=false,pending=false){
   if(!cfg.anchor)return 'Sin plan activo. Elige uno en Mi plan para seguirlo.'
@@ -291,19 +292,19 @@ const Plan=(()=>{
   const [title,note]=status(cal)
   const rec=advanced(u)?d.plan?.confirmed?.[u.signal]?.research:null
   const reason=rec?.sourceDay?'<p class="note">Listas de origen del '+date(rec.sourceDay,true)+' · Decisión del '+date(u.signal,true)+(u.route.startsWith('Selector')?' · '+(rec.row?.[5]?'Retroceso':'Consenso')+' (ventaja media del retroceso en 126 cestas vencidas '+pc(rec.row?.[4]||0,2)+')':'')+(u.route.endsWith('defensivo')?' · SPY '+(rec.row?.[3]?'por encima de':'en o por debajo de')+' la media de 200 sesiones':'')+'.</p>':''
-  const rows=items.slice(items.indexOf(u),items.indexOf(u)+draft.parts)
+  const rows=items.slice(items.indexOf(u),items.indexOf(u)+(draft.parts===1?3:draft.parts))
   const history=items.filter(x=>x.state==='Cerrado'||x.state==='Omitido'||x.state==='Saldo pendiente'||(x.parked&&at(x.entry,true)<=Date.now())||(x.state==='Sin saldo'&&at(x.entry,true)<=Date.now()))
   const held=active.flatMap(x=>x.syms)
   const same=[...new Set(held.filter((x,i)=>held.indexOf(x)!==i||u.syms?.includes(x)))]
-  const dates=u.parked?[['Filtro activado',date(u.signal,true)],['Turno en efectivo',date(u.entry,true)],['Siguiente decisión',date(rows[1].signal,true)]]:[['D+0 · Lista fija',fullTime(u.signal)],['D+'+u.lag+' · Compra',fullTime(u.entry,true)],['Venta al cierre 15',fullTime(u.exit)]]
+  const dates=u.parked?[['Filtro activado',date(u.signal,true)],['Turno en efectivo',date(u.entry,true)],['Siguiente decisión',date(items[items.indexOf(u)+1]?.signal||u.exit,true)]]:[['D+0 · Lista fija',fullTime(u.signal)],['D+'+u.lag+' · Compra',fullTime(u.entry,true)],['Venta al cierre 15',fullTime(u.exit)]]
   return '<section class="card planstatus" data-next-entry="'+u.entry+'"><div class="split"><div class="tag">'+(cfg.anchor&&!dirty()?'Plan activo · simulación':'Vista previa · sin aplicar')+'</div>'+tag(u.route,'warn')+'</div>'+
    '<h2>'+title+'</h2><p>'+note+'</p>'+reason+
    (active.length?'<div class="nowbox"><div class="tag">Ya en cartera · seguimiento simulado</div>'+active.map(x=>'<div class="held"><div>'+names(x.syms,x)+'<small>'+esc(x.route)+' · Parte '+x.part+' · Sesión '+x.age+'/15'+(x.capital!=null?' · '+usd(x.capital):'')+'</small></div><div>Salida <br>'+fullTime(x.exit)+'</div></div>').join('')+'</div>':'')+
-   '<div class="tag">Próximo turno · Parte '+u.part+' de '+draft.parts+'</div><div class="plansteps">'+dates.map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('')+'</div>'+
+   '<div class="tag">Próximo turno'+(draft.parts===1?' · Todo a la vez':' · Parte '+u.part+' de '+draft.parts)+'</div><div class="plansteps">'+dates.map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('')+'</div>'+
    (ready&&!stale?'<div class="allocation">'+u.syms.map(s=>'<div>'+names([s],u)+'<span>'+(u.ticket!=null?usd(u.ticket):'Pendiente')+'</span></div>').join('')+'</div>':'')+
    '<p class="note">'+(u.parked?'El saldo se conserva sin gastos.':u.ticket==null?'El importe de la renovación depende del saldo al vencimiento.':usd(u.capital)+' disponibles para '+count(u)+(count(u)===1?' activo de ':' activos de ')+usd(u.ticket)+' y '+usd(u.capital*risk(u)-count(u)*u.ticket)+' de gastos de compra.'+(legacy(u)?' En efectivo quedan '+usd(u.capital*.25)+'.':''))+'</p></section>'+
    '<section class="card"><div class="split"><h3>Calendario de tu capital</h3>'+tag(usd(draft.cash)+' iniciales')+'</div>'+
-   '<p class="note">Cada fila corresponde a una parte de tu dinero. El día de compra es la sesión 1. Horas de Madrid.</p>'+ledger([...active,...rows])+
+   '<p class="note">Cada fila muestra una entrada y su vencimiento. El día de compra es la sesión 1. Horas de Madrid.</p>'+ledger([...active,...rows])+
    (same.length?'<p class="note gold">'+esc(same.join(', '))+' se repite. Cada compra mantiene su propia fecha de venta.</p>':'')+
    '<p class="note">La lista se fija al cierre indicado y se mantiene hasta la apertura elegida. Una parte puede tener la siguiente lista preparada mientras sigue invertida. Su saldo se reutiliza solo después de vender. Si falta confirmación en la apertura, se omite esa entrada.</p>'+
    (history.length?'<details><summary>Entradas anteriores · '+history.length+'</summary>'+ledger(history.slice().reverse())+'</details>':'')+'</section>'
@@ -361,9 +362,9 @@ const Plan=(()=>{
   const profits=tab(['Neto','Caída máx.','Órdenes'],({sim:x})=>x?cells([pct(x.total,2),pc(x.dd,2),x.orders]):'<td colspan="3">Saldo insuficiente</td>',cells([pct(spyNet,2),pc(dd,2),'—']))
   const periodCells=i=>cells(history.map(h=>h[i]==null?'—':pct(h[i],2)))
   const historic=tab(['2018–23','Desde 2024','Desde 2018'],t=>periodCells(t.k-1),periodCells(max))
-  const costs=tab(['Bruto','Fijo','Variable','Total'],({sim:x,gross:g})=>x?cells([pc(g.total,1),money(x.orders*c.flat),money(x.fees-x.orders*c.flat),money(x.fees)]):'<td colspan="4">Saldo insuficiente</td>')
+  const costs=tab(['Bruto','Neto','Órdenes','Gastos'],({sim:x,gross:g})=>x?cells([pc(g.total,1),pc(x.total,1),x.orders,money(x.fees)]):'<td colspan="4">Saldo insuficiente</td>')
   const detail=rows.slice(0,-1).map(({k,mean,ci,sim,wins,n})=>'<p>Top '+k+' · '+(!sim||!rows.at(-1).sim?'Sin comparación viable':wins+' de '+n+' inicios mejores. Diferencia media por señal de '+signed(mean*100,3)+' pp'+(ci?' · intervalo de '+signed(ci[0]*100,3)+' a '+signed(ci[1]*100,3)+' pp':' · muestra corta'))+'</p>').join('')
-  const against=choice&&rows.at(-1).sim&&selected!==max?' Frente al Top '+max+' son '+signed(100*(choice.total-rows.at(-1).sim.total),2)+' pp netos y '+usd((rows.at(-1).sim.orders-choice.orders)*c.flat)+' de ahorro fijo.':''
+  const against=choice&&rows.at(-1).sim&&selected!==max?' Frente al Top '+max+' son '+signed(100*(choice.total-rows.at(-1).sim.total),2)+' pp netos y '+usd(rows.at(-1).sim.fees-choice.fees)+' de ahorro en gastos.':''
   const title='<div class="split charttitle"><div><h3>Rentabilidad acumulada</h3><small>'+date(range.start,true)+' – '+date(range.end,true)+'</small></div>'+menu+'</div>'
   return '<section class="card race">'+title+'<div class="racegrid"><div>'+chart+'</div><div>'+profits+
    '<p class="note">Toca una fila para elegir tu cesta. Top 2 toma los dos primeros del ranking, al 50 % cada uno.</p></div></div>'+
@@ -406,10 +407,10 @@ const Plan=(()=>{
   const x=test(p,c,range,c.parts,v,base,book)
   if(!x)return sizes+hd+'<p class="warning">El saldo de alguna parte no cubre los gastos de la cartera. Revisa el reparto o las tarifas.</p>'
   const y=test(p,c,range,c.parts,1,first)
-  const g=test(p,{...c,flat:0,rate:0},range,c.parts,v,gross)
+  const g=test(p,{...c,flat:0,rate:0,minEUR:0},range,c.parts,v,gross)
   const altLines=[base,p.spy.slice(a,b+1).map(z=>100*z/p.spy[a])],altLabels=['Top '+count(c)+' · D+'+v,'SPY']
   if(y&&v!==1){altLines.push(first);altLabels.push('Mismas cestas D+1')}
-  if(g&&(c.flat||c.rate)){altLines.push(gross);altLabels.push('D+'+v+' sin gastos')}
+  if(g&&(c.flat||c.rate||c.minEUR)){altLines.push(gross);altLabels.push('D+'+v+' sin gastos')}
   const rival=c.route==='Tendencia'?'Adaptativo':'Tendencia'
   const other=test(p,{...c,limit:0,route:rival},range,c.parts,v)
   const compare=modes.map(n=>{
@@ -444,17 +445,17 @@ const Plan=(()=>{
   const c=draft
   return '<form id="planform" class="card setup">'+
    '<div class="strategybar"><div><div class="kicker">Personalizables</div>'+choices('strategy',[['Adaptativo','Adaptativo',''],['Tendencia','Tendencia','']],c.route)+'</div>'+
-   (extra.length?'<div><div class="kicker">100 % por parte · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
-   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' El modelo parte de listas de hace nueve sesiones y fija la pareja al cierre. Compra en la apertura siguiente (D+1) con el 100 % de la parte que toca, gastos incluidos. Cada cinco sesiones otra parte recibe su propia pareja. Pueden coincidir los dos valores, uno o ninguno. Cada compra vence por separado al cierre de la sesión 15.</p>':'')+
+   (extra.length?'<div><div class="kicker">Todo a la vez · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
+   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' El modelo parte de listas de hace nueve sesiones y fija la pareja al cierre. Compra en la apertura siguiente (D+1) con el 100 % del capital, gastos incluidos. Vende al cierre de la sesión 15. Ese cierre fija la pareja del siguiente ciclo. Si se repite un valor se cuentan la venta y la nueva compra.</p>':'')+
    (typeof Methods==='undefined'?'':Methods.guideLink(c.route,'Cómo funciona '+c.route+' · Guía de los métodos'))+
    '<div class="plancontrols simplecontrols" '+(advanced(c)?'style="display:none"':'')+'>'+
    '<label>Comprar en<select id="entryLag">'+Array.from({length:15},(_,j)=>'<option value="'+(j+1)+'" '+(c.lag===j+1?'selected':'')+'>D+'+(j+1)+' · '+(j+1)+'.ª apertura</option>').join('')+'</select></label>'+
    '<label>Reparto<select id="planParts">'+modes.map(n=>'<option value="'+n+'" '+(n===c.parts?'selected':'')+'>'+label(n)+'</option>').join('')+'</select></label>'+
    '<div><div class="label">Valores por compra</div>'+choices('limit',Array.from({length:counts[c.route]},(_,i)=>[i+1,''+(i+1),'']),count(c))+'</div></div>'+
-   '<details id="tariffs" '+(feesOpen?'open':'')+'><summary id="tariffSummary">'+tariffText()+'</summary><div class="feesline">'+field('cash','Capital inicial en USD',.01,1e9)+field('flat','Fijo por orden ($)',0,1e6)+field('rate','Variable por orden (%)',0,99)+'</div><p class="note">'+(advanced(c)?'Cada parte utiliza todo su saldo disponible si se activa la entrada.':c.route==='Adaptativo'?'El ranking combina tendencia, persistencia, rotación, retrocesos y aprendizaje automático.':'Se ordenan los avances a 20 y 60 sesiones ajustados por volatilidad.')+' Los seleccionados se reparten el importe invertido a partes iguales. El día de compra es la primera de las 15 sesiones de cartera.</p></details></form>'
+   '<details id="tariffs" '+(feesOpen?'open':'')+'><summary id="tariffSummary">'+tariffText()+'</summary><div class="feesline">'+field('cash','Capital inicial en USD',.01,1e9)+field('minEUR','Mínimo por orden (€)',0,1e6)+field('rate','Variable por orden (%)',0,99)+'</div><p class="note">'+(advanced(c)?'Si hay entrada, se utiliza el saldo disponible.':c.route==='Adaptativo'?'El ranking combina tendencia, persistencia, rotación, retrocesos y aprendizaje automático.':'Se ordenan los avances a 20 y 60 sesiones ajustados por volatilidad.')+' Los seleccionados se reparten el importe invertido a partes iguales. El día de compra es la primera de las 15 sesiones de cartera.</p></details></form>'
  }
  function tariffText(){
-  return 'Capital y gastos · '+usd(draft.cash)+' · '+usd(draft.flat)+' + '+fmt(draft.rate,3)+' % por orden'
+  return 'Capital y gastos · '+usd(draft.cash)+' · '+Costs.label(draft)
  }
  function allocation(p){
   const c=draft,s=sizing(c),u=p.cal?.upcoming
@@ -468,7 +469,8 @@ const Plan=(()=>{
    '<button type="submit" form="planform" data-open-date="'+(u?.entry||'')+'" class="primary" '+(!u||p.cal.stale?'disabled':'')+'>'+(cfg.anchor?'Actualizar mi suscripción':'Suscribir este plan')+'</button>'
   return '<section class="card signup"><div><div class="kicker">'+(active?'Suscripción activa':'Tu selección · vista previa')+'</div><h3>'+short(c)+'</h3>'+
    '<b>'+usd(c.cash)+' iniciales · '+(u?.parked?'Sin compra':u?.ticket!=null?count(u)+' × '+usd(u.ticket):'Saldo pendiente')+'</b>'+upcoming+
-   (advanced(c)?'<p class="note">'+usd(c.cash/3)+' iniciales por parte. La segunda y la tercera se eligen en sus propios cierres. Los valores pueden repetirse.</p>':'')+
+   (advanced(c)?'<p class="note">'+usd(c.cash/2)+' de presupuesto inicial por valor, incluida la compra. Hasta la salida, las listas diarias no generan órdenes.</p>':'')+
+   '<p class="note">En cada compra y cada venta se cobra el mayor entre el porcentaje y el mínimo. Se usa el EUR/USD de la sesión cuando está disponible y el último cambio en los demás casos. Estimación para próximas órdenes a '+fmt(Costs.spot(d.plan),4)+' $ por euro.'+(c.rate&&c.minEUR?' El mínimo se aplica hasta '+fmt(100*c.minEUR/c.rate,2)+' € por orden.':'')+'</p>'+
    '<p class="note">Señal '+interval(c.parts)+' · '+(advanced(c)?'Hasta ':'')+s.orders+' órdenes por ciclo completo · '+usd(s.cost*c.parts)+' de gastos a precios constantes.</p>'+
    (cfg.anchor&&dirty()?'<p class="note gold">'+changeText+'</p>':'')+'</div><div>'+dateMenu+ctrl+
    '<p class="note">Seguimiento simulado en este navegador. Sin órdenes ni avisos externos.</p></div></section>'+
@@ -478,8 +480,8 @@ const Plan=(()=>{
   const changed=dirty()||!!err
   return '<div><div class="kicker">'+(changed?'Vista previa · sin aplicar':cfg.anchor?'Suscripción activa':'Simulador de cartera')+'</div><h2>Compara y elige tu plan</h2>'+
    (cfg.anchor?'<p class="note">Suscrito · '+short(cfg)+' · '+usd(cfg.cash)+' de partida.</p>':'')+'</div><div class="actions">'+
-   (legacy(cfg)&&cfg.anchor?'<span class="note gold">Tu plan anterior sigue al 75 % y D+3 hasta que pulses «Actualizar mi suscripción».</span><button class="link" data-plan="stop">Finalizar anterior</button>':'')+
-   (changed?'<button class="link" data-plan="discard">'+(legacy(cfg)?'Restablecer vista previa':'Deshacer')+'</button>':'')+'<button class="secondary" data-jump="allocation">'+(cfg.anchor?'Ver suscripción':'Ver mi selección')+' ↓</button></div>'
+   (previous(cfg)&&cfg.anchor?'<span class="note gold">Tu plan anterior sigue '+(legacy(cfg)?'al 75 % y D+3':label(cfg.parts)+' · '+Costs.label(cfg))+' hasta que pulses «Actualizar mi suscripción».</span><button class="link" data-plan="stop">Finalizar anterior</button>':'')+
+   (changed?'<button class="link" data-plan="discard">'+(previous(cfg)?'Restablecer vista previa':'Deshacer')+'</button>':'')+'<button class="secondary" data-jump="allocation">'+(cfg.anchor?'Ver suscripción':'Ver mi selección')+' ↓</button></div>'
  }
  function publicRows(lag){
   const p=calendarData(),days=calendar(p,{...defaults,route:routes[0],parts:1,lag})?.days||p.days
@@ -511,8 +513,8 @@ const Plan=(()=>{
    const personal=x.part!=null
    const buy=started&&personal&&x.ticket!=null?x.ticket:null
    const sale=done&&buy!=null?buy*(1+fill.gross):null
-   const feeIn=buy!=null?buy*x.rate/100+x.flat:null
-   const feeOut=sale!=null?sale*x.rate/100+x.flat:null
+   const feeIn=buy!=null?Costs.charge(x,buy,Costs.fx(p,p.days.indexOf(x.entry))):null
+   const feeOut=sale!=null?Costs.charge(x,sale,Costs.fx(p,p.days.indexOf(x.exit))):null
    const gain=sale!=null?sale-feeOut-buy-feeIn:null
    const key=[x.signal,x.route,'D'+x.lag,s||(x.parked?'liquidez':'omitida')].join('-')
    return {id:personal?[x.uid||'local',x.part,key].join('-'):key,modelo:x.route,senal:x.signal,publicacion:pub?.stamp,origen_lista:pub?.sourceDay,
@@ -520,7 +522,7 @@ const Plan=(()=>{
     valor:s,estado:x.late?'Omitido por saldo tardío':x.settledPending&&!done?'Falta cierre':x.state,
     compra:x.parked?null:x.entry,venta_prevista:x.parked?null:x.exit,apertura:started?fill?.open:null,observada:started?fill?.seen:null,
     cierre:done?fill.close:null,sellado:done?fill.sealed:null,ejecucion_apertura:started?p.observations?.[fill?.seen]?.run:null,ejecucion_cierre:done?p.observations?.[fill.sealed]?.run:null,apertura_ajustada:done?fill.basis:null,cierre_ajustado:done?fill.adjusted:null,
-    bruto_pct:done?100*fill.gross:null,presupuesto_parte:x.capital,importe_usd:buy,fijo:x.flat,variable_pct:x.rate,
+    bruto_pct:done?100*fill.gross:null,presupuesto_parte:x.capital,importe_usd:buy,fijo:x.flat,variable_pct:x.rate,minimo_eur:personal?x.minEUR||0:null,eurusd_compra:buy==null?null:Costs.fx(p,p.days.indexOf(x.entry)),eurusd_venta:sale==null?null:Costs.fx(p,p.days.indexOf(x.exit)),
     gasto_compra:feeIn,gasto_venta:feeOut,beneficio_usd:gain,neto_pct:gain==null?null:100*gain/(buy+feeIn),archivado:x.stopped}
   }))
  }
@@ -568,12 +570,12 @@ const Plan=(()=>{
  function validBackup(c){
   const dateOK=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))
   const validLag=x=>Number.isInteger(x)&&x>=1&&x<=15
-  const termsOK=v=>(routes.includes(v.route)||v.route==='Tendencia 12')&&(!advanced(v)||!v.limit)&&[v.flat,v.rate].every(Number.isFinite)&&v.flat>=0&&v.flat<=1e6&&v.rate>=0&&v.rate<=99&&(!v.limit||Number.isInteger(v.limit)&&v.limit>=1&&v.limit<=counts[v.route])
+  const termsOK=v=>(routes.includes(v.route)||v.route==='Tendencia 12')&&(!advanced(v)||!v.limit)&&(v.minEUR==null||Number.isFinite(v.minEUR)&&v.minEUR>=0&&v.minEUR<=1e6)&&[v.flat,v.rate].every(Number.isFinite)&&v.flat>=0&&v.flat<=1e6&&v.rate>=0&&v.rate<=99&&(!v.limit||Number.isInteger(v.limit)&&v.limit>=1&&v.limit<=counts[v.route])
   const safeID=v=>v==null||typeof v==='string'&&/^[a-zA-Z0-9-]{1,70}$/.test(v)
   const rowOK=x=>termsOK(x)&&safeID(x.uid)&&validLag(x.part)&&validLag(x.lag)&&[x.signal,x.entry,x.exit].every(dateOK)&&x.signal<x.entry&&x.entry<x.exit&&
    [x.capital,x.ticket,x.settled].every(v=>v==null||Number.isFinite(v))&&(!x.syms||Array.isArray(x.syms)&&x.syms.length<=5&&x.syms.every(s=>typeof s==='string'&&/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(s)))&&
    (!x.stopped||Number.isFinite(Date.parse(x.stopped))&&typeof x.stopped==='string'&&/^[0-9T:Z.-]+$/.test(x.stopped))
-  return c&&(!c.subscribed||typeof c.subscribed==='string'&&Number.isFinite(Date.parse(c.subscribed)))&&termsOK(c)&&(!advanced(c)||c.parts===3&&(c.lag===1&&c.route!=='Tendencia 12'||c.lag===3&&c.route!=='Tendencia 10'))&&safeID(c.uid)&&modes.includes(c.parts)&&validLag(c.lag)&&Number.isFinite(c.cash)&&c.cash>0&&c.cash<=1e9&&
+  return c&&(!c.subscribed||typeof c.subscribed==='string'&&Number.isFinite(Date.parse(c.subscribed)))&&termsOK(c)&&(!advanced(c)||[1,3].includes(c.parts)&&(c.lag===1&&c.route!=='Tendencia 12'||c.parts===3&&c.lag===3&&c.route!=='Tendencia 10'))&&safeID(c.uid)&&modes.includes(c.parts)&&validLag(c.lag)&&Number.isFinite(c.cash)&&c.cash>0&&c.cash<=1e9&&
    (c.anchor===''||dateOK(c.anchor))&&(c.versions||[]).every(x=>termsOK(x)&&dateOK(x.from))&&[...(c.archive||[]),...(c.carry||[])].every(rowOK)
  }
  async function restore(file){
@@ -623,7 +625,8 @@ const Plan=(()=>{
    err='Introduce capital positivo y gastos no negativos. El porcentaje debe estar entre 0 y 99.'
    return false
   }
-  for(const key of ['cash','flat','rate'])draft[key]=Number(document.querySelector('#budget-'+key).value)
+  draft.flat=0
+  for(const key of ['cash','rate','minEUR'])draft[key]=Number(document.querySelector('#budget-'+key).value)
   err=''
   return true
  }
@@ -708,7 +711,7 @@ const Plan=(()=>{
    cfg={...cfg,archive,uid:null,anchor:'',versions:[],carry:[]};save()
   }
   if(plan){draft=proposal(cfg);pickDay='';err=''}
-  if(routes.includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=3}
+  if(routes.includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=1}
   if(limit&&Number.isInteger(+limit)&&+limit>=1&&+limit<=counts[draft.route])draft.limit=+limit===counts[draft.route]?0:+limit
   if(modes.includes(+parts))draft.parts=+parts
   if(limit||parts){
@@ -721,7 +724,7 @@ const Plan=(()=>{
  }
  function enter(route){
   if(routes.includes(route)&&route!==draft.route&&!err){
-   draft={...draft,route,parts:extra.includes(route)?3:1,lag:1,limit:0}
+   draft={...draft,route,parts:1,lag:1,limit:0}
    pickDay='';noticeText=''
   }
   if(route&&route===draft.route){

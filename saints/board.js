@@ -145,9 +145,10 @@ const studyRoute=()=>radarModels().includes(studyKey)?studyKey:homeModel()
 function model(){
  const key=studyRoute(),route=key==='Tendencia 12'?'Tendencia 10':key
  const p=d.plan,advanced=Strategies.routes.includes(route)
- const base=studyDraft||!Plan.subscribed()?Plan.budget():Plan.savedTerms()
+ const saved=Plan.savedTerms(),prior=saved.minEUR==null||advanced&&saved.parts!==1
+ const base=studyDraft||!Plan.subscribed()?Plan.budget():prior?{...saved,rate:.2,flat:0,minEUR:23,parts:1}:saved
  const same=base.route===route
- const c={...base,route,parts:advanced?3:same?base.parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
+ const c={...base,route,parts:advanced?1:same?base.parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
  const periods=advanced?Strategies.periods(p,p.days.length-1).map(x=>[x.label,x.from,x.to]):
   Object.entries(Plan.ranges(p)).map(([label,r])=>[label,p.days.indexOf(r.start),p.days.indexOf(r.end)])
  const selected=periods.find(t=>t[0]===spanView)||periods[0]
@@ -158,10 +159,10 @@ function model(){
  const pickMenu=(id,caption,keys,chosen)=>'<label>'+caption+' <select id="'+id+'">'+keys.map(v=>'<option '+(chosen===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
  const intro=title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
   '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Periodo',periods.map(t=>t[0]),period)+'</div>'+
-  '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
+  '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
   '<p>'+(advanced?Strategies.explainer(route)+' Se usan listas de hace nueve sesiones.':route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
-  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+fmt(c.flat,2)+' $ + '+fmt(c.rate,3)+' % por orden · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · Salida al cierre de la sesión 15.</p>'+
-  (advanced&&Plan.subscribed()&&Plan.savedTerms().lag===3&&(Strategies.routes.includes(Plan.savedTerms().route)||Plan.savedTerms().route==='Tendencia 12')?'<p class="note">Prueba al 100 % y D+1. La suscripción anterior conserva sus condiciones.</p>':'')+
+  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · Salida al cierre de la sesión 15.</p>'+
+  (advanced&&Plan.subscribed()&&prior&&(Strategies.routes.includes(Plan.savedTerms().route)||Plan.savedTerms().route==='Tendencia 12')?'<p class="note">Prueba al 100 % y D+1. La suscripción anterior conserva sus condiciones.</p>':'')+
   '<div class="actions">'+Methods.guideLink(key,'Guía de los métodos')+'<button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
  if(a<first||a>=b)return intro+'<p class="note">Revisa la fecha de inicio.</p>'
  const curve=[100],book=[]

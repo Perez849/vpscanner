@@ -12,6 +12,22 @@ def fixtures():
     return bars
 
 class Checks(unittest.TestCase):
+    def test_execution_data(self):
+        days=pd.bdate_range('2026-01-02',periods=42).strftime('%Y-%m-%d').tolist()
+        bars={'EURUSD=X':pd.DataFrame({'c':[1.1,1.2]},index=days[:2]),
+              'X':pd.DataFrame({'o':9,'c':10},index=days).drop(days[3])}
+        signal=[['A','B'],['X','Y'],[],True,0,True]
+        plan=dict(days=days,plus=[signal]+[None]*41,entryPrices=[{} for _ in days])
+        plan['entryPrices'][1]['X']=[1,2]
+        execution_data(plan,bars,dict(days=days[:1],eurUsd=[1.05]))
+        self.assertEqual(plan['eurUsd'],[1.05]+[1.2]*41)
+        prices=plan['entryPrices']
+        self.assertEqual(prices[1]['X'],[1,2])
+        self.assertEqual(prices[3],{})
+        self.assertEqual(prices[40],{'X':[9000000,10000000]})
+        self.assertEqual(prices[41],{})
+        self.assertEqual(plan['plus'][0],signal)
+
     def test_journal(self):
         from tracebook import record_fills
         from copy import deepcopy
