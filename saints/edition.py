@@ -136,6 +136,33 @@ def build(bars,ref,now,ledger,preview=False):
     publish(edition,ledger)
     return edition
 
+def execution_data(plan,bars,previous):
+    """Tipos USD por EUR y precios adicionales para contrastar plazos sin cambiar señales."""
+    days=plan['days']
+    prior=dict(zip(previous.get('days',[]),previous.get('eurUsd',[])))
+    fx=bars.get('EURUSD=X')
+    quotes=fx.c.reindex(days,method='ffill') if fx is not None else {}
+    rates=[]
+    for day in days:
+        rate=prior.get(day) or quotes.get(day)
+        rates.append(round(float(rate),6) if rate and np.isfinite(rate) and rate>0 else None)
+    plan['eurUsd']=rates
+    # Ampliar exclusivamente las ventanas de las parejas del Selector ya calculadas.
+    # No interpolar ni completar precios faltantes con el último cierre.
+    for i,row in enumerate(plan['plus']):
+        if not row:
+            continue
+        for sym in row[1 if row[5] else 0]:
+            if sym not in bars:
+                continue
+            for j in range(i+1,min(len(days),i+41)):
+                prices=plan['entryPrices'][j]
+                if sym in prices or days[j] not in bars[sym].index:
+                    continue
+                q=bars[sym].loc[days[j]]
+                if q.o>0 and q.c>0 and np.isfinite(q.o+q.c):
+                    prices[sym]=[round(float(q.o)*1e6),round(float(q.c)*1e6)]
+
 def main():
     path=ROOT/'ledger.json'
     # El registro ya existe en producción. Nunca reiniciarlo por una descarga parcial.
@@ -149,7 +176,9 @@ def main():
     attach(edition['plan'],ledger,edition['stamp'],bars)
     reserve(edition['plan'],bars)
     verify(json.loads(original),ledger,edition['plan'])
-    previous=json.loads((ROOT/'latest.json').read_text())['plan']['days']
+    previous=json.loads((ROOT/'latest.json').read_text())['plan']
+    execution_data(edition['plan'],bars,previous)
+    previous=previous['days']
     days=edition['plan']['days']
     if days[:len(previous)]!=previous:
         raise ValueError('Revisión de sesiones ya publicadas, requiere revisión manual')
