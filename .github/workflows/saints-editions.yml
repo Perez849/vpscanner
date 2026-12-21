@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '17 8,16,23 * * 1-5'
       timezone: Europe/Madrid
+    - cron: '43 8,16,23 * * 1-5'
+      timezone: Europe/Madrid
   workflow_dispatch:
   push:
     branches: [main, saints-wall-st]
@@ -23,15 +25,58 @@ jobs:
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Comprobar si ya se publicó la edición de esta franja
+        id: slot
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          def skip_edition(now, data):
+              # Un intento retrasado y el de respaldo comparten la misma franja.
+              slots = {8: 'Morning', 16: 'Intradiario', 23: 'Al cierre'}
+              base = now.replace(minute=17, second=0, microsecond=0)
+              due = base.replace(hour=23) - timedelta(days=1)
+              for hour in slots:
+                  start = base.replace(hour=hour)
+                  if start <= now:
+                      due = start
+              if due.weekday() >= 5 or (now.date() != due.date() and now.hour >= 5):
+                  return True
+              for brief in reversed(data.get('briefs', [])):
+                  if brief.get('label') == slots[due.hour]:
+                      stamp = datetime.fromisoformat(brief['stamp'])
+                      if due <= stamp <= now:
+                          return True
+              return False
+
+          now = datetime.now(ZoneInfo('Europe/Madrid'))
+          path = Path('saints/latest.json')
+          skip = skip_edition(now, json.loads(path.read_text()) if path.exists() else {})
+          print(now.isoformat(), 'Sin edición pendiente' if skip else 'Generar edición')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print(f'skip={str(skip).lower()}', file=out)
+          PY
       - uses: actions/setup-python@v5
+        if: steps.slot.outputs.skip != 'true'
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0
+        if: steps.slot.outputs.skip != 'true'
       - run: python saints/test_model.py
+        if: steps.slot.outputs.skip != 'true'
       - run: python -u saints/edition.py
+        if: steps.slot.outputs.skip != 'true'
       - name: Comprobar edición, calendario e interfaz
+        if: steps.slot.outputs.skip != 'true'
         run: for suite in saints/test_*.cjs; do node "$suite" || exit 1; done
       - name: Conservar edición y registro
+        if: steps.slot.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
