@@ -86,6 +86,7 @@ assert.ok(prior.plan.publicRows(1).some(x=>x.route==='Selector'))
 const c={...old,lag:1}
 p.confirmed['2026-12-28']={...snap,Selector:['REGN','V'],research:{stamp:'2026-12-28T22:17Z'}}
 p.confirmed['2027-01-05']={...snap,Selector:['A','B'],research:{stamp:'2027-01-05T22:17Z'}}
+for(const d of ['2026-12-29','2027-01-06'])p.rotation[d]={fx:1.1,quotes:Object.fromEntries(['REGN','V','A','B'].map(s=>[s,{open:100}]))}
 const q=prior.plan.calendar(p,c,Date.parse('2027-01-06T17:00Z'))
 assert.equal(q.active.length,3)
 assert.equal(q.active.map(x=>x.syms.join('+')).join(','),'PG+REGN,REGN+V,A+B')
@@ -157,9 +158,9 @@ assert.equal(prior.plan.sizing({...actual,cash:50},1,1.1).ok,false)
  assert.equal(flip.lastAction.move.fees,0)
  assert.ok(flip.held.every(t=>t.entry===entry))
  now=opening(31)-1
- assert.match(P.teaser(),/Mantener<\/b> · PG/)
- assert.match(P.teaser(),/Vender<\/b> · REGN/)
- assert.match(P.teaser(),/Comprar<\/b> · V/)
+ assert.match(P.teaser(),/Mantener<\/strong><span>PG/)
+ assert.match(P.teaser(),/Vender<\/strong><span>REGN/)
+ assert.match(P.teaser(),/Comprar<\/strong><span>V/)
  const one=prog(31)
  assert.equal(one.lastAction.move.orders,2)
  assert.equal(one.held[0].entry,entry)

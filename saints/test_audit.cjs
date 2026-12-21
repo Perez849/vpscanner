@@ -11,31 +11,48 @@ for(const [route,n] of [['Tendencia',4],['Adaptativo',5]]){
   let signals
   for(let limit=1;limit<=n;limit++)for(const parts of [1,3,15]){
    const book=[],curve=[100],x=Delay.portfolio(p,{...c,limit},range,parts,lag,curve,book)
-   if(!x){ assert.ok(Delay.portfolio(p,{...c,limit,flat:0},range,parts,lag));blocked++;continue}
-   const balances=Array(parts).fill(c.cash/parts)
-   let costs=0
+   assert.ok(x)
+   // Reconstrucción independiente por unidades y saldo disponible en cada parte.
+   const accounts=Array.from({length:parts},()=>({cash:c.cash/parts,lots:new Map()}))
+   let costs=0,orders=0,avoided=0
+   function mark(acct,j){
+    let v=acct.cash
+    for(const [sym,qty] of acct.lots)v+=qty*p.entryPrices[j][sym][1]*.999-1
+    return v
+   }
    for(const t of book){
     const fixed=p.members[route][t.signal].slice(0,limit)
     assert.deepEqual(t.syms,fixed)
-    const budget=balances[t.part-1]
-    let value=0
-    for(const s of fixed){
-     const stake=(budget/limit-1)/1.001
-     const proceeds=stake*p.entryPrices[t.end][s][1]/p.entryPrices[t.start][s][0]
-     value+=proceeds*.999-1
-     costs+=2+(stake+proceeds)*.001
+    const account=accounts[t.part-1],px=p.entryPrices[t.start]
+    for(const [s,units] of account.lots){
+     if(fixed.includes(s)){avoided+=2;continue}
+     const sale=units*px[s][0]
+     account.cash+=sale*.999-1;costs+=1+.001*sale;orders++
+     account.lots.delete(s)
     }
-    balances[t.part-1]=value
-    assert.ok(Math.abs(value-t.value)<1e-6*Math.max(value,1))
+    const add=fixed.filter(s=>!account.lots.has(s))
+    if(add.length){
+     const stake=(account.cash/add.length-1)/1.001
+     if(stake*.999>1){
+      for(const s of add){
+       account.lots.set(s,stake/px[s][0]);costs+=1+stake*.001;orders++
+      }
+      account.cash=0
+     }
+    }
+    if(t.end<p.days.length)assert.ok(Math.abs(mark(account,t.end)-t.value)<1e-6*Math.max(1,t.value))
    }
-   assert.equal(book.length*2*limit,x.orders)
+   const final=accounts.reduce((v,s)=>v+mark(s,p.days.length-1),0)
+   assert.ok(Math.abs(final-x.net)<1e-6*Math.max(1,final))
+   assert.equal(avoided,x.avoided)
+   assert.equal(orders,x.orders)
    assert.ok(Math.abs(costs-x.fees)<1e-6)
    if(parts===1){
     const days=book.map(t=>t.signal)
     if(signals)assert.deepEqual(days,signals)
     signals=days
    }
-   tests++
+   if(x.blocked)blocked++;else tests++
   }
  }
 }

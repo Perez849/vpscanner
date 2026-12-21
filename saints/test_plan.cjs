@@ -24,7 +24,7 @@ for(const range of Object.values(fixture.reports)){
    for(let lag=1;lag<=15;lag++){
     const book=[],curve=[100],x=Plan.test(p,conf,range,n,lag,curve,book)
     assert.equal(curve.length,b-a+1)
-    assert.equal(x.closed,book.length)
+    assert.equal(x.closed,book.filter(t=>t.end<=b).length)
     assert.ok(Math.abs(curve.at(-1)/100-1-x.total)<1e-9)
     const previous={}
     for(const pos of book){
@@ -33,7 +33,7 @@ for(const range of Object.values(fixture.reports)){
      assert.ok(!previous[pos.part]||pos.start>previous[pos.part])
      previous[pos.part]=pos.end
     }
-    const ids=book.map(x=>[x.signal,x.syms])
+    const ids=book.filter(t=>t.signal+29<=b).map(x=>[x.signal,x.syms])
     if(frozen)assert.deepEqual(ids,frozen)
     else frozen=ids
    }
@@ -46,8 +46,8 @@ const tick=days.map(()=>Object.fromEntries(fake[0].map(s=>[s,[100,100]])))
 const flat={days,spy:days.map(()=>100),members:{Adaptativo:fake},entryPrices:tick}
 for(const n of [1,3,15]){
  const sim=Plan.test(flat,{...c,rate:0},{start:'d0',end:'d44'},n,1)
- assert.equal(sim.orders,10*(n+1))
- assert.ok(Math.abs(sim.total*10000+sim.orders)<1e-8)
+ assert.equal(sim.orders,5*n)
+ assert.ok(Math.abs(sim.total*10000+2*sim.orders)<1e-8)
 }
 p={days:['2026-12-16','2026-12-17'],confirmed:{}}
 const cal=(now,anchor='',parts=1)=>Plan.calendar(p,{...c,parts,anchor},Date.parse(now))
@@ -78,6 +78,7 @@ assert.equal(cal('2026-12-21T14:31Z',anchor).items[0].state,'Omitido')
 const first=Plan.test(flat,c,{start:'d0',end:'d29'},1,1)
 const invested=(c.cash-5)/1.001
 assert.ok(Math.abs((1+first.total)*c.cash-(invested*.999-5))<1e-8)
-assert.ok(Math.abs(first.fees+c.cash*first.total)<1e-8)
-assert.equal(Plan.test(flat,{...c,cash:9},{start:'d0',end:'d29'},1,1),null)
+assert.equal(first.orders,5)
+assert.ok(Math.abs(first.fees-(c.cash-invested))<1e-8)
+assert.equal(Plan.test(flat,{...c,cash:9},{start:'d0',end:'d29'},1,1).blocked,2)
 console.log('Plan · calendarios, rotaciones y comisiones verificados')

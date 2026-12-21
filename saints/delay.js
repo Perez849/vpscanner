@@ -31,7 +31,7 @@ const Delay=(()=>{
   if(!byRoute){byRoute={};cache.set(p,byRoute)}
   const data=byRoute[route+k]??=[]
   if(data[i]!==undefined)return data[i]
-  const all=p.members?.[route]?.[i]
+  const all=p.confirmed?.[p.days[i]]?.[route]||p.members?.[route]?.[i]
   if(k&&k!==all?.length){
    // La lista completa debe ser observable en todas las variantes.
    const full=row(p,route,i)
@@ -122,55 +122,80 @@ const Delay=(()=>{
   }
   return {...set,arms,diff,byYear,interval:uncertainty(diffs,diff)}
  }
- // Una parte solo se reinvierte después de su propia venta. Las señales ya están fijadas.
- function portfolio(p,c,range,n,lag,curve=null,book=null){
-  const a=p.days.indexOf(range.start),b=p.days.indexOf(range.end)
-  if(a<0||b-a<last||!Number.isInteger(lag)||lag<1||lag>H)return null
-  const r=c.rate/100,step=H/n,parts=Array(n).fill(c.cash/n)
-  let won=0,closed=0,hits=0,trades=0,fees=0,orders=0,peak=c.cash,dd=0,net=c.cash,missing=0
+ // Las posiciones llegan valoradas en la apertura. Una coincidencia conserva
+ // sus unidades y la base de coste original. El efectivo procede solo de las bajas.
+ function rotate(held,target,c,q,cash=0,weight=1){
+  const priorCash=cash
+  const keep=held.filter(t=>target.includes(t.sym)),sold=[],bought=[]
+  let fees=0
+  for(const t of held)if(!target.includes(t.sym)){
+   const fee=Costs.charge(c,t.value,q)
+   cash+=t.value-fee;fees+=fee
+   sold.push({...t,sale:t.value,feeOut:fee})
+  }
+  const add=target.filter(s=>!keep.some(t=>t.sym===s))
+  // En el antiguo plan al 75 %, reservar un cuarto en una entrada completa.
+  // Una renovación parcial mantiene el efectivo anterior y las unidades repetidas.
+  const reserve=weight===1?0:keep.length?priorCash:cash*(1-weight)
+  const amount=add.length?Costs.ticket(c,(cash-reserve)/add.length,q):0
+  const blocked=!!add.length&&!(Costs.proceeds(c,amount,q)>0)
+  if(!blocked&&add.length){
+   const feeIn=Costs.charge(c,amount,q)
+   for(const sym of add)bought.push({sym,amount,value:amount,feeIn,buyFX:q})
+   fees+=feeIn*add.length;cash=reserve
+  }
+  return {held:keep.concat(bought),keep,bought,sold,fees,cash,blocked,orders:sold.length+bought.length}
+ }
+ // Una cuenta por parte. Cada lote mantiene la base de coste hasta su venta real.
+ function continuous(p,c,a,b,n,lag,targets,k,defensive=false,curve=[100],book=[]){
+  const step=H/n,slots=Array.from({length:n},()=>({cash:c.cash/n,held:[],net:c.cash/n}))
+  let net=c.cash,peak=net,dd=0,orders=0,fees=0,avoided=0,closed=0,wins=0,blocked=0,cashTurns=0,shortfall=false,hits=0,trades=0
   for(let i=a+1;i<=b;i++){
-   const signal=i-lag
-   if(signal>=a&&signal+last<=b&&(signal-a)%step===0){
-    const slot=(signal-a)/step%n,capital=parts[slot],basket=row(p,c.route,signal,c.limit)
-    if(!basket)missing++
-    else{
-     const k=basket.syms.length,q=Costs.fx(p,i),buy=k*Costs.ticket(c,capital/k,q),fee=k*Costs.charge(c,buy/k,q)
-     if(!Number.isFinite(buy)||Costs.proceeds(c,buy/k,q)<=0)return null
-     parts[slot]={buy,capital,signal,start:i,basket,k,fee}
-     fees+=fee
-     orders+=k
+   const prices=p.entryPrices?.[i],q=Costs.fx(p,i),signal=i-lag
+   if(signal>=a&&(signal-a)%step===0){
+    const idx=(signal-a)/step%n,slot=slots[idx],target=targets(signal)
+    if(!Array.isArray(target)||!(target.length===k||defensive&&!target.length)||new Set(target).size!==target.length)return null
+    const before=slot.held.map(t=>({...t,value:t.value*prices?.[t.sym]?.[0]/t.open}))
+    if(before.some(t=>!(t.value>0)))return null
+    const move=rotate(before,target,c,q,slot.cash)
+    if(!target.length)cashTurns++
+    for(const t of move.sold){
+     trades++
+     if(t.sale-t.feeOut>t.amount+t.feeIn)hits++
     }
+    fees+=move.fees;orders+=move.orders;blocked+=+move.blocked;avoided+=2*move.keep.length
+    slot.cash=move.cash
+    slot.held=move.held.map(t=>({...t,open:prices?.[t.sym]?.[0]}))
+    if(slot.held.some(t=>!(t.open>0)))return null
+    slot.turn={signal,start:i,end:i+14,part:idx+1,items:slot.held,syms:target,capital:slot.net,cap:slot.net,move}
+    book.push(slot.turn)
    }
    net=0
-   for(let h=0;h<n;h++){
-    const leg=parts[h]
-    if(typeof leg==='number'){net+=leg;continue}
-    const {basket,start,signal,k,buy,capital,fee}=leg
-    const l=basket.arms[lag]
-    const q=Costs.fx(p,i)
-    let value=0,expense=0
-    for(let j=0;j<k;j++){
-     const gross=buy/k*basket.prices[i-signal][j][1]/l.open[j],out=Costs.charge(c,gross,q)
-     value+=gross-out;expense+=out
+   for(const slot of slots){
+    let value=slot.cash
+    for(const t of slot.held){
+     const gross=t.value*prices?.[t.sym]?.[1]/t.open
+     if(!(gross>0))return null
+     value+=Costs.proceeds(c,gross,q)
     }
-    if(!Number.isFinite(value)||value<=0)return null
-    if(i===start+14){
-     if(value>capital)won++
-     closed++
-     hits+=l.ratios.filter(x=>Costs.proceeds(c,buy*x/k,q)>capital/k).length
-     trades+=k
-     fees+=expense
-     orders+=k
-     parts[h]=value
-     if(book)book.push({signal,start,end:i,capital,value,part:h+1,syms:basket.syms})
+    if(!Number.isFinite(value))return null
+    if(value<0)shortfall=true
+    slot.net=value;net+=value
+    if(i===slot.turn?.end){
+     slot.turn.value=value
+     if(slot.held.length){closed++;if(value>slot.turn.cap)wins++}
     }
-    net+=value
    }
-   curve?.push(100*net/c.cash)
-   peak=Math.max(peak,net)
-   dd=Math.min(dd,net/peak-1)
+   curve.push(100*net/c.cash);peak=Math.max(peak,net);dd=Math.min(dd,net/peak-1)
   }
-  return closed?{total:net/c.cash-1,dd,fees,orders,won,closed,hits,trades,missing,ref:p.spy[b]/p.spy[a]-1}:null
+  return {curve,book,total:net/c.cash-1,net,dd,fees,orders,avoided,shortfall,closed,wins,won:wins,blocked,cashTurns,refTrades:0,roll:true,parts:n,hits,trades,missing:0,ref:p.spy?.[a]>0?p.spy[b]/p.spy[a]-1:null}
+ }
+ function portfolio(p,c,range,n,lag,curve=[100],book=[]){
+  const a=p.days.indexOf(range.start),b=p.days.indexOf(range.end)
+  if(a<0||b-a<last||!Number.isInteger(lag)||lag<1||lag>H)return null
+  const k=c.limit||(c.route==='Adaptativo'?5:4)
+  const target=j=>(p.confirmed?.[p.days[j]]?.[c.route]||p.members[c.route][j])?.slice(0,k)
+  return continuous(p,c,a,b,n,lag,target,k,false,curve,book)
  }
  function settled(p,signal,entry,exit,syms){
   if(!syms?.length)return null
@@ -209,5 +234,5 @@ const Delay=(()=>{
     mean,ci:uncertainty(diffs,mean),samples:diffs.length}
   })
  }
- return {compare,portfolio,settled,row,sizes}
+ return {compare,portfolio,rotate,continuous,settled,row,sizes}
 })()

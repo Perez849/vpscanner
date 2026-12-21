@@ -161,7 +161,7 @@ function model(){
   '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Periodo',periods.map(t=>t[0]),period)+'</div>'+
   '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
   '<p>'+(advanced?Strategies.explainer(route)+' Se usan listas de hace nueve sesiones.':route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
-  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · '+(route==='Selector'?'Revisión al cierre 15. Solo los cambios se operan en la siguiente apertura.':'Salida al cierre de la sesión 15.')+'</p>'+
+  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · '+'Cada 15 sesiones por parte, solo se operan los cambios en la apertura elegida. Los valores repetidos conservan sus unidades.'+'</p>'+
   (advanced&&Plan.subscribed()&&prior&&(Strategies.routes.includes(Plan.savedTerms().route)||Plan.savedTerms().route==='Tendencia 12')?'<p class="note">Prueba al 100 % y D+1. La suscripción anterior conserva sus condiciones.</p>':'')+
   '<div class="actions">'+Methods.guideLink(key,'Guía de los métodos')+'<button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
  if(a<first||a>=b)return intro+'<p class="note">Revisa la fecha de inicio.</p>'
@@ -169,14 +169,13 @@ function model(){
  const x=advanced?Strategies.simulate(p,c,a,b,route):Delay.portfolio(p,c,{start:p.days[a],end:p.days[b]},c.parts,c.lag,curve,book)
  if(!x||!Plan.sizing(c).ok)return intro+'<p class="warning">Revisa el saldo, los gastos o la cobertura de precios para este periodo.</p>'
  const spy=Strategies.benchmark(p,a,b),wins=advanced?x.wins:x.won
- const log=advanced?Strategies.history(p,x):
-  '<details><summary>Ver las '+book.length+' cestas cerradas</summary><div class="table scrollbook"><table><thead><tr><th>Señal</th><th>Valores</th><th>Compra</th><th>Venta</th><th>Neto</th></tr></thead><tbody>'+book.reverse().map(t=>'<tr><td>'+p.days[t.signal]+'</td><td>'+esc(t.syms.join(' · '))+'</td><td>'+p.days[t.start]+'</td><td>'+p.days[t.end]+'</td><td>'+pct(t.value/t.capital-1,2)+'</td></tr>').join('')+'</tbody></table></div></details>'
+ const log=Strategies.savings(x)+Strategies.history(p,x)
  return intro+'<section class="card space">'+head(route+' frente a SPY',tag('Base 100'))+
   '<p class="note">'+date(dates[0],true)+' — '+date(dates.at(-1),true)+' · El calendario empieza desde cero en cada periodo.</p>'+
   '<div class="stats">'+stat('Neto acumulado',pct(x.total))+stat('SPY',pct(spy.total))+stat('Diferencia',signed((x.total-spy.total)*100,1)+' pp')+'</div>'+
   graph([x.curve||curve,spy.curve],dates,[route,'SPY'])+
-  '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Cestas positivas',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
-  '<p class="note">'+(advanced?'Incluye las posiciones abiertas a valor neto de venta. Los gastos reflejan órdenes ejecutadas. '+(x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''):'Solo incluye señales con plazo para comparar las 15 demoras. El saldo queda en efectivo al vencer la última cesta. '+(x.missing?x.missing+' señales sin precio completo. ':''))+
+  '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
+  '<p class="note">'+((x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''))+
   'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+log+'</section>'+
   (key==='Adaptativo'&&['Desde 2024','Desde 2018','2018–2023'].includes(period)&&!studyStart?'<details class="moreinfo" id="adaptiveStudy"><summary>Estudio de referencia · Adaptativo completo · D+1 · Coste fijo total del 0,20 %</summary>'+adaptiveReference()+'</details>':'')+
   (!advanced?'<details class="moreinfo"><summary>Prueba independiente · Alternar entre Adaptativo y Tendencia</summary>'+regimePanel()+'</details>':'')

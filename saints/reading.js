@@ -33,10 +33,10 @@ function reading(){
   const x=index(s)||pick(s)
   return x?'<button data-s="'+esc(s)+'">'+esc(x.s)+' '+pct(x.day,2)+' ↗</button>':''
  }).join('')+'</div>':'')+'</section>'
- return '<article class="morning"><div class="split"><div class="kicker">'+esc(a.label)+' · '+time(a.stamp)+'</div>'+picker+'</div>'+
+ return '<article class="morning"><div class="split"><div class="kicker">'+esc(a.label)+' · Publicado el '+time(a.stamp)+'</div>'+picker+'</div>'+
  (older?'<div class="warning">Edición archivada. Las cotizaciones de la cabecera corresponden a la edición actual. <button data-latest="1" class="link">Volver a la última</button></div>':'')+
  '<h1>'+esc(a.title)+'</h1><p class="standfirst">'+esc(a.lead)+'</p>'+
- '<div class="byline">THE MANY SAINTS OF WALL ST. &nbsp; / &nbsp; Sesión de EE. UU. del '+date(a.session,true)+'</div>'+
+ '<div class="byline">THE MANY SAINTS OF WALL ST. &nbsp; / &nbsp; Última sesión de EE. UU. incluida · '+date(a.session,true)+'</div>'+
  a.parts.map(block).join('')+'<aside><div class="tag">Qué vigilar</div><p>'+esc(a.watch)+'</p></aside>'+
  '<div class="note">Crónica generada automáticamente con precios de Yahoo Finance y cálculos propios. SPY, QQQ e IWM representan a sus índices. La muestra incluye acciones y ETF, algunos con exposición común. Las cotizaciones pueden llevar retraso.</div>'+
  '<div class="actions space"><button class="primary" data-marketpage="Mercados">Ver las cifras actuales →</button>'+go('Radar','Explorar activos')+'</div></article>'
