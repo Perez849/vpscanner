@@ -1,14 +1,12 @@
 name: The Many Saints of Wall St.
 on:
   schedule:
-    - cron: '17 8,16,23 * * 1-5'
-      timezone: Europe/Madrid
-    - cron: '43 8,16,23 * * 1-5'
-      timezone: Europe/Madrid
+    # UTC todo el año. Madrid decide si corresponde publicar y absorbe retrasos.
+    - cron: '17,43 6-8,14-16,21-23 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main, saints-wall-st]
-    paths: ['saints/*.py', '.github/workflows/saints-editions.yml']
+    paths: ['saints/*.py', 'saints/refresh-request.txt', '.github/workflows/saints-editions.yml']
 permissions:
   contents: write
 concurrency:
@@ -29,39 +27,10 @@ jobs:
           ref: ${{ github.ref }}
       - name: Comprobar si ya se publicó la edición de esta franja
         id: slot
-        if: github.event_name == 'schedule'
-        run: |
-          python3 - <<'PY'
-          import json, os
-          from datetime import datetime, timedelta
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-
-          def skip_edition(now, data):
-              # Un intento retrasado y el de respaldo comparten la misma franja.
-              slots = {8: 'Morning', 16: 'Intradiario', 23: 'Al cierre'}
-              base = now.replace(minute=17, second=0, microsecond=0)
-              due = base.replace(hour=23) - timedelta(days=1)
-              for hour in slots:
-                  start = base.replace(hour=hour)
-                  if start <= now:
-                      due = start
-              if due.weekday() >= 5 or (now.date() != due.date() and now.hour >= 5):
-                  return True
-              for brief in reversed(data.get('briefs', [])):
-                  if brief.get('label') == slots[due.hour]:
-                      stamp = datetime.fromisoformat(brief['stamp'])
-                      if due <= stamp <= now:
-                          return True
-              return False
-
-          now = datetime.now(ZoneInfo('Europe/Madrid'))
-          path = Path('saints/latest.json')
-          skip = skip_edition(now, json.loads(path.read_text()) if path.exists() else {})
-          print(now.isoformat(), 'Sin edición pendiente' if skip else 'Generar edición')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print(f'skip={str(skip).lower()}', file=out)
-          PY
+        run: python3 saints/slots.py
+      - name: Validar horarios de Madrid y cambios de hora
+        if: steps.slot.outputs.skip != 'true'
+        run: python3 tests/test_slots.py
       - uses: actions/setup-python@v5
         if: steps.slot.outputs.skip != 'true'
         with:
@@ -72,6 +41,11 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
       - run: python -u saints/edition.py
         if: steps.slot.outputs.skip != 'true'
+      - name: Verificar edición y selección de cierre
+        if: steps.slot.outputs.skip != 'true'
+        env:
+          SAINTS_DUE: ${{ steps.slot.outputs.due }}
+        run: python saints/slots.py --verify
       - name: Comprobar edición, calendario e interfaz
         if: steps.slot.outputs.skip != 'true'
         run: for suite in saints/test_*.cjs; do node "$suite" || exit 1; done

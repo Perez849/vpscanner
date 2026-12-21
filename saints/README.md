@@ -30,7 +30,9 @@ El [desglose original](original.json) permite reproducir las 196 posiciones de t
 
 ## Operación
 
-GitHub Actions programa tres ejecuciones a las 08:17, 16:17 y 23:17 de Madrid de lunes a viernes, con posibles retrasos. También admite ejecución manual. El sitio consulta las ediciones de Pages y la rama principal, elige la más reciente y revisa cambios cada cinco minutos cuando está visible. Una descarga incompleta puede impedir la edición. No se reemplaza una edición válida por un resultado fallido. Un aviso identifica datos con más de 12 horas de antigüedad.
+Las horas objetivo de lunes a viernes son 08:17, 16:17 y 23:17 de Madrid. GitHub despierta en UTC en los minutos 17 y 43, con varias ventanas para incluir los dos horarios de Madrid y tolerar retrasos. Cada ejecución comprueba la hora local y la última crónica de la franja. Solo genera si falta dentro de las tres horas siguientes. El cierre requiere una selección confirmada de esa sesión. Las comprobaciones posteriores a medianoche siguen asociadas al viernes si corresponde. Una actualización de `saints/refresh-request.txt` permite solicitar la misma comprobación desde fuera del programador. El texto es informativo, nunca se ejecuta. La ejecución manual de Actions fuerza una actualización. Cada ejecución deja un resumen con la hora de Madrid y su motivo.
+
+La web consulta Pages y la rama principal, elige la edición más reciente y revisa cambios cada cinco minutos cuando está visible. Una descarga incompleta puede impedir la edición. El registro solo se publica después de superar las pruebas.
 
 Para reproducir el cálculo desde la raíz en un entorno de prueba con Python 3.12 y acceso a Internet, ejecuta los comandos siguientes. La ejecución actualiza la copia local de latest.json y ledger.json. Mantén el registro de producción separado de las pruebas.
 
