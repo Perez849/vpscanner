@@ -169,38 +169,66 @@ def rotation_prices(plan,ledger,bars,stamp):
     days=bars['SPY'].index
     fx=bars.get('EURUSD=X')
     tape=ledger.setdefault('rotation',{})
-    # Seguir por separado cada uno de los quince posibles días iniciales.
-    # Si faltó una señal a las 09:30, la siguiente compara con la última válida.
+    # Una misma apertura puede corresponder a varios modelos y demoras.
+    # Cada uno conserva su último origen válido si faltó una señal.
+    from plus import ROUTES
     previous={}
     for i in range(1,len(days)):
         entry=days[i]
-        signal=plan['confirmed'].get(days[i-1],{})
-        new=signal.get('Selector',[])
-        released=signal.get('research',{}).get('stamp')
         opening=datetime.fromisoformat(entry+'T09:30').replace(tzinfo=NY)
-        if not new or not released or datetime.fromisoformat(released)>=opening:
+        symbols=set()
+        starts={}
+        for lag in range(1,min(15,i)+1):
+            signal=plan['confirmed'].get(days[i-lag])
+            if not signal:
+                continue
+            keys=['Tendencia','Adaptativo']
+            if lag in (1,3):
+                keys.extend(ROUTES)
+            for key in keys:
+                if key not in signal:
+                    continue
+                new=signal[key]
+                if not new and not key.endswith('defensivo'):
+                    continue
+                released=(signal if key in ('Tendencia','Adaptativo') else signal.get('research',{})).get('stamp')
+                if not released or datetime.fromisoformat(released)>=opening:
+                    continue
+                slot=(key,lag,i%15)
+                start,old=previous.get(slot,(None,[]))
+                previous[slot]=(entry,new)
+                symbols.update(new)
+                symbols.update(old)
+                for sym in old:
+                    starts.setdefault(sym,set()).add(start)
+        if not symbols:
             continue
-        start,old=previous.get(i%15,(None,[]))
-        previous[i%15]=(entry,new)
         row=tape.setdefault(entry,dict(quotes={}))
         if not row.get('fx') and fx is not None:
             quotes=fx.c.loc[:entry].dropna()
             if len(quotes) and quotes.iloc[-1]>0:
                 row['fx']=round(float(quotes.iloc[-1]),6)
-        for sym in sorted(set(new+old)):
+        for sym in sorted(symbols):
             prices=bars.get(sym)
-            if sym in row['quotes'] or prices is None or entry not in prices.index:
+            if prices is None or entry not in prices.index:
                 continue
             q=prices.loc[entry]
             if not (min(q.o,q.raw,q.c)>0 and np.isfinite(q.o+q.raw+q.c)):
                 continue
-            item=dict(open=round(float(q.o*q.raw/q.c),4),seen=stamp)
-            if sym in old:
+            item=row['quotes'].setdefault(sym,dict(open=round(float(q.o*q.raw/q.c),4),seen=stamp))
+            for start in sorted(starts.get(sym,()),reverse=True):
+                if start==item.get('start') or start in item.get('links',{}):
+                    continue
                 if start not in prices.index or not (prices.at[start,'o']>0):
                     continue
-                item.update(start=start,ratio=float(q.o/prices.at[start,'o']))
-            row['quotes'][sym]=item
-            ledger.setdefault('observations',{}).setdefault(stamp,origin(stamp))
+                ratio=float(q.o/prices.at[start,'o'])
+                if not np.isfinite(ratio) or ratio<=0:
+                    continue
+                if 'start' not in item:
+                    item.update(start=start,ratio=ratio)
+                else:
+                    item.setdefault('links',{})[start]=ratio
+            ledger.setdefault('observations',{}).setdefault(item['seen'],origin(item['seen']))
     plan['rotation']=tape
 
 

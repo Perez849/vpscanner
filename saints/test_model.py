@@ -49,6 +49,24 @@ class Checks(unittest.TestCase):
         rotation_prices(late,{},bars,'c')
         self.assertNotIn(days[16],late['rotation'])
 
+    def test_rotation_routes(self):
+        days=pd.bdate_range('2026-01-02',periods=32).strftime('%Y-%m-%d')
+        px=pd.DataFrame(dict(o=range(100,132),c=100,raw=100),index=days)
+        bars={s:px for s in ('SPY','X','Y','Z','EURUSD=X')}
+        journal={}
+        for i in [0,15]:
+            stamp=days[i]+'T22:17Z'
+            journal[days[i]]={'stamp':stamp,'research':{'stamp':stamp},
+                'Adaptativo':['X'],'Tendencia':['Y'],'Consenso defensivo':[] if i else ['Z']}
+        plan=dict(confirmed=journal)
+        rotation_prices(plan,{},bars,'test')
+        for lag in range(1,16):
+            row=plan['rotation'][days[15+lag]]['quotes']
+            for symbol in ['X','Y']:
+                self.assertEqual(row[symbol]['start'],days[lag])
+                self.assertEqual(row[symbol]['ratio'],(115+lag)/(100+lag))
+        self.assertEqual(plan['rotation'][days[16]]['quotes']['Z']['start'],days[1])
+
     def test_journal(self):
         from tracebook import record_fills
         from copy import deepcopy

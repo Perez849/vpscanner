@@ -4,7 +4,7 @@ from model import H
 from tracebook import record_fills, origin
 
 def entry_prices(p,first,stop,members,confirmed):
-    """Solo ventanas tras una señal, hasta D+15 y sus 14 cierres posteriores."""
+    """Solo ventanas tras una señal, hasta D+15 y la apertura de renovación."""
     close,op=p['c'],p['o']
     symbols={s:i for i,s in enumerate(close.columns)}
     tape=[]
@@ -26,7 +26,7 @@ def entry_prices(p,first,stop,members,confirmed):
         tape.append(prices)
         for name,rows in members.items():
             for symbol in (rows[i] if i<len(rows) else [])+confirmed.get(day,{}).get(name,[]):
-                until[symbol]=i+2*H-1
+                until[symbol]=i+2*H
     return tape
 
 def planning(p,models,last,ledger,confirmed,stamp):
