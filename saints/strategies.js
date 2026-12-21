@@ -71,7 +71,7 @@ const Strategies=(()=>{
   return {held:keep.concat(bought),keep,bought,sold,fees,cash,blocked,orders:sold.length+bought.length}
  }
  function continuous(p,c,from,to){
-  let cash=c.cash,held=[],peak=cash,net=cash,orders=0,fees=0,dd=0,closed=0,wins=0,blocked=0,avoided=0
+  let cash=c.cash,held=[],peak=cash,net=cash,orders=0,fees=0,dd=0,closed=0,wins=0,blocked=0,avoided=0,shortfall=false
   const curve=[100],book=[]
   for(let i=from+1;i<=to;i++){
    const prices=p.entryPrices[i],q=Costs.fx(p,i)
@@ -93,14 +93,17 @@ const Strategies=(()=>{
     if(!(value>0))return null
     net+=Costs.proceeds(c,value,q)
    }
-   if(!Number.isFinite(net)||net<0)return null
+   if(!Number.isFinite(net))return null
+   // El valor de liquidación puede ser negativo por los mínimos. La venta
+   // es hipotética y no cambia la posición antes de la revisión.
+   if(net<0)shortfall=true
    const leg=book.at(-1)
    if(i===leg.end){
     leg.value=net;closed++;if(net>leg.cap)wins++
    }
    curve.push(100*net/c.cash);peak=Math.max(peak,net);dd=Math.min(dd,net/peak-1)
   }
-  return {curve,book,total:net/c.cash-1,net,dd,fees,orders,avoided,closed,wins,blocked,cashTurns:0,refTrades:0,roll:true}
+  return {curve,book,total:net/c.cash-1,net,dd,fees,orders,avoided,shortfall,closed,wins,blocked,cashTurns:0,refTrades:0,roll:true}
  }
  function flowHistory(p,x){
   const list=a=>a.map(t=>esc(t.sym)).join(' · ')||'—'
@@ -205,7 +208,7 @@ const Strategies=(()=>{
   assets.push(['SPY','SPY',0])
   const entries=assets.map(([name,k,weight])=>{
    const outcomes=reference.map((s,h)=>k==='SPY'?s:simulate(p,c,a+h,b,k,weight))
-   if(outcomes.some(x=>!x))return ''
+   if(outcomes.some(x=>!x||annual&&x.total < -1))return ''
    const results=outcomes.map(returns).sort((x,y)=>x-y)
    const drawdowns=outcomes.map(x=>x.dd).sort((x,y)=>x-y)
    const wins=outcomes.filter((x,h)=>x.total>reference[h].total).length
@@ -233,7 +236,7 @@ const Strategies=(()=>{
   if(a<s.from||a>b-4)return menu+'<p>Revisa la primera fecha.</p>'
   const rows=routes.map(key=>simulate(p,c,a,b,key)),spy=benchmark(p,a,b)
   const index=routes.indexOf(c.route),x=rows[index]
-  if(rows.some(y=>!y))return menu+'<p class="warning">No hay cobertura completa para esta simulación.</p>'
+  if(rows.some(y=>!y))return menu+'<p class="warning">Faltan precios o saldo suficiente para completar la comparación. Revisa el periodo, el capital y los gastos.</p>'
   const chart=plot([...rows,spy].map(y=>y.curve),p.days.slice(a,b+1),[...labels,'SPY'],color,labels[index])
   const cells=[...rows,spy].map((v,i)=>'<tr class="'+(index===i?'chosen':'')+'"><td>'+(i<5?'<button class="link" data-strategy="'+routes[i]+'" aria-pressed="'+(index===i)+'" style="color:'+color[i]+'">'+(index===i?'✓ ':'')+labels[i]+'</button>':'SPY')+'</td><td>'+pct(v.total)+'</td><td>'+pc(v.dd)+'</td><td>'+(i<5?money(v.fees):'—')+'</td></tr>').join('')
   const years=pr.filter(q=>q.label.startsWith('Año')).map(t=>{
@@ -241,7 +244,8 @@ const Strategies=(()=>{
    return y?'<tr><td>'+t.label.slice(4)+'</td><td>'+pct(y.total)+'</td><td>'+pct(z.total)+'</td><td>'+pc(y.dd)+'</td><td>'+money(y.fees)+'</td></tr>':''
   }).join('')
   return '<section class="card race"><div class="split charttitle"><h3>Una sola entrada · D+1</h3><div class="actions">'+menu+'</div></div><div class="racegrid"><div>'+chart+'</div><div class="topgrid"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+cells+'</tbody></table><p class="note">Toca un modelo para ver su calendario. Selector conserva coincidencias en la apertura siguiente a cada revisión. Los demás cierran la cesta en la sesión 15. Rentabilidad acumulada desde el '+date(p.days[a],true)+' hasta el '+date(p.days[b],true)+'.</p></div></div>'+
-   '<div class="picked"><div><small>Saldo simulado</small><b>'+money(x.net)+'</b></div><div><small>'+(b-a>=252?'Anualizada':'En el periodo')+'</small><b>'+pc(b-a>=252?(1+x.total)**(252/(b-a))-1:x.total)+'</b></div><div><small>Frente a SPY</small><b>'+signed((x.total-spy.total)*100)+' pp</b></div><div><small>Cestas positivas</small><b>'+x.wins+' / '+x.closed+'</b></div><div><small>En efectivo</small><b>'+x.cashTurns+' turnos</b></div></div>'+
+   '<div class="picked"><div><small>Saldo simulado</small><b>'+money(x.net)+'</b></div><div><small>'+(b-a>=252?'Anualizada':'En el periodo')+'</small><b>'+(b-a>=252&&x.net<0?'—':pc(b-a>=252?(1+x.total)**(252/(b-a))-1:x.total))+'</b></div><div><small>Frente a SPY</small><b>'+signed((x.total-spy.total)*100)+' pp</b></div><div><small>Cestas positivas</small><b>'+x.wins+' / '+x.closed+'</b></div><div><small>En efectivo</small><b>'+x.cashTurns+' turnos</b></div></div>'+
+   (x.shortfall?'<p class="warning">En alguna sesión, vender las posiciones habría costado más que el saldo de la cartera. El gráfico muestra el valor neto de esa liquidación hipotética. Revisa el capital y la comisión mínima.</p>':'')+
    '<p class="note">Se incluyen las posiciones abiertas a valor neto de venta. Los gastos reflejan órdenes ya efectuadas. SPY se mantiene sin comisiones. '+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':'')+'Los importes admiten fracciones. Las posiciones repetidas pueden concentrar el riesgo. Rentabilidad anualizada con 252 sesiones. El mínimo en euros se convierte a dólares. Sin impuestos, coste de divisa ni deslizamiento adicional. El universo actual tiene sesgo de supervivencia.</p>'+repeats(x)+stability(p,c,a,b,routes)+history(p,x)+'</section>'+
    '<details class="card simulation"><summary>Rentabilidad por años y validación histórica</summary><div class="table"><table><thead><tr><th>Año</th><th>'+c.route+'</th><th>SPY</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+years+'</tbody></table></div><p class="note">Cada año reinicia el capital y el calendario. Último año parcial. La gráfica superior mantiene una única cuenta continua.</p>'+evidence(c.route)+'</details>'
  }

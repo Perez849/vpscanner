@@ -188,3 +188,12 @@ assert.equal(prior.plan.sizing({...actual,cash:50},1,1.1).ok,false)
  assert.equal(prog(31).held.map(x=>x.sym).join(','),'PG,REGN')
  console.log('Selector · 0, 2 y 4 órdenes, pesos variables, comisiones y conciliación con el simulador verificadas')
 }
+
+// Los mínimos pueden superar el valor de una venta hipotética sin que falten precios.
+const tiny={cash:100,flat:0,minEUR:23,rate:.2,parts:1}
+const series=Array.from({length:207},()=>({X:[100,100],Y:[100,100]}))
+series[202]={X:[100,40],Y:[100,40]}
+const small=M.simulate({entryPrices:series,plus:data16.plus,eurUsd:Array(207).fill(1)},tiny,200,206,'Selector')
+assert.ok(small.shortfall&&small.curve[2]<0)
+assert.equal(small.orders,2)
+assert.equal(small.net,8)
