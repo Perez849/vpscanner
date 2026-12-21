@@ -318,3 +318,5 @@
  .rolllot{justify-content:space-between}
  .rolllot span:last-child{margin:0;font-size:13px;width:100%}
 }
+.signup>div>b{display:block;line-height:1.55;text-wrap:pretty}
+.signup .datepick select{min-width:0;max-width:100%}

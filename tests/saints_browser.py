@@ -28,7 +28,13 @@ with sync_playwright() as pw:
             body = page.locator('main').inner_text()
             overflow = page.evaluate('document.documentElement.scrollWidth - innerWidth')
             if overflow > 1 or any(x in body for x in ('NaN', 'undefined', 'Infinity', 'Invalid Date')):
-                errors.append(f'{width} {name} desbordamiento {overflow}')
+                bad = page.evaluate('''() => [...document.querySelectorAll('body *')].filter(el=>{
+                 if(el.getBoundingClientRect().right<=innerWidth+1)return false
+                 for(let p=el.parentElement;p && p!==document.body;p=p.parentElement)
+                  if(getComputedStyle(p).overflowX!=='visible')return false
+                 return true
+                }).slice(0,5).map(el=>el.tagName+'.'+el.className+':'+el.innerText?.slice(0,32))''')
+                errors.append(f'{width} {name} desbordamiento {overflow} {bad}')
             print(width, name, overflow, flush=True)
 
         for key in ('Selector', 'Consenso', 'Selector defensivo', 'Consenso defensivo',
@@ -47,7 +53,8 @@ with sync_playwright() as pw:
             page.wait_for_selector('.liveRotation')
             page.reload()
             page.wait_for_selector('.liveRotation')
-            assert 'Tendencia' in page.locator('.liveRotation').inner_text()
+            assert 'Tendencia' in page.locator('.liveRotation').text_content()
+            assert page.evaluate('Plan.strategy()') == 'Tendencia'
             page.locator('.liveRotation').screenshot(path=captures / f'hoy-{width}.png')
             check('Suscripción')
         else:

@@ -160,3 +160,18 @@
  .methodBook .lesson{gap:9px}
  .methodTable td,.methodTable th{padding:8px 6px}
 }
+
+/* Los nombres largos de los modelos se leen sin desplazamiento lateral. */
+.methodLink,.chapters button,.planbar .link,.planstatus .link,.actions .link{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:480px){
+ .plancontrols.simplecontrols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plancontrols.simplecontrols .pchoices,.plancontrols.simplecontrols .pchoices button{min-width:0}
+ .plancontrols.simplecontrols .pchoices button{padding-inline:1px}
+ .plancontrols.simplecontrols>div:last-child{gap:5px}
+ .plancontrols.simplecontrols>div:last-child .label{white-space:normal}
+ .plan .setup .methodLink{display:block;width:100%;text-align:left}
+ .strategybar>div,.strategybar .pchoices,.strategybar button{min-width:0}
+ .plan .kicker,.planstatus .kicker,.plan .note,.plan summary{overflow-wrap:anywhere}
+ .bar .brand{gap:6px}
+ .tools>label,.labtools .srperiod,.srperiod input,.srperiod select{min-width:0;max-width:100%}
+}
