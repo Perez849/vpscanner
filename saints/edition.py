@@ -169,14 +169,19 @@ def rotation_prices(plan,ledger,bars,stamp):
     days=bars['SPY'].index
     fx=bars.get('EURUSD=X')
     tape=ledger.setdefault('rotation',{})
+    # Seguir por separado cada uno de los quince posibles días iniciales.
+    # Si faltó una señal a las 09:30, la siguiente compara con la última válida.
+    previous={}
     for i in range(1,len(days)):
         entry=days[i]
         signal=plan['confirmed'].get(days[i-1],{})
-        prior=plan['confirmed'].get(days[i-16],{}) if i>=16 else {}
         new=signal.get('Selector',[])
-        old=prior.get('Selector',[])
-        if not (new or old):
+        released=signal.get('research',{}).get('stamp')
+        opening=datetime.fromisoformat(entry+'T09:30').replace(tzinfo=NY)
+        if not new or not released or datetime.fromisoformat(released)>=opening:
             continue
+        start,old=previous.get(i%15,(None,[]))
+        previous[i%15]=(entry,new)
         row=tape.setdefault(entry,dict(quotes={}))
         if not row.get('fx') and fx is not None:
             quotes=fx.c.loc[:entry].dropna()
@@ -191,7 +196,6 @@ def rotation_prices(plan,ledger,bars,stamp):
                 continue
             item=dict(open=round(float(q.o*q.raw/q.c),4),seen=stamp)
             if sym in old:
-                start=days[i-15]
                 if start not in prices.index or not (prices.at[start,'o']>0):
                     continue
                 item.update(start=start,ratio=float(q.o/prices.at[start,'o']))

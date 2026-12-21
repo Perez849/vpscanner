@@ -33,7 +33,7 @@ class Checks(unittest.TestCase):
         days=pd.bdate_range('2026-01-02',periods=17).strftime('%Y-%m-%d')
         prices=pd.DataFrame(dict(o=range(100,117),c=100,raw=100),index=days)
         bars={s:prices for s in ('SPY','X','Y','Z','EURUSD=X')}
-        plan=dict(confirmed={days[0]:dict(Selector=['X','Y']),days[15]:dict(Selector=['Y','Z'])})
+        plan=dict(confirmed={days[0]:dict(Selector=['X','Y'],research=dict(stamp=days[0]+'T22:17Z')),days[15]:dict(Selector=['Y','Z'],research=dict(stamp=days[15]+'T22:17Z'))})
         ledger={}
         rotation_prices(plan,ledger,bars,'a')
         row=plan['rotation'][days[16]]['quotes']
@@ -45,6 +45,9 @@ class Checks(unittest.TestCase):
         prices.loc[days[16],'o']=222
         rotation_prices(plan,ledger,bars,'b')
         self.assertEqual(ledger,original)
+        late={'confirmed':{days[0]:plan['confirmed'][days[0]],days[15]:dict(Selector=['Y','Z'],research=dict(stamp=days[16]+'T16:00Z'))}}
+        rotation_prices(late,{},bars,'c')
+        self.assertNotIn(days[16],late['rotation'])
 
     def test_journal(self):
         from tracebook import record_fills

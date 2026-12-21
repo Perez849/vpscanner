@@ -59,8 +59,12 @@ for(const route of ['Selector','Selector defensivo']){
  if(route==='Selector'){
   assert.match(v.html(),/PG · REGN/);assert.equal(first.ticket,6000)
   p.fills[entry]=Object.fromEntries(snap.Selector.map(s=>[s,{exit,gross:.1,sealed:exit+'T22:00Z'}]))
+  p.rotation={[entry]:{fx:1.1,quotes:{PG:{open:100},REGN:{open:100}}}}
   const cal=v.plan.calendar(p,conf,Date.parse('2027-01-15T08:00Z'))
-  assert.ok(Math.abs(cal.items[0].settled-13200)<1e-8);assert.equal(cal.items[1].capital,cal.items[0].settled)
+  assert.equal(cal.items[0].settled,undefined)
+  assert.equal(cal.items[0].move.orders,2)
+  assert.equal(cal.held.length,2)
+  assert.equal(cal.due,undefined)
  }else{
   assert.match(v.html(),/Sin compra/);assert.equal(first.ticket,null);assert.equal(first.state,'Liquidez')
   assert.equal(v.plan.calendar(p,conf,now).items[1].capital,12000)
@@ -98,10 +102,89 @@ data16.plus[200]=[['X','Y']]
 data16.eurUsd[215]=1.2
 const outcome=M.simulate(data16,actual,200,215,'Selector')
 const single=10000-23*1.1,paid=2*23*1.1+2*single*.002+23*1.2
-assert.ok(Math.abs(outcome.fees-paid)<1e-8)
+assert.ok(Math.abs(outcome.fees-2*23*1.1)<1e-8)
 assert.ok(Math.abs(outcome.net-(single*2.8-2*single*.002-23*1.2))<1e-8)
-assert.equal(outcome.orders,4)
+assert.equal(outcome.orders,2)
 assert.ok(!prior.plan.validBackup({...actual,anchor:'',minEUR:-1}))
 assert.ok(Math.abs(prior.plan.sizing({...actual,cash:30000},1,1.1).cost-119.760479)<1e-5)
 assert.equal(prior.plan.sizing(actual,1,1.1).ticket,single)
 assert.equal(prior.plan.sizing({...actual,cash:50},1,1.1).ok,false)
+
+// Mismo camino en el simulador y en una cuenta con listas confirmadas.
+// Se invierte el orden, después cambia un nombre y finalmente los dos.
+{
+ const cfg={...actual,anchor:day,cash:30000}
+ memory[key]=JSON.stringify(cfg)
+ now=Date.parse('2026-12-20T20:20Z')
+ snap.research.stamp=day+'T22:17Z'
+ const ui=browser('#Portada'),P=ui.plan
+ const dates=P.calendar(p,cfg,now).days.slice(start)
+ const names=[['PG','REGN'],['REGN','PG'],['PG','V'],['A','B']]
+ const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' vs '+y)
+ const opening=j=>P.at(dates[j],true)
+ const prog=j=>{now=opening(j)+3*36e5;return P.calendar(p,cfg,now)}
+ assert.equal(dates[15],'2027-01-12')
+ assert.equal(dates[16],'2027-01-13')
+ assert.match(ui.html(),/Revisión|revisión/)
+ assert.equal(prog(1).held[0].entry,entry)
+ p.days=p.days.slice(0,start)
+ p.entryPrices=p.entryPrices.slice(0,start)
+ p.rotation={};p.confirmed={};p.plus=p.plus.slice(0,start)
+ p.eurUsd=Array(start).fill(1.1)
+ for(let i=0;i<47;i++){
+  const quotes={},prices={},k=Math.floor(i/15)
+  p.days.push(dates[i]);p.eurUsd.push(1.1)
+  for(const s of ['PG','REGN','V','A','B']){
+   const price=s==='PG'?100+2*i:s==='REGN'?100-i:100
+   prices[s]=[price*1e6,price*1e6]
+   quotes[s]={open:price,seen:dates[i]+'T16:30Z'}
+   if(i>=16)Object.assign(quotes[s],{start:dates[i-15],ratio:price*1e6/p.entryPrices[start+i-15][s][0]})
+  }
+  p.entryPrices.push(prices)
+  p.plus.push([names[k],names[k]])
+  p.confirmed[dates[i]]={Selector:names[k],research:{stamp:dates[i]+'T22:17Z'}}
+  p.rotation[dates[i]]={quotes,fx:1.1}
+ }
+ const first=prog(1)
+ assert.equal(first.lastAction.move.orders,2)
+ const review=prog(15)
+ assert.ok(!review.ready&&!review.due)
+ assert.doesNotMatch(P.teaser(),/Vender al cierre/)
+ now=opening(16)-1
+ assert.match(P.teaser(),/Sin órdenes ni comisiones/)
+ const flip=prog(16)
+ assert.equal(flip.lastAction.move.orders,0)
+ assert.equal(flip.lastAction.move.fees,0)
+ assert.ok(flip.held.every(t=>t.entry===entry))
+ now=opening(31)-1
+ assert.match(P.teaser(),/Mantener<\/b> · PG/)
+ assert.match(P.teaser(),/Vender<\/b> · REGN/)
+ assert.match(P.teaser(),/Comprar<\/b> · V/)
+ const one=prog(31)
+ assert.equal(one.lastAction.move.orders,2)
+ assert.equal(one.held[0].entry,entry)
+ close(one.held[0].value,first.held[0].amount*162/102)
+ close(one.held[1].amount,first.held[1].amount*69/99-2*23*1.1)
+ const both=prog(46)
+ assert.equal(both.lastAction.move.orders,4)
+ const ops=P.operations(P.personalRows())
+ assert.equal(ops.filter(x=>x.accion==='Mantener').length,3)
+ assert.ok(ops.filter(x=>x.accion==='Mantener').every(x=>!x.gasto_compra&&!x.gasto_venta&&x.beneficio_usd==null))
+ assert.equal(ops.filter(x=>x.accion==='Vender'&&x.valor==='PG')[0].compra,entry)
+ const sim=M.simulate(p,cfg,start,start+46,'Selector')
+ assert.equal(sim.orders,8);assert.equal(sim.avoided,6)
+ close(sim.fees,ops.reduce((a,t)=>a+t.gasto_compra+t.gasto_venta,0))
+ const result=P.recap(both)
+ close(sim.net,cfg.cash+result.realized+result.open)
+ assert.equal(P.validBackup({...cfg,archive:P.personalRows()}),true)
+ assert.doesNotMatch(P.journal(),/NaN|undefined|Infinity/)
+ const quote=p.rotation[dates[31]]
+ delete p.rotation[dates[31]]
+ assert.ok(prog(31).waiting)
+ assert.match(P.teaser(),/Esperar los precios/)
+ p.rotation[dates[31]]=quote
+ p.confirmed[dates[30]].research.stamp=dates[31]+'T17:00Z'
+ assert.equal(prog(31).items[2].state,'Omitido')
+ assert.equal(prog(31).held.map(x=>x.sym).join(','),'PG,REGN')
+ console.log('Selector · 0, 2 y 4 órdenes, pesos variables, comisiones y conciliación con el simulador verificadas')
+}
