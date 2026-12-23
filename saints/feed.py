@@ -23,7 +23,7 @@ def adjust(b,payouts,zone):
     for k in 'ohlc':
         b[k]=b[k].round(4)*scale
 
-def fetch():
+def fetch(symbols=None,expected_session=None):
     # También se conserva la sesión en curso para la edición provisional.
     from concurrent.futures import ThreadPoolExecutor
     HOSTS=('query1.finance.yahoo.com','query2.finance.yahoo.com')
@@ -46,6 +46,14 @@ def fetch():
                 b={k:np.asarray(q[f],float) for k,f in zip('ohlcv',('open','high','low','close','volume'))}
                 b['t']=np.asarray(result['timestamp'])
                 zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
+                if s=='SPY' and expected_session and i<2:
+                    # Una respuesta HTTP válida puede venir atrasada. Probar el
+                    # otro servidor antes de aceptar la última sesión disponible.
+                    valid=np.logical_and.reduce([np.isfinite(b[k]) for k in 'ohlcv']) & (b['o']>0) & (b['c']>0)
+                    last=pd.Timestamp(b['t'][valid].max(),unit='s',tz='UTC').tz_convert(zone).date().isoformat()
+                    if last<expected_session:
+                        print(f'SPY hasta {last}, se esperaba {expected_session}. Reintentando.')
+                        raise ValueError('SPY atrasado')
                 if s in UNIVERSE or s in ('SPY','GLD','IEF','TLT','DBC'):
                     payouts=[]
                     for key in ('dividends','capitalGains'):
@@ -64,7 +72,9 @@ def fetch():
             time.sleep(2**i)
         return s,None,None
     with ThreadPoolExecutor(max_workers=4) as pool:
-        raw=list(pool.map(load,list(CONTEXT)+list(UNIVERSE)+(['IEF','DBC'] if 'GLD' in CONTEXT else [])))
+        if symbols is None:
+            symbols=list(CONTEXT)+list(UNIVERSE)+(['IEF','DBC'] if 'GLD' in CONTEXT else [])
+        raw=list(pool.map(load,symbols))
     data={}
     for s,b,tz in raw:
         if b is None:

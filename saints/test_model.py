@@ -280,5 +280,70 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(book['briefs']),3)
         self.assertIn('+4,00',sample['briefs'][-1]['parts'][0]['text'])
         self.assertNotIn('http',encode(sample['briefs']))
+class EditionChecks(unittest.TestCase):
+    def setUp(self):
+        day='2026-12-22'
+        self.now=datetime.fromisoformat('2026-12-23T07:17+00:00')
+        signal=dict(Selector=['A','B'],Adaptativo=['A'],Tendencia=['B'])
+        record=dict(Adaptativo=['A'],Tendencia=['B'],research=dict(row=[[],['A','B'],[],False,0,True]))
+        self.ledger=dict(confirmedBaskets={day:record},snapshots=[dict(date=day,confirmed=True)])
+        self.prior=dict(stamp='2026-12-22T22:17+00:00',date=day,stage='Cierre',ref='SPY',
+            plan=dict(days=[day],confirmed={day:signal}),
+            tape=[dict(s='SPY',day=.02,date=day,week=.01),dict(s='NQ=F',day=.03,date=day)],
+            rows=[dict(day=.01,above=-.1,kind='Acción')])
+        dates=pd.bdate_range(end='2026-12-23',periods=32).strftime('%Y-%m-%d')
+        self.live=pd.DataFrame(dict(c=[100.]*31+[104.]),index=dates)
+        self.bars={'ES=F':self.live,'SPY':self.live.iloc[:-2]}
+
+    def test_preopen_frozen_close(self):
+        before=encode(self.prior)
+        sealed=encode(self.ledger)
+        for i in range(2):
+            doc=preopen(self.prior,self.ledger,self.bars,self.now+timedelta(minutes=i))
+        self.assertEqual(len(doc['briefs']),1)
+        self.assertEqual(doc['briefs'][0]['label'],'Morning')
+        self.assertEqual(doc['briefs'][0]['session'],'2026-12-22')
+        self.assertIn('+4,00',doc['briefs'][0]['parts'][0]['text'])
+        self.assertEqual([t['s'] for t in doc['tape']],['SPY','ES=F'])
+        self.assertEqual(doc['tape'][0],self.prior['tape'][0])
+        self.assertEqual(doc['plan'],self.prior['plan'])
+        self.assertEqual(encode(self.prior),before)
+        self.assertEqual(encode({k:v for k,v in self.ledger.items() if k!='briefs'}),sealed)
+
+    def test_preopen_requires_fresh_data_and_confirmed_lists(self):
+        for bars in ({},{'ES=F':self.live.iloc[:-1]},{'BTC-USD':self.live}):
+            with self.assertRaisesRegex(ValueError,'sin referencias nuevas'):
+                preopen(self.prior,self.ledger,bars,self.now)
+        with self.assertRaises(ValueError):
+            preopen(self.prior,self.ledger,self.bars,self.now+timedelta(hours=8))
+        for key in ('Adaptativo','Selector','Tendencia'):
+            signal=self.prior['plan']['confirmed'][self.prior['date']]
+            saved=signal.pop(key)
+            with self.assertRaisesRegex(ValueError,'sin cierre confirmado'):
+                preopen(self.prior,self.ledger,self.bars,self.now)
+            signal[key]=saved
+        self.assertNotIn('briefs',self.ledger)
+
+    def test_intraday_never_uses_stale_spy_against_live_market(self):
+        bars={'SPY':self.live.iloc[:-1],next(iter(UNIVERSE)):self.live}
+        with self.assertRaisesRegex(ValueError,'SPY atrasado'):
+            build(bars,'SPY',self.now+timedelta(hours=8),self.ledger)
+
+    def test_spy_retries_stale_response(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        def response(day):
+            ts=pd.date_range(end=day,periods=200,tz='UTC')
+            quote={k:[100.]*200 for k in ('open','high','low','close','volume')}
+            r=dict(timestamp=[int(t.timestamp()) for t in ts],meta=dict(exchangeTimezoneName='UTC'),
+                   indicators=dict(quote=[quote]),events=dict(dividends=dict(x=dict(date=ts[2].timestamp(),amount=1.))))
+            return BytesIO(encode(dict(chart=dict(result=[r]))).encode())
+        with patch('time.sleep'), patch('urllib.request.urlopen',side_effect=[
+                response('2026-12-22'),response('2026-12-23')]) as request:
+            data=fetch(symbols=['SPY'],expected_session='2026-12-23')
+        self.assertEqual(data['SPY'].index[-1],'2026-12-23')
+        self.assertEqual(request.call_count,2)
+        self.assertNotEqual(*[call.args[0].host for call in request.call_args_list])
+
 if __name__=='__main__':
     unittest.main()

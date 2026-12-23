@@ -15,6 +15,8 @@ from universe import CONTEXT, UNIVERSE
 ROOT = Path(__file__).parent
 NY = ZoneInfo('America/New_York')
 MAD = ZoneInfo('Europe/Madrid')
+MORNING_SIGNALS = ('^N225','ES=F','NQ=F','EURUSD=X')
+INTERNATIONAL = MORNING_SIGNALS + ('^STOXX50E','^IBEX','CL=F','BTC-USD')
 
 def encode(obj):
     def cast(x):
@@ -28,7 +30,7 @@ def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='A
     positions=ledger.setdefault('positions',[])
     snapshots=ledger.setdefault('snapshots',[])
     if snapshots and date<snapshots[-1]['date']:
-        raise ValueError('Edición anterior a la ya publicada')
+        raise ValueError(f"Edición anterior a la ya publicada: {ref} {date}, registro {snapshots[-1]['date']}")
     previous=snapshots[-1] if snapshots and snapshots[-1].get('route')==route else {}
     stamp=now.isoformat(timespec='minutes')
     scores={r['s']:r['score'] for r in rows}
@@ -63,17 +65,7 @@ def ledger_update(ledger, bars, ref, date, picks, rows, now, confirmed, route='A
     return dict(positions=positions,snapshots=[{k:v for k,v in x.items() if k!='scores'}
         for x in ledger['snapshots'][-21:]])
 
-def build(bars,ref,now,ledger,preview=False):
-    ny=now.astimezone(NY)
-    today=ny.date().isoformat()
-    date=bars[ref].index[-1]
-    if date>today or (ny.date()-datetime.fromisoformat(date).date()).days>4:
-        raise ValueError('Referencia fuera de fecha')
-    intra=date==today and (ny.hour,ny.minute)<(16,20)
-    if not preview and ((ny.hour,ny.minute)>=(10,0) and ny.weekday()<5 and date!=today):
-        # Posible festivo o descarga incompleta. No se inicia un seguimiento.
-        print('Sesión anterior o festivo')
-    confirmed=not preview and date==today and not intra and ny.weekday()<5
+def market_tape(bars):
     tape=[]
     for s,name in CONTEXT.items():
         if s not in bars:
@@ -85,6 +77,54 @@ def build(bars,ref,now,ledger,preview=False):
                     week=a.iloc[-1]/a.iloc[-6]-1,month=a.iloc[-1]/a.iloc[-21]-1,
                     line=(100*a/a.iloc[0]).round(3).tolist(),dates=list(a.index),
                     level=round(float(bars[s].iloc[-1].get('raw',a.iloc[-1])),4)))
+    return tape
+
+def preopen(previous,ledger,bars,now):
+    """Conservar la sesión estadounidense sellada y renovar solo las referencias externas."""
+    ny=now.astimezone(NY)
+    day=previous['date']
+    plan=previous['plan']
+    sealed=ledger['confirmedBaskets'].get(day,{})
+    signal=plan['confirmed'].get(day,{})
+    row=sealed.get('research',{}).get('row',[])
+    if (ny.weekday()>=5 or (ny.hour,ny.minute)>=(9,30)
+            or datetime.fromisoformat(previous['stamp'])>=now
+            or not 1<=(ny.date()-datetime.fromisoformat(day).date()).days<=4
+            or previous['stage'] not in ('Cierre','Último cierre','Preapertura')
+            or previous['ref']!='SPY' or not any(t['s']=='SPY' and t['date']==day for t in previous['tape'])
+            or not ledger.get('snapshots') or ledger['snapshots'][-1]['date']!=day
+            or day!=plan['days'][-1] or day!=max(ledger['confirmedBaskets'])
+            or len(row)!=6 or not signal.get('Selector') or signal['Selector']!=row[1 if row[5] else 0]
+            or any(not signal.get(k) or signal[k]!=sealed.get(k) for k in ('Adaptativo','Tendencia'))):
+        raise ValueError(f'Morning sin cierre confirmado coherente para {day}')
+    today=now.astimezone(MAD).date().isoformat()
+    tape={t['s']:t for t in previous['tape'] if t['s'] not in INTERNATIONAL}
+    fresh={t['s']:t for t in market_tape(bars) if t['s'] in INTERNATIONAL and t['date']==today}
+    if not any(k in fresh for k in MORNING_SIGNALS):
+        raise ValueError(f'Morning sin referencias nuevas de Asia, futuros o divisas para {today}')
+    tape.update(fresh)
+    edition=dict(previous,stage='Preapertura',stamp=now.isoformat(timespec='minutes'),
+                 tape=[tape[k] for k in CONTEXT if k in tape])
+    publish(edition,ledger)
+    print('Morning sobre cierre',day,'· referencias del',today,sorted(fresh))
+    return edition
+
+def build(bars,ref,now,ledger,preview=False):
+    ny=now.astimezone(NY)
+    today=ny.date().isoformat()
+    if ref not in bars:
+        raise ValueError(f'Falta la referencia {ref}')
+    date=bars[ref].index[-1]
+    if date>today or (ny.date()-datetime.fromisoformat(date).date()).days>4:
+        raise ValueError('Referencia fuera de fecha')
+    intra=date==today and (ny.hour,ny.minute)<(16,20)
+    if not preview and ((ny.hour,ny.minute)>=(9,30) and ny.weekday()<5 and date!=today):
+        if any(s in bars and bars[s].index[-1]==today for s in UNIVERSE):
+            raise ValueError(f'{ref} atrasado ({date}) frente al mercado ({today})')
+        # Posible festivo o descarga incompleta. No se inicia un seguimiento.
+        print('Sesión anterior o festivo')
+    confirmed=not preview and date==today and not intra and ny.weekday()<5
+    tape=market_tape(bars)
 
     if not preview and len(set(bars)&set(UNIVERSE))<len(UNIVERSE)*.95:
         raise ValueError('Cobertura insuficiente')
@@ -239,16 +279,21 @@ def main():
     ledger=json.loads(original)
     if not ledger.get('confirmedBaskets'):
         raise ValueError('Registro ausente o vacío')
-    bars=fetch()
-    edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
-    from plus import attach, reserve
-    attach(edition['plan'],ledger,edition['stamp'],bars)
-    reserve(edition['plan'],bars)
-    rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
+    prior=json.loads((ROOT/'latest.json').read_text())
+    ny=datetime.now(NY)
+    if ny.weekday()<5 and (ny.hour,ny.minute)<(9,30):
+        bars=fetch(symbols=INTERNATIONAL)
+        edition=preopen(prior,ledger,bars,datetime.now(timezone.utc))
+    else:
+        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None)
+        edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
+        from plus import attach, reserve
+        attach(edition['plan'],ledger,edition['stamp'],bars)
+        reserve(edition['plan'],bars)
+        rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
+        execution_data(edition['plan'],bars,prior['plan'])
     verify(json.loads(original),ledger,edition['plan'])
-    previous=json.loads((ROOT/'latest.json').read_text())['plan']
-    execution_data(edition['plan'],bars,previous)
-    previous=previous['days']
+    previous=prior['plan']['days']
     days=edition['plan']['days']
     if days[:len(previous)]!=previous:
         raise ValueError('Revisión de sesiones ya publicadas, requiere revisión manual')
