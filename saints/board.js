@@ -51,7 +51,7 @@ function radarPortfolio(x){
  const turn=(parts>1?'Parte '+u.part+' de '+parts+' · ':'')+'Lista del '+date(u.signal)+' · Apertura del '+date(u.entry)+' (D+'+u.lag+')'
  const message=cal.stale||cal.waiting?'Faltan datos. Consulta el historial antes de interpretar el radar.':
   u.signal!==x.day?'Esta lista diaria no cambia tu cartera.':
-  cal.ready?'Esta lista coincide con tu turno. Consulta los cambios simulados en Hoy.':'Tu turno está pendiente de confirmación.'
+  cal.ready?'Esta lista corresponde a tu próxima revisión. Consulta los cambios simulados en Hoy.':'Tu turno está pendiente de confirmación.'
  return '<aside class="radarPortfolio" aria-label="Cartera simulada y calendario"><div><div class="label">'+
     (cal.waiting?'Última cartera simulada registrada':'Cartera simulada')+'</div>'+
     (held||'<p>Sin posiciones registradas.</p>')+pending+'</div><div><div class="label">Próximo turno</div><p>'+turn+'</p><p>'+message+'</p></div></aside>'
