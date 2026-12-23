@@ -147,9 +147,10 @@ def write(edition,archive):
             title='Los futuros '+('apuntan al alza' if fresh['ES=F']['day']>0 else 'ceden terreno' if fresh['ES=F']['day']<0 else 'abren sin cambios')
     return dict(label=label,stamp=edition['stamp'],session=session,day=daily,share=up/n,title=title,lead=lead,parts=passages,watch=watch)
 
-def publish(edition,ledger):
+def publish(edition,ledger,report=None):
     archive=ledger.setdefault('briefs',[])
-    report=write(edition,archive)
+    if report is None:
+        report=write(edition,archive)
     # Una edición por franja y día de Madrid. Conservar la apertura aunque se actualice el cierre.
     def key(r):
         return (datetime.fromisoformat(r['stamp']).astimezone(MAD).date(),r['label'])

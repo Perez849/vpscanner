@@ -329,6 +329,30 @@ class EditionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'SPY atrasado'):
             build(bars,'SPY',self.now+timedelta(hours=8),self.ledger)
 
+    def test_intraday_brief_with_missing_history(self):
+        day=self.prior['date']
+        self.prior['tape']=[dict(s=s,date=day,level=100.) for s in ('SPY','QQQ','IWM')]
+        self.prior['rows']=[dict(s=s,kind=v[2],group=v[1],price=102.) for s,v in UNIVERSE.items()]
+        live=self.live.drop(day).rename(columns={'c':'raw'})
+        bars={s:live for s in ('SPY','QQQ','IWM',*UNIVERSE)}
+        now=self.now+timedelta(hours=8)
+        original=encode(self.prior)
+        doc=live_brief(self.prior,self.ledger,bars,now)
+        self.assertEqual(encode(self.prior),original)
+        self.assertEqual(doc['plan'],self.prior['plan'])
+        self.assertEqual(doc['rows'],self.prior['rows'])
+        report=doc['briefs'][-1]
+        self.assertEqual(report['label'],'Intradiario')
+        self.assertEqual(report['session'],'2026-12-23')
+        self.assertEqual(report['base'],day)
+        self.assertAlmostEqual(report['day'],.04)
+        self.assertEqual(report['observedPrices']['SPY'],[100.,104.])
+        for bad in ({'SPY':live},dict(bars,SPY=live.iloc[:-1])):
+            with self.assertRaises(ValueError):
+                live_brief(self.prior,self.ledger,bad,now)
+        with self.assertRaises(ValueError):
+            live_brief(self.prior,self.ledger,bars,now+timedelta(hours=7))
+
     def test_recover_calendar_gaps_before_adjustment(self):
         from feed import repair_history,adjust
         from unittest.mock import Mock

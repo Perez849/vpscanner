@@ -109,6 +109,74 @@ def preopen(previous,ledger,bars,now):
     print('Morning sobre cierre',day,'· referencias del',today,sorted(fresh))
     return edition
 
+def live_brief(prior,ledger,bars,now):
+    """Crónica de precios observados. No reconstruye velas, gráficos ni señales."""
+    from morning import percent,stamp
+    ny=now.astimezone(NY)
+    today=ny.date().isoformat()
+    day=prior['date']
+    plan=prior['plan']
+    confirmed=plan['confirmed'].get(day,{})
+    if (ny.weekday()>=5 or not (9,30)<=(ny.hour,ny.minute)<(16,0)
+            or not 1<=(ny.date()-datetime.fromisoformat(day).date()).days<=4
+            or datetime.fromisoformat(prior['stamp'])>=now
+            or prior['stage'] not in ('Cierre','Preapertura','Último cierre','Crónica intradiaria')
+            or day!=plan['days'][-1] or day!=max(ledger['confirmedBaskets'])
+            or day!=ledger['snapshots'][-1]['date']
+            or not all(confirmed.get(k) for k in ('Selector','Adaptativo','Tendencia'))):
+        raise ValueError('Falta un cierre confirmado para comparar el intradiario')
+    levels={r['s']:r['level'] for r in prior['tape'] if r['date']==day and r['s'] in ('SPY','QQQ','IWM')}
+    old={r['s']:r['price'] for r in prior['rows']}
+    moves={}
+    seen={}
+    for sym,base in {**old,**levels}.items():
+        if not base or base<=0 or sym not in bars or bars[sym].index[-1]!=today:
+            continue
+        series=bars[sym]
+        if any(day<d<today for d in series.index[-5:]):
+            raise ValueError(f'Sesión intermedia sin confirmar entre {day} y {today}')
+        value=float(series.raw.iloc[-1])
+        if np.isfinite(value) and value>0:
+            seen[sym]=[base,value]
+            moves[sym]=value/base-1
+    sample={s:moves[s] for s in old if s in moves}
+    if 'SPY' not in moves or len(sample)<.95*len(UNIVERSE):
+        raise ValueError('Cotizaciones intradiarias insuficientes para la crónica')
+    daily=moves['SPY']
+    up=sum(change>0 for change in sample.values())
+    total=len(sample)
+    middle=float(np.median(list(sample.values())))
+    parts=[]
+    def add(title,text):
+        parts.append(dict(title=title,text=text,syms=[]))
+    if 'QQQ' in moves and 'IWM' in moves:
+        q,small=moves['QQQ'],moves['IWM']
+        gap=abs(q-small)*100
+        detail='Ambos avanzan a un ritmo parecido.' if gap<.1 and min(q,small)>0 else (
+            'La diferencia es inferior a una décima de punto.' if gap<.1 else
+            ('El Nasdaq 100' if q>small else 'El Russell 2000')+f' lleva una ventaja de {gap:.2f} puntos porcentuales.'.replace('.',',',1))
+        add('El tamaño de las compañías',f'El Nasdaq 100 (QQQ) marca {percent(q)} y el Russell 2000 (IWM) registra {percent(small)}. '+detail)
+    etfs=[r for r in prior['rows'] if r['kind']=='ETF' and r['s'] in sample]
+    if len(etfs)>1:
+        etfs.sort(key=lambda r:sample[r['s']])
+        def describe(r):
+            return f"{r['group'].lower()} ({r['s']}, {percent(sample[r['s']])})"
+        add('Contrastes entre sectores','Entre los ETF de la muestra destaca el de '+describe(etfs[-1])+'. En el otro extremo se sitúa el de '+describe(etfs[0])+'.')
+    add('Alcance de esta edición',f'Las variaciones comparan precios de hoy con el cierre del {stamp(day)} conservado en el registro, sin ajustar por distribuciones. El proveedor omite una sesión en su histórico. Las fichas, gráficos y señales conservan la fecha del {stamp(day)}.')
+    title=('El índice sube, la mayoría se queda atrás' if daily>0 and up*2<total else
+           'El índice cae, la mayoría resiste' if daily<0 and up*2>total else
+           'La sesión en Wall Street')
+    lead=(f'SPY marca {percent(daily)} frente al cierre del {stamp(day)}. Suben {up} de {total} activos y la variación mediana es del {percent(middle)}. '
+          f'La crónica recoge precios de hoy. El radar sigue al cierre del {stamp(day)}.')
+    watch=('Si la mediana sigue por debajo de SPY, la evolución del índice será más favorable que la del centro de la muestra.'
+           if middle<daily else 'Una mediana por encima de SPY indica que el centro de la muestra aguanta mejor que el índice.')
+    edition=dict(prior,stage='Crónica intradiaria',stamp=now.isoformat(timespec='minutes'))
+    report=dict(label='Intradiario',session=today,stamp=edition['stamp'],day=daily,share=up/total,
+                title=title,lead=lead,parts=parts,watch=watch,base=day,observedPrices=seen)
+    publish(edition,ledger,report)
+    print('Crónica intradiaria',today,'· precios observados',total,'· radar conservado',day)
+    return edition
+
 def build(bars,ref,now,ledger,preview=False):
     ny=now.astimezone(NY)
     today=ny.date().isoformat()
@@ -285,14 +353,21 @@ def main():
         bars=fetch(symbols=INTERNATIONAL)
         edition=preopen(prior,ledger,bars,datetime.now(timezone.utc))
     else:
-        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None,
-                   required=prior['plan']['days'][-5:])
-        edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
-        from plus import attach, reserve
-        attach(edition['plan'],ledger,edition['stamp'],bars)
-        reserve(edition['plan'],bars)
-        rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
-        execution_data(edition['plan'],bars,prior['plan'])
+        required=prior['plan']['days'][-5:]
+        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None,required=required)
+        gaps=[s for s in ('SPY',*UNIVERSE) if s in bars and not set(required).issubset(bars[s].index)]
+        if gaps:
+            print('Series con huecos en sesiones anteriores:',len(gaps),gaps[:5])
+            if (ny.hour,ny.minute)>=(16,0):
+                raise ValueError(f'Cierre bloqueado por huecos del proveedor en {len(gaps)} series')
+            edition=live_brief(prior,ledger,bars,datetime.now(timezone.utc))
+        else:
+            edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
+            from plus import attach, reserve
+            attach(edition['plan'],ledger,edition['stamp'],bars)
+            reserve(edition['plan'],bars)
+            rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
+            execution_data(edition['plan'],bars,prior['plan'])
     verify(json.loads(original),ledger,edition['plan'])
     previous=prior['plan']['days']
     days=edition['plan']['days']

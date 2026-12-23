@@ -29,6 +29,9 @@ def quotes(result):
     b['t']=np.asarray(result['timestamp'])
     return b
 
+class SessionGap(ValueError):
+    pass
+
 def repair_history(result,zone,required,download):
     """Recuperar barras completas ausentes antes de aplicar los dividendos."""
     def dates(b):
@@ -72,7 +75,7 @@ def repair_history(result,zone,required,download):
         missing.difference_update(rows)
         if not missing:
             return b
-    raise ValueError(f'No se recuperaron sesiones publicadas: {sorted(missing)}')
+    raise SessionGap(f'No se recuperaron sesiones publicadas: {sorted(missing)}')
 
 def fetch(symbols=None,expected_session=None,required=()):
     # También se conserva la sesión en curso para la edición provisional.
@@ -94,7 +97,13 @@ def fetch(symbols=None,expected_session=None,required=()):
                         return json.load(res)['chart']['result'][0]
                 result=download(span('17y'))
                 zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
-                b=repair_history(result,zone,required if s=='SPY' or s in UNIVERSE else (),download)
+                try:
+                    b=repair_history(result,zone,required if s=='SPY' or s in UNIVERSE else (),download)
+                except SessionGap as gap:
+                    # La cotización de hoy sigue siendo útil para la crónica.
+                    # El generador exige el calendario completo antes del modelo.
+                    print(s,gap)
+                    b=quotes(result)
                 if s=='SPY' and expected_session and i<2:
                     # Una respuesta HTTP válida puede venir atrasada. Probar el
                     # otro servidor antes de aceptar la última sesión disponible.
