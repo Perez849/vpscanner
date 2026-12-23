@@ -329,6 +329,30 @@ class EditionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'SPY atrasado'):
             build(bars,'SPY',self.now+timedelta(hours=8),self.ledger)
 
+    def test_recover_calendar_gaps_before_adjustment(self):
+        from feed import repair_history,adjust
+        from unittest.mock import Mock
+        def result(days,values):
+            ts=[int(pd.Timestamp('2026-12-'+str(d),tz='UTC').timestamp()) for d in days]
+            q={key:values for key in ('open','high','low','close','volume')}
+            return dict(timestamp=ts,meta=dict(symbol='SPY'),indicators=dict(quote=[q]))
+        days=['2026-12-21','2026-12-22']
+        for original in (result([21,23],[99.,103.]),result([21,22,23],[99.,None,103.])):
+            other=result([21,22,23],[90.,100.,110.])
+            other['events']=dict(dividends=dict(x=dict(date=other['timestamp'][1],amount=1.)))
+            download=Mock(side_effect=[result([23],[104.]),other])
+            b=repair_history(original,timezone.utc,days,download)
+            self.assertEqual(download.call_count,2)
+            self.assertEqual(b['c'].tolist(),[99.,100.,103.])
+            adjust(b,list(original['events']['dividends'].values()),timezone.utc)
+            np.testing.assert_allclose(b['c'],[99.,101.,104.03])
+        intact=result([21,22,23],[99.,100.,103.])
+        download=Mock(return_value=result([21,23],[91.,105.]))
+        repair_history(intact,timezone.utc,days,download)
+        download.assert_not_called()
+        with self.assertRaisesRegex(ValueError,'2026-12-22'):
+            repair_history(result([21,23],[99.,103.]),timezone.utc,days,download)
+
     def test_spy_retries_stale_response(self):
         from unittest.mock import patch
         from io import BytesIO

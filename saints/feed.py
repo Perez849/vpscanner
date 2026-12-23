@@ -23,7 +23,58 @@ def adjust(b,payouts,zone):
     for k in 'ohlc':
         b[k]=b[k].round(4)*scale
 
-def fetch(symbols=None,expected_session=None):
+def quotes(result):
+    q=result['indicators']['quote'][0]
+    b={k:np.asarray(q[f],float) for k,f in zip('ohlcv',('open','high','low','close','volume'))}
+    b['t']=np.asarray(result['timestamp'])
+    return b
+
+def repair_history(result,zone,required,download):
+    """Recuperar barras completas ausentes antes de aplicar los dividendos."""
+    def dates(b):
+        return pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(zone).strftime('%Y-%m-%d')
+    def complete(b):
+        return np.logical_and.reduce([np.isfinite(b[k]) for k in 'ohlcv']) & (b['o']>0) & (b['c']>0)
+    b=quotes(result)
+    if not required:
+        return b
+    days=dates(b)
+    missing=set(required)-set(days[complete(b)])
+    if not missing:
+        return b
+    print(result['meta'].get('symbol',''), '· faltan sesiones',sorted(missing))
+    for window in ('range=1mo','range=3mo'):
+        extra=download(window)
+        if (extra['meta'].get('symbol')!=result['meta'].get('symbol')
+                or extra['meta'].get('exchangeTimezoneName')!=result['meta'].get('exchangeTimezoneName')):
+            raise ValueError('Referencia incompatible al recuperar sesiones')
+        alt=quotes(extra)
+        alt_days=dates(alt)
+        valid=complete(alt)
+        rows={d:i for i,d in enumerate(alt_days) if d in missing and valid[i]}
+        if not rows:
+            continue
+        # Reemplazar solo las filas inválidas o ausentes, nunca una barra completa.
+        keep=~days.isin(rows)
+        for key in b:
+            b[key]=np.concatenate((b[key][keep],alt[key][list(rows.values())]))
+        order=np.argsort(b['t'])
+        b={k:v[order] for k,v in b.items()}
+        days=dates(b)
+        for key in ('dividends','capitalGains'):
+            def exday(event):
+                return pd.Timestamp(event['date'],unit='s',tz='UTC').tz_convert(zone).date().isoformat()
+            events=result.setdefault('events',{}).setdefault(key,{})
+            known={exday(e) for e in events.values()}
+            for code,event in extra.get('events',{}).get(key,{}).items():
+                if exday(event) in rows and exday(event) not in known:
+                    events.setdefault(code,event)
+        missing.difference_update(rows)
+        if not missing:
+            return b
+    raise ValueError(f'No se recuperaron sesiones publicadas: {sorted(missing)}')
+
+def fetch(symbols=None,expected_session=None,required=()):
     # También se conserva la sesión en curso para la edición provisional.
     from concurrent.futures import ThreadPoolExecutor
     HOSTS=('query1.finance.yahoo.com','query2.finance.yahoo.com')
@@ -36,16 +87,14 @@ def fetch(symbols=None,expected_session=None):
     def load(s):
         for i in range(3):
             try:
-                url=URL.format(host=HOSTS[i%2],sym=quote(s,safe=''),span=span('17y'))
-                req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json'})
-                with urllib.request.urlopen(req,timeout=18) as res:
-                    obj=json.load(res)
-                result=obj['chart']['result'][0]
-                z=result['indicators']
-                q=z['quote'][0]
-                b={k:np.asarray(q[f],float) for k,f in zip('ohlcv',('open','high','low','close','volume'))}
-                b['t']=np.asarray(result['timestamp'])
+                def download(window):
+                    url=URL.format(host=HOSTS[i%2],sym=quote(s,safe=''),span=window)
+                    req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json'})
+                    with urllib.request.urlopen(req,timeout=18) as res:
+                        return json.load(res)['chart']['result'][0]
+                result=download(span('17y'))
                 zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
+                b=repair_history(result,zone,required if s=='SPY' or s in UNIVERSE else (),download)
                 if s=='SPY' and expected_session and i<2:
                     # Una respuesta HTTP válida puede venir atrasada. Probar el
                     # otro servidor antes de aceptar la última sesión disponible.
@@ -68,7 +117,7 @@ def fetch(symbols=None,expected_session=None):
                 if isinstance(e,(NameError,TypeError,AttributeError)):
                     raise
                 if i==2:
-                    print(s,type(e).__name__)
+                    print(s,type(e).__name__,str(e)[:160])
             time.sleep(2**i)
         return s,None,None
     with ThreadPoolExecutor(max_workers=4) as pool:

@@ -285,7 +285,8 @@ def main():
         bars=fetch(symbols=INTERNATIONAL)
         edition=preopen(prior,ledger,bars,datetime.now(timezone.utc))
     else:
-        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None)
+        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None,
+                   required=prior['plan']['days'][-5:])
         edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
         from plus import attach, reserve
         attach(edition['plan'],ledger,edition['stamp'],bars)
