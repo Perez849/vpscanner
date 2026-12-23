@@ -140,13 +140,14 @@ const Plan=(()=>{
    executed?'Revisión simulada en la apertura de hoy':cal.ready?u.parked?(u.actions.sell.length?'Pasar a efectivo en la próxima apertura':'Sin compra · mantener efectivo'):
    u.actions.buy.length?(u.actions.sell.length?'Cambios en la próxima apertura':'Entrada en la próxima apertura'):'Mantener sin operar':
    cal.held.length?'Mantener · sin venta al cierre':'Esperar la selección confirmada'
-  const current=cal.held.filter(t=>t.part===u.part).map(t=>'<div class="rolllot"><b>'+esc(t.sym)+'</b><span>Desde '+date(t.entry,true)+'</span><span>Compra original '+usd(t.amount)+'</span></div>').join('')
+  const positions=cal.held.map(t=>'<div class="rolllot"><b>'+esc(t.sym)+'</b><span>'+(cal.parts>1?'Parte '+t.part+' · ':'')+'Desde '+date(t.entry,true)+'</span><span>Compra original '+usd(t.amount)+'</span></div>').join('')
+  const current=positions?'<h3>'+(cal.waiting?'Últimas posiciones registradas':'Posiciones simuladas')+'</h3>'+positions:''
   const old=cal.active.filter(x=>!x.roll||x.closeOnExit).map(x=>'<p>Plan anterior · '+esc(x.syms.join(' · '))+' · Venta '+fullTime(x.exit)+'</p>').join('')
-  const last=executed&&r.actions?'<div class="tag">'+(r.unknown?'Instrucciones previstas':'Apertura de hoy')+(cal.parts>1?' · Parte '+r.part:'')+'</div>'+instructions(r):''
+  const last=executed&&r.actions?(r.unknown?'<p>Revisión del '+date(r.entry)+' pendiente de precios. Lista prevista · '+esc(r.syms?.join(' · ')||'Liquidez')+'.</p>':'<div class="tag">Apertura de hoy'+(cal.parts>1?' · Parte '+r.part:'')+'</div>'+instructions(r)):''
   const upcoming=u.blocked?'<p>Revisa los importes y las comisiones.</p>':pending?'<p>Faltan datos para calcular los cambios. Revisa el registro antes de actuar.</p>':
    cal.ready?instructions(u):'<p>Espera la lista confirmada del '+date(u.signal,true)+'. Si falta al abrir, conserva la cartera. Las listas intermedias no generan órdenes para esta parte.</p>'
   return '<section class="card planstatus '+(preview?'':'liveRotation')+'" data-next-entry="'+u.entry+'"><div class="kicker">'+(preview?'Vista previa':'Mi plan suscrito · Simulación')+' · '+esc(u.route)+' · D+'+u.lag+(legacy(u)?' · 75 % inicial':'')+'</div>'+
-   '<h2>'+heading+'</h2>'+old+last+(cal.parts>1?'<h3>Próximo turno · Parte '+u.part+' de '+cal.parts+'</h3>':'')+current+
+   '<h2>'+heading+'</h2>'+old+last+current+(cal.parts>1?'<h3>Próximo turno · Parte '+u.part+' de '+cal.parts+'</h3>':'')+
    '<div class="plansteps"><div><small>Lista al cierre</small><b>'+fullTime(u.signal)+'</b></div><div><small>Operar solo los cambios</small><b>'+fullTime(u.entry,true)+'</b></div><div><small>Próxima lista de esta parte</small><b>'+fullTime(cal.days[cal.days.indexOf(u.signal)+15])+'</b></div></div>'+
    upcoming+(cal.ready&&u.syms.length?'<p>Lista confirmada · '+names(u.syms,u)+'</p>':'')+
    (preview?'':'<div class="actions">'+go('Seguimiento','Mi historial')+go('Plan','Gestionar plan')+'</div>')+'</section>'

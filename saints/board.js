@@ -25,11 +25,42 @@ function radarExplanation(x){
  if(x.advanced)return 'Los dos primeros de la lista de Tendencia'+origin+'.'
  return x.key==='Tendencia'?'Avance a 20 y 60 sesiones ajustado por volatilidad.':'Clasificación conjunta de los cinco factores de Adaptativo.'
 }
+// Las posiciones vienen del calendario local, nunca de la clasificación del día.
+function radarPortfolio(x){
+ if(!Plan.subscribed()||Plan.strategy()!==x.key||!d.plan)return ''
+ const cfg=Plan.savedTerms()
+ if(!cfg.anchor)return ''
+ const cal=Plan.calendar(d.plan,cfg)
+ if(!cal)return '<p class="note">Calendario pendiente. El radar solo muestra la lista del modelo.</p>'
+ const u=cal.upcoming,parts=cal.parts||cfg.parts
+ const lots=[...(cal.held||[])]
+ for(const row of cal.active||[]){
+  if(row.roll&&!row.closeOnExit)continue
+  if(row.held?.length)lots.push(...row.held.map(t=>({...t,part:row.part,old:true})))
+  else for(const sym of row.syms||[])lots.push({sym,entry:row.entry,part:row.part,old:!!row.legacy})
+ }
+ const groups=new Map()
+ for(const t of lots){
+  const key=(t.old?'Anterior · ':'')+(parts>1?'Parte '+t.part+' · ':'')+'Desde '+date(t.entry)
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(t.sym)
+ }
+ const held=[...groups].map(([label,syms])=>'<div class="radarLot"><b>'+esc(syms.join(' · '))+'</b><small>'+esc(label)+'</small></div>').join('')
+ const unresolved=cal.items.filter(r=>r.roll&&r.unknown&&r.actions&&r.entry<=cal.today)
+ const pending=unresolved.map(r=>'<p>Revisión del '+date(r.entry)+' pendiente de precios. Lista prevista · '+esc(r.syms?.join(' · ')||'Liquidez')+'.</p>').join('')
+ const turn=(parts>1?'Parte '+u.part+' de '+parts+' · ':'')+'Lista del '+date(u.signal)+' · Apertura del '+date(u.entry)+' (D+'+u.lag+')'
+ const message=cal.stale||cal.waiting?'Faltan datos. Consulta el historial antes de interpretar el radar.':
+  u.signal!==x.day?'Esta lista diaria no cambia tu cartera.':
+  cal.ready?'Esta lista coincide con tu turno. Consulta los cambios simulados en Hoy.':'Tu turno está pendiente de confirmación.'
+ return '<aside class="radarPortfolio" aria-label="Cartera simulada y calendario"><div><div class="label">'+
+    (cal.waiting?'Última cartera simulada registrada':'Cartera simulada')+'</div>'+
+    (held||'<p>Sin posiciones registradas.</p>')+pending+'</div><div><div class="label">Próximo turno</div><p>'+turn+'</p><p>'+message+'</p></div></aside>'
+}
 function radarTabs(){
  const buttons=radarModels().map(k=>{
-  const x=radarSignal(k),mine=Plan.subscribed()&&Plan.strategy()===k
+  const x=radarSignal(k)
   const names=selectedNames(x),label=x.pending||x.cash?x.status:names.length<=2?names.join(' · '):names.length+' valores'
-  return '<button type="button" data-view="'+k+'" aria-pressed="'+(k===view)+'" class="'+(k===view?'active':'')+'"><b>'+k+'</b><small>'+(mine?'Mi plan · ':'')+esc(label)+'</small></button>'
+  return '<button type="button" data-view="'+k+'" aria-pressed="'+(k===view)+'" class="'+(k===view?'active':'')+'"><b>'+k+'</b><small>'+(x.locked&&!x.cash?'Lista · ':'')+esc(label)+'</small></button>'
  }).join('')
  return '<div class="shead"><h2>En el radar</h2><div class="radarExplore"><span class="label">Explorar</span>'+toggle('view',['Giros','ETF'],view)+'</div></div><div class="radarModels" role="group" aria-label="Modelos">'+buttons+'</div>'
 }
@@ -51,9 +82,9 @@ function boardContents(){
  const f=viewField[view],mine=model&&Plan.subscribed()&&view===Plan.strategy()
  const rows=model?model.names.map(pick).filter(Boolean):view==='ETF'?sectors('week').slice(0,5):d.rows.filter(r=>r.week>0&&r.week>r.month).sort((a,b)=>b.turn-a.turn).slice(0,5)
  if(!rows.some(x=>x.s===focusedSymbol))focusedSymbol=rows[0]?.s||''
- const note=model?view+' · '+model.status+' · '+date(model.day,true):view==='Giros'?'Aceleración semanal tras tres semanas negativas':'ETF sectoriales · Mayor rentabilidad a 5 sesiones'
- const hint=model?'<p class="note radarHint">'+radarExplanation(model)+' '+(model.day!==d.date?'Lista del último cierre. Precios del '+date(d.date)+'. ':'')+Plan.context(view,model.day,model.cash,model.pending)+' '+(typeof Methods==='undefined'?'':Methods.guideLink(view,'Guía de los métodos'))+'</p>':'<p class="note radarHint">Exploración del mercado · Esta vista no modifica las señales de tu plan.</p>'
- const header='<div class="section">'+radarTabs()+hint
+ const note=model?'Lista del modelo · '+view+' · '+model.status+' · '+date(model.day,true):view==='Giros'?'Aceleración semanal tras tres semanas negativas':'ETF sectoriales · Mayor rentabilidad a 5 sesiones'
+ const hint=model?'<p class="note radarHint">'+radarExplanation(model)+' '+(model.day!==d.date?'Lista del último cierre. Precios del '+date(d.date)+'. ':'')+(mine?'':Plan.context(view,model.day,model.cash,model.pending))+' '+(typeof Methods==='undefined'?'':Methods.guideLink(view,'Guía de los métodos'))+'</p>':'<p class="note radarHint">Exploración del mercado · Esta vista no modifica las señales de tu plan.</p>'
+ const header='<div class="section">'+radarTabs()+(mine?radarPortfolio(model):'')+hint
  const missing=model?.names.filter(s=>!pick(s))||[]
  const unavailable=missing.length?'<p class="note">Sin cotización en esta edición · '+esc(missing.join(' · '))+'</p>':''
  const title='<div class="split"><span class="label">'+note+'</span>'+(model?'<button class="link" data-tab="Radar" data-radar="'+view+'">Abrir en Radar ↗</button>':go('Radar','Todo el radar'))+'</div>'
@@ -61,7 +92,7 @@ function boardContents(){
  const body=rows.map(r=>{
   const pos=model?model.names.indexOf(r.s)+1:0
   const rank=model?'<span class="opscore">#'+pos+'</span>':'<span class="opscore">'+(view==='ETF'?pct(r.day):fmt(r[f]*100,1))+'</span>'
-  return '<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+(mine&&pos<=Plan.limit()?'Mi Top · ':'')+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span>'+rank+'</button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>'
+  return '<div class="oprow '+(r.s===focusedSymbol?'focused':'')+'">'+star(r.s)+'<button class="opmain" data-focus="'+r.s+'" aria-pressed="'+(r.s===focusedSymbol)+'"><span class="opasset"><b>'+r.s+'</b><small>'+esc(r.group)+'</small></span><span class="opasset opfactor">'+strength(r)[0]+'<small>'+Object.values(r.experts).filter(v=>v>=75).length+' de 5 en cuartil alto</small></span><span class="opspark">'+spark(r.line,79,31)+'</span><span class="num opday">'+pct(r.week,1)+'</span>'+rank+'</button><button aria-label="Abrir '+r.s+'" class="gold" data-s="'+r.s+'">↗</button></div>'
  }).join('')
  return header+'<div class="desk card"><div class="oplist">'+title+'<div class="opmain ophead label"><span>Activo</span><span class="opfactor">Perfil del activo</span><span class="opspark">1 mes</span><span>5 días</span><span>'+(model?'Puesto':view==='ETF'?'1 día':'Giro')+'</span></div>'+body+unavailable+
  '<p class="note">Toca un activo para ver por qué se eligió y compararlo con SPY. '+(model?'El puesto sigue el orden de '+view+'. La fecha de tu próxima entrada está en Mi plan.':'')+'</p>'+go('Plan','Ver mi plan')+'</div><div id="focusbox">'+focusPanel(pick(focusedSymbol))+'</div></div></div>'
@@ -118,7 +149,7 @@ function overview(x){
   change=[add?'Aparecen '+add:'',out?'Dejan la lista '+out:''].filter(Boolean).join('. ')||(last.names.join()===prior.names.join()?'La lista se mantiene':'Cambia el orden de la lista')
   change+=' respecto al '+date(prior.day,true)+'.'
  }
- return '<details id="selectionRisk" class="moreinfo"><summary>Riesgo e historial · '+esc(x.key)+(mine?' · Mi Top '+Plan.limit():'')+'</summary><div class="duo section"><section class="card"><div class="kicker">'+x.status+' · '+date(x.day,true)+'</div><h3>'+esc(names.join(' · ')||x.status)+'</h3>'+stats+'</section>'+
+ return '<details id="selectionRisk" class="moreinfo"><summary>Riesgo e historial · '+esc(x.key)+(mine?' · Top '+Plan.limit():'')+'</summary><div class="duo section"><section class="card"><div class="kicker">'+x.status+' · '+date(x.day,true)+'</div><h3>'+esc(names.join(' · ')||x.status)+'</h3>'+stats+'</section>'+
   '<section class="card"><h3>Últimos cierres · '+esc(x.key)+'</h3><p class="note">'+esc(change)+'</p>'+history.map(h=>'<div class="split line"><small>'+date(h.day,true)+'</small><b>'+esc(h.names.join(' · ')||(x.key.endsWith('defensivo')?'Liquidez':'Sin valores'))+'</b></div>').join('')+
   '<p class="note">'+(mine?'Se aplica tu Top actual a cada lista. ':'')+'Las listas diarias solo generan entradas cuando toca según el calendario.</p><div class="actions"><button class="link" data-tab="Seguimiento" data-public-model="'+x.key+'">Ver registro ↗</button><button class="link" data-tab="Modelo" data-study="'+x.key+'">Ver simulación ↗</button></div></section></div></details>'
 }

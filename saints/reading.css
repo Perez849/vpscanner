@@ -175,3 +175,15 @@
  .bar .brand{gap:6px}
  .tools>label,.labtools .srperiod,.srperiod input,.srperiod select{min-width:0;max-width:100%}
 }
+.radarPortfolio{display:grid;grid-template-columns:1fr 1.25fr;gap:14px 24px;margin:15px 0 0;padding:16px 18px;background:#102621;border:1px solid #335347;border-radius:12px;line-height:1.45;overflow-wrap:anywhere}
+.radarPortfolio .label{font-size:11px;color:var(--gold);letter-spacing:.1em}
+.radarPortfolio p,.radarLot{margin:5px 0 0;font-size:14px}
+.radarLot{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.radarLot b{font-size:17px;font-weight:550}
+.radarLot small,.radarPortfolio p+p{color:var(--dim);font-size:13px}
+@media(max-width:700px){
+ .radarPortfolio{grid-template-columns:minmax(0,1fr);gap:10px;padding:13px 14px}
+ .radarPortfolio>div+div{border-top:1px solid var(--line);padding-top:10px}
+ .radarLot{justify-content:space-between}
+ .radarPortfolio p{font-size:13px}
+}
