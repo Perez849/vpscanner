@@ -120,7 +120,10 @@ vm.runInThisContext(`
   section='Modelo';studyKey=key;spanView='Desde 2024'
   const test=model()
   verify(test.includes(key+' frente a SPY')&&!/NaN|undefined|Infinity/.test(test),key+' · prueba histórica')
-  verify(test.includes('Tramos del adaptativo')===(key==='Adaptativo'),key+' · referencia')
+  verify(!/Entradas escalonadas|en (3|15) partes|Repartos ·/i.test(test),'Comparación en una sola entrada')
+  const race=test.split('id="modelComparison"')[1].split('</details>')[0]
+  verify((race.match(/<polyline/g)||[]).length===8&&race.includes('Órdenes')&&race.includes('Top 5 · D+1')&&race.includes('Top 4 · D+1'),key+' · siete curvas y SPY')
+  verify(test.includes('Ciclos del adaptativo')===(key==='Adaptativo'),key+' · referencia')
  }
  section='Portada';view='Tendencia';Plan.strategy=()=>view;Plan.limit=()=>1
  const solo=board().split('id="selectionRisk"')[1]

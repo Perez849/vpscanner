@@ -280,7 +280,7 @@
 .strategybar{display:grid;grid-template-columns:1fr 2.9fr;gap:15px;margin-bottom:16px}
 .strategybar .pchoices{margin-top:7px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .strategybar .pchoices button{padding:5px;font-size:13px}
-.plancontrols.simplecontrols{grid-template-columns:1fr 1fr 1.25fr}
+.plancontrols.simplecontrols{grid-template-columns:1fr 1.25fr}
 .srperiod{display:grid;gap:5px;color:#bccfc6;font:12px var(--mono)}
 .srperiod select,.srperiod input{font:14px system-ui;color:var(--ink);background:#081815;border:1px solid #344d43;border-radius:6px;padding:8px;max-width:100%;color-scheme:dark}
 .labtools .actions{gap:20px;flex-wrap:wrap}
@@ -320,3 +320,5 @@
 }
 .signup>div>b{display:block;line-height:1.55;text-wrap:pretty}
 .signup .datepick select{min-width:0;max-width:100%}
+
+.singlePlan{margin:0 0 1.25rem}.singlePlan>.note{margin-bottom:.75rem}

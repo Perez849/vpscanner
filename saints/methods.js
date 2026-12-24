@@ -52,7 +52,7 @@ const Methods=(()=>{
   const p=d.plan,i=p.days.indexOf(x.day),v=p.spy[i]
   const avg=i>=199?p.spy.slice(i-199,i+1).reduce((a,b)=>a+b,0)/200:null
   const figures=avg>0&&v>0&&(v>avg)===!x.cash?' ('+fmt(v,2)+' frente a '+fmt(avg,2)+', serie ajustada)':''
-  return 'Al cierre del '+date(x.day)+', SPY '+(x.cash?'no superó':'superó')+' su media de 200 sesiones'+figures+'. '+(x.cash?'El capital queda en efectivo durante 15 sesiones.':'El filtro permitió invertir esta parte.')
+  return 'Al cierre del '+date(x.day)+', SPY '+(x.cash?'no superó':'superó')+' su media de 200 sesiones'+figures+'. '+(x.cash?'El capital queda en efectivo durante 15 sesiones.':'El filtro permitió usar todo el saldo disponible.')
  }
  function decision(x){
   if(!x.key.startsWith('Selector')||x.pending)return ''
@@ -70,7 +70,7 @@ const Methods=(()=>{
  }
  function verdict(x,t,p){
   const {target:r,rival:b,rank,inTop,n}=p
-  if(!inTop)return r.s+' está en el puesto '+rank+'. El Top '+n+' corta la lista en '+b.s+'. Queda fuera de esta parte.'
+  if(!inTop)return r.s+' está en el puesto '+rank+'. El Top '+n+' corta la lista en '+b.s+'. Queda fuera de la cesta.'
   if(!b)return 'Se incluye por su puesto en la lista. No hay un candidato adicional con datos comparables.'
   if(t.type==='Tendencia 10')return 'En el cierre del '+date(t.origin)+', '+r.s+' fue '+rankText(r.ti)+' en Tendencia. '+b.s+' fue '+rankText(b.ti)+'. Se conservan los dos primeros de entonces, aunque hoy el orden haya cambiado.'
   if(t.type==='Consenso'||t.type==='Retroceso'){
@@ -140,7 +140,7 @@ const Methods=(()=>{
  function lessons(key){
   const k=plain(key),def=key.endsWith('defensivo')
   const steps=[]
-  if(def)steps.push(['Comprueba el mercado','Compara el cierre ajustado de SPY con la media de los últimos 200 cierres, incluido ese día. Solo si la supera se invierte la parte que toca. Si queda igual o por debajo, esa parte espera en efectivo todo su ciclo. El filtro se revisa en la siguiente decisión.'])
+  if(def)steps.push(['Comprueba el mercado','Compara el cierre ajustado de SPY con la media de los últimos 200 cierres, incluido ese día. Solo si la supera se utiliza el saldo disponible. Si queda igual o por debajo, todo el saldo se mantiene en efectivo durante el ciclo. El filtro se revisa en la siguiente decisión.'])
   if(k==='Tendencia'){
    steps.push(['Mide dos recorridos','Calcula cuánto ha subido o bajado cada valor en 60 y en 20 sesiones. El recorrido más largo pesa un 65 % y el reciente un 35 %.'],
     ['Ajusta por los altibajos','Divide el resultado por la desviación típica de los cambios diarios en las últimas 20 sesiones, con un mínimo del 0,3 % diario. Con avances positivos parecidos tiene ventaja el valor más estable.'],
@@ -180,14 +180,14 @@ const Methods=(()=>{
  function guide(key){
   const k=plain(key),x=radarSignal(key),def=key.endsWith('defensivo')
   const opts=names.map(name=>'<option '+(name===norm(key)?'selected':'')+'>'+name+'</option>').join('')
-  const schedule=basic(key)?'Puedes ajustar cuántos valores compras, en qué apertura y en cuántas partes repartes el capital.':'Cada 15 sesiones se elige una pareja. Si hay entrada, se invierte todo de una vez. En la primera compra cada valor recibe la mitad del saldo, con la comisión de compra incluida.'
+  const schedule=basic(key)?'Puedes ajustar el número de valores y la apertura. Toda la cesta entra en una única sesión.':'Cada 15 sesiones se elige una pareja. Si hay entrada, se invierte todo de una vez. En la primera compra cada valor recibe la mitad del saldo, con la comisión de compra incluida.'
   return '<article class="methodBook"><div class="modalhead"><div class="kicker">Guía de los siete métodos</div><h2>'+esc(key)+'</h2></div>'+
    '<label>Cambiar de método <select id="methodPicker">'+opts+'</select></label><p class="guideLead">'+(def?'Primero comprueba si el mercado permite entrar. ':'')+summaries[k]+'</p>'+
    '<div class="methodSteps">'+lessons(key)+'</div>'+
    (k==='Adaptativo'?'<h3>Los cinco factores</h3><p>Pesos en la edición del '+date(d.date,true)+'. Toca cada factor para ver cómo se calcula.</p>'+factorGuide.map(([name,body])=>info(name+' · '+fmt(100*d.weights[name],1)+' %','<p>'+body+'</p>')).join(''):'')+
    '<section class="methodExample"><h3>Ejemplo de esta edición</h3>'+example(x)+'</section>'+
-   '<h3>Cómo pasa de lista a cartera</h3><p>'+schedule+' El cierre de selección es D+0. D+1 es la siguiente apertura. Cada parte vuelve a comparar su cartera con la lista de su calendario 15 sesiones después. Si un valor sigue en ella, mantienes las mismas unidades aunque cambie de puesto. Solo vendes los que salen y repartes el efectivo neto entre las incorporaciones. Si no hay cambios, no pagas comisión.</p><p>La simulación supone que puedes reinvertir lo vendido en esa misma apertura. Mantener durante la noche añade riesgo y los pesos pueden concentrarse. Si falta una lista, la cartera se conserva hasta la siguiente revisión.'+(def?' Una señal confirmada de efectivo sí implica vender las posiciones y esperar.':'')+'</p>'+
-   (key==='Tendencia 12'?'<p>La suscripción anterior conserva su demora D+3 y su exposición original. Tendencia 10 es la variante actual de esa misma lista.</p>':'')+
+   '<h3>Cómo pasa de lista a cartera</h3><p>'+schedule+' El cierre de selección es D+0. D+1 es la siguiente apertura. El plan vuelve a comparar la cartera con la nueva lista 15 sesiones después. Si un valor sigue en ella, mantienes las mismas unidades aunque cambie de puesto. Solo vendes los que salen y repartes el efectivo neto entre las incorporaciones. Si no hay cambios, no pagas comisión.</p><p>La simulación supone que puedes reinvertir lo vendido en esa misma apertura. Mantener durante la noche añade riesgo y los pesos pueden concentrarse. Si falta una lista, la cartera se conserva hasta la siguiente revisión.'+(def?' Una señal confirmada de efectivo sí implica vender las posiciones y esperar.':'')+'</p>'+
+   (key==='Tendencia 12'?'<p>Tendencia 12 es el nombre anterior de esta lista. Su simulación actual utiliza Tendencia 10 con una entrada en D+1.</p>':'')+
    '<h3>Qué puede salir mal</h3><p>'+caveats[k]+(def?' El filtro puede reaccionar tarde a las caídas o mantener dinero en efectivo durante un rebote.':'')+'</p>'+
    info('¿De dónde salen los candidatos?','<p>La web parte de una lista de acciones y ETF. Para las clasificaciones de partida exige un precio superior a 2 $, una mediana diaria de negociación superior a 5 millones de dólares en las 20 sesiones anteriores, 126 cierres consecutivos y datos de volumen y sensibilidad al mercado. El universo actual puede favorecer a empresas que han sobrevivido. Los resultados históricos son simulaciones.</p>')+
    '<p class="note">Consultar esta guía conserva tu suscripción. Las fechas concretas de tu próxima entrada están en Mi plan.</p><div class="actions"><button type="button" class="link" data-tab="Modelo" data-study="'+esc(key)+'">Ver resultados de '+esc(key)+' ↗</button><button type="button" class="link" data-action="close">Cerrar guía</button></div></article>'

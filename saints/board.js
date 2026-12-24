@@ -32,7 +32,7 @@ function radarPortfolio(x){
  if(!cfg.anchor)return ''
  const cal=Plan.calendar(d.plan,cfg)
  if(!cal)return '<p class="note">Calendario pendiente. El radar solo muestra la lista del modelo.</p>'
- const u=cal.upcoming,parts=cal.parts||cfg.parts
+ const u=cal.upcoming
  const lots=[...(cal.held||[])]
  for(const row of cal.active||[]){
   if(row.roll&&!row.closeOnExit)continue
@@ -41,20 +41,20 @@ function radarPortfolio(x){
  }
  const groups=new Map()
  for(const t of lots){
-  const key=(t.old?'Anterior · ':'')+(parts>1?'Parte '+t.part+' · ':'')+'Desde '+date(t.entry)
+  const key=(t.old?'Anterior · ':'')+'Desde '+date(t.entry)
   if(!groups.has(key))groups.set(key,[])
   groups.get(key).push(t.sym)
  }
  const held=[...groups].map(([label,syms])=>'<div class="radarLot"><b>'+esc(syms.join(' · '))+'</b><small>'+esc(label)+'</small></div>').join('')
  const unresolved=cal.items.filter(r=>r.roll&&r.unknown&&r.actions&&r.entry<=cal.today)
  const pending=unresolved.map(r=>'<p>Revisión del '+date(r.entry)+' pendiente de precios. Lista prevista · '+esc(r.syms?.join(' · ')||'Liquidez')+'.</p>').join('')
- const turn=(parts>1?'Parte '+u.part+' de '+parts+' · ':'')+'Lista del '+date(u.signal)+' · Apertura del '+date(u.entry)+' (D+'+u.lag+')'
+ const turn='Lista del '+date(u.signal)+' · Apertura del '+date(u.entry)+' (D+'+u.lag+')'
  const message=cal.stale||cal.waiting?'Faltan datos. Consulta el historial antes de interpretar el radar.':
   u.signal!==x.day?'Esta lista diaria no cambia tu cartera.':
   cal.ready?'Esta lista corresponde a tu próxima revisión. Consulta los cambios simulados en Hoy.':'Tu turno está pendiente de confirmación.'
  return '<aside class="radarPortfolio" aria-label="Cartera simulada y calendario"><div><div class="label">'+
-    (cal.waiting?'Última cartera simulada registrada':'Cartera simulada')+'</div>'+
-    (held||'<p>Sin posiciones registradas.</p>')+pending+'</div><div><div class="label">Próximo turno</div><p>'+turn+'</p><p>'+message+'</p></div></aside>'
+    (cal.waiting?'Última cartera simulada registrada':'Cartera simulada · Entrada única')+'</div>'+
+    (held||'<p>Sin posiciones registradas.</p>')+pending+'</div><div><div class="label">Próxima revisión</div><p>'+turn+'</p><p>'+message+'</p></div></aside>'
 }
 function radarTabs(){
  const buttons=radarModels().map(k=>{
@@ -137,7 +137,7 @@ function overview(x){
  const msg=x.pending?'Falta la señal. El riesgo de esta cesta todavía no se puede calcular.':x.cash?'Esta señal deja el capital en efectivo durante el ciclo.':!risk?'Faltan precios para calcular el riesgo de toda la cesta.':''
  const stats=msg?'<p class="note">'+msg+'</p>':
   '<div class="stats">'+stat('Vol. anualizada',fmt(100*risk.vol,1)+' %')+stat('Peso por valor',fmt(100/names.length,1)+' %')+stat('Grupos',risk.groups)+'</div><p class="note">'+
-  (risk.pair?'Mayor correlación entre '+risk.pair.names+' ('+fmt(risk.pair.corr,2)+'). ':names.length===1?'Un solo valor concentra toda la parte. ':'Correlación no disponible. ')+
+  (risk.pair?'Mayor correlación entre '+risk.pair.names+' ('+fmt(risk.pair.corr,2)+'). ':names.length===1?'Un solo valor concentra toda la cartera. ':'Correlación no disponible. ')+
   'Estimación con pesos iguales y 60 variaciones diarias hasta el '+date(d.dates.at(-1),true)+'. '+(d.stage==='Intradiaria'?'La última es parcial. ':'')+'Solo mide esta lista. Las posiciones de otras fechas se siguen en Mi historial.</p>'
  const history=Object.entries(d.plan.confirmed).filter(([day,r])=>day<=x.day&&Array.isArray(r[x.key])&&(!x.advanced||Number.isFinite(Date.parse(r.research?.stamp))))
   .sort(([a],[b])=>b.localeCompare(a)).slice(0,5).map(([day,r])=>({day,names:selectedNames({key:x.key,names:r[x.key]})}))
@@ -173,13 +173,33 @@ function thesis(r,route,snap){
 
 let studyKey='',studyDraft=false,studyStart=''
 const studyRoute=()=>radarModels().includes(studyKey)?studyKey:homeModel()
+// Las curvas comparten fechas y tarifa. Nunca mezclar los calendarios de inicio.
+function compareModels(p,c,a,b,x,spy){
+ const dates=p.days.slice(a,b+1),range={start:dates[0],end:dates.at(-1)}
+ const colors=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#eee995','#71d9f5','#becdc8']
+ const rows=[...Strategies.routes,'Adaptativo','Tendencia'].map((route,i)=>{
+  const terms=route===c.route?c:{...c,route,limit:0,lag:1}
+  const run=route===c.route?x:Strategies.routes.includes(route)?Strategies.simulate(p,terms,a,b,route):
+   p.members?.[route]?Delay.portfolio(p,terms,range,1,1):null
+  return {route,run,color:colors[i],label:route+' · Top '+Plan.sizing(terms).k+' · D+'+terms.lag}
+ })
+ const valid=rows.filter(r=>r.run?.curve.length===dates.length)
+ const unavailable=rows.filter(r=>!valid.includes(r))
+ valid.push({route:'SPY',label:'SPY',run:spy,color:colors.at(-1)})
+ const chart=graph(valid.map(r=>r.run.curve),dates,valid.map(r=>r.route),false,{models:true,selected:c.route,colors:valid.map(r=>r.color)})
+ const entries=valid.map(({route,run,color,label})=>'<tr class="'+(route===c.route?'chosen':'')+'"><td style="color:'+color+'">'+label+'</td><td data-label="Neto">'+pct(run.total)+'</td><td data-label="Caída máxima">'+pc(run.dd)+'</td><td data-label="Órdenes">'+(run.orders??'—')+'</td><td data-label="Gastos">'+(run.fees==null?'—':fmt(run.fees,2)+' $')+'</td></tr>').join('')
+ return '<details class="moreinfo" id="modelComparison"><summary>Comparar modelos y SPY · Entrada única</summary>'+
+  '<p class="note">'+date(range.start,true)+' — '+date(range.end,true)+' · '+fmt(c.cash,2)+' $ por simulación. La línea destacada usa los ajustes de arriba. Los demás modelos usan la lista completa en D+1 con la misma tarifa. SPY se mantiene sin comisiones.</p>'+
+  chart+'<div class="table"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída máxima</th><th>Órdenes</th><th>Gastos</th></tr></thead><tbody>'+entries+'</tbody></table></div>'+
+  (unavailable.length?'<p class="note">Sin simulación completa para estas fechas y presupuesto · '+unavailable.map(r=>r.route).join(', ')+'.</p>':'')+'</details>'
+}
 function model(){
  const key=studyRoute(),route=key==='Tendencia 12'?'Tendencia 10':key
  const p=d.plan,advanced=Strategies.routes.includes(route)
  const saved=Plan.savedTerms(),prior=saved.minEUR==null||advanced&&saved.parts!==1
  const base=studyDraft||!Plan.subscribed()?Plan.budget():prior?{...saved,rate:.2,flat:0,minEUR:23,parts:1}:saved
  const same=base.route===route
- const c={...base,route,parts:advanced?1:same?base.parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
+ const c={...base,route,parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
  const periods=advanced?Strategies.periods(p,p.days.length-1).map(x=>[x.label,x.from,x.to]):
   Object.entries(Plan.ranges(p)).map(([label,r])=>[label,p.days.indexOf(r.start),p.days.indexOf(r.end)])
  const selected=periods.find(t=>t[0]===spanView)||periods[0]
@@ -192,8 +212,7 @@ function model(){
   '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Periodo',periods.map(t=>t[0]),period)+'</div>'+
   '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
   '<p>'+(advanced?Strategies.explainer(route)+' Se usan listas de hace nueve sesiones.':route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
-  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · '+(c.parts===1?'Todo a la vez':c.parts+' partes')+' · Apertura D+'+c.lag+' · '+'Cada 15 sesiones por parte, solo se operan los cambios en la apertura elegida. Los valores repetidos conservan sus unidades.'+'</p>'+
-  (advanced&&Plan.subscribed()&&prior&&(Strategies.routes.includes(Plan.savedTerms().route)||Plan.savedTerms().route==='Tendencia 12')?'<p class="note">Prueba al 100 % y D+1. La suscripción anterior conserva sus condiciones.</p>':'')+
+  '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · Entrada única · Apertura D+'+c.lag+' · '+'Cada 15 sesiones solo se operan los cambios en la apertura elegida. Los valores repetidos conservan sus unidades.'+'</p>'+
   '<div class="actions">'+Methods.guideLink(key,'Guía de los métodos')+'<button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
  if(a<first||a>=b)return intro+'<p class="note">Revisa la fecha de inicio.</p>'
  const curve=[100],book=[]
@@ -207,7 +226,7 @@ function model(){
   graph([x.curve||curve,spy.curve],dates,[route,'SPY'])+
   '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
   '<p class="note">'+((x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''))+
-  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+log+'</section>'+
+  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+compareModels(p,c,a,b,x,spy)+log+'</section>'+
   (key==='Adaptativo'&&['Desde 2024','Desde 2018','2018–2023'].includes(period)&&!studyStart?'<details class="moreinfo" id="adaptiveStudy"><summary>Estudio de referencia · Adaptativo completo · D+1 · Coste fijo total del 0,20 %</summary>'+adaptiveReference()+'</details>':'')+
   (!advanced?'<details class="moreinfo"><summary>Prueba independiente · Alternar entre Adaptativo y Tendencia</summary>'+regimePanel()+'</details>':'')
 }
@@ -224,7 +243,7 @@ function adaptiveReference(){
  ['¿Qué aporta cada estrategia?', 'Tendencia clasifica por el 65 % de la rentabilidad de 60 sesiones más el 35 % de la de 20, dividido por la desviación diaria de las últimas 20. La referencia simula cuatro posiciones. En Mi plan puedes cambiar el número de valores de ambos modelos. Persistencia busca trayectorias estables a 6 y 12 meses. Rotación busca aceleración, fortaleza del grupo y presión compradora. Retroceso busca debilidad de uno a cinco días dentro de una tendencia larga. Aprendizaje combina el rango esperado con la posibilidad de cerrar en positivo. Estas cuatro estrategias toman cinco activos cada una.'],
  ['¿Qué aprende y cuándo?', 'Cada 63 sesiones se estiman una regresión Ridge y dos modelos de árboles de gradiente con 26 variables, incluyendo régimen de mercado. Se emplean hasta cinco años de historia con una muestra cada cinco sesiones. Se excluyen operaciones cuyo resultado no se conocía antes del entrenamiento. Un 60 % del componente de aprendizaje responde al rango de rentabilidad previsto y un 40 % al orden del clasificador de ganancias. Las salidas son percentiles, no probabilidades calibradas.'],
  ['¿Cómo se actualizan los pesos?', 'Cada estrategia gana peso si mejora el exceso frente a SPY, los aciertos y el control de pérdidas en las últimas 504 sesiones con operaciones vencidas. La medida se ajusta por la dispersión del exceso. Un cuarto de la ponderación se reparte por igual para limitar el dominio de un único modelo. Las observaciones de los pesos se solapan.'],
- ['¿Qué significan los periodos?', 'El diseño usó como referencia resultados previos de 2024 en adelante. Las reglas se fijaron antes de evaluar el tramo 2018–2023, con entrenamiento móvil sobre datos anteriores a cada predicción. Los tres intervalos arrancan en sus propias fechas y se rebalancean cada 15 sesiones. El intervalo largo no equivale a encadenar los dos cortos. Solo Seguimiento recoge señales publicadas en su momento.'],
+ ['¿Qué significan los periodos?', 'El diseño usó como referencia resultados previos de 2024 en adelante. Las reglas se fijaron antes de evaluar el periodo 2018–2023, con entrenamiento móvil sobre datos anteriores a cada predicción. Los tres intervalos arrancan en sus propias fechas y se rebalancean cada 15 sesiones. El intervalo largo no equivale a encadenar los dos cortos. Solo Seguimiento recoge señales publicadas en su momento.'],
  ['¿Qué mide la prueba de referencia?', 'Con la señal del cierre se entra en la apertura siguiente y se sale en el cierre de la sesión 15. Cesta equiponderada con 0,20 % de coste completo, sin apalancamiento. SPY se mantiene de cierre a cierre sin costes. Universo reparte el mismo capital entre todos los activos elegibles y aplica el mismo coste que la selección. Todas las series se expresan en USD y se ajustan por dividendos y desdoblamientos. Las caídas máximas se calculan a cierre diario. Las variaciones de la portada pueden incluir la sesión parcial.'],
  ['¿Dónde puede fallar?', 'El universo se eligió hoy y excluye empresas desaparecidas. Este sesgo de supervivencia puede inflar los resultados, especialmente frente a SPY. La liquidez mínima de cinco millones de dólares al día se recalcula por fecha con la mediana de 20 sesiones. Se exigen precio superior a dos dólares y 126 observaciones consecutivas. No se estiman impuestos, cambio EUR/USD, huecos de ejecución ni impacto real de mercado. Las distintas demoras sobre la misma señal comparten sesiones y no son experimentos independientes.'],
  ]
@@ -234,22 +253,11 @@ function adaptiveReference(){
  '<p>La cesta adaptativa '+(pp>=0?'superó a SPY':'quedó por debajo de SPY')+' por '+fmt(Math.abs(pp),1)+' puntos acumulados. '+(r.ci[0]<=0?'No se ha demostrado una ventaja estadística positiva.':'El exceso medio de la muestra es positivo. El sesgo de selección limita la conclusión.')+'</p>'+
  '<div class="stats">'+stat('Adaptativo',pct(pro.total))+stat('SPY continuo',pct(spy.total))+stat('Aciertos',fmt(pro.hit*100)+' %')+'</div>'+
  '<div class="chartbox">'+graph(legend.map(k=>r.curve.map(v=>v[r.names.indexOf(k)]*100)),dates,legend)+'</div>'+
- '<div class="table"><table class="ranktable"><thead><tr><th>Estrategia</th><th>Acumulado</th><th>Caída máx.</th><th>Aciertos</th><th>Tramos +</th><th>Mejor que SPY</th></tr></thead><tbody>'+r.names.map(k=>{
+ '<div class="table"><table class="ranktable"><thead><tr><th>Estrategia</th><th>Acumulado</th><th>Caída máx.</th><th>Aciertos</th><th>Ciclos +</th><th>Mejor que SPY</th></tr></thead><tbody>'+r.names.map(k=>{
   const t=s[k]
   return '<tr class="'+(k==='Adaptativo'?'prime':'')+'"><td>'+k+'</td><td>'+pct(t.total)+'</td><td>'+pct(t.dailyDD)+'</td><td>'+(k==='SPY'||k==='Universo'?'—':fmt(100*t.hit)+' %')+'</td><td>'+fmt(100*t.positive)+' %</td><td>'+(k==='SPY'?'—':fmt(100*t.beat)+' %')+'</td></tr>'}).join('')+'</tbody></table></div>'+
- '<p class="note">'+win.length+' de '+trades.length+' posiciones adaptativas con beneficio. Ganancia media de los aciertos '+pct(avg(win))+', pérdida media del resto '+pct(avg(loss))+'. La frecuencia de batir a SPY se calcula por tramos completos.</p><p class="note">Una cesta equiponderada de todo el universo elegible obtuvo '+pct(s.Universo.total)+'. La diferencia de la selección fue de '+signed((pro.total-s.Universo.total)*100,1)+' puntos frente a esa cesta.</p></section>'+
- staggered(r)+'<section class="card"><h3>Pesos de la edición actual</h3><p class="note">Los pesos varían con los resultados ya conocidos en cada fecha.</p>'+weights.map(([k,w])=>'<div class="split line"><span>'+k+'</span><span class="score">'+fmt(100*w)+' %<span class="track"><span style="width:'+100*w+'%"></span></span></span></div>').join('')+'</section>'+
+ '<p class="note">'+win.length+' de '+trades.length+' posiciones adaptativas con beneficio. Ganancia media de los aciertos '+pct(avg(win))+', pérdida media del resto '+pct(avg(loss))+'. La frecuencia de batir a SPY se calcula por ciclos completos.</p><p class="note">Una cesta equiponderada de todo el universo elegible obtuvo '+pct(s.Universo.total)+'. La diferencia de la selección fue de '+signed((pro.total-s.Universo.total)*100,1)+' puntos frente a esa cesta.</p></section>'+
+ '<section class="card"><h3>Pesos de la edición actual</h3><p class="note">Los pesos varían con los resultados ya conocidos en cada fecha.</p>'+weights.map(([k,w])=>'<div class="split line"><span>'+k+'</span><span class="score">'+fmt(100*w)+' %<span class="track"><span style="width:'+100*w+'%"></span></span></span></div>').join('')+'</section>'+
  '<div class="card space">'+head('Cómo funciona')+exp.map(([k,v])=>'<details><summary>'+k+'</summary><p>'+v+'</p></details>').join('')+'</div>'+
- '<div class="card">'+head('Tramos del adaptativo · D+1')+'<div class="table"><table><thead><tr><th>Señal</th><th>Valores y rentabilidad neta</th><th>Cesta</th><th>SPY</th><th>Exceso</th></tr></thead><tbody>'+[...a].reverse().map(v=>'<tr><td>'+v.date+'</td><td><details><summary>'+v.syms.join(' · ')+'</summary>'+v.syms.map((s,i)=>'<p>'+s+' '+pct(v.returns[i],2)+'</p>').join('')+'</details></td><td>'+pct(v.results[0])+'</td><td>'+pct(v.results[1])+'</td><td>'+pct(v.results[0]-v.results[1])+'</td></tr>').join('')+'</tbody></table></div></div>'
-}
-
-function staggered(r){
- if(!r.ladder)return ''
- const a=r.ladder.Adaptativo,b=r.ladder.Tendencia,s=r.stats.SPY
- return '<section class="card space">'+head('Entradas escalonadas',tag('Prueba adicional','warn'))+
- '<p>Se divide el capital inicial en 15 partes. Cada día se invierte una parte en los cinco candidatos y se mantiene 15 sesiones. Todas las partes terminan valoradas al mismo cierre, aunque haya operaciones abiertas.</p>'+
- '<div class="stats">'+stat('Adaptativo',pct(a.total))+stat('SPY continuo',pct(s.total))+stat('Caída máxima',pct(a.dailyDD))+'</div>'+
- '<div class="chartbox">'+graph([a.curve.map(v=>v*100),r.curve.map(v=>100*v[1]),b.curve.map(v=>100*v)], [r.start,...r.periods.map(p=>p.end)],['Adaptativo escalonado','SPY','Tendencia escalonada'])+'</div>'+
- '<div class="table"><table class="ranktable"><thead><tr><th>Estrategia</th><th>Acumulado</th><th>Caída máx.</th><th>Aciertos</th><th>Tramos +</th><th>Mejor que SPY</th></tr></thead><tbody>'+[['Adaptativo',a],['Tendencia',b],['SPY',s]].map(([k,x])=>'<tr><td>'+k+'</td><td>'+pct(x.total)+'</td><td>'+pct(x.dailyDD)+'</td><td>'+(k==='SPY'?'—':fmt(100*x.hit)+' %')+'</td><td>'+fmt(100*x.positive)+' %</td><td>'+(k==='SPY'?'—':fmt(x.beat*100)+' %')+'</td></tr>').join('')+'</tbody></table></div>'+
- '<p class="note">'+a.wins+' de '+a.trades+' posiciones vencidas en positivo. El '+fmt(100*a.positive)+' % de los tramos de la cartera acabó en beneficio. Las posiciones se solapan y pueden repetir activo. Los 20 puntos básicos se reservan al entrar. El intervalo exploratorio del exceso medio por tramo es de '+signed(a.ci[0]*100,2)+' a '+signed(a.ci[1]*100,2)+' puntos. Esta variante se diseñó tras observar la sensibilidad al calendario. Es una simulación adicional y no sustituye al registro diario.</p></section>'
+ '<div class="card">'+head('Ciclos del adaptativo · D+1')+'<div class="table"><table><thead><tr><th>Señal</th><th>Valores y rentabilidad neta</th><th>Cesta</th><th>SPY</th><th>Exceso</th></tr></thead><tbody>'+[...a].reverse().map(v=>'<tr><td>'+v.date+'</td><td><details><summary>'+v.syms.join(' · ')+'</summary>'+v.syms.map((s,i)=>'<p>'+s+' '+pct(v.returns[i],2)+'</p>').join('')+'</details></td><td>'+pct(v.results[0])+'</td><td>'+pct(v.results[1])+'</td><td>'+pct(v.results[0]-v.results[1])+'</td></tr>').join('')+'</tbody></table></div></div>'
 }

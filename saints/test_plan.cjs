@@ -46,7 +46,8 @@ const tick=days.map(()=>Object.fromEntries(fake[0].map(s=>[s,[100,100]])))
 const flat={days,spy:days.map(()=>100),members:{Adaptativo:fake},entryPrices:tick}
 for(const n of [1,3,15]){
  const sim=Plan.test(flat,{...c,rate:0},{start:'d0',end:'d44'},n,1)
- assert.equal(sim.orders,5*n)
+ assert.equal(sim.orders,5)
+ assert.equal(sim.parts,1)
  assert.ok(Math.abs(sim.total*10000+2*sim.orders)<1e-8)
 }
 p={days:['2026-12-16','2026-12-17'],confirmed:{}}
@@ -61,7 +62,7 @@ for(let ts of ['2026-12-19T13:00Z','2026-12-21T14:29Z'])assert.equal(cal(ts,anch
 assert.equal(cal('2026-12-21T14:31Z',anchor).active[0].age,1)
 assert.equal(cal('2027-01-12T18:00Z',anchor).due.age,15)
 assert.equal(cal('2027-01-12T21:05Z',anchor).active.length,0)
-assert.deepEqual(cal('2026-12-18T19:00Z','',3).items.slice(0,3).map(t=>t.entry),['2026-12-21','2026-12-29','2027-01-06'])
+assert.deepEqual(cal('2026-12-18T19:00Z','',3).items.slice(0,3).map(t=>t.entry),['2026-12-21','2027-01-13','2027-02-04'])
 p.confirmed['2026-12-21']={stamp:'2026-12-21T22:17Z',Adaptativo:['XYZ']}
 const late=now=>Plan.calendar(p,{...c,anchor,lag:3},Date.parse(now))
 const later=late('2026-12-22T21:45Z').upcoming

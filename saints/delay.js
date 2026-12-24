@@ -91,7 +91,7 @@ const Delay=(()=>{
   const set=sample(p,c,r)
   if(!set?.rows.length)return null
   const {indices,rows}=set
-  const cash=c.cash/c.parts,k=rows[0].syms.length
+  const cash=c.cash,k=rows[0].syms.length
   const net=(arm,entry)=>{
    const ticket=Costs.ticket(c,cash/k,Costs.fx(p,entry))
    return Costs.value(c,ticket,arm.ratios,Costs.fx(p,entry+14))/cash-1
@@ -146,14 +146,14 @@ const Delay=(()=>{
   }
   return {held:keep.concat(bought),keep,bought,sold,fees,cash,blocked,orders:sold.length+bought.length}
  }
- // Una cuenta por parte. Cada lote mantiene la base de coste hasta su venta real.
- function continuous(p,c,a,b,n,lag,targets,k,defensive=false,curve=[100],book=[]){
-  const step=H/n,slots=Array.from({length:n},()=>({cash:c.cash/n,held:[],net:c.cash/n}))
+ // Una cuenta y una única apertura cada 15 sesiones. Cada lote mantiene la base de coste hasta su venta real.
+ function continuous(p,c,a,b,_legacyParts,lag,targets,k,defensive=false,curve=[100],book=[]){
+  const step=H,slot={cash:c.cash,held:[],net:c.cash}
   let net=c.cash,peak=net,dd=0,orders=0,fees=0,avoided=0,closed=0,wins=0,blocked=0,cashTurns=0,shortfall=false,hits=0,trades=0
   for(let i=a+1;i<=b;i++){
    const prices=p.entryPrices?.[i],q=Costs.fx(p,i),signal=i-lag
    if(signal>=a&&(signal-a)%step===0){
-    const idx=(signal-a)/step%n,slot=slots[idx],target=targets(signal)
+    const target=targets(signal)
     if(!Array.isArray(target)||!(target.length===k||defensive&&!target.length)||new Set(target).size!==target.length)return null
     const before=slot.held.map(t=>({...t,value:t.value*prices?.[t.sym]?.[0]/t.open}))
     if(before.some(t=>!(t.value>0)))return null
@@ -167,28 +167,25 @@ const Delay=(()=>{
     slot.cash=move.cash
     slot.held=move.held.map(t=>({...t,open:prices?.[t.sym]?.[0]}))
     if(slot.held.some(t=>!(t.open>0)))return null
-    slot.turn={signal,start:i,end:i+14,part:idx+1,items:slot.held,syms:target,capital:slot.net,cap:slot.net,move}
+    slot.turn={signal,start:i,end:i+14,part:1,items:slot.held,syms:target,capital:slot.net,cap:slot.net,move}
     book.push(slot.turn)
    }
-   net=0
-   for(const slot of slots){
-    let value=slot.cash
-    for(const t of slot.held){
-     const gross=t.value*prices?.[t.sym]?.[1]/t.open
-     if(!(gross>0))return null
-     value+=Costs.proceeds(c,gross,q)
-    }
-    if(!Number.isFinite(value))return null
-    if(value<0)shortfall=true
-    slot.net=value;net+=value
-    if(i===slot.turn?.end){
-     slot.turn.value=value
-     if(slot.held.length){closed++;if(value>slot.turn.cap)wins++}
-    }
+   let value=slot.cash
+   for(const t of slot.held){
+    const gross=t.value*prices?.[t.sym]?.[1]/t.open
+    if(!(gross>0))return null
+    value+=Costs.proceeds(c,gross,q)
+   }
+   if(!Number.isFinite(value))return null
+   if(value<0)shortfall=true
+   slot.net=value;net=value
+   if(i===slot.turn?.end){
+    slot.turn.value=value
+    if(slot.held.length){closed++;if(value>slot.turn.cap)wins++}
    }
    curve.push(100*net/c.cash);peak=Math.max(peak,net);dd=Math.min(dd,net/peak-1)
   }
-  return {curve,book,total:net/c.cash-1,net,dd,fees,orders,avoided,shortfall,closed,wins,won:wins,blocked,cashTurns,refTrades:0,roll:true,parts:n,hits,trades,missing:0,ref:p.spy?.[a]>0?p.spy[b]/p.spy[a]-1:null}
+  return {curve,book,total:net/c.cash-1,net,dd,fees,orders,avoided,shortfall,closed,wins,won:wins,blocked,cashTurns,refTrades:0,roll:true,parts:1,hits,trades,missing:0,ref:p.spy?.[a]>0?p.spy[b]/p.spy[a]-1:null}
  }
  function portfolio(p,c,range,n,lag,curve=[100],book=[]){
   const a=p.days.indexOf(range.start),b=p.days.indexOf(range.end)
@@ -213,18 +210,18 @@ const Delay=(()=>{
  function sizes(p,c,range,lag){
   const max=c.route==='Tendencia'?4:5
   const a=p.days.indexOf(range.start),b=p.days.indexOf(range.end)
-  const shifts=Array.from({length:15/c.parts},(_,i)=>({...range,start:p.days[a+i]})).filter(x=>p.days.indexOf(x.start)<=b-last)
-  const base=shifts.map(x=>portfolio(p,{...c,limit:0},x,c.parts,lag))
+  const shifts=Array.from({length:15},(_,i)=>({...range,start:p.days[a+i]})).filter(x=>p.days.indexOf(x.start)<=b-last)
+  const base=shifts.map(x=>portfolio(p,{...c,limit:0},x,1,lag))
   const set=sample(p,{...c,limit:0},range)
   if(!set?.rows.length)return []
-  const budget=c.cash/c.parts,r=c.rate/100
+  const budget=c.cash,r=c.rate/100
   const net=(ratios,k,entry)=>Costs.value(c,Costs.ticket(c,budget/k,Costs.fx(p,entry)),ratios.slice(0,k),Costs.fx(p,entry+14))/budget-1
   return Array.from({length:max},(_,i)=>{
    const k=i+1,conf={...c,limit:k===max?0:k}
    const curve=[100]
-   const runs=shifts.map((x,j)=>j===0?portfolio(p,conf,x,c.parts,lag,curve):k===max?base[j]:portfolio(p,conf,x,c.parts,lag))
+   const runs=shifts.map((x,j)=>j===0?portfolio(p,conf,x,1,lag,curve):k===max?base[j]:portfolio(p,conf,x,1,lag))
    const paired=runs.map((x,j)=>x&&base[j]?x.total-base[j].total:null).filter(Number.isFinite)
-   const gross=portfolio(p,{...conf,rate:0,flat:0,minEUR:0},range,c.parts,lag)
+   const gross=portfolio(p,{...conf,rate:0,flat:0,minEUR:0},range,1,lag)
    const diffs=set.rows.map((x,j)=>{
     const arm=x.arms[lag]
     return net(arm.ratios,k,set.indices[j]+lag)-net(arm.ratios,max,set.indices[j]+lag)

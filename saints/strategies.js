@@ -7,6 +7,8 @@ const Strategies=(()=>{
  const color=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#becdc8']
  const money=x=>fmt(x,2)+' $'
  function picks(p,i,key){
+  const fixed=p.confirmed?.[p.days?.[i]]?.[key]
+  if(Array.isArray(fixed))return fixed
   const row=p.plus?.[i]
   if(!row)return null
   const [a,b,t,on,,dip]=row
@@ -36,7 +38,7 @@ const Strategies=(()=>{
   choices.sort((a,b)=>Number(b.ok)-Number(a.ok)||b.score-a.score)
   return memo[i]=choices
  }
- // Solo cierres disponibles en la decisión. Cada condición aporta un cuarto de la parte.
+ // Solo cierres disponibles en la decisión. cada condición aporta un cuarto del saldo.
  function dynamic(p,j){
   if(j<199||!p.spy)return null
   const v=p.spy,mean=n=>v.slice(j-n+1,j+1).reduce((a,b)=>a+b,0)/n
@@ -58,19 +60,20 @@ const Strategies=(()=>{
  function flowHistory(p,x){
   const list=a=>a.map(t=>esc(t.sym)).join(' · ')||'—'
   return '<details class="evidencenote"><summary>'+x.book.length+' decisiones · '+x.orders+' órdenes · '+x.avoided+' órdenes evitadas por coincidencias</summary><p class="note">El valor de la cartera descuenta una venta hipotética. El recuento y los gastos solo incluyen órdenes simuladas en apertura. La revisión de la sesión 15 no supone vender.</p><div class="table scrollbook"><table><thead><tr><th>Decisión</th><th>Apertura</th><th>Mantener</th><th>Vender</th><th>Comprar</th><th>Gastos</th><th>Saldo al revisar</th></tr></thead><tbody>'+
-   x.book.slice().reverse().map(({move:m,signal,start,value,part})=>'<tr><td>'+date(p.days[signal],true)+(x.parts>1?' · P'+part:'')+'</td><td>'+date(p.days[start])+'</td><td>'+list(m.keep)+'</td><td>'+list(m.sold)+'</td><td>'+(m.blocked?'Saldo insuficiente':!m.held.length?'Efectivo':list(m.bought))+'</td><td>'+money(m.fees)+'</td><td>'+(value==null?'En curso':money(value))+'</td></tr>').join('')+'</tbody></table></div></details>'
+   x.book.slice().reverse().map(({move:m,signal,start,value,part})=>'<tr><td>'+date(p.days[signal],true)+'</td><td>'+date(p.days[start])+'</td><td>'+list(m.keep)+'</td><td>'+list(m.sold)+'</td><td>'+(m.blocked?'Saldo insuficiente':!m.held.length?'Efectivo':list(m.bought))+'</td><td>'+money(m.fees)+'</td><td>'+(value==null?'En curso':money(value))+'</td></tr>').join('')+'</tbody></table></div></details>'
  }
  function simulate(p,c,from,to,key,share=0,mode='full'){
   if(!p.plus||from<199||to<=from+3)return null
-  if(mode==='full'&&!share)return Delay.continuous(p,c,from,to,c.parts||1,1,j=>picks(p,j,key),2,key.endsWith('defensivo'))
-  const n=c.parts===3?3:1,step=15/n,parts=Array(n).fill(c.cash/n),curve=[100],book=[]
+  if(mode==='full'&&!share)return Delay.continuous(p,c,from,to,1,1,j=>picks(p,j,key),2,key.endsWith('defensivo'))
+  const step=15,curve=[100],book=[]
+  let leg=null
   let net=c.cash,peak=net,dd=0,orders=0,fees=0,cashTurns=0,closed=0,wins=0,refTrades=0,blocked=0
   for(let i=from+1;i<=to;i++){
    const j=i-1
    if(j>=from&&(j-from)%step===0){
-    const q=Costs.fx(p,i),slot=(j-from)/step%n,cap=parts[slot],tickers=picks(p,j,key)
+    const q=Costs.fx(p,i),cap=net,tickers=picks(p,j,key)
     if(!tickers||typeof cap!=='number')return null
-    const basket={cap,signal:j,start:i,end:i+14,items:[],slot,left:cap}
+    const basket={cap,signal:j,start:i,end:i+14,items:[],left:cap}
     function add(sym,budget,safe){
      const amount=Costs.ticket(c,budget,q)
      const open=safe?p.reserve[sym][i]:p.entryPrices[i]?.[sym]?.[0]/1e6
@@ -97,28 +100,23 @@ const Strategies=(()=>{
       }
      }
     }
-    parts[slot]=basket;book.push(basket)
+    leg=basket;book.push(basket)
    }
-   net=0
-   for(let h=0;h<n;h++){
-    const leg=parts[h]
-    if(typeof leg==='number'){net+=leg;continue}
-    let value=leg.left
-    for(const t of leg.items){
-     const price=t.safe?p.reserve[t.sym][i]:p.entryPrices[i]?.[t.sym]?.[1]/1e6
-     if(!(price>0))return null
-     const sale=t.amount*price/t.open
-     const fee=Costs.charge(c,sale,Costs.fx(p,i))
-     value+=sale-fee
-     if(i===leg.end){fees+=fee;orders++}
-    }
-    if(!Number.isFinite(value)||value<0)return null
-    if(i===leg.end){
-     if(leg.items.length){closed++;if(value>leg.cap)wins++}
-     parts[h]=value;leg.value=value
-    }
-    net+=value
+   let value=leg.left
+   for(const t of leg.items){
+    const price=t.safe?p.reserve[t.sym][i]:p.entryPrices[i]?.[t.sym]?.[1]/1e6
+    if(!(price>0))return null
+    const sale=t.amount*price/t.open
+    const fee=Costs.charge(c,sale,Costs.fx(p,i))
+    value+=sale-fee
+    if(i===leg.end){fees+=fee;orders++}
    }
+   if(!Number.isFinite(value)||value<0)return null
+   if(i===leg.end){
+    if(leg.items.length){closed++;if(value>leg.cap)wins++}
+    leg.value=value
+   }
+   net=value
    curve.push(100*net/c.cash)
    peak=Math.max(peak,net);dd=Math.min(dd,net/peak-1)
   }
@@ -151,7 +149,7 @@ const Strategies=(()=>{
  }
  function stability(p,c,a,b,keys,share=0){
   if(b-a<20)return ''
-  const n=c.parts===3?5:15,m=(n-1)/2,annual=b-a>=252+n-1,reference=Array.from({length:n},(_,h)=>benchmark(p,a+h,b))
+  const n=15,m=(n-1)/2,annual=b-a>=252+n-1,reference=Array.from({length:n},(_,h)=>benchmark(p,a+h,b))
   const returns=(x,h)=>annual?(1+x.total)**(252/(b-a-h))-1:x.total
   const assets=keys.map(k=>[k,k,0])
   if(share)assets.push(['Con refugios',keys[0],share])
@@ -164,7 +162,7 @@ const Strategies=(()=>{
    const wins=outcomes.filter((x,h)=>x.total>reference[h].total).length
    return '<tr><td>'+name+'</td><td>'+pct(results[0])+'</td><td>'+pct(results[m])+'</td><td>'+pct(results[n-1])+'</td><td>'+pc(drawdowns[m])+'</td><td>'+(k==='SPY'?'—':wins+' / '+n)+'</td></tr>'
   }).join('')
-  return '<details class="evidencenote"><summary>¿Y si empiezo otro día? · ' +n+' calendarios</summary><p class="note">Primera decisión entre el '+date(p.days[a],true)+' y el '+date(p.days[a+n-1],true)+'. Para cada modelo mostramos la rentabilidad '+(annual?'anualizada a 252 sesiones':'acumulada')+' neta del peor inicio, la mediana y el mejor. Caída máxima mediana. Se compara cada inicio con SPY desde esa misma sesión. Los periodos comparten casi todo el histórico.</p><div class="table"><table><thead><tr><th>Modelo</th><th>Peor</th><th>Mediana</th><th>Mejor</th><th>Caída</th><th>Supera a SPY</th></tr></thead><tbody>'+entries+'</tbody></table></div></details>'
+  return '<details class="evidencenote"><summary>¿Y si empiezo otro día? · ' +n+' fechas de inicio</summary><p class="note">Cada prueba utiliza todo el saldo en una entrada. Primera decisión entre el '+date(p.days[a],true)+' y el '+date(p.days[a+n-1],true)+'. Para cada modelo mostramos la rentabilidad '+(annual?'anualizada a 252 sesiones':'acumulada')+' neta del peor inicio, la mediana y el mejor. Caída máxima mediana. Se compara cada inicio con SPY desde esa misma sesión. Los periodos comparten casi todo el histórico.</p><div class="table"><table><thead><tr><th>Modelo</th><th>Peor</th><th>Mediana</th><th>Mejor</th><th>Caída</th><th>Supera a SPY</th></tr></thead><tbody>'+entries+'</tbody></table></div></details>'
  }
  function repeats(x){
   const tally=[0,0,0]

@@ -73,13 +73,17 @@ for(const route of ['Selector','Selector defensivo']){
 const old={cash,flat,rate,parts:3,lag:3,anchor:day,route:'Selector'}
 memory[key]=JSON.stringify(old)
 const prior=browser('#Plan')
-assert.match(prior.html(),/75 % y D\+3 hasta/)
-assert.match(prior.html(),/data-open-date="2026-12-21"/)
+assert.match(prior.html(),/Simulación recalculada/)
+assert.equal(prior.plan.savedTerms().parts,1)
+assert.equal(prior.plan.savedTerms().lag,1)
+assert.equal(prior.plan.savedTerms().originalPlan,JSON.stringify(old))
+assert.match(prior.html(),/Plan suscrito/)
+assert.equal(prior.plan.savedTerms().minEUR,23)
 assert.equal(memory[key],JSON.stringify(old))
 const pending=prior.plan.calendar(p,old,now).upcoming
-assert.equal(pending.ticket,1500)
-assert.equal(pending.entry,'2026-12-23')
-assert.equal(prior.plan.sizing({...old,lag:1,cash:30000,rate:.1}).ticket,5000/1.001)
+assert.ok(pending.ticket>5900&&pending.ticket<6000)
+assert.equal(pending.entry,'2026-12-21')
+assert.equal(prior.plan.sizing({...old,lag:1,cash:30000,rate:.1,minEUR:0}).ticket,15000/1.001)
 assert.ok(prior.plan.validBackup({...old,route:'Tendencia 12'}))
 assert.ok(prior.plan.validBackup({...old,route:'Tendencia 10',lag:1}))
 assert.ok(prior.plan.publicRows(1).some(x=>x.route==='Selector'))
@@ -88,9 +92,10 @@ p.confirmed['2026-12-28']={...snap,Selector:['REGN','V'],research:{stamp:'2026-1
 p.confirmed['2027-01-05']={...snap,Selector:['A','B'],research:{stamp:'2027-01-05T22:17Z'}}
 for(const d of ['2026-12-29','2027-01-06'])p.rotation[d]={fx:1.1,quotes:Object.fromEntries(['REGN','V','A','B'].map(s=>[s,{open:100}]))}
 const q=prior.plan.calendar(p,c,Date.parse('2027-01-06T17:00Z'))
-assert.equal(q.active.length,3)
-assert.equal(q.active.map(x=>x.syms.join('+')).join(','),'PG+REGN,REGN+V,A+B')
-assert.equal(q.active.map(x=>x.exit).join(','),'2027-01-12,2027-01-20,2027-01-27')
+assert.equal(q.active.length,1)
+assert.equal(q.upcoming.signal,'2027-01-12')
+assert.equal(q.active.map(x=>x.syms.join('+')).join(','),'PG+REGN')
+assert.equal(q.active.map(x=>x.exit).join(','),'2027-01-12')
 snap.research.stamp='2026-12-21T15:00Z'
 assert.equal(prior.plan.calendar(p,c,Date.parse('2026-12-21T16:00Z')).items[0].state,'Omitido')
 console.log('Cinco curvas, rotación, liquidez, saldo retenido, suscripción y recarga verificados')

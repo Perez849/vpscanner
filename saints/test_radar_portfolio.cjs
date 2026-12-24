@@ -1,7 +1,7 @@
 // Una lista diaria distinta nunca sustituye a la cartera del navegador.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const day='2026-12-22',first='2026-12-18',entry='2026-12-21'
-function page(parts,lag,hash='#Portada',withOpen=false){
+function page(parts,lag,hash='#Portada',withOpen=false,missing=false){
  const d=JSON.parse(fs.readFileSync('saints/latest.json','utf8'))
  const snap=(date,syms)=>({Selector:syms,research:{stamp:date+'T22:17Z',row:[[],syms,[],false,0,true],sourceDay:'2026-12-07'}})
  const open={fx:1.04,quotes:{COST:{open:101},DUK:{open:99}}}
@@ -10,7 +10,7 @@ function page(parts,lag,hash='#Portada',withOpen=false){
  assert.ok(stop>1)
  d.plan.days=d.plan.days.slice(0,stop+1)
  d.plan.confirmed={[first]:snap(first,['COST','DUK']),[day]:snap(day,['COST','AMGN'])}
- d.plan.rotation={[entry]:open}
+ d.plan.rotation=missing?{}:{[entry]:open}
  if(withOpen)d.plan.rotation['2026-12-23']=open
  const original=JSON.stringify(d.plan)
  const saved=JSON.stringify({route:'Selector',parts,lag,anchor:first,limit:0,flat:0,minEUR:23,rate:.2,cash:30000})
@@ -34,20 +34,22 @@ function page(parts,lag,hash='#Portada',withOpen=false){
 for(const hash of ['#Portada','#Radar']){
  const {html,card}=page(3,1,hash)
  assert.match(card,/COST · DUK/)
- assert.match(card,/Parte 1 · Desde 21 dic/)
- assert.match(card,/Parte 2 de 3 · Lista del 28 dic · Apertura del 29 dic/)
+ assert.match(card,/Desde 21 dic/)
+ assert.match(card,/Lista del 12 ene · Apertura del 13 ene/)
  assert.match(html,/Lista del modelo · Selector/)
  assert.match(html,/COST · AMGN/)
  if(hash==='#Portada'){
   const status=html.split('hero daily')[0]
-  assert.match(status,/Posiciones simuladas.*COST.*DUK.*Próximo turno · Parte 2/s)
+  assert.match(status,/Posiciones simuladas.*COST.*DUK.*Próxima revisión/s)
   assert.doesNotMatch(status,/AMGN/)
  }
 }
 assert.match(page(1,1).card,/Lista del 12 ene · Apertura del 13 ene/)
-const late=page(3,3).card
-assert.match(late,/pendiente de precios.*COST · DUK/)
-assert.doesNotMatch(late,/radarLot/)
-assert.match(late,/Apertura del 31 dic/)
-assert.match(page(3,3,'#Portada',true).card,/Parte 1 · Desde 23 dic/)
-console.log('Radar y cartera separados · D+1, D+3, una y tres partes, apertura pendiente y almacenamiento intacto')
+const late=page(3,3)
+assert.equal(late.card,page(1,1).card)
+assert.match(late.html,/Simulación recalculada/)
+assert.doesNotMatch(late.html,/Parte 2|Parte 1|Apertura del 29 dic|Apertura del 31 dic/)
+const pending=page(3,1,'#Portada',false,true).card
+assert.match(pending,/pendiente de precios.*COST · DUK/)
+assert.doesNotMatch(pending,/radarLot/)
+console.log('Radar y cartera · entrada única, sin rotación intermedia, conservación de copia y aperturas pendientes')

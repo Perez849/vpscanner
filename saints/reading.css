@@ -164,7 +164,7 @@
 /* Los nombres largos de los modelos se leen sin desplazamiento lateral. */
 .methodLink,.chapters button,.planbar .link,.planstatus .link,.actions .link{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:480px){
- .plancontrols.simplecontrols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plancontrols.simplecontrols{grid-template-columns:minmax(0,1fr)}
  .plancontrols.simplecontrols .pchoices,.plancontrols.simplecontrols .pchoices button{min-width:0}
  .plancontrols.simplecontrols .pchoices button{padding-inline:1px}
  .plancontrols.simplecontrols>div:last-child{gap:5px}
@@ -186,4 +186,15 @@
  .radarPortfolio>div+div{border-top:1px solid var(--line);padding-top:10px}
  .radarLot{justify-content:space-between}
  .radarPortfolio p{font-size:13px}
+}
+.singlePlan .liveRotation h3{margin-top:1rem}
+#modelComparison tr.chosen{background:#e4bf8014;box-shadow:inset 2px 0 var(--gold)}
+#modelComparison .legend{row-gap:7px}
+@media(max-width:780px){
+ #modelComparison table,#modelComparison tbody{display:block;width:100%}
+ #modelComparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #modelComparison tr{display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:7px;border-top:1px solid var(--line)}
+ #modelComparison td{display:block;white-space:normal;text-align:left;border:0;padding:0;font-size:13px}
+ #modelComparison td:first-child{grid-column:1/-1;font-weight:600}
+ #modelComparison td[data-label]::before{display:block;content:attr(data-label);font-size:11px;color:var(--dim);margin-bottom:2px}
 }

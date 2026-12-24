@@ -11,8 +11,8 @@ let cases=0
 for(const route of [...Strategies.routes,'Tendencia','Adaptativo']){
  const adv=Strategies.routes.includes(route),def=route.endsWith('defensivo')
  const k=adv?2:route==='Tendencia'?4:5
- for(const lag of adv?[1]:[1,3,15])for(const parts of adv?[1]:[1,3,15]){
-  const cfg={...common,route,lag,parts}
+ for(const lag of adv?[1]:[1,3,15])for(const legacyParts of [1,3,15]){
+  const parts=1,cfg={...common,route,lag,parts:legacyParts}
   const a=200,b=a+lag+45
   const p={days:Array(a).fill('').concat(dates.slice(0,b-a+1)),entryPrices:[],rotation:{},confirmed:{},members:{[route]:[]},plus:[],eurUsd:[],spy:[]}
   const names=['A','B','C','D','E','F']
@@ -39,6 +39,8 @@ for(const route of [...Strategies.routes,'Tendencia','Adaptativo']){
   const cal=Plan.calendar(p,cfg),report=Plan.recap(cal)
   const rows=cal.items.filter(r=>r.move),log=Plan.operations(rows)
   assert.ok(!cal.waiting)
+  assert.equal(cal.parts,1);assert.equal(sim.parts,1)
+  assert.ok(rows.every((r,i)=>r.part===1&&r.signal===p.days[a+i*15]))
   assert.equal(rows[parts].move.orders,0)
   assert.equal(rows[parts].move.keep.length,k)
   assert.equal(rows[2*parts].move.orders,2)

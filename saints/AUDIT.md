@@ -1,5 +1,7 @@
 # Auditoría de The Many Saints of Wall St. · 19 de diciembre de 2026
 
+> Actualización del 24 de diciembre de 2026. Los siete planes, sus calendarios, las curvas y las comparaciones de Mi plan utilizan una sola entrada cada 15 sesiones. Los resultados de esta auditoría corresponden a la versión del 19 de diciembre. Consulta [Mi plan](https://perez849.github.io/vpscanner/#Plan) para simular la versión actual.
+
 [Mi plan](https://perez849.github.io/vpscanner/#Plan) · [Registro](https://perez849.github.io/vpscanner/#Seguimiento) · [Ejecuciones](https://github.com/Perez849/vpscanner/actions/workflows/saints-editions.yml)
 
 ## Qué cambia

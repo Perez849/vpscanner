@@ -12,8 +12,10 @@ for(const [route,n] of [['Tendencia',4],['Adaptativo',5]]){
   for(let limit=1;limit<=n;limit++)for(const parts of [1,3,15]){
    const book=[],curve=[100],x=Delay.portfolio(p,{...c,limit},range,parts,lag,curve,book)
    assert.ok(x)
-   // Reconstrucción independiente por unidades y saldo disponible en cada parte.
-   const accounts=Array.from({length:parts},()=>({cash:c.cash/parts,lots:new Map()}))
+   // Reconstrucción independiente por unidades y saldo disponible en la cuenta.
+   const accounts=[{cash:c.cash,lots:new Map()}]
+   assert.equal(x.parts,1)
+   assert.ok(book.every((t,i)=>t.part===1&&t.signal===i*15))
    let costs=0,orders=0,avoided=0
    function mark(acct,j){
     let v=acct.cash
@@ -47,7 +49,7 @@ for(const [route,n] of [['Tendencia',4],['Adaptativo',5]]){
    assert.equal(avoided,x.avoided)
    assert.equal(orders,x.orders)
    assert.ok(Math.abs(costs-x.fees)<1e-6)
-   if(parts===1){
+   {
     const days=book.map(t=>t.signal)
     if(signals)assert.deepEqual(days,signals)
     signals=days
