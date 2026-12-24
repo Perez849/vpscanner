@@ -40,11 +40,14 @@ with sync_playwright() as pw:
         for key in ('Selector', 'Consenso', 'Selector defensivo', 'Consenso defensivo',
                     'Tendencia 10', 'Adaptativo', 'Tendencia'):
             page.locator(f'#planform [data-strategy="{key}"]').click()
+            assert page.locator('#planParts').count() == 0
+            assert page.evaluate('Plan.budget().parts') == 1
+            assert page.evaluate('Plan.sizing(Plan.budget()).part === Plan.budget().cash')
             check(key)
             assert page.locator('.rollsummary').count()
             if key == 'Adaptativo':
                 page.select_option('#entryLag', '15')
-                page.select_option('#planParts', '3')
+                assert page.evaluate('Plan.budget().lag') == 15
                 check('Adaptativo D+15')
         page.locator('.signup').screenshot(path=captures / f'plan-{width}.png')
         button = page.locator('.signup button[form]')
@@ -61,6 +64,10 @@ with sync_playwright() as pw:
             assert page.locator('.warning').count(), 'Formulario bloqueado sin aviso'
         for tab in ('Portada', 'Seguimiento', 'Modelo', 'Experimental', 'Radar', 'Mercados', 'Plan'):
             page.evaluate('tab=>route(tab)', tab)
+            if tab == 'Modelo':
+                page.locator('#modelComparison summary').click()
+                assert page.locator('#modelComparison polyline').count() == 8
+                assert page.locator('#modelComparison tbody tr').count() == 8
             check(tab)
             page.screenshot(path=captures / f'{tab}-{width}.png')
         page.close()
