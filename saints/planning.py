@@ -85,7 +85,7 @@ def planning(p,models,last,ledger,confirmed,stamp):
                 marks[name]=dict(asof=dates[end],gross=float(ratios.mean()-1))
                 if end==i+H:
                     record.setdefault('settled',{})[name]=marks[name]
-        confirmed_data[day]=dict(stamp=record['stamp'],marks=marks,entries=record.get('entries',{}),source=record.get('source'),
+        confirmed_data[day]=dict(**({'recovered':True} if record.get('recovered') else {}),stamp=record['stamp'],marks=marks,entries=record.get('entries',{}),source=record.get('source'),
                                  **{key:record[key] for key in paths if key in record})
     return dict(fills=fills,observations=ledger['observations'],candidates=basket,days=list(dates[first:stop+1]),spy=p['spy'].values[first:stop+1].round(6).tolist(),
                 paths=paths,members=members,returns=returns,confirmed=confirmed_data,

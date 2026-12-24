@@ -8,7 +8,7 @@
 
 El generador guarda en `ledger.recentBars` hasta seis sesiones estadounidenses cerradas con apertura, máximo, mínimo, cierre, volumen nominal y distribución. Ante un hueco, consulta otras ventanas de Yahoo y después la copia guardada. Si sigue faltando una sesión completa, consulta [Market History](https://getmarkethistory.com/data/stocks/us/) para esa acción o ETF. Contrasta los cierres comunes anteriores con una tolerancia del 0,5 % para detectar escalas distintas. Si hay un cierre publicado, exige que se encuentre dentro del rango de la sesión y respeta su precio con la misma tolerancia. Descarta barras de relleno, incompatibles o incompletas. La fuente de cada recuperación queda en el log de Actions. Los volúmenes y precios del segundo proveedor pueden diferir. El histórico largo, los eventos corporativos y las cotizaciones en curso siguen dependiendo de Yahoo.
 
-El Morning puede utilizar el último cierre sellado tras una crónica intradiaria si hay referencias nuevas. Identifica la fecha de la sesión pendiente y conserva las señales de su fecha original.
+Las ediciones comprueban los cierres pendientes contra el calendario de NYSE. Para cada sesión pendiente se recortan todas las series a esa fecha, se comprueba la cobertura y se registra el cierre con la hora de recuperación. El estado «Cierre recuperado» distingue esa lista de una publicada puntualmente. Si la entrada ya pasó, la lista no activa una operación retroactiva del plan. El Morning exige referencias nuevas. Los festivos completos de NYSE se excluyen del intradiario y del cierre. Se conservan las aperturas ya publicadas cuando el cierre ajustado sigue siendo el mismo.
 
 ## Lectura diaria
 
@@ -49,6 +49,10 @@ python saints/test_model.py
 python saints/edition.py
 python -m http.server 8000
 ```
+
+### Rentabilidad de la cartera continua
+
+La tabla anual divide la curva diaria de la cuenta en años sin volver a generar la cartera. Para cada año se calcula el cambio desde el último saldo del año anterior o desde el inicio elegido. La capitalización de esos rendimientos sin redondear reproduce el acumulado. SPY usa las mismas fechas. La caída anual se mide desde el máximo del año, incluido el saldo inicial. La columna de gastos suma órdenes efectivas del simulador por fecha de ejecución. La venta hipotética para valorar posiciones abiertas no se registra como operación. «Desde» cambia la primera señal de la simulación completa. Los estudios de sensibilidad con otros inicios y de demora por señal son independientes.
 
 ### Mi Plan
 

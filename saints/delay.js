@@ -231,5 +231,45 @@ const Delay=(()=>{
     mean,ci:uncertainty(diffs,mean),samples:diffs.length}
   })
  }
- return {compare,portfolio,rotate,continuous,settled,row,sizes}
+ // Cada año arranca en el último valor de diciembre anterior. Solo se
+ // leen puntos de la curva y órdenes ya simuladas, sin reabrir posiciones.
+ function years(p,a,x){
+  const values=x.curve,orders=new Map(),rows=[]
+  for(const turn of x.book||[]){
+   if(!turn.move)continue
+   const year=p.days[turn.start].slice(0,4)
+   const charged=orders.get(year)||{fees:0,count:0}
+   charged.fees+=turn.move.fees;charged.count+=turn.move.orders
+   orders.set(year,charged)
+  }
+  let from=0
+  while(from<values.length-1){
+   const year=p.days[a+from+1].slice(0,4)
+   let to=from,high=values[from],dd=0
+   while(to+1<values.length&&p.days[a+to+1].startsWith(year)){
+    const nav=values[++to]
+    high=Math.max(high,nav)
+    if(high>0)dd=Math.min(dd,nav/high-1)
+   }
+   const first=values[from],last=values[to]
+   rows.push({year,from:a+from,to:a+to,first,last,dd,total:first>0?last/first-1:null,
+    spy:p.spy[a+to]/p.spy[a+from]-1,fees:orders.get(year)?.fees||0,orders:orders.get(year)?.count||0})
+   from=to
+  }
+  return rows
+ }
+ function annualTable(p,a,x,c){
+  const rows=years(p,a,x)
+  const cash=v=>fmt(v*c.cash/100,2)+' $'
+  const line=(name,v)=>'<td data-label="'+name+'">'+v+'</td>'
+  const body=rows.map(r=>'<tr><th scope="row">'+r.year+'</th>'+
+   line('Neto',r.total==null?'—':pct(r.total,2))+line('SPY',pct(r.spy,2))+
+   line('Saldo final',cash(r.last))+line('Acumulado',pct(r.last/100-1,2))+
+   line('Caída anual',pc(r.dd,2))+line('Gastos',fmt(r.fees,2)+' $')+'</tr>').join('')
+  return '<section class="annualFlow"><h3>Cartera continua · Año a año</h3>'+
+   '<p class="note">'+date(p.days[a],true)+' — '+date(p.days[a+x.curve.length-1],true)+' · '+cash(100)+' iniciales. En enero continúan las posiciones, el saldo y el calendario. Cada año se mide desde el cierre anterior o desde el inicio elegido.</p>'+
+   '<div class="table"><table><thead><tr><th>Año</th><th>Neto</th><th>SPY</th><th>Saldo final</th><th>Acumulado</th><th>Caída anual</th><th>Gastos</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+   '<p class="note">El saldo estima el importe tras vender al cierre. Los gastos incluyen solo las órdenes simuladas en cada año. Los años extremos pueden ser parciales. La caída anual se mide desde el máximo alcanzado dentro del año, incluido el saldo inicial.</p></section>'
+ }
+ return {years,annualTable,compare,portfolio,rotate,continuous,settled,row,sizes}
 })()

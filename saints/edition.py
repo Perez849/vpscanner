@@ -9,6 +9,7 @@ import pandas as pd
 from model import H, COST, N, EXPERTS, features, run, analogues
 from feed import fetch
 from recovery import save_recent
+from slots import missed_sessions, HOLIDAYS
 from planning import planning
 from tracebook import verify
 from universe import CONTEXT, UNIVERSE
@@ -189,27 +190,35 @@ def live_brief(prior,ledger,bars,now):
     print('Crónica intradiaria',today,'· precios observados',total,'· radar conservado',day)
     return edition
 
-def build(bars,ref,now,ledger,preview=False):
+def build(bars,ref,now,ledger,preview=False,recover_day=None):
     ny=now.astimezone(NY)
     today=ny.date().isoformat()
     if ref not in bars:
         raise ValueError(f'Falta la referencia {ref}')
     date=bars[ref].index[-1]
-    if date>today or (ny.date()-datetime.fromisoformat(date).date()).days>4:
+    if date>today or (not recover_day and (ny.date()-datetime.fromisoformat(date).date()).days>4):
         raise ValueError('Referencia fuera de fecha')
     intra=date==today and (ny.hour,ny.minute)<(16,20)
-    if not preview and ((ny.hour,ny.minute)>=(9,30) and ny.weekday()<5 and date!=today):
+    if recover_day:
+        if (date!=recover_day or date>=today or date in HOLIDAYS or datetime.fromisoformat(date).weekday()>=5
+                or any(series.index[-1]>date for series in bars.values())
+                or date in ledger['confirmedBaskets'] or preview):
+            raise ValueError('Sesión de recuperación no válida')
+    elif not preview and ((ny.hour,ny.minute)>=(9,30) and ny.weekday()<5 and date!=today):
         if any(s in bars and bars[s].index[-1]==today for s in UNIVERSE):
             raise ValueError(f'{ref} atrasado ({date}) frente al mercado ({today})')
         # Posible festivo o descarga incompleta. No se inicia un seguimiento.
         print('Sesión anterior o festivo')
-    confirmed=not preview and date==today and not intra and ny.weekday()<5
+    confirmed=bool(recover_day) or (not preview and date==today and not intra and ny.weekday()<5 and date not in HOLIDAYS)
     tape=market_tape(bars)
 
     if not preview and len(set(bars)&set(UNIVERSE))<len(UNIVERSE)*.95:
         raise ValueError('Cobertura insuficiente')
     p=features(bars,ref)
     m,reports=run(p,p['c'].index[-2] if intra else date)
+    if recover_day:
+        # El cálculo puede tardar varios minutos. Fechar solo una vez calculado.
+        now=max(now,datetime.now(timezone.utc))
     route='Adaptativo'
     names=p['c'].columns
     top=m['legs'][route][0][-1]
@@ -245,6 +254,9 @@ def build(bars,ref,now,ledger,preview=False):
     plan=planning(p,m,p["c"].index[-2] if intra else date,ledger,confirmed,now.isoformat(timespec="minutes"))
     if confirmed:
         signal=ledger['confirmedBaskets'][date]
+        if recover_day:
+            signal['recovered']=True
+            plan['confirmed'][date]['recovered']=True
         if signal.get('source') and 'scores' not in signal:
             signal['scores']={key:{sym:float(m['scores'][key][-1,names.get_loc(sym)]) for sym in signal[key]}
                               for key in ('Tendencia','Adaptativo')}
@@ -253,7 +265,14 @@ def build(bars,ref,now,ledger,preview=False):
                 stage='Archivo' if preview else 'Intradiaria' if intra else 'Cierre' if confirmed else 'Último cierre' if ny.hour>=10 or ny.weekday()>=5 else 'Preapertura',
                 total=len(UNIVERSE),rows=rows,picks=picks,dates=list(p['c'].index[-64:]),tape=tape,
                 reports=reports,weights=weights,risk=risk,tracking=tracking)
-    publish(edition,ledger)
+    if recover_day:
+        from morning import write,stamp
+        report=write(edition,ledger.get('briefs',[]))
+        report['label']='Cierre recuperado'
+        report['lead']='Sesión del '+stamp(date)+'. Publicación posterior al cierre, con datos hasta esa sesión. '+report['lead']
+        publish(edition,ledger,report)
+    else:
+        publish(edition,ledger)
     return edition
 
 def execution_data(plan,bars,previous):
@@ -282,6 +301,17 @@ def execution_data(plan,bars,previous):
                 q=bars[sym].loc[days[j]]
                 if q.o>0 and q.c>0 and np.isfinite(q.o+q.c):
                     prices[sym]=[round(float(q.o)*1e6),round(float(q.c)*1e6)]
+
+    # No cambiar una apertura publicada si el cierre ajustado se mantiene.
+    # Cuando cambia la escala, usar ambos extremos del mismo proveedor.
+    for i,old in enumerate(previous.get('entryPrices',[])):
+        if i>=len(days) or previous['days'][i]!=days[i]:
+            raise ValueError('Desalineación del histórico de aperturas')
+        table=plan['entryPrices'][i]
+        for symbol,row in old.items():
+            if symbol in table and row[1]==table[symbol][1] and row[0]>0:
+                table[symbol]=row.copy()
+
 
 def rotation_prices(plan,ledger,bars,stamp):
     """Primera apertura observada y retorno ajustado entre aperturas consecutivas."""
@@ -359,42 +389,72 @@ def reference_prices(prior):
     return {day:prices} if day==prior['plan']['days'][-1] else {}
 
 
+def complete(edition,ledger,bars,prior):
+    from plus import attach, reserve
+    plan=edition['plan']
+    attach(plan,ledger,edition['stamp'],bars)
+    reserve(plan,bars)
+    rotation_prices(plan,ledger,bars,edition['stamp'])
+    execution_data(plan,bars,prior['plan'])
+    save_recent(ledger,bars,plan['days'])
+    return edition
+
+
+def repair_closes(prior,ledger,bars,now,pending):
+    for day in pending:
+        # No incluir ninguna vela posterior en el cálculo, ni siquiera en los índices.
+        cut={s:frame.loc[:day] for s,frame in bars.items() if len(frame) and frame.index[0]<=day}
+        required=set(prior['plan']['days'][-5:]+[day])
+        missing=[s for s in ('SPY',*UNIVERSE) if s not in cut or not required.issubset(cut[s].index)]
+        if missing:
+            raise ValueError(f'Cierre {day} incompleto en {len(missing)} series: {missing[:5]}')
+        previous=prior['plan']['days']
+        actual=list(cut['SPY'].loc[previous[0]:].index)
+        if actual!=previous+[day]:
+            raise ValueError('Calendario de recuperación incompatible con las sesiones selladas')
+        edition=build(cut,'SPY',now,ledger,recover_day=day)
+        prior=complete(edition,ledger,cut,prior)
+        print('Cierre recuperado',day,'· publicado',prior['stamp'])
+    return prior
+
+
+def generate(prior,ledger,now):
+    ny=now.astimezone(NY)
+    today=ny.date().isoformat()
+    early=ny.weekday()<5 and (ny.hour,ny.minute)<(9,30)
+    pending=missed_sessions(prior['plan']['days'][-1],ny.date())
+    if early and not pending:
+        return preopen(prior,ledger,fetch(symbols=INTERNATIONAL),datetime.now(timezone.utc))
+    required=prior['plan']['days'][-5:]+pending
+    closing=(ny.hour,ny.minute)>=(16,20)
+    bars=fetch(expected_session=today if not early and ny.weekday()<5 and today not in HOLIDAYS else None,
+               required=required,archive=ledger.get('recentBars',{}),anchors=reference_prices(prior),closing=closing)
+    gaps=[s for s in ('SPY',*UNIVERSE) if s in bars and not set(required).issubset(bars[s].index)]
+    if pending:
+        prior=repair_closes(prior,ledger,bars,datetime.now(timezone.utc),pending)
+    stamp=datetime.now(timezone.utc)
+    if early:
+        if stamp.astimezone(NY).date()!=ny.date():
+            raise ValueError('Cambio de sesión durante la recuperación')
+        return preopen(prior,ledger,bars,stamp)
+    if gaps:
+        if closing:
+            raise ValueError(f'Cierre bloqueado por huecos del proveedor en {len(gaps)} series')
+        return live_brief(prior,ledger,bars,stamp)
+    if closing and ny.weekday()<5 and today not in HOLIDAYS:
+        if 'SPY' not in bars or bars['SPY'].index[-1]!=today:
+            raise ValueError('No se puede confirmar el cierre de SPY de '+today)
+    return complete(build(bars,'SPY',stamp,ledger),ledger,bars,prior)
+
+
 def main():
     path=ROOT/'ledger.json'
-    # El registro ya existe en producción. Nunca reiniciarlo por una descarga parcial.
     original=path.read_text()
     ledger=json.loads(original)
     if not ledger.get('confirmedBaskets'):
         raise ValueError('Registro ausente o vacío')
     prior=json.loads((ROOT/'latest.json').read_text())
-    ny=datetime.now(NY)
-    if ny.weekday()<5 and (ny.hour,ny.minute)<(9,30):
-        bars=fetch(symbols=INTERNATIONAL)
-        edition=preopen(prior,ledger,bars,datetime.now(timezone.utc))
-    else:
-        required=prior['plan']['days'][-5:]
-        today=ny.date().isoformat()
-        # Una crónica puede ser la única evidencia de una sesión anterior a la de hoy.
-        last=required[-1]
-        required+=sorted({r['session'] for r in prior['briefs']
-                          if r['label']=='Intradiario' and last<r['session']<today})
-        bars=fetch(expected_session=today if ny.weekday()<5 else None,required=required,
-                   archive=ledger.get('recentBars',{}),anchors=reference_prices(prior),
-                   closing=(ny.hour,ny.minute)>=(16,20))
-        gaps=[s for s in ('SPY',*UNIVERSE) if s in bars and not set(required).issubset(bars[s].index)]
-        if gaps:
-            print('Series con huecos en sesiones anteriores:',len(gaps),gaps[:5])
-            if (ny.hour,ny.minute)>=(16,0):
-                raise ValueError(f'Cierre bloqueado por huecos del proveedor en {len(gaps)} series')
-            edition=live_brief(prior,ledger,bars,datetime.now(timezone.utc))
-        else:
-            edition=build(bars,'SPY',datetime.now(timezone.utc),ledger)
-            from plus import attach, reserve
-            attach(edition['plan'],ledger,edition['stamp'],bars)
-            reserve(edition['plan'],bars)
-            rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
-            execution_data(edition['plan'],bars,prior['plan'])
-            save_recent(ledger,bars,edition['plan']['days'])
+    edition=generate(prior,ledger,datetime.now(timezone.utc))
     verify(json.loads(original),ledger,edition['plan'])
     previous=prior['plan']['days']
     days=edition['plan']['days']

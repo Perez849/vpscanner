@@ -198,3 +198,16 @@
  #modelComparison td:first-child{grid-column:1/-1;font-weight:600}
  #modelComparison td[data-label]::before{display:block;content:attr(data-label);font-size:11px;color:var(--dim);margin-bottom:2px}
 }
+.annualFlow{margin:22px 0 14px;min-width:0}
+.annualFlow h3{margin-bottom:9px}
+.annualFlow .table{margin:14px 0}
+.annualFlow th[scope=row]{color:var(--gold);font:600 14px var(--mono);vertical-align:middle}
+.annualFlow tr:last-child{background:#e4bf8009}
+@media(max-width:850px){
+ .annualFlow table,.annualFlow tbody{display:block;width:100%}
+ .annualFlow thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .annualFlow tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:13px 3px;border-top:1px solid var(--line)}
+ .annualFlow th[scope=row]{grid-column:1/-1;border:none;padding:0;text-align:left}
+ .annualFlow td{display:block;text-align:left;padding:0;font-size:13px;white-space:normal;overflow-wrap:anywhere;border:0}
+ .annualFlow td::before{content:attr(data-label);display:block;font:12px var(--sans,sans-serif);color:var(--dim);margin-bottom:3px}
+}

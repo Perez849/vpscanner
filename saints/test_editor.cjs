@@ -78,7 +78,7 @@ for(const route of ['Adaptativo','Tendencia']){
  click({strategy:route})
  for(const parts of ['1','3','15']){
   click({parts})
-  for(const period of ['Desde 2024','2018–2023','Desde 2018','Año 2025']){
+  for(const period of ['Desde 2024','2018–2023','Desde 2018','Desde 2025']){
    change('planrange',period)
    let last=''
    for(const i of [1,2,3,15]){

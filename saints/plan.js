@@ -127,10 +127,11 @@ const Plan=(()=>{
   }
   if(!next)return null
   const older=items.filter(x=>(!x.roll||x.closeOnExit)&&['En curso','Salida al cierre'].includes(x.state))
-  const stale=days[i-1]>data.days.at(-1),waiting=!!slot.waiting
+  const expected=days[i]===today&&now>at(today)+90*60000?today:days[i-1]
+  const stale=expected>data.days.at(-1),waiting=!!slot.waiting
   const active=slot.active?[slot.active]:[]
   const held=slot.held.map(t=>({...t,part:1}))
-  return {roll:true,parts:1,items,active:[...older,...active],held,cash:slot.cash,waiting,lastAction,upcoming:next,due:older.find(x=>x.exit===today),
+  return {roll:true,parts:1,items,active:[...older,...active],held,cash:slot.cash,waiting,expected,lastAction,upcoming:next,due:older.find(x=>x.exit===today),
    ready:!!next.actions&&!next.blocked&&!next.unknown&&!stale,first:next,stale,start:days[origin],today,days}
  }
  function instructions(row){
@@ -146,10 +147,31 @@ const Plan=(()=>{
   return '<div class="rollactions">'+line('Mantener',a.keep,'keep')+line('Vender',a.sell,'sell')+line('Comprar',row.blocked?[]:a.buy,'buy')+'</div>'+
    '<p class="note">'+(n&&!row.blocked?n+(n===1?' orden · ':' órdenes · '):'')+note+'</p>'
  }
+ // Valores de la última sesión completa. No mezclar aperturas de hoy
+ // con posiciones o precios de ayer, ni imputar ventas al registro.
+ function markLot(p,t,terms){
+  const i=p.days.indexOf(t.mark),last=p.days.length-1
+  const factor=p.entryPrices?.[last]?.[t.sym]?.[1]/p.entryPrices?.[i]?.[t.sym]?.[0]
+  const gross=t.value*factor
+  if(i<0||!(gross>0&&Number.isFinite(gross)))return null
+  return {gross,net:Costs.proceeds(terms,gross,Costs.fx(p,last))}
+ }
+ function valuation(cal){
+  const p=calendarData(),last=p.days.at(-1),terms=cal.active.find(t=>t.roll&&!t.closeOnExit)
+  if(!terms||!cal.held.length||cal.waiting||cal.active.length!==1)return ''
+  const lots=cal.held.map(t=>markLot(p,t,terms))
+  if(lots.some(x=>!x))return '<p class="note">Valoración pendiente de precios completos. Se muestran los importes originales.</p>'
+  const sum=key=>lots.reduce((v,t)=>v+t[key],cal.cash)
+  const total=sum('gross'),net=sum('net')
+  const metric=(label,v)=>'<div><small>'+label+'</small><strong>'+usd(v)+'</strong><span>'+pct(v/cfg.cash-1,2)+'</span></div>'
+  return '<section class="closeMark"><div class="label">Valor al cierre del '+date(last,true)+'</div><div class="balancePair">'+
+   metric('Cartera y efectivo',total)+metric('Tras una venta hipotética',net)+'</div>'+
+   '<p class="note">Variación sobre '+usd(cfg.cash)+' desde el inicio del plan. La segunda cifra descuenta '+usd(total-net)+' de gastos de salida estimados. No se registra una venta.</p></section>'
+ }
  function rotationCard(cal,preview=false){
   const u=cal.upcoming,r=cal.lastAction
   const executed=r?.entry===cal.today,pending=u.unknown||cal.stale
-  const heading=cal.due?'Venta del plan anterior al cierre':u.blocked?'Saldo insuficiente':u.unknown||r?.unknown?'Esperar los precios de apertura':cal.stale?'Falta una edición de cierre':
+  const heading=cal.due?'Venta del plan anterior al cierre':u.blocked?'Saldo insuficiente':u.unknown||r?.unknown?'Esperar los precios de apertura':cal.stale?(cal.held.length&&u.signal>cal.today?'Cartera en seguimiento':'Pendiente de cierre confirmado'):
    executed?'Revisión simulada en la apertura de hoy':cal.ready?u.parked?(u.actions.sell.length?'Pasar a efectivo en la próxima apertura':'Sin compra · mantener efectivo'):
    u.actions.buy.length?(u.actions.sell.length?'Cambios en la próxima apertura':'Entrada en la próxima apertura'):'Mantener sin operar':
    cal.held.length?'Mantener · sin venta al cierre':'Esperar la selección confirmada'
@@ -157,10 +179,11 @@ const Plan=(()=>{
   const current=positions?'<h3>'+(cal.waiting?'Últimas posiciones registradas':'Posiciones simuladas')+'</h3>'+positions:''
   const old=cal.active.filter(x=>!x.roll||x.closeOnExit).map(x=>'<p>Plan anterior · '+esc(x.syms.join(' · '))+' · Venta '+fullTime(x.exit)+'</p>').join('')
   const last=executed&&r.actions?(r.unknown?'<p>Revisión del '+date(r.entry)+' pendiente de precios. Lista prevista · '+esc(r.syms?.join(' · ')||'Liquidez')+'.</p>':'<div class="tag">Apertura de hoy'+'</div>'+instructions(r)):''
-  const upcoming=u.blocked?'<p>Revisa los importes y las comisiones.</p>':pending?'<p>Faltan datos para calcular los cambios. Revisa el registro antes de actuar.</p>':
+  const upcoming=u.blocked?'<p>Revisa los importes y las comisiones.</p>':pending?'<p>'+(cal.stale&&u.signal>cal.today?'La próxima lista se fija el '+date(u.signal,true)+'. Las listas intermedias no cambian esta cartera.':'Faltan datos para verificar la próxima revisión. No se calculan cambios provisionales.')+'</p>':
    cal.ready?instructions(u):'<p>Espera la lista confirmada del '+date(u.signal,true)+'. Si falta al abrir, conserva la cartera. Las listas intermedias no generan órdenes.</p>'
   return '<section class="card planstatus '+(preview?'':'liveRotation')+'" data-next-entry="'+u.entry+'"><div class="kicker">'+(preview?'Vista previa':'Mi plan suscrito · Simulación')+' · '+esc(u.route)+' · D+'+u.lag+' · Entrada única'+'</div>'+
-   '<h2>'+heading+'</h2>'+old+last+current+'<h3>Próxima revisión</h3>'+
+   '<h2>'+heading+'</h2>'+old+last+current+(!preview?valuation(cal):'')+
+   (cal.stale?'<p class="warning">Pendiente el cierre del '+date(cal.expected,true)+'. Último cierre disponible · '+date(calendarData().days.at(-1),true)+'.</p>':'')+'<h3>Próxima revisión</h3>'+
    '<div class="plansteps"><div><small>Lista al cierre</small><b>'+fullTime(u.signal)+'</b></div><div><small>Operar solo los cambios</small><b>'+fullTime(u.entry,true)+'</b></div><div><small>Siguiente revisión</small><b>'+fullTime(cal.days[cal.days.indexOf(u.signal)+15])+'</b></div></div>'+
    upcoming+(cal.ready&&u.syms.length?'<p>Lista confirmada · '+names(u.syms,u)+'</p>':'')+
    (preview?'':'<div class="actions">'+go('Seguimiento','Mi historial')+go('Plan','Gestionar plan')+'</div>')+'</section>'
@@ -326,7 +349,7 @@ const Plan=(()=>{
  function stale(){
   const now=Date.now(),today=dayNY(now),cal=calendar(calendarData(),defaults,now)
   return !cal||cal.stale||cal.days.includes(today)&&
-    (now>at(today)+90*60000&&!d.plan?.confirmed?.[today]||now>at(today,true)+2*36e5&&d.date<today)
+    (now>at(today)+90*60000&&!d.plan?.confirmed?.[today]||now>at(today,true)+2*36e5&&d.date<today&&!d.briefs?.some(b=>b.label==='Intradiario'&&b.session===today&&Date.parse(b.stamp)<=now))
  }
  function recap(cal){
   const p=calendarData(),last=p.days.length-1,closed=[],live=[]
@@ -339,10 +362,9 @@ const Plan=(()=>{
     for(const t of x.finalSales||[])closed.push({day:x.exit,gain:t.gain})
     if(cal.active.includes(x)&&!cal.items.some(y=>y.unknown&&y.part===x.part&&y.signal>x.signal)){
      for(const t of x.held||[]){
-      const j=p.days.indexOf(t.mark)
-      const ratio=p.entryPrices?.[last]?.[t.sym]?.[1]/p.entryPrices?.[j]?.[t.sym]?.[0]
-      if(!(ratio>0&&Number.isFinite(ratio))){waiting++;continue}
-      live.push(Costs.proceeds(x,t.value*ratio,Costs.fx(p,last))-t.amount-t.feeIn)
+      const quote=markLot(p,t,x)
+      if(!quote){waiting++;continue}
+      live.push(quote.net-t.amount-t.feeIn)
      }
     }
     if(x.state==='Omitido')omitted++
@@ -473,7 +495,7 @@ const Plan=(()=>{
   const years=[...new Set(p.days.map(x=>x.slice(0,4)))].reverse()
   for(const yr of years){
    const ds=p.days.filter(x=>x.startsWith(yr))
-   if(ds.length>30)out['Año '+yr]={start:ds[0],end:ds.at(-1)}
+   if(ds.length>30)out['Desde '+yr]={start:ds[0],end:last}
   }
   return out
  }
@@ -528,7 +550,7 @@ const Plan=(()=>{
    '<p class="note">Toca una fila para elegir tu cesta. Top 2 empieza con dos posiciones iguales. Los pesos cambian al mantener valores repetidos.</p></div></div>'+
    (choice?'<div class="picked" aria-live="polite"><div><small>'+c.route+' · Top '+selected+' · D+'+lag+'</small><b>'+usd(c.cash*(1+choice.total))+'</b></div><div><small>Neto</small><b>'+pct(choice.total,2)+'</b></div><div><small>Cestas positivas</small><b>'+pctHit(choice.won,choice.closed)+'</b></div><div><small>Gastos</small><b>'+usd(choice.fees)+'</b></div></div>':'<p class="warning">El tamaño elegido agota el saldo en este periodo. Prueba otra fila o revisa los gastos.</p>')+
    '<p class="note">Rentabilidad simulada en USD con reinversión. SPY se mantiene sin gastos. La caída máxima se mide al cierre.'+against+'</p>'+(choice&&typeof Strategies!=='undefined'?Strategies.savings(choice):'')+'</section>'+subscribe+
-   '<div class="evidence"><section class="card"><h3>Rentabilidad por periodos</h3>'+historic+'<p class="note">Cada columna empieza con '+usd(c.cash)+' y reinicia el calendario. Los tres intervalos son fijos. Cambia el periodo del gráfico para ampliar un año.</p></section>'+
+   '<div class="evidence"><section class="card"><h3>Rentabilidad por periodos</h3>'+historic+'<p class="note">Cada columna empieza con '+usd(c.cash)+' y reinicia el calendario. Los tres intervalos son fijos. El desglose anual de la curva elegida se muestra en Cartera continua.</p></section>'+
    '<section class="card"><h3>Coste de cada cesta</h3>'+costs+'<p class="note">'+(historyStart?'Desde '+date(historyStart,true):span)+' · Compras y ventas, redondeadas al dólar. La comisión variable depende del capital negociado. Menos valores implican más concentración.</p></section></div>'+
    '<details class="evidencenote"><summary>¿Se mantiene la ventaja al cambiar la fecha inicial?</summary><p>Comparamos cada tamaño con el Top '+max+' en los mismos inicios viables, siempre en D+'+lag+'. Los calendarios se solapan. Usamos '+rows[0].samples+' señales diarias con presupuesto fijo para estimar la diferencia por señal. Los intervalos aproximados del 95 % usan 29 retardos, sin corrección por probar múltiples variantes. Si incluyen cero, la mejora es incierta.</p>'+detail+'</details>'
  }
@@ -573,7 +595,7 @@ const Plan=(()=>{
   const other=test(p,{...c,limit:0,route:rival},range,c.parts,v)
   const detail=typeof Strategies!=='undefined'?Strategies.history(p,x):'<details><summary>Ver las '+book.length+' cestas y sus fechas</summary><div class="table scrollbook"><table><thead><tr><th>Señal</th><th>Valores fijos</th><th>Compra D+1</th><th>Compra D+'+v+'</th><th>Venta D+'+v+'</th><th>Inicial</th><th>Final</th><th>Neto</th></tr></thead><tbody>'+
     book.filter(t=>t.value!=null).reverse().map(t=>'<tr><td>'+p.days[t.signal]+'</td><td>'+esc(t.syms.join(' · '))+'</td><td>'+p.days[t.signal+1]+'</td><td>'+p.days[t.start]+'</td><td>'+p.days[t.end]+'</td><td>'+usd(t.capital)+'</td><td>'+usd(t.value)+'</td><td>'+pct(t.value/t.capital-1)+'</td></tr>').join('')+'</tbody></table></div></details>'
-  return sizes+'<div class="agenda10" id="agenda10">'+agenda(state)+message()+'</div>'+hd+
+  return sizes+'<div class="card space">'+Delay.annualTable(p,a,x,c)+'</div><div class="agenda10" id="agenda10">'+agenda(state)+message()+'</div>'+hd+
    '<details class="card simulation" id="planBreakdown"><summary>Resultados del Top '+count(c)+' · D+'+v+' y operaciones históricas</summary><p class="note">'+usd(c.cash)+' · '+short(c)+' · Una señal '+interval(c.parts)+'. La cartera conserva los valores repetidos y reinvierte el importe neto de las ventas.</p>'+
    summaryNums(x,c)+'<div class="chartbox">'+graph(altLines,p.days.slice(a,b+1),altLabels)+'</div><p class="note">SPY '+pct(x.ref)+(y&&v!==1?' · Misma cartera en D+1 '+pct(y.total):'')+(other?' · '+rival+' completo en D+'+v+' '+pct(other.total):'')+' · '+x.won+' de '+x.closed+' cestas ganan. '+x.hits+' de '+x.trades+' ventas generan un beneficio neto.</p>'+
    detail+

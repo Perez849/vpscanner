@@ -26,9 +26,10 @@ function front(){
 }
 function reading(){
  const archive=[...(d.briefs||[])].reverse()
- const a=archive.find(r=>r.stamp===briefChoice)||currentBrief()
- const older=a.stamp!==currentBrief().stamp
- const picker=archive.length>1?'<select id="editionPicker" aria-label="Ediciones anteriores">'+archive.map((x,i)=>'<option value="'+esc(x.stamp)+'" '+(a.stamp===x.stamp?'selected':'')+'>'+(i?'':'Última · ')+esc(x.label)+' · '+time(x.stamp).replace(' Madrid','')+'</option>').join('')+'</select>':''
+ const key=r=>[r.stamp,r.session,r.label].join('|')
+ const a=archive.find(r=>key(r)===briefChoice)||currentBrief()
+ const older=key(a)!==key(currentBrief())
+ const picker=archive.length>1?'<select id="editionPicker" aria-label="Ediciones anteriores">'+archive.map((x,i)=>'<option value="'+esc(key(x))+'" '+(key(a)===key(x)?'selected':'')+'>'+(i?'':'Última · ')+esc(x.label)+' · '+time(x.stamp).replace(' Madrid','')+'</option>').join('')+'</select>':''
  const block=p=>'<section><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p>'+(!older?'<div class="quotes">'+p.syms.map(s=>{
   const x=index(s)||pick(s)
   return x?'<button data-s="'+esc(s)+'">'+esc(x.s)+' '+pct(x.day,2)+' ↗</button>':''

@@ -11,7 +11,7 @@ function radarSignal(key,fromDay=''){
  const names=locked?raw:advanced||fromDay?[]:p?.candidates?.[key]||(key==='Adaptativo'?d.picks||[]:[])
  const cash=locked&&!names.length&&key.endsWith('defensivo')
  const pending=!names.length&&!cash
- const status=cash?'Liquidez':pending?'Pendiente':locked?'Cierre confirmado':'Provisional'
+ const status=cash?'Liquidez':pending?'Pendiente':locked?(snap.recovered?'Cierre recuperado':'Cierre confirmado'):'Provisional'
  return {key,day,names,cash,pending,locked,advanced,status,rec:snap?.research}
 }
 function radarExplanation(x){
@@ -221,12 +221,12 @@ function model(){
  const spy=Strategies.benchmark(p,a,b),wins=advanced?x.wins:x.won
  const log=Strategies.savings(x)+Strategies.history(p,x)
  return intro+'<section class="card space">'+head(route+' frente a SPY',tag('Base 100'))+
-  '<p class="note">'+date(dates[0],true)+' — '+date(dates.at(-1),true)+' · El calendario empieza desde cero en cada periodo.</p>'+
+  '<p class="note">'+date(dates[0],true)+' — '+date(dates.at(-1),true)+' · El inicio elegido fija la primera señal. El calendario continúa al cambiar de año.</p>'+
   '<div class="stats">'+stat('Neto acumulado',pct(x.total))+stat('SPY',pct(spy.total))+stat('Diferencia',signed((x.total-spy.total)*100,1)+' pp')+'</div>'+
   graph([x.curve||curve,spy.curve],dates,[route,'SPY'])+
   '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
   '<p class="note">'+((x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''))+
-  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+compareModels(p,c,a,b,x,spy)+log+'</section>'+
+  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+Delay.annualTable(p,a,x,c)+compareModels(p,c,a,b,x,spy)+log+'</section>'+
   (key==='Adaptativo'&&['Desde 2024','Desde 2018','2018–2023'].includes(period)&&!studyStart?'<details class="moreinfo" id="adaptiveStudy"><summary>Estudio de referencia · Adaptativo completo · D+1 · Coste fijo total del 0,20 %</summary>'+adaptiveReference()+'</details>':'')+
   (!advanced?'<details class="moreinfo"><summary>Prueba independiente · Alternar entre Adaptativo y Tendencia</summary>'+regimePanel()+'</details>':'')
 }

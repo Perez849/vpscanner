@@ -153,6 +153,8 @@ def publish(edition,ledger,report=None):
         report=write(edition,archive)
     # Una edición por franja y día de Madrid. Conservar la apertura aunque se actualice el cierre.
     def key(r):
+        if r['label']=='Cierre recuperado':
+            return (r['session'],r['label'])
         return (datetime.fromisoformat(r['stamp']).astimezone(MAD).date(),r['label'])
     ledger['briefs']=([r for r in archive if key(r)!=key(report)]+[report])[-9:]
     edition['briefs']=ledger['briefs']

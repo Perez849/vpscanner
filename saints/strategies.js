@@ -129,10 +129,10 @@ const Strategies=(()=>{
  }
  function periods(p,end){
   const result={'Desde 2020':'2020','Desde 2024':'2024','Desde marzo de 2026':'2026-03'}
-  for(let yr=Number(p.days[end].slice(0,4));yr>=2020;yr--)result['Año '+yr]=String(yr)
+  for(let yr=Number(p.days[end].slice(0,4));yr>=2020;yr--)result['Desde '+yr]=String(yr)
   return Object.entries(result).flatMap(([label,day])=>{
    const from=p.days.findIndex(t=>t>=day)
-   const to=label.startsWith('Año')?Math.min(end,p.days.findLastIndex(t=>t.startsWith(day))):end
+   const to=end
    return from>=199&&to>from+3?[{label,from,to}]:[]
   })
  }
@@ -187,15 +187,11 @@ const Strategies=(()=>{
   if(rows.some(y=>!y))return menu+'<p class="warning">Faltan precios o saldo suficiente para completar la comparación. Revisa el periodo, el capital y los gastos.</p>'
   const chart=plot([...rows,spy].map(y=>y.curve),p.days.slice(a,b+1),[...labels,'SPY'],color,labels[index])
   const cells=[...rows,spy].map((v,i)=>'<tr class="'+(index===i?'chosen':'')+'"><td>'+(i<5?'<button class="link" data-strategy="'+routes[i]+'" aria-pressed="'+(index===i)+'" style="color:'+color[i]+'">'+(index===i?'✓ ':'')+labels[i]+'</button>':'SPY')+'</td><td>'+pct(v.total)+'</td><td>'+pc(v.dd)+'</td><td>'+(i<5?money(v.fees):'—')+'</td></tr>').join('')
-  const years=pr.filter(q=>q.label.startsWith('Año')).map(t=>{
-   const y=simulate(p,c,t.from,t.to,c.route),z=benchmark(p,t.from,t.to)
-   return y?'<tr><td>'+t.label.slice(4)+'</td><td>'+pct(y.total)+'</td><td>'+pct(z.total)+'</td><td>'+pc(y.dd)+'</td><td>'+money(y.fees)+'</td></tr>':''
-  }).join('')
   return '<section class="card race"><div class="split charttitle"><h3>Una sola entrada · D+1</h3><div class="actions">'+menu+'</div></div><div class="racegrid"><div>'+chart+'</div><div class="topgrid"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+cells+'</tbody></table><p class="note">Toca un modelo para ver su calendario. Todos conservan las posiciones repetidas. Solo se negocian los cambios en la siguiente apertura. Rentabilidad acumulada desde el '+date(p.days[a],true)+' hasta el '+date(p.days[b],true)+'.</p></div></div>'+
    '<div class="picked"><div><small>Saldo simulado</small><b>'+money(x.net)+'</b></div><div><small>'+(b-a>=252?'Anualizada':'En el periodo')+'</small><b>'+(b-a>=252&&x.net<0?'—':pc(b-a>=252?(1+x.total)**(252/(b-a))-1:x.total))+'</b></div><div><small>Frente a SPY</small><b>'+signed((x.total-spy.total)*100)+' pp</b></div><div><small>Ciclos positivos</small><b>'+x.wins+' / '+x.closed+'</b></div><div><small>En efectivo</small><b>'+x.cashTurns+' turnos</b></div></div>'+
    (x.shortfall?'<p class="warning">En alguna sesión, vender las posiciones habría costado más que el saldo de la cartera. El gráfico muestra el valor neto de esa liquidación hipotética. Revisa el capital y la comisión mínima.</p>':'')+
    '<p class="note">Se incluyen las posiciones abiertas a valor neto de venta. Los gastos reflejan órdenes ya efectuadas. SPY se mantiene sin comisiones. '+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':'')+'Los importes admiten fracciones. Las posiciones repetidas pueden concentrar el riesgo. Rentabilidad anualizada con 252 sesiones. El mínimo en euros se convierte a dólares. Sin impuestos, coste de divisa ni deslizamiento adicional. El universo actual tiene sesgo de supervivencia.</p>'+savings(x)+repeats(x)+stability(p,c,a,b,routes)+history(p,x)+'</section>'+
-   '<details class="card simulation"><summary>Rentabilidad por años y validación histórica</summary><div class="table"><table><thead><tr><th>Año</th><th>'+c.route+'</th><th>SPY</th><th>Caída</th><th>Gastos</th></tr></thead><tbody>'+years+'</tbody></table></div><p class="note">Cada año reinicia el capital y el calendario. Último año parcial. La gráfica superior mantiene una única cuenta continua.</p>'+evidence(c.route)+'</details>'
+   '<section class="card simulation">'+Delay.annualTable(p,a,x,c)+'<details><summary>Cómo se hizo la simulación</summary>'+evidence(c.route)+'</details></section>'
  }
  function evidence(key){
   return '<p class="note">La comparación mantiene la regla original de selección y cambia la ejecución a la primera apertura. '+(key.startsWith('Selector')?'Para elegir la regla, el Selector compara las últimas 126 cestas vencidas de cada alternativa, simuladas con tres sesiones de demora. La compra del plan se simula en D+1. ':'')+'Cada entrada utiliza el 100 % del saldo, gastos incluidos. Resultados hipotéticos sobre el universo actual. Consulta Experimental para comparar el riesgo de modificar la exposición.</p>'
@@ -242,9 +238,11 @@ const Strategies=(()=>{
   if(y.blocked||x.blocked)return heading+controls+study+'<p class="warning">El saldo de algún turno no cubre los gastos. Revisa el capital y la tarifa del simulador.</p>'
   const list=rank(p,b),top=list[0],frac=p.plus[b][3] ? 0 : 1
   const stats=(name,v)=>'<tr><td>'+name+'</td><td>'+pct(v.total)+'</td><td>'+pc(v.dd)+'</td><td>'+(v.orders!=null?v.orders:'—')+'</td><td>'+(v.orders!=null?money(v.fees):'—')+'</td></tr>'
-  const annual=menu.filter(q=>q.label.startsWith('Año')).map(q=>{
-   const z=simulate(p,c,q.from,q.to,base,0,'controlFull'),w=simulate(p,c,q.from,q.to,base,portion/100)
-   return z&&w?'<tr><td>'+q.label.slice(4)+'</td><td>'+pct(z.total)+'</td><td>'+pct(w.total)+'</td><td>'+signed(100*(w.total-z.total))+' pp</td><td>'+pc(z.dd)+' / '+pc(w.dd)+'</td></tr>':''
+  const alt=Delay.years(p,a,y)
+  const annual=Delay.years(p,a,x).map((z,i)=>{
+   const w=alt[i]
+   const valid=z.total!=null&&w.total!=null
+   return '<tr><td>'+z.year+'</td><td>'+(z.total==null?'—':pct(z.total,2))+'</td><td>'+(w.total==null?'—':pct(w.total,2))+'</td><td>'+(valid?signed(100*(w.total-z.total),2)+' pp':'—')+'</td><td>'+pc(z.dd)+' / '+pc(w.dd)+'</td></tr>'
   }).join('')
   return heading+controls+study+(end<last?'<p class="warning">Las cuatro series coinciden hasta el '+date(p.days[end],true)+'.</p>':'')+'<section class="card race space"><div class="kicker">Experimental · '+base+'</div><div class="split"><h3>Efectivo frente a rotación</h3>'+tag(date(p.days[a],true)+' – '+date(p.days[b],true))+'</div>'+
     '<div class="picked"><div><small>Saldo con rotación</small><b>'+money(y.net)+'</b></div><div><small>Ventaja neta</small><b>'+signed((y.total-x.total)*100)+' pp</b></div><div><small>Caída máxima evitada</small><b>'+signed((y.dd-x.dd)*100)+' pp</b></div><div><small>Compras de refugio</small><b>'+y.refTrades+'</b></div></div>'+
@@ -253,7 +251,7 @@ const Strategies=(()=>{
     '<section class="card space"><div class="kicker">Hipótesis al cierre del '+date(p.days[b],true)+'</div><h2>'+(!frac?'Sin efectivo para rotar':top.ok?top.key+' · '+top.name:'Mantener el efectivo')+'</h2><p>Si se iniciara un turno en esta fecha y hubiese saldo suficiente, '+(!frac?'el filtro permitiría invertir todo el capital en renta variable.':top.ok?'se destinaría el '+fmt(frac*portion,2)+' % del capital a '+top.key+' y quedaría un '+fmt(frac*(100-portion),2)+' % en efectivo antes de redondeos.':'ningún activo superaría los dos filtros.')+' La renta variable ocuparía el '+fmt((1-frac)*100,0)+' %.</p>'+
     '<div class="table"><table><thead><tr><th>Activo</th><th>63 sesiones</th><th>126 sesiones</th><th>Volatilidad anual</th><th>Puntuación</th></tr></thead><tbody>'+list.map(t=>'<tr><td>'+t.key+' · '+t.name+'</td><td>'+pct(t.x)+'</td><td>'+pct(t.y)+'</td><td>'+fmt(100*t.vol)+' %</td><td>'+(t.ok?fmt(t.score,2):'Descartado')+'</td></tr>').join('')+'</tbody></table></div>'+
     '<p class="note">La cartera se revisa cada 15 sesiones. Se exige rentabilidad positiva a 63 y 126 sesiones. Gana la media de ambas dividida por la volatilidad anualizada de las últimas 63 sesiones. Sin candidato, se conserva efectivo. Acciones a la apertura de D+1. Solo si el filtro deja el saldo en efectivo, el refugio puede entrar al cierre de D+1. Venta de ambos al cierre de la sesión 15. Se pagan ambas órdenes incluso si se repite el activo. Precios ajustados en USD, sin impuestos, cambio de moneda ni deslizamiento adicional. Oro, renta fija y materias primas también pueden perder valor.</p></section>'+
-    '<section class="card space"><h3>Año a año · reiniciando la cartera</h3><div class="table"><table><thead><tr><th>Año</th><th>Efectivo</th><th>Refugios</th><th>Diferencia</th><th>Caída de ambos</th></tr></thead><tbody>'+annual+'</tbody></table></div><p class="note">Último año parcial. Prueba exploratoria. Cambiar parámetros después de ver los resultados aumenta el riesgo de sobreajuste.</p></section>'
+    '<section class="card space"><h3>Año a año · Carteras continuas</h3><div class="table"><table><thead><tr><th>Año</th><th>Efectivo</th><th>Refugios</th><th>Diferencia</th><th>Caída de ambos</th></tr></thead><tbody>'+annual+'</tbody></table></div><p class="note">Ambas curvas mantienen el saldo y las posiciones en enero. Los años extremos pueden ser parciales. Prueba exploratoria. Cambiar parámetros después de ver los resultados aumenta el riesgo de sobreajuste.</p></section>'
  }
  return {savings,rotate,periods,history,routes,panel,picks,rank,dynamic,simulate,benchmark,explainer,labPage,change}
 })()

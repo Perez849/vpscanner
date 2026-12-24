@@ -28,6 +28,37 @@ class Checks(unittest.TestCase):
         self.assertEqual(prices[41],{})
         self.assertEqual(plan['plus'][0],signal)
 
+    def test_published_open_and_basis(self):
+        old=dict(days=['2026-12-22'],entryPrices=[{'A':[10,12],'B':[20,25]}])
+        plan=dict(days=old['days'],entryPrices=[{'A':[11,12],'B':[10,12]}],plus=[None])
+        execution_data(plan,{},old)
+        self.assertEqual(plan['entryPrices'][0],{'A':[10,12],'B':[10,12]})
+
+    def test_closed_sessions_only(self):
+        self.assertEqual(missed_sessions('2026-12-22',datetime(2026,12,24).date()),['2026-12-23'])
+        self.assertEqual(missed_sessions('2026-12-23',datetime(2026,12,28).date()),['2026-12-24'])
+        self.assertEqual(missed_sessions('2026-12-31',datetime(2027,1,4).date()),[])
+        with self.assertRaises(ValueError):
+            missed_sessions('2026-12-01',datetime(2026,12,24).date())
+
+    def test_repair_uses_only_completed_bars(self):
+        from unittest.mock import patch
+        prior={'plan':{'days':['2026-12-22']}}
+        now=datetime.fromisoformat('2026-12-24T11:35+00:00')
+        df=pd.DataFrame({'c':[100,99,200]},index=['2026-12-22','2026-12-23','2026-12-24'])
+        bars={k:df for k in ('SPY',*UNIVERSE)}
+        def checked(cut,ref,stamp,ledger,recover_day):
+            self.assertEqual(stamp,now)
+            self.assertEqual(recover_day,'2026-12-23')
+            self.assertTrue(all(v.index[-1]==recover_day for v in cut.values()))
+            return {'stamp':stamp.isoformat()}
+        with patch('edition.build',side_effect=checked),patch('edition.complete',side_effect=lambda x,*args:x):
+            repair_closes(prior,{},bars,now,['2026-12-23'])
+        with self.assertRaisesRegex(ValueError,'incompleto'):
+            repair_closes(prior,{},dict(bars,SPY=df.drop('2026-12-23')),now,['2026-12-23'])
+        with self.assertRaisesRegex(ValueError,'no válida'):
+            build(bars,'SPY',now,{},recover_day='2026-12-23')
+
     def test_rotation(self):
         from copy import deepcopy
         days=pd.bdate_range('2026-01-02',periods=17).strftime('%Y-%m-%d')

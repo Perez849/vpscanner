@@ -126,8 +126,8 @@ vm.runInThisContext(`
   verify(test.includes('Ciclos del adaptativo')===(key==='Adaptativo'),key+' · referencia')
  }
  section='Portada';view='Tendencia';Plan.strategy=()=>view;Plan.limit=()=>1
- const solo=board().split('id="selectionRisk"')[1]
- verify(solo.includes('PG')&&!solo.includes('REGN')&&!solo.includes('Mayor correlación'), 'Top 1')
+ const solo=board().split('id="selectionRisk"')[1].split('</section>')[0]
+ verify(solo.includes('<h3>PG</h3>')&&!solo.includes('REGN')&&!solo.includes('Mayor correlación'), 'Top 1')
  verify(!basketRisk([pick('PG'),null]),'Sin cotizaciones no hay riesgo parcial')
  const series=Array.from({length:61},(_,i)=>100+i%2)
  const same=basketRisk([{s:'a',line:series},{s:'b',line:series}])

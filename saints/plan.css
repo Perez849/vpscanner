@@ -322,3 +322,10 @@
 .signup .datepick select{min-width:0;max-width:100%}
 
 .singlePlan{margin:0 0 1.25rem}.singlePlan>.note{margin-bottom:.75rem}
+.closeMark{padding:14px 0 2px}
+.balancePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.balancePair div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-left:2px solid #54766b;padding-left:10px;overflow-wrap:anywhere}
+.balancePair strong{font:500 clamp(17px,2.1vw,25px) var(--serif)}
+.balancePair small{font-size:13px;color:var(--dim)}
+.balancePair span{font:13px var(--mono)}
+@media(max-width:365px){.balancePair{grid-template-columns:1fr}}
