@@ -426,6 +426,20 @@ class EditionChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             preopen(self.prior,self.ledger,{'ES=F':fresh},self.now+timedelta(days=1))
 
+    def test_early_with_incomplete_prices(self):
+        self.prior['rows'][0].update(s='COST',price=100.)
+        for row in self.prior['tape']: row.update(level=100.)
+        from unittest.mock import patch
+        fresh=self.live.copy()
+        fresh.loc['2026-12-24']=105.
+        now=self.now+timedelta(days=1)
+        with patch('edition.fetch',return_value={'ES=F':fresh}),patch('edition.datetime',wraps=datetime) as clock:
+            clock.now.return_value=now
+            doc=generate(self.prior,self.ledger,now)
+        self.assertIn('23 dic',doc['briefs'][-1]['lead'])
+        self.assertEqual(doc['plan'],self.prior['plan'])
+        self.assertNotIn('2026-12-23',self.ledger['confirmedBaskets'])
+
     def test_secondary_source_and_archive(self):
         from recovery import daily_bars, recover, save_recent
         from feed import snapshot,repair_history,adjust

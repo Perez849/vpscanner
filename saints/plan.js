@@ -58,6 +58,13 @@ const Plan=(()=>{
  '2028-01-17 2028-02-21 2028-04-14 2028-05-29 2028-06-19 2028-07-04 2028-09-04 2028-11-23 2028-12-25').split(' '))
  const ny=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'})
  const hourNY=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'})
+ const madridClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ // La edición de cierre conserva su hora de Madrid incluso en medias sesiones.
+ function closeDue(day,now){
+  const cutoff=Date.parse(day+'T23:30Z')
+  const madridHour=Number(madridClock.format(cutoff-12*36e5).slice(0,2))
+  return now>=cutoff-(madridHour-11)*36e5
+ }
  const dayNY=ms=>{const p=Object.fromEntries(ny.formatToParts(ms).map(k=>[k.type,k.value]));return p.year+'-'+p.month+'-'+p.day}
  function at(day,open=false){
   const noon=Date.parse(day+'T12:00Z')
@@ -127,7 +134,7 @@ const Plan=(()=>{
   }
   if(!next)return null
   const older=items.filter(x=>(!x.roll||x.closeOnExit)&&['En curso','Salida al cierre'].includes(x.state))
-  const expected=days[i]===today&&now>at(today)+90*60000?today:days[i-1]
+  const expected=days[i]===today&&closeDue(today,now)?today:days[i-1]
   const stale=expected>data.days.at(-1),waiting=!!slot.waiting
   const active=slot.active?[slot.active]:[]
   const held=slot.held.map(t=>({...t,part:1}))
@@ -349,7 +356,7 @@ const Plan=(()=>{
  function stale(){
   const now=Date.now(),today=dayNY(now),cal=calendar(calendarData(),defaults,now)
   return !cal||cal.stale||cal.days.includes(today)&&
-    (now>at(today)+90*60000&&!d.plan?.confirmed?.[today]||now>at(today,true)+2*36e5&&d.date<today&&!d.briefs?.some(b=>b.label==='Intradiario'&&b.session===today&&Date.parse(b.stamp)<=now))
+    (closeDue(today,now)&&!d.plan?.confirmed?.[today]||now>at(today,true)+2*36e5&&d.date<today&&!d.briefs?.some(b=>b.label==='Intradiario'&&b.session===today&&Date.parse(b.stamp)<=now))
  }
  function recap(cal){
   const p=calendarData(),last=p.days.length-1,closed=[],live=[]

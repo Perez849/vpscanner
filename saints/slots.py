@@ -70,15 +70,6 @@ def main():
         message = f"Datos de {data['stamp']} · {data['stage']} · sesión {data['date']}"
     else:
         due = due_at(now)
-        # Recuperación excepcional autorizada para este despliegue. Nunca retrofechar.
-        if (not due and os.getenv("GITHUB_EVENT_NAME") == "push"
-                and os.getenv("GITHUB_REF") == "refs/heads/main"
-                and now.date().isoformat() == "2026-12-24" and 11 <= now.hour < 15
-                and data.get("plan", {}).get("days", [None])[-1] == "2026-12-22"
-                and os.getenv("GITHUB_EVENT_PATH")):
-            event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-            if (event.get("head_commit") or {}).get("message", "").strip() == "Saints: cartera continua y recuperación autorizada del 24 de diciembre":
-                due = now.replace(hour=8, minute=17, second=0, microsecond=0)
         manual = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
         holiday = bool(due and due.hour != 8 and due.date().isoformat() in HOLIDAYS)
         skip = not manual and (not due or holiday or published(data, due, now))

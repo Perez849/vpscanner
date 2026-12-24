@@ -107,11 +107,10 @@ def preopen(previous,ledger,bars,now):
     tape.update(fresh)
     edition=dict(previous,stage='Preapertura',stamp=now.isoformat(timespec='minutes'),
                  tape=[tape[k] for k in CONTEXT if k in tape])
-    pending=[r['session'] for r in ledger.get('briefs',[])
-             if r['label']=='Intradiario' and day<r['session']<today]
+    pending=missed_sessions(day,ny.date())
     if pending:
         from morning import write,stamp
-        report=write(edition,ledger['briefs'])
+        report=write(edition,ledger.get('briefs',[]))
         for part in report['parts']:
             part['text']=part['text'].replace('último cierre de Wall Street','cierre del '+stamp(day))
         report['lead']=(f'El cierre del {stamp(max(pending))} sigue pendiente de validación. '
@@ -430,6 +429,11 @@ def generate(prior,ledger,now):
     bars=fetch(expected_session=today if not early and ny.weekday()<5 and today not in HOLIDAYS else None,
                required=required,archive=ledger.get('recentBars',{}),anchors=reference_prices(prior),closing=closing)
     gaps=[s for s in ('SPY',*UNIVERSE) if s in bars and not set(required).issubset(bars[s].index)]
+    if early and pending and (gaps or any(k not in bars for k in ('SPY',*UNIVERSE))):
+        # La crónica puede usar referencias internacionales recientes, pero no
+        # convertir una sesión incompleta en una lista confirmada.
+        print('::warning::Cierre pendiente de cobertura completa',pending)
+        return preopen(prior,ledger,bars,datetime.now(timezone.utc))
     if pending:
         prior=repair_closes(prior,ledger,bars,datetime.now(timezone.utc),pending)
     stamp=datetime.now(timezone.utc)

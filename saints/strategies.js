@@ -154,15 +154,20 @@ const Strategies=(()=>{
   const assets=keys.map(k=>[k,k,0])
   if(share)assets.push(['Con refugios',keys[0],share])
   assets.push(['SPY','SPY',0])
+  let sensitivity=''
   const entries=assets.map(([name,k,weight])=>{
    const outcomes=reference.map((s,h)=>k==='SPY'?s:simulate(p,c,a+h,b,k,weight,share?'controlFull':'full'))
    if(outcomes.some(x=>!x||annual&&x.total < -1))return ''
    const results=outcomes.map(returns).sort((x,y)=>x-y)
+   if(!share&&k===c.route){
+    const net=outcomes.map(x=>x.total).sort((a,b)=>a-b)
+    sensitivity='<p class="note"><b>Influencia de la fecha de inicio · '+k+'</b> Con las primeras '+n+' fechas posibles, la rentabilidad acumulada va de '+pc(net[0],2)+' a '+pc(net.at(-1),2)+'. Mediana '+pc(net[m],2)+'. Son simulaciones con periodos solapados. No permiten saber qué fecha funcionará mejor en el futuro.</p>'
+   }
    const drawdowns=outcomes.map(x=>x.dd).sort((x,y)=>x-y)
    const wins=outcomes.filter((x,h)=>x.total>reference[h].total).length
    return '<tr><td>'+name+'</td><td>'+pct(results[0])+'</td><td>'+pct(results[m])+'</td><td>'+pct(results[n-1])+'</td><td>'+pc(drawdowns[m])+'</td><td>'+(k==='SPY'?'—':wins+' / '+n)+'</td></tr>'
   }).join('')
-  return '<details class="evidencenote"><summary>¿Y si empiezo otro día? · ' +n+' fechas de inicio</summary><p class="note">Cada prueba utiliza todo el saldo en una entrada. Primera decisión entre el '+date(p.days[a],true)+' y el '+date(p.days[a+n-1],true)+'. Para cada modelo mostramos la rentabilidad '+(annual?'anualizada a 252 sesiones':'acumulada')+' neta del peor inicio, la mediana y el mejor. Caída máxima mediana. Se compara cada inicio con SPY desde esa misma sesión. Los periodos comparten casi todo el histórico.</p><div class="table"><table><thead><tr><th>Modelo</th><th>Peor</th><th>Mediana</th><th>Mejor</th><th>Caída</th><th>Supera a SPY</th></tr></thead><tbody>'+entries+'</tbody></table></div></details>'
+  return sensitivity+'<details class="evidencenote"><summary>¿Y si empiezo otro día? · ' +n+' fechas de inicio</summary><p class="note">Cada prueba utiliza todo el saldo en una entrada. Primera decisión entre el '+date(p.days[a],true)+' y el '+date(p.days[a+n-1],true)+'. Para cada modelo mostramos la rentabilidad '+(annual?'anualizada a 252 sesiones':'acumulada')+' neta del peor inicio, la mediana y el mejor. Caída máxima mediana. Se compara cada inicio con SPY desde esa misma sesión. Los periodos comparten casi todo el histórico.</p><div class="table"><table><thead><tr><th>Modelo</th><th>Peor</th><th>Mediana</th><th>Mejor</th><th>Caída</th><th>Supera a SPY</th></tr></thead><tbody>'+entries+'</tbody></table></div></details>'
  }
  function repeats(x){
   const tally=[0,0,0]

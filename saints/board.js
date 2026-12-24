@@ -1,5 +1,5 @@
 // Portada. La selección publicada y las cotizaciones pueden tener fechas diferentes.
-let focusedSymbol='',view='',spanView='Desde 2024',compare='Tendencia'
+let focusedSymbol='',view='',spanView='',compare='Tendencia'
 const viewField={Selector:null,Consenso:null,'Tendencia 10':null,'Selector defensivo':null,'Consenso defensivo':null,Adaptativo:'score',Tendencia:'trend',Giros:'turn',ETF:'week'}
 const radarModels=()=>Object.keys(viewField).filter(k=>!['Giros','ETF'].includes(k)).map(k=>k==='Tendencia 10'&&Plan.subscribed()&&Plan.strategy()==='Tendencia 12'?'Tendencia 12':k)
 const homeModel=()=>Plan.subscribed()?Plan.strategy():typeof Strategies==='undefined'?'Adaptativo':'Selector'
@@ -202,7 +202,8 @@ function model(){
  const c={...base,route,parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
  const periods=advanced?Strategies.periods(p,p.days.length-1).map(x=>[x.label,x.from,x.to]):
   Object.entries(Plan.ranges(p)).map(([label,r])=>[label,p.days.indexOf(r.start),p.days.indexOf(r.end)])
- const selected=periods.find(t=>t[0]===spanView)||periods[0]
+ const chosenPeriod=spanView||Plan.studyDates(route).period
+ const selected=periods.find(t=>t[0]===chosenPeriod)||periods[0]
  if(!selected)return '<p class="note">Sin historial suficiente para '+esc(route)+'.</p>'
  const [period,first,b]=selected
  const a=studyStart?p.days.findIndex(t=>t>=studyStart):first,dates=p.days.slice(a,b+1)
