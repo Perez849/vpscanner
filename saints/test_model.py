@@ -377,6 +377,81 @@ class EditionChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'2026-12-22'):
             repair_history(result([21,23],[99.,103.]),timezone.utc,days,download)
 
+    def test_preopen_after_intraday_report(self):
+        day='2026-12-23'
+        self.prior['stage']='Crónica intradiaria'
+        self.prior['stamp']='2026-12-23T15:30+00:00'
+        self.ledger['briefs']=[dict(label='Intradiario',session=day,stamp=self.prior['stamp'])]
+        fresh=self.live.copy()
+        fresh.loc['2026-12-24']=105.
+        edition=preopen(self.prior,self.ledger,{'ES=F':fresh},self.now+timedelta(days=1))
+        report=edition['briefs'][-1]
+        self.assertEqual(report['label'],'Morning')
+        self.assertEqual(report['session'],'2026-12-22')
+        self.assertIn('23 dic',report['lead'])
+        self.assertEqual(edition['plan'],self.prior['plan'])
+        self.assertNotIn(day,self.ledger['confirmedBaskets'])
+        self.prior['stage']='Intradiaria'
+        with self.assertRaises(ValueError):
+            preopen(self.prior,self.ledger,{'ES=F':fresh},self.now+timedelta(days=1))
+
+    def test_secondary_source_and_archive(self):
+        from recovery import daily_bars, recover, save_recent
+        from feed import snapshot,repair_history,adjust
+        from unittest.mock import patch
+        from io import BytesIO
+        def bar(day):
+            return dict(symbol='SPY',timestamp=day+'T05:00:00Z',is_gap=False,gap_fill_method=0,
+                        open=101,high=103,low=99,close=100.02,volume=1000)
+        first,missing,last='2026-12-21','2026-12-22','2026-12-23'
+        def payload(*rows):
+            return BytesIO(('\n'.join(map(encode,rows))).encode())
+        def stamp(day):
+            return int(pd.Timestamp(day+' 09:30',tz=NY).timestamp())
+        result=dict(meta=dict(symbol='SPY'),timestamp=[stamp(first),stamp(last)],
+                    indicators=dict(quote=[dict(open=[100,105],high=[101,106],low=[99,104],
+                                                close=[100,105],volume=[200,300])]))
+        anchors={missing:{'SPY':100.}}
+        def retrieve(archive):
+            def backup(gaps,known):
+                return recover('SPY',gaps,known,archive,anchors)
+            return repair_history(result,NY,[first,missing,last],lambda w:result,backup)
+        with patch('urllib.request.urlopen',return_value=payload(bar(first),bar(missing),bar(last))):
+            b=retrieve({})
+        self.assertEqual(b['c'].tolist(),[100,100,105])
+        self.assertEqual(b['o'].tolist(),[100,101,105])
+        self.assertEqual(b['v'].tolist(),[200,1000,300])
+        payout=dict(date=stamp(missing),amount=2)
+        frame=pd.DataFrame()
+        frame.attrs['nominal']=snapshot(b,NY,[payout])
+        ledger={}
+        save_recent(ledger,{'SPY':frame},[first,missing])
+        self.assertNotIn(last,ledger['recentBars'])
+        with patch('urllib.request.urlopen') as request:
+            replay=retrieve(ledger['recentBars'])
+            request.assert_not_called()
+        adjust(replay,list(result['events']['dividends'].values()),NY)
+        np.testing.assert_allclose(replay['c'],[100,102,107.1])
+        with patch('urllib.request.urlopen',return_value=payload(dict(bar(first),symbol='QQQ'))):
+            with self.assertRaises(ValueError):
+                daily_bars('SPY')
+        with patch('urllib.request.urlopen',return_value=payload(bar(first),bar(first))):
+            with self.assertRaises(ValueError):
+                daily_bars('SPY')
+        for change in (dict(volume=0),dict(low=104),dict(is_gap=True),dict(gap_fill_method=1),
+                       dict(close=102),dict(close=float('inf'))):
+            bad=dict(bar(missing),**change)
+            with patch('urllib.request.urlopen',return_value=BytesIO(
+                    (json.dumps(bar(first))+'\n'+json.dumps(bad)).encode())):
+                with self.assertRaisesRegex(ValueError,missing):
+                    retrieve({})
+        with patch('urllib.request.urlopen',return_value=payload(bar(first),bar(missing))):
+            with self.assertRaises(ValueError):
+                recover('SPY',{missing},{first:50.},{},anchors)
+        with patch('urllib.request.urlopen',side_effect=TimeoutError()):
+            with self.assertRaisesRegex(ValueError,missing):
+                retrieve({})
+
     def test_spy_retries_stale_response(self):
         from unittest.mock import patch
         from io import BytesIO

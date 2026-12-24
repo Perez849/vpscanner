@@ -5,6 +5,9 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import numpy as np
 from universe import UNIVERSE, CONTEXT
+from recovery import recover, valid_bar
+
+US = set(UNIVERSE) | {'SPY','QQQ','IWM','DIA','GLD','IEF','TLT','DBC','HYG'}
 
 def adjust(b,payouts,zone):
     # Precios con splits del proveedor. Reinversión de cada distribución al
@@ -32,7 +35,7 @@ def quotes(result):
 class SessionGap(ValueError):
     pass
 
-def repair_history(result,zone,required,download):
+def repair_history(result,zone,required,download,backup=None):
     """Recuperar barras completas ausentes antes de aplicar los dividendos."""
     def dates(b):
         return pd.to_datetime(b['t'],unit='s',utc=True).tz_convert(zone).strftime('%Y-%m-%d')
@@ -47,7 +50,10 @@ def repair_history(result,zone,required,download):
         return b
     print(result['meta'].get('symbol',''), '· faltan sesiones',sorted(missing))
     for window in ('range=1mo','range=3mo'):
-        extra=download(window)
+        try:
+            extra=download(window)
+        except (OSError,ValueError,KeyError,IndexError):
+            continue
         if (extra['meta'].get('symbol')!=result['meta'].get('symbol')
                 or extra['meta'].get('exchangeTimezoneName')!=result['meta'].get('exchangeTimezoneName')):
             raise ValueError('Referencia incompatible al recuperar sesiones')
@@ -75,9 +81,53 @@ def repair_history(result,zone,required,download):
         missing.difference_update(rows)
         if not missing:
             return b
+    if backup:
+        complete_mask=complete(b)
+        known={d:float(b['c'][i]) for i,d in enumerate(days) if complete_mask[i]}
+        try:
+            recovered=backup(missing,known)
+        except (OSError,ValueError,KeyError,TypeError,OverflowError) as error:
+            print(result['meta']['symbol'],'· respaldo rechazado:',str(error)[:160])
+            recovered={}
+        if recovered.keys() == missing:
+            restored={}
+            payouts=[e for group in ('dividends','capitalGains')
+                     for e in result.get('events',{}).get(group,{}).values()]
+            keep=~days.isin(missing)
+            additions=[]
+            for day in sorted(missing):
+                row,cash,source=recovered[day]
+                stamp=int(pd.Timestamp(day+' 09:30',tz=zone).timestamp())
+                amounts=[float(e['amount']) for e in payouts
+                         if pd.Timestamp(e['date'],unit='s',tz='UTC').tz_convert(zone).date().isoformat()==day]
+                if cash and not amounts:
+                    restored[str(stamp)]=dict(date=stamp,amount=cash)
+                elif cash is not None and not np.isclose(sum(amounts),cash,atol=1e-6):
+                    raise SessionGap(f'Distribuciones incompatibles en {day}')
+                additions.append(dict(zip('ohlcvt',(*row,stamp))))
+                print(result['meta']['symbol'],day,'· recuperado de',source)
+            if restored:
+                result.setdefault('events',{}).setdefault('dividends',{}).update(restored)
+            merged={k:np.concatenate((v[keep],[row[k] for row in additions])) for k,v in b.items()}
+            order=np.argsort(merged['t'])
+            return {k:v[order] for k,v in merged.items()}
     raise SessionGap(f'No se recuperaron sesiones publicadas: {sorted(missing)}')
 
-def fetch(symbols=None,expected_session=None,required=()):
+def snapshot(b,zone,payouts):
+    cash={}
+    for event in payouts:
+        date=pd.Timestamp(event['date'],unit='s',tz='UTC').tz_convert(zone).date().isoformat()
+        cash[date]=cash.get(date,0.)+round(float(event['amount']),6)
+    result={}
+    for i in range(max(0,len(b['t'])-8),len(b['t'])):
+        day=pd.Timestamp(b['t'][i],unit='s',tz='UTC').tz_convert(zone).date().isoformat()
+        row=[float(b[k][i]) for k in 'ohlcv']
+        if valid_bar(row):
+            result[day]=row+[cash.get(day,0.)]
+    return result
+
+
+def fetch(symbols=None,expected_session=None,required=(),archive=None,anchors=None,closing=False):
     # También se conserva la sesión en curso para la edición provisional.
     from concurrent.futures import ThreadPoolExecutor
     HOSTS=('query1.finance.yahoo.com','query2.finance.yahoo.com')
@@ -87,6 +137,7 @@ def fetch(symbols=None,expected_session=None,required=()):
         return f'period1=1262304000&period2={int(time.time())+86400}' 
     from urllib.parse import quote
     import time
+    nominal={}
     def load(s):
         for i in range(3):
             try:
@@ -98,7 +149,14 @@ def fetch(symbols=None,expected_session=None,required=()):
                 result=download(span('17y'))
                 zone=ZoneInfo(result['meta'].get('exchangeTimezoneName') or 'America/New_York')
                 try:
-                    b=repair_history(result,zone,required if s=='SPY' or s in UNIVERSE else (),download)
+                    needed=list(required) if s in US else []
+                    if s in US and closing and expected_session and (s!='SPY' or i==2):
+                        needed.append(expected_session)
+                    def backup(missing,known):
+                        if result['meta'].get('symbol')!=s or str(zone)!='America/New_York' or result['meta'].get('currency')!='USD':
+                            raise ValueError('Símbolo, divisa o mercado incompatible')
+                        return recover(s,missing,known,archive or {},anchors or {})
+                    b=repair_history(result,zone,needed,download,backup)
                 except SessionGap as gap:
                     # La cotización de hoy sigue siendo útil para la crónica.
                     # El generador exige el calendario completo antes del modelo.
@@ -112,10 +170,11 @@ def fetch(symbols=None,expected_session=None,required=()):
                     if last<expected_session:
                         print(f'SPY hasta {last}, se esperaba {expected_session}. Reintentando.')
                         raise ValueError('SPY atrasado')
+                payouts=[e for key in ('dividends','capitalGains')
+                         for e in result.get('events',{}).get(key,{}).values()]
+                if s in US:
+                    nominal[s]=snapshot(b,zone,payouts)
                 if s in UNIVERSE or s in ('SPY','GLD','IEF','TLT','DBC'):
-                    payouts=[]
-                    for key in ('dividends','capitalGains'):
-                        payouts.extend(result.get('events',{}).get(key,{}).values())
                     if s=='SPY' and not payouts:
                         raise ValueError('SPY sin historial de dividendos')
                     adjust(b,payouts,zone)
@@ -143,6 +202,8 @@ def fetch(symbols=None,expected_session=None,required=()):
         a=a[(a.c>0)&(a.o>0)]
         a=a[~a.index.duplicated(keep='last')].sort_index().dropna()
         if len(a)>180 and a.c.iloc[-1]>0:
+            if s in nominal:
+                a.attrs['nominal']=nominal[s]
             data[s]=a
     return data
 

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from model import H, COST, N, EXPERTS, features, run, analogues
 from feed import fetch
+from recovery import save_recent
 from planning import planning
 from tracebook import verify
 from universe import CONTEXT, UNIVERSE
@@ -90,7 +91,7 @@ def preopen(previous,ledger,bars,now):
     if (ny.weekday()>=5 or (ny.hour,ny.minute)>=(9,30)
             or datetime.fromisoformat(previous['stamp'])>=now
             or not 1<=(ny.date()-datetime.fromisoformat(day).date()).days<=4
-            or previous['stage'] not in ('Cierre','Último cierre','Preapertura')
+            or previous['stage'] not in ('Cierre','Último cierre','Preapertura','Crónica intradiaria')
             or previous['ref']!='SPY' or not any(t['s']=='SPY' and t['date']==day for t in previous['tape'])
             or not ledger.get('snapshots') or ledger['snapshots'][-1]['date']!=day
             or day!=plan['days'][-1] or day!=max(ledger['confirmedBaskets'])
@@ -105,7 +106,18 @@ def preopen(previous,ledger,bars,now):
     tape.update(fresh)
     edition=dict(previous,stage='Preapertura',stamp=now.isoformat(timespec='minutes'),
                  tape=[tape[k] for k in CONTEXT if k in tape])
-    publish(edition,ledger)
+    pending=[r['session'] for r in ledger.get('briefs',[])
+             if r['label']=='Intradiario' and day<r['session']<today]
+    if pending:
+        from morning import write,stamp
+        report=write(edition,ledger['briefs'])
+        for part in report['parts']:
+            part['text']=part['text'].replace('último cierre de Wall Street','cierre del '+stamp(day))
+        report['lead']=(f'El cierre del {stamp(max(pending))} sigue pendiente de validación. '
+                        f'El radar conserva la sesión del {stamp(day)}. '+report['lead'])
+        publish(edition,ledger,report)
+    else:
+        publish(edition,ledger)
     print('Morning sobre cierre',day,'· referencias del',today,sorted(fresh))
     return edition
 
@@ -340,6 +352,13 @@ def rotation_prices(plan,ledger,bars,stamp):
     plan['rotation']=tape
 
 
+def reference_prices(prior):
+    day=prior['date']
+    prices={r['s']:r['price'] for r in prior['rows']}
+    prices.update({r['s']:r['level'] for r in prior['tape'] if r['date']==day})
+    return {day:prices} if day==prior['plan']['days'][-1] else {}
+
+
 def main():
     path=ROOT/'ledger.json'
     # El registro ya existe en producción. Nunca reiniciarlo por una descarga parcial.
@@ -354,7 +373,14 @@ def main():
         edition=preopen(prior,ledger,bars,datetime.now(timezone.utc))
     else:
         required=prior['plan']['days'][-5:]
-        bars=fetch(expected_session=ny.date().isoformat() if ny.weekday()<5 else None,required=required)
+        today=ny.date().isoformat()
+        # Una crónica puede ser la única evidencia de una sesión anterior a la de hoy.
+        last=required[-1]
+        required+=sorted({r['session'] for r in prior['briefs']
+                          if r['label']=='Intradiario' and last<r['session']<today})
+        bars=fetch(expected_session=today if ny.weekday()<5 else None,required=required,
+                   archive=ledger.get('recentBars',{}),anchors=reference_prices(prior),
+                   closing=(ny.hour,ny.minute)>=(16,20))
         gaps=[s for s in ('SPY',*UNIVERSE) if s in bars and not set(required).issubset(bars[s].index)]
         if gaps:
             print('Series con huecos en sesiones anteriores:',len(gaps),gaps[:5])
@@ -368,6 +394,7 @@ def main():
             reserve(edition['plan'],bars)
             rotation_prices(edition['plan'],ledger,bars,edition['stamp'])
             execution_data(edition['plan'],bars,prior['plan'])
+            save_recent(ledger,bars,edition['plan']['days'])
     verify(json.loads(original),ledger,edition['plan'])
     previous=prior['plan']['days']
     days=edition['plan']['days']
