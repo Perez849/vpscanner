@@ -174,12 +174,12 @@ def live_brief(prior,ledger,bars,now):
         def describe(r):
             return f"{r['group'].lower()} ({r['s']}, {percent(sample[r['s']])})"
         add('Contrastes entre sectores','Entre los ETF de la muestra destaca el de '+describe(etfs[-1])+'. En el otro extremo se sitúa el de '+describe(etfs[0])+'.')
-    add('Alcance de esta edición',f'Las variaciones comparan precios de hoy con el cierre del {stamp(day)} conservado en el registro, sin ajustar por distribuciones. El proveedor omite una sesión en su histórico. Las fichas, gráficos y señales conservan la fecha del {stamp(day)}.')
+    add('Alcance de esta edición',f'Las variaciones comparan precios de hoy con el cierre del {stamp(day)} conservado en el registro, sin ajustar por distribuciones. Faltan datos en el histórico del proveedor. Las fichas, gráficos y señales conservan la fecha del {stamp(day)}.')
     title=('El índice sube, la mayoría se queda atrás' if daily>0 and up*2<total else
            'El índice cae, la mayoría resiste' if daily<0 and up*2>total else
            'La sesión en Wall Street')
     lead=(f'SPY marca {percent(daily)} frente al cierre del {stamp(day)}. Suben {up} de {total} activos y la variación mediana es del {percent(middle)}. '
-          f'La crónica recoge precios de hoy. El radar sigue al cierre del {stamp(day)}.')
+          f'La crónica recoge precios de hoy. El radar conserva los datos del {stamp(day)}.')
     watch=('Si la mediana sigue por debajo de SPY, la evolución del índice será más favorable que la del centro de la muestra.'
            if middle<daily else 'Una mediana por encima de SPY indica que el centro de la muestra aguanta mejor que el índice.')
     edition=dict(prior,stage='Crónica intradiaria',stamp=now.isoformat(timespec='minutes'))
@@ -464,6 +464,8 @@ def main():
     days=edition['plan']['days']
     if days[:len(previous)]!=previous:
         raise ValueError('Revisión de sesiones ya publicadas, requiere revisión manual')
+    from dispatch import enrich
+    enrich(edition,ledger)
     data=encode(edition)
     path.write_text(encode(ledger))
     (ROOT/'latest.json').write_text(data)

@@ -513,5 +513,50 @@ class EditionChecks(unittest.TestCase):
         self.assertEqual(request.call_count,2)
         self.assertNotEqual(*[call.args[0].host for call in request.call_args_list])
 
+class ContextTests(unittest.TestCase):
+    def test_primary_sources(self):
+        from dispatch import articles
+        sample="""<rss><channel><item><title>Adjusting imports of steel</title>
+          <link>https://www.whitehouse.gov/presidential-actions/example/</link>
+          <pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>"""
+        now=datetime.fromisoformat('2026-12-24T07:17+00:00')
+        def read(doc,at=now):
+            return list(articles('Presidencia de EE. UU.',doc,at))
+        self.assertIn('importaciones',read(sample)[0]['fact'])
+        self.assertEqual(read(sample.replace('.gov/', '.gov.invalid/')),[])
+        self.assertEqual(read(sample.replace('15:00:00 GMT','invalid')),[])
+        self.assertEqual(read(sample,now-timedelta(days=1)),[])
+        self.assertEqual(read(sample,now+timedelta(days=4)),[])
+        self.assertEqual(read(sample.replace('Adjusting imports of steel','Other')),[])
+        atom="""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>CPI for all items increases 0.3% in June</title>
+          <link href="https://www.bls.gov/news.release/archives/cpi.htm"/>
+          <published>2026-07-14T08:30:00-04:00</published></entry></feed>"""
+        rows=list(articles('BLS · IPC',atom,datetime.fromisoformat('2026-07-14T12:31+00:00')))
+        self.assertIn('0,3 % mensual en junio',rows[0]['fact'])
+
+    def test_context_is_optional(self):
+        from dispatch import enrich
+        from unittest.mock import patch
+        report=dict(label='Morning',stamp='2026-12-28T07:17+00:00')
+        data=dict(briefs=[report],stamp=report['stamp'],plan={'confirmed':{'day':{}}})
+        log=dict(briefs=[report])
+        original=encode(data)
+        with patch('dispatch.collect',side_effect=TimeoutError):
+            enrich(data,log)
+        self.assertEqual(encode(data),original)
+        with patch('dispatch.collect',return_value=[dict(title='Ejemplo')]):
+            enrich(data,log)
+        self.assertEqual(data['briefs'],log['briefs'])
+        self.assertNotIn('stories',report)
+        self.assertEqual(data['plan'],json.loads(original)['plan'])
+        self.assertEqual(data['briefs'][-1]['stories'][0]['title'],'Ejemplo')
+
+    def test_fx_and_oil(self):
+        from morning import market_angle
+        tape={'CL=F':{'day':.02},'EURUSD=X':{'day':.01}}
+        self.assertIn('+0,99 %',market_angle(tape,True,[],'2026-12-24')[1])
+        self.assertIsNone(market_angle({},True,[],'2026-12-24'))
+
 if __name__=='__main__':
     unittest.main()

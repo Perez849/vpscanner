@@ -10,10 +10,49 @@ def number(x, places=2):
     return f'{x:.{places}f}'.replace('.', ',')
 
 def percent(x):
-    return ('+' if x>=.00005 else '')+number(100*x)+' %'
+    return '0,00 %' if abs(x)<.00005 else ('+' if x>0 else '')+number(100*x)+' %'
 
 def stamp(day):
     return str(int(day[-2:]))+' '+MONTHS[int(day[5:7])-1]
+
+def market_angle(fresh, morning, rows, session):
+    """Una hipótesis contrastable sin atribuir la variación a un titular."""
+    def value(key):
+        row=fresh.get(key)
+        return row.get('day') if row else None
+    if morning:
+        oil,euro=value('CL=F'),value('EURUSD=X')
+        if oil is not None and euro is not None and abs(oil)>.003:
+            change=(1+oil)/(1+euro)-1
+            return ('Lo que cuesta un barril en euros',
+                    f'El futuro del WTI varía un {percent(oil)} en dólares. Al convertirlo a euros, la variación aproximada es del {percent(change)}. '
+                    'Para una aerolínea europea, la divisa puede amortiguar o amplificar el coste del combustible. El precio del queroseno y los contratos de cobertura determinan cuánto llega a sus cuentas. Los horarios de los dos mercados pueden diferir.',
+                    ['CL=F','EURUSD=X'])
+        q,s=value('NQ=F'),value('ES=F')
+        if q is not None and s is not None and abs(q-s)>.002:
+            return ('Una pista sobre la apertura',
+                    'El Nasdaq 100 da más peso a grandes tecnológicas y excluye a las financieras. Si la distancia entre los futuros persiste, conviene mirar qué hacen los semiconductores frente a los bancos. Una brecha concentrada en unas pocas empresas contaría una historia distinta de la de una venta generalizada.',
+                    ['NQ=F','ES=F'])
+        return
+    q,s,b=value('QQQ'),value('SPY'),value('^TNX')
+    if None not in (q,s,b) and abs(b)>.005 and abs(q-s)>.001:
+        return ('¿Encaja el movimiento con los tipos?',
+                'Cuando aumenta la rentabilidad de la deuda pública, los beneficios lejanos valen menos al descontarlos a un tipo mayor. '+
+                ('El Nasdaq 100 queda por detrás del S&P 500 mientras sube el rendimiento a diez años.' if b>0 and q<s else
+                 'El Nasdaq 100 lleva ventaja mientras baja el rendimiento a diez años.' if b<0 and q>s else
+                 'Hoy el Nasdaq 100 y el rendimiento a diez años no encajan en esa explicación simple. Habría que mirar también las expectativas de beneficios.')+
+                ' La comparación usa las variaciones desde el cierre anterior hasta esta lectura, sin aislar el efecto de ningún anuncio.',
+                ['QQQ','SPY','^TNX'])
+    sectors={r.get('s'):r['day'] for r in rows if r.get('kind')=='ETF'}
+    if 'XLY' in sectors and 'XLP' in sectors:
+        gap=sectors['XLY']-sectors['XLP']
+        if abs(gap)>=.003:
+            return ('Qué gastos pueden esperar',
+                    'Aplazar la compra de un coche suele ser más fácil que recortar la cesta de la compra. En la sesión del '+stamp(session)+', el consumo '+
+                    ('cíclico aventaja al básico' if gap>0 else 'básico aventaja al cíclico')+' en '+number(abs(gap)*100)+' puntos porcentuales. '
+                    'Para distinguir una apuesta por el consumo de un movimiento aislado, importa si la diferencia se repite entre varias empresas o la explica un único peso pesado del ETF.',
+                    ['XLY','XLP'])
+
 
 def write(edition,archive):
     tape={v['s']:v for v in edition['tape']}
@@ -37,9 +76,9 @@ def write(edition,archive):
     if abs(daily)<.0015:
         title='Índice en pausa, mercado en movimiento'
     elif rising:
-        title=('Una subida amplia, una recuperación incompleta' if split else 'La subida gana amplitud') if broad else ('El índice sube, la mayoría se queda atrás' if up*2<n else 'La subida avanza a dos velocidades')
+        title=('Una subida amplia, una recuperación incompleta' if split else 'Subida con amplia participación') if broad else ('El índice sube, la mayoría se queda atrás' if up*2<n else 'La subida avanza a dos velocidades')
     else:
-        title='El índice cae, la mayoría resiste' if up*2>n else ('Una pausa en la subida' if not split else 'La debilidad se extiende')
+        title='El índice cae, la mayoría resiste' if up*2>n else ('El índice cede, pero la mayoría sigue sobre su media' if over*2>n else 'La debilidad se extiende')
     verb='avanzó' if rising else 'retrocedió'
     if live:
         verb='avanza' if rising else 'retrocede'
@@ -47,7 +86,7 @@ def write(edition,archive):
     if abs(daily)<.00005:
         line='El S&P 500 apenas se mueve según SPY'
     if broad and split:
-        lead=f'{line}. De los {n} activos que seguimos, {up} suben, pero solo {over} cotizan por encima de su media de 50 sesiones. El rebote llega a muchos más nombres de los que han recuperado su tendencia.'
+        lead=f'{line}. De los {n} activos que seguimos, {up} suben, pero solo {over} cotizan por encima de su media de 50 sesiones. Un día de subidas generalizadas aún deja a buena parte de la muestra por debajo de esa referencia.'
     elif not rising and not split:
         lead=f'{line}. La sesión deja {n-up} activos sin avances, aunque {over} de {n} siguen por encima de su media de 50 sesiones. La foto de las últimas semanas aguanta mejor que la del día.'
     else:
@@ -66,9 +105,10 @@ def write(edition,archive):
                 pieces.append(name+' marca '+percent(fresh[k]['day']))
         if pieces:
             intro='. '.join(pieces)+'.'
-            if 'ES=F' in fresh and abs(daily)>.001:
+            if 'ES=F' in fresh and abs(daily)>.001 and abs(fresh['ES=F']['day'])>=.00005:
                 intro+=(' Los futuros mantienen la dirección con la que terminó Wall Street.' if fresh['ES=F']['day']*daily>0 else ' La dirección del futuro del S&P contrasta con el último cierre de Wall Street.')+' Es una referencia previa a la apertura, sujeta a cambios.'
             add('Antes de la apertura',intro,keys)
+            passages[-1]['quoteDay']=when.date().isoformat()
         else:
             add('Punto de partida','Todavía no hay una lectura de Asia o de los futuros con fecha de hoy. La referencia estadounidense más reciente es la del '+stamp(session)+'.')
     last=archive[-1] if archive else None
@@ -101,7 +141,12 @@ def write(edition,archive):
         peers=[r for r in rows if r['kind']=='Acción' and r['group']==leader['group']]
         if peers:
             wins=sum(r['week']>spy['week'] for r in peers)
-            text+=f"{wins} de las {len(peers)} acciones de ese grupo que seguimos superan a SPY en esos cinco días. " if len(peers)>1 else ''
+            if not wins:
+                text+='Ninguna de las acciones del grupo que seguimos supera a SPY en esas cinco sesiones. '
+            elif wins==1:
+                text+='Solo una acción del grupo supera a SPY en esas cinco sesiones. '
+            else:
+                text+=f'{wins} de las {len(peers)} acciones del grupo superan a SPY en esas cinco sesiones. '
         text+=f"En el extremo opuesto del día queda el ETF de {worst['group'].lower()} ({percent(worst['day'])})."
         add('Dónde se concentra la diferencia',text,dict.fromkeys([leader['s'],best['s'],worst['s']]))
     v,b,hy=[same.get(k) for k in ('^VIX','^TNX','HYG')]
@@ -144,7 +189,22 @@ def write(edition,archive):
     if morning:
         lead='En la sesión estadounidense del '+stamp(session)+', '+lead[0].lower()+lead[1:]
         if label=='Morning' and 'ES=F' in fresh:
-            title='Los futuros '+('apuntan al alza' if fresh['ES=F']['day']>0 else 'ceden terreno' if fresh['ES=F']['day']<0 else 'abren sin cambios')
+            passages.insert(1,dict(title='El punto de partida · '+stamp(session),text=lead,syms=['SPY']))
+            es=fresh['ES=F']['day']
+            nq=fresh.get('NQ=F',{}).get('day')
+            lead='El futuro del S&P 500 marca '+percent(es)+'. '
+            if nq is not None and abs(nq-es)>=.001:
+                lead+='El del Nasdaq 100 '+('le saca ' if nq>es else 'se queda por detrás en ')+number(abs(nq-es)*100)+' puntos porcentuales. '
+                lead+='La primera prueba será ver si esa diferencia persiste cuando empiecen a cotizar las acciones.'
+            else:
+                lead+='En la apertura, la clave será comprobar si las pequeñas compañías acompañan al índice o si el movimiento se concentra en los grandes valores.'
+            watch='En el cierre del '+stamp(session)+', '+str(over)+' de '+str(n)+' activos superaban su media de 50 sesiones. '+('Para alcanzar la mayoría faltaban '+str(target-over)+' activos.' if target-over>1 else 'El umbral de mayoría es de '+str(target)+' activos.')+' Una apertura fuerte sin participación de más sectores sería una señal de concentración.'
+            title='El futuro del S&P 500 '+('apunta al alza' if es>=.00005 else 'cede terreno' if es<=-.00005 else 'apenas se mueve')
+    if label!='Último cierre':
+        angle=market_angle(fresh if morning else same,morning,rows,session)
+        if angle:
+            heading,body,symbols=angle
+            passages.insert(1,dict(title=heading,text=body,syms=symbols,quoteDay=when.date().isoformat() if morning else session))
     return dict(label=label,stamp=edition['stamp'],session=session,day=daily,share=up/n,title=title,lead=lead,parts=passages,watch=watch)
 
 def publish(edition,ledger,report=None):

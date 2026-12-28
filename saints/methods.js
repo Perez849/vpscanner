@@ -110,7 +110,7 @@ const Methods=(()=>{
   if(!x||!x.names.includes(s))return ''
   const t=trace(x),p=t&&profile(x,t,s,Math.min(x.names.length,limit||x.names.length))
   const detail=p?verdict(x,t,p):basic(x.key)&&x.day!==d.date?
-   s+' ocupaba el puesto '+(x.names.indexOf(s)+1)+' el '+date(x.day,true)+'. Entró en el Top '+limit+' de '+x.key+'. El registro conserva la lista, pero faltan las puntuaciones de los demás candidatos de ese día.':
+   s+' ocupaba el puesto '+(x.names.indexOf(s)+1)+' el '+date(x.day,true)+'. '+(x.names.indexOf(s)<limit?'Estaba dentro':'Quedaba fuera')+' del Top '+limit+' de '+x.key+'. El registro conserva la lista, pero faltan las puntuaciones de los demás candidatos de ese día.':
    'La lista publicada conserva su orden. Faltan datos coincidentes para reconstruir el motivo de este puesto con seguridad.'
   const heading=p?.inTop&&p.rival?'¿Por qué '+s+' y no '+p.rival.s+'?':'¿Por qué '+s+'?'
   return '<section class="choiceWhy"><h4>'+esc(heading)+'</h4><p>'+esc(detail)+'</p>'+
@@ -157,7 +157,7 @@ const Methods=(()=>{
    steps.push(['Reúne las dos listas de partida','Retrocede nueve sesiones de bolsa desde el cierre de decisión. Recupera los cuatro primeros de Tendencia y los cinco de Adaptativo de aquel día. Un valor repetido solo ocupa una fila. Los que no estaban en ninguna de esas dos listas quedan fuera.'],
     ['Calcula el Consenso','Tendencia reparte 1,00 / 0,75 / 0,50 / 0,25 puntos según el puesto. Adaptativo reparte 1,00 / 0,80 / 0,60 / 0,40 / 0,20. Si falta en una lista suma cero por esa vía. Se ordena por la suma. Estar en ambas ayuda, pero se puede entrar figurando solo en una.'])
    if(k==='Selector')steps.push(['Calcula también Retroceso','Usa los mismos candidatos y mide el cambio de precio ajustado desde la apertura posterior al cierre de origen hasta el cierre de decisión. Ordena de menor a mayor rendimiento. Puede elegir al que menos subió si todos subieron.'],
-    ['Elige una de las dos parejas','Compara las 126 últimas parejas de resultados ya vencidos antes del cierre de decisión. A cada resultado de Retroceso le resta el de Consenso y limita la diferencia a un máximo de 12 puntos porcentuales en cada dirección. Si la media supera cero usa Retroceso. Si es cero o negativa usa Consenso. La comparación interna mide 15 sesiones desde la tercera apertura posterior a la señal (D+3). El plan actual entra en la primera apertura (D+1).'])
+    ['Elige una de las dos parejas','Compara las 126 últimas parejas de resultados ya vencidos antes del cierre de decisión. A cada resultado de Retroceso le resta el de Consenso y limita la diferencia a un máximo de 12 puntos porcentuales en cada dirección. Si la media supera cero usa Retroceso. Si es cero o negativa usa Consenso. La comparación interna mide 15 sesiones desde la tercera apertura posterior a la señal (D+3). La cartera de Selector aplica los cambios en la primera apertura (D+1).'])
    steps.push(['Resuelve los empates y la segunda plaza','En cada clasificación, a igualdad exacta de puntuación o variación, gana el símbolo que va primero alfabéticamente. Entra el líder y se busca al siguiente de otro grupo. Si todos comparten grupo se acepta al segundo.'])
   }
   return steps.map(([h,p],i)=>'<section class="lesson"><span>'+(i+1)+'</span><div><h4>'+h+'</h4><p>'+p+'</p></div></section>').join('')

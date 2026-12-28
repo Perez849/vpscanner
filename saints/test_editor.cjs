@@ -133,3 +133,10 @@ Date.now=()=>Date.parse('2027-01-12T22:15Z')
 assert.equal(Plan.operations(Plan.personalRows())[0].beneficio_usd,600)
 assert.equal(Plan.operations(Plan.publicRows(3)).length,18)
 console.log('Archivo al finalizar, copia, ID y cambio de tamaño verificados')
+const dispatchSample={label:'Morning',stamp:'2026-12-28T07:17+00:00'}
+assert.equal(storiesFor(dispatchSample).length,1)
+assert.equal(storiesFor({...dispatchSample,label:'Intradiario'}).length,0)
+const item=storiesFor(dispatchSample)[0]
+assert.equal(storiesFor({...dispatchSample,stories:[{...item,url:'https://www.whitehouse.gov.invalid/'}]}).length,0)
+assert.equal(storiesFor({...dispatchSample,stories:[{...item,at:'2027-01-01T10:00Z'}]}).length,0)
+assert.ok(!dispatches({...dispatchSample,stories:[{...item,fact:'<script>'}]}).includes('<script>'))

@@ -24,8 +24,8 @@ function spark(a,w=86,h=31){
  return '<svg aria-hidden="true" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="max-width:100%;vertical-align:middle"><polygon points="1,'+h+' '+pts+' '+(w-2)+','+h+'" fill="'+color+'" opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="1.6"/></svg>'
 }
 function tape(){
- let a=[d.ref,'QQQ','^STOXX50E','^VIX','GLD','CL=F','EURUSD=X','IWM','TLT'].filter((s,i,a)=>a.indexOf(s)===i).map(index).filter(Boolean).slice(0,6)
- $('#tape').innerHTML='<div class="wrap tape">'+a.map(r=>'<button data-s="'+r.s+'" title="'+r.date+' · Variación diaria y gráfico de 22 sesiones" class="titem"><b>'+r.name+'</b>'+pct(r.day,2)+spark(r.line,47,24)+'</button>').join('')+'</div>'
+ let a=[...(d.stage==='Preapertura'?['ES=F','NQ=F','^N225','EURUSD=X']:[]),d.ref,'QQQ','^STOXX50E','^VIX','GLD','CL=F','EURUSD=X','IWM','TLT'].filter((s,i,a)=>a.indexOf(s)===i).map(index).filter(Boolean).slice(0,6)
+ $('#tape').innerHTML='<div class="wrap tape">'+a.map(r=>'<button data-s="'+r.s+'" title="'+r.date+' · Variación diaria y gráfico de 22 sesiones" class="titem"><b>'+esc(r.name)+'<small>'+date(r.date)+'</small></b>'+pct(r.day,2)+spark(r.line,47,24)+'</button>').join('')+'</div>'
 }
 function star(s){
  return '<button class="star '+(watch.has(s)?'active':'')+'" data-star="'+s+'" aria-label="Favorito '+s+'" aria-pressed="'+watch.has(s)+'">'+(watch.has(s)?'★':'☆')+'</button>'
@@ -52,12 +52,12 @@ function ordered(){
 }
 function breadth(){
  let n=d.rows.filter(r=>r.above>0).length,f=n/d.rows.length,up=d.rows.filter(r=>r.day>0).length
- return '<aside class="card"><div class="split"><h3>Pulso del mercado</h3>'+tag(regimes(),f<.4?'warn':'')+'</div><div class="metric"><span class="big">'+fmt(100*f,0)+' %</span><small>sobre su media de 50 días</small></div><div class="meter '+(f<.4?'weak':'')+'">'+Array.from({length:36},(_,i)=>'<span class="'+(i<Math.round(36*f)?'lit':'')+'"></span>').join('')+'</div><p class="note">'+(f<.4?'La subida de unos pocos valores puede ocultar debilidad en el resto.':f>.6?'La tendencia alcista se extiende a la mayoría del universo.':'La participación es desigual. Conviene mirar qué sectores acompañan al índice.')+'</p><div class="line split"><span>Suben hoy</span><span class="num">'+up+' / '+d.rows.length+'</span></div><div class="line split"><span>Líder a 5 sesiones</span><button class="link" data-s="'+sectors()[0].s+'">'+sectors()[0].group+' ↗</button></div><div class="line split"><span>'+(Plan.subscribed()?'Mi plan':'Modelo de referencia')+'</span>'+go('Modelo',homeModel())+'</div></aside>'
+ return '<aside class="card"><div class="split"><h3>Pulso del mercado</h3>'+tag(regimes(),f<.4?'warn':'')+'</div><div class="metric"><span class="big">'+fmt(100*f,0)+' %</span><small>sobre su media de 50 sesiones</small></div><div class="meter '+(f<.4?'weak':'')+'">'+Array.from({length:36},(_,i)=>'<span class="'+(i<Math.round(36*f)?'lit':'')+'"></span>').join('')+'</div><p class="note">'+(f<.4?'La subida de unos pocos valores puede ocultar debilidad en el resto.':f>.6?'La tendencia alcista se extiende a la mayoría del universo.':'La participación es desigual. Conviene mirar qué sectores acompañan al índice.')+'</p><div class="line split"><span>Suben · '+date(d.date)+'</span><span class="num">'+up+' / '+d.rows.length+'</span></div><div class="line split"><span>Líder a 5 sesiones</span><button class="link" data-s="'+sectors()[0].s+'">'+sectors()[0].group+' ↗</button></div><div class="line split"><span>'+(Plan.subscribed()?'Mi plan':'Modelo de referencia')+'</span>'+go('Modelo',homeModel())+'</div></aside>'
 }
 function sectors(p='week'){return d.rows.filter(r=>r.kind==='ETF').sort((a,b)=>b[p]-a[p])}
 function heat(limit=100){
  const field={day:'1 día',week:'5 días',month:'20 días'}
- return '<div class="section">'+head('Rotación sectorial',toggle('period',Object.values(field),field[period]))+'<div class="sector">'+sectors(period).slice(0,limit).map(r=>'<button data-s="'+r.s+'" class="tile" style="background:rgba('+(r[period]<0?'184,74,60':'39,150,108')+','+Math.min(.57,.11+Math.abs(r[period])*5)+')"><small>'+r.s+' ↗</small><b>'+r.group+'</b><span class="num">'+pct(r[period],2)+'</span></button>').join('')+'</div></div>'
+ return '<div class="section">'+head('Rotación sectorial · '+date(d.date),toggle('period',Object.values(field),field[period]))+'<div class="sector">'+sectors(period).slice(0,limit).map(r=>'<button data-s="'+r.s+'" class="tile" style="background:rgba('+(r[period]<0?'184,74,60':'39,150,108')+','+Math.min(.57,.11+Math.abs(r[period])*5)+')"><small>'+r.s+' ↗</small><b>'+r.group+'</b><span class="num">'+pct(r[period],2)+'</span></button>').join('')+'</div></div>'
 }
 function marketData(){
  return digest()+'<div class="grid section"><div class="card">'+head('Mapa global')+'<div class="table"><table><thead><tr><th>Referencia</th><th>Nivel</th><th>1 día</th><th>5 días</th><th>20 días</th><th>Fecha</th></tr></thead><tbody>'+d.tape.map(t=>'<tr><td><button class="link" data-s="'+t.s+'">'+t.name+' ↗</button></td><td>'+fmt(t.level,t.s==='EURUSD=X'?4:2)+(t.s==='^TNX'?' %':'')+'</td><td>'+pct(t.day)+'</td><td>'+pct(t.week)+'</td><td>'+pct(t.month)+'</td><td>'+date(t.date)+'</td></tr>').join('')+'</tbody></table></div><p class="note">Variaciones relativas. SPY, QQQ, DIA, IWM, GLD, TLT y HYG son ETF de referencia. Los futuros pueden cambiar de contrato.</p></div><div>'+breadth()+'</div></div><section class="section">'+head('Catalizadores y agenda')+'<div class="actions space"><a class="link" href="https://www.bls.gov/schedule/news_release/">Empleo e inflación ↗</a><a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Reuniones de la Fed ↗</a><a class="link" href="https://www.bea.gov/news/schedule">PIB y PCE ↗</a></div></section>'
@@ -75,11 +75,11 @@ function results(){
 }
 function turns(){
  let moves=d.rows.filter(r=>r.kind==='ETF'&&r.week>0&&r.week>r.month&&r.turn>=.65).sort((a,b)=>b.turn-a.turn).slice(0,3)
- return '<div class="card space"><div class="split"><h3>Giros sectoriales</h3>'+tag('Exploración','warn')+'</div><p class="note">ETF que suben esta semana tras tres semanas negativas en conjunto, con aceleración en el 35 % superior del universo. Detectan un posible cambio de tendencia antes de la confirmación.</p>'+(moves.length?moves.map(r=>'<button class="line split" style="width:100%" data-s="'+r.s+'"><span>'+r.s+' · '+esc(r.group)+'</span><span class="num">'+pct((1+r.month)/(1+r.week)-1)+' → '+pct(r.week)+' ↗</span></button>').join(''):'<p>Sin giros que cumplan las tres condiciones en esta edición.</p>')+'</div>'
+ return '<div class="card space"><div class="split"><h3>Giros sectoriales</h3>'+tag('Exploración','warn')+'</div><p class="note">ETF que suben en las últimas cinco sesiones tras perder terreno en las quince anteriores, con aceleración en el 35 % superior del universo. Detectan un posible cambio de tendencia antes de la confirmación.</p>'+(moves.length?moves.map(r=>'<button class="line split" style="width:100%" data-s="'+r.s+'"><span>'+r.s+' · '+esc(r.group)+'</span><span class="num">'+pct((1+r.month)/(1+r.week)-1)+' → '+pct(r.week)+' ↗</span></button>').join(''):'<p>Sin giros que cumplan las tres condiciones en esta edición.</p>')+'</div>'
 }
 function radar(){
  const options=(pairs,key)=>Object.entries(pairs).map(([v,n])=>'<option value="'+esc(v)+'" '+(key===v?'selected':'')+'>'+esc(n)+'</option>').join('')
- return title('Radar de oportunidades',d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="tools"><label>Modelo <select id="radarModel">'+options(Object.fromEntries(radarModels().map(k=>[k,k+(Plan.subscribed()&&Plan.strategy()===k?' · Modelo suscrito':'')])),currentModel())+'</select></label>'+toggle('filter',['Todo','Selección','Acción','ETF'],filter)+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({model:'Puesto del modelo y luego A–Z',score:'Percentil de Adaptativo',mlRank:'ML · retorno relativo',mlHit:'ML · cierre positivo',trend:'Tendencia sin filtros',turn:'Aceleración',day:'Variación diaria',week:'Última semana',month:'Último mes',volatility:'Menor volatilidad',delta:'Cambio en Adaptativo'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
+ return title('Radar de oportunidades','Precios del '+date(d.date,true)+' · '+d.rows.length+' de '+d.total+' activos · Horizonte de 15 sesiones · Precios en USD. Toca un nombre para ver la tesis y los riesgos.')+'<div class="tools"><label>Modelo <select id="radarModel">'+options(Object.fromEntries(radarModels().map(k=>[k,k+(Plan.subscribed()&&Plan.strategy()===k?' · Modelo suscrito':'')])),currentModel())+'</select></label>'+toggle('filter',['Todo','Selección','Acción','ETF'],filter)+'<button class="secondary '+(onlyFav?'active':'')+'" data-action="marks">'+(onlyFav?'★':'☆')+' Favoritos ('+watch.size+')</button></div><div class="tools"><input type="search" aria-label="Buscar en radar" id="query" placeholder="Ticker, empresa o sector" value="'+esc(query)+'"><select id="group" aria-label="Sector">'+options({'':'Todos los sectores',...Object.fromEntries([...new Set(d.rows.map(r=>r.group))].sort().map(v=>[v,v]))},group)+'</select><select id="sort" aria-label="Ordenar por">'+options({model:'Puesto del modelo y luego A–Z',score:'Puntuación de Adaptativo',mlRank:'Modelo estadístico · rentabilidad relativa',mlHit:'Modelo estadístico · resultado neto positivo a 15 sesiones',trend:'Impulso ajustado por volatilidad',turn:'Aceleración',day:'Variación diaria',week:'Últimas 5 sesiones',month:'Últimas 20 sesiones',volatility:'Menor volatilidad',delta:'Cambio en Adaptativo'},sort)+'</select></div><div class="card" id="results">'+results()+'</div>'
 }
 function graph(lines,dates,labels,interactive=false,config={}){
  let values=lines.flat().concat([100]),lo=Math.min(...values),hi=Math.max(...values),range=hi-lo||1
@@ -88,11 +88,12 @@ function graph(lines,dates,labels,interactive=false,config={}){
  let out='<svg viewBox="0 0 605 224" role="img" aria-label="Evolución en base 100">'
  for(let i=0;i<5;i++){
   let v=lo+range*i/4
-  out+='<path d="M50 '+y(v)+'h543" stroke="#324940" stroke-dasharray="3 4"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end" fill="#abc0b6" font-size="12">'+fmt(v,0)+'</text>'
+  out+='<path d="M50 '+y(v)+'h543" stroke="#324940" stroke-dasharray="3 4"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end" fill="#abc0b6" font-size="12">'+fmt(v,range<.4?3:range<4?2:range<12?1:0)+'</text>'
  }
- for(let i=0;i<=4;i++){
-  const j=Math.round(i*(n-1)/4)
-  out+='<text x="'+x(j)+'" y="214" text-anchor="'+(i===4?'end':i===0?'start':'middle')+'" font-size="12" fill="#abc0b6">'+date(dates[j])+(n>30&&dates[0].slice(0,4)!==dates.at(-1).slice(0,4)?' '+dates[j].slice(2,4):'')+'</text>'
+ const ticks=Math.min(4,n-1)
+ for(let i=0;i<=ticks;i++){
+  const j=Math.round(i*(n-1)/(ticks||1))
+  out+='<text x="'+x(j)+'" y="214" text-anchor="'+(i===ticks?'end':i===0?'start':'middle')+'" font-size="12" fill="#abc0b6">'+date(dates[j])+(dates[0].slice(0,4)!==dates.at(-1).slice(0,4)?' '+dates[j].slice(2,4):'')+'</text>'
  }
  const sequence=lines.map((_,k)=>k).sort((a,b)=>Number(labels[a]===config.selected)-Number(labels[b]===config.selected))
  sequence.forEach(k=>{
@@ -135,13 +136,13 @@ function detail(s,source={}){
  const snap=route?signal:null
  const fromPlan=!!source.origin
  const limit=fromPlan?Number(source.count):section==='Plan'?Plan.sizing(Plan.budget()).k:undefined
- modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(snap?(snap.locked?'Cierre · ':'Provisional · ')+route:'Vigilancia',snap?.locked?'':'warn')+star(s):'<span class="num">'+fmt(r.level,2)+'</span>')+'</div></div>'+
+ modal('<div class="modalhead"><div class="tag">'+(r.kind?esc(r.kind)+' · '+esc(r.group):'Mercado')+' · '+date(r.date||d.date)+'</div><h2>'+esc(r.name)+' <i class="gold">'+esc(s)+'</i></h2><div class="split">'+(isStock?tag(snap?(snap.locked?'Cierre · ':'Provisional · ')+route:'Vigilancia',snap?.locked?'':'warn')+star(s):'<span class="num">'+fmt(r.level,s==='EURUSD=X'?4:2)+(s==='^TNX'?' %':'')+'</span>')+'</div></div>'+
  (fromPlan?'<p class="note">Cesta del '+date(source.origin,true)+' · '+esc(preferred)+'. Los precios y el perfil corresponden a la edición actual.</p>':'')+
  (snap&&typeof Methods!=='undefined'?Methods.explain(snap,s,limit):'')+
  (snap&&!fromPlan?'<p class="note">'+signalHint(route)+'</p>':'')+
  '<div class="stats">'+stat('Día',pct(r.day,2))+stat('5 sesiones',pct(r.week,2))+stat('20 sesiones',pct(r.month,2))+'</div>'+
  '<div class="split">'+toggle('range',['1S','1M','3M'],{6:'1S',21:'1M',64:'3M'}[periodAsset])+'<small>Base 100 · desliza sobre el gráfico</small></div><div class="chartbox">'+graph(series,dates,labels,true)+'<div class="chartoutput" id="readout"></div></div>'+
- (isStock?(r.price?'<div class="stats">'+stat('Último · USD',fmt(r.price,2))+stat('Media 50',fmt(r.average,2))+stat('Máx. 20 previas',fmt(r.resistance,2))+'</div>':'')+thesis(r,route,snap):'<p class="note">Última observación del '+date(r.date,true)+'. Fuente de precios · Yahoo Finance.</p>'))
+ (isStock?(r.price?'<div class="stats">'+stat('Último · USD',fmt(r.price,2))+stat('Media 50',fmt(r.average,2))+stat('Máx. 20 previas',fmt(r.resistance,2))+'</div>':'')+thesis(r,route,snap):'<p class="note">Última observación del '+date(r.date,true)+'. Referencia de mercado · Yahoo Finance.</p>'))
  let plot=$('#plot')
  function cursor(i){
   $('#readout').textContent=date(dates[i])+' · '+series.map((v,k)=>labels[k]+' '+pc(v[i]/100-1,2)).join('  /  ')
@@ -190,6 +191,8 @@ document.addEventListener('click',e=>{
   if(watch.has(v.star))watch.delete(v.star);else watch.add(v.star)
   try{localStorage.setItem('saints-watch',JSON.stringify([...watch]))}catch{}
   button.outerHTML=star(v.star)
+  if(dialog.open&&$('#found')&&$('#find'))$('#found').innerHTML=list(ordered().filter(r=>matches($('#find').value,r)).slice(0,12))
+  if(dialog.open&&['Plan','Modelo','Experimental'].includes(section))return
   render()
  }
  if(v.method)modal(Methods.guide(v.method))
@@ -246,7 +249,7 @@ async function load(){
   if(value.version!==3||!value.rows?.length||!value.tape.some(x=>x.s===value.ref))return
   if(!value.plan?.days?.length||!value.plan.confirmed||!value.reports?.full)return
   if(!d||value.date>=d.date&&Date.parse(value.stamp)>Date.parse(d.stamp)){
-   if(dialog.open||document.activeElement?.matches('#planform input, #planform select, #allocation select, #planrange'))return
+   if(dialog.open||document.activeElement?.matches('main input, main select, main textarea'))return
    const prior=d
    d=value
    section=tabs.find(t=>location.hash==='#'+t)||'Portada'
@@ -257,5 +260,6 @@ async function load(){
 }
 load()
 setInterval(()=>{if(!document.hidden&&!dialog.open)load()},300000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.open)load()})
 
 if(typeof Strategies!=='undefined')document.addEventListener('change',e=>Strategies.change(e.target))

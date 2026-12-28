@@ -350,7 +350,7 @@ const Plan=(()=>{
   if(u.blocked)return ['Saldo insuficiente','El saldo no cubre los gastos de las órdenes.']
   if(ready&&u.ticket==null)return ['Importe pendiente de confirmar','Falta el saldo final de la cartera. Espera al cierre registrado antes de interpretar el importe.']
   if(ready)return ['Lista del '+date(u.signal)+' · '+u.route,esc(u.syms.join(' · '))+' · D+'+u.lag+' en la apertura del '+fullTime(u.entry,true)+'. '+(u.ticket==null?'Importe pendiente del cierre anterior.':usd(u.ticket)+' por activo tras los gastos de compra.')]
-  if(active.length&&u.signal>cal.today)return ['Mantener las cestas abiertas','La lista de hoy no cambia tus posiciones. Próximo cierre de selección el '+date(u.signal,true)+'.']
+  if(active.length&&u.signal>cal.today)return ['Mantener la cartera simulada','La lista de hoy no cambia tus posiciones. Próximo cierre de selección el '+date(u.signal,true)+'.']
   return [u.signal<=cal.today?'Esperar la lista de cierre':'Esperar al '+date(u.signal),'Solo cuenta el cierre del '+date(u.signal,true)+'. La edición se programa a las 23:17 de Madrid. Si falta la confirmación al abrir, se omite esa entrada.']
  }
  function stale(){
@@ -628,13 +628,13 @@ const Plan=(()=>{
   const c=draft
   return '<form id="planform" class="card setup">'+
    '<div class="strategybar"><div><div class="kicker">Personalizables</div>'+choices('strategy',[['Adaptativo','Adaptativo',''],['Tendencia','Tendencia','']],c.route)+'</div>'+
-   (extra.length?'<div><div class="kicker">Todo a la vez · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
-   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' Usa listas de hace nueve sesiones y fija la pareja al cierre. Si corresponde invertir, usa el 100 % del saldo en D+1, gastos incluidos.</p>':'')+
-   '<p class="note"><b>Una sola entrada con el 100 % del saldo disponible.</b> Revisión cada 15 sesiones. Mantén los valores repetidos sin ajustar su peso. En la apertura indicada vende las bajas y reparte su importe neto entre las nuevas posiciones. Si no cambia ningún valor, no hay órdenes.</p>'+
+   (extra.length?'<div><div class="kicker">Parejas · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
+   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' Usa listas de hace nueve sesiones y fija la pareja al cierre. La simulación aplica los cambios en la siguiente apertura (D+1).</p>':'')+
+   '<p class="note"><b>Entrada única · Revisión cada 15 sesiones.</b> Cuando corresponde invertir, se utiliza el 100 % del saldo disponible, gastos incluidos. La simulación mantiene las posiciones repetidas sin reajustar su peso y reparte el importe neto de las ventas entre las nuevas. Si la lista no cambia, no hay órdenes.</p>'+
    (typeof Methods==='undefined'?'':Methods.guideLink(c.route,'Cómo funciona '+c.route+' · Guía de los métodos'))+
    '<div class="plancontrols simplecontrols" '+(advanced(c)?'style="display:none"':'')+'>'+
-   '<label>Comprar en<select id="entryLag">'+Array.from({length:15},(_,j)=>'<option value="'+(j+1)+'" '+(c.lag===j+1?'selected':'')+'>D+'+(j+1)+' · '+(j+1)+'.ª apertura</option>').join('')+'</select></label>'+
-   '<div><div class="label">Valores por compra</div>'+choices('limit',Array.from({length:counts[c.route]},(_,i)=>[i+1,''+(i+1),'']),count(c))+'</div></div>'+
+   '<label>Apertura simulada<select id="entryLag">'+Array.from({length:15},(_,j)=>'<option value="'+(j+1)+'" '+(c.lag===j+1?'selected':'')+'>D+'+(j+1)+' · '+(j+1)+'.ª apertura</option>').join('')+'</select></label>'+
+   '<div><div class="label">Valores en la cesta</div>'+choices('limit',Array.from({length:counts[c.route]},(_,i)=>[i+1,''+(i+1),'']),count(c))+'</div></div>'+
    '<details id="tariffs" '+(feesOpen?'open':'')+'><summary id="tariffSummary">'+tariffText()+'</summary><div class="feesline">'+field('cash','Capital inicial en USD',.01,1e9)+field('minEUR','Mínimo por orden (€)',0,1e6)+field('rate','Variable por orden (%)',0,99)+'</div><p class="note">'+(advanced(c)?'Si hay entrada, se utiliza el saldo disponible.':c.route==='Adaptativo'?'El ranking combina tendencia, persistencia, rotación, retrocesos y aprendizaje automático.':'Se ordenan los avances a 20 y 60 sesiones ajustados por volatilidad.')+' El capital se distribuye por igual entre los valores en una única apertura. El día de compra es la primera de las 15 sesiones de cartera.</p></details></form>'
  }
  function tariffText(){
