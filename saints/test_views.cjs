@@ -79,6 +79,9 @@ vm.runInThisContext(`
  verify(view==='Selector','Modelo sin suscripción')
  const saved={...Plan}
  Plan.subscribed=()=>true
+ // La suscripción simulada debe cambiar también el Top al cambiar de modelo.
+ const fullLimit=k=>k==='Adaptativo'?5:k==='Tendencia'?4:2
+ Plan.limit=()=>fullLimit(Plan.strategy())
  for(const k of radarModels()){
   Plan.strategy=()=>k
   view='';front()
@@ -93,8 +96,20 @@ vm.runInThisContext(`
    verify(body.innerHTML.includes('Cierre · '+k),k+' · ficha')
   }
  }
+ // Comprobar que la portada limita la lista sin reordenarla ni truncar el registro.
+ for(const k of ['Adaptativo','Tendencia']){
+  Plan.strategy=()=>k
+  view=k
+  const original=record[k].slice()
+  for(let n=1;n<=fullLimit(k);n++){
+   Plan.limit=()=>n
+   const shown=Array.from(board().matchAll(/data-focus="([^"]+)"/g),x=>x[1])
+   verify(shown.join()===original.slice(0,n).join(),k+' · orden Top '+n)
+   verify(record[k].join()===original.join(),k+' · registro intacto')
+  }
+ }
+ Plan.limit=()=>fullLimit(Plan.strategy())
  // Aislar el modelo en cada pantalla, incluso al cambiar de pestaña sin recargar.
- Plan.limit=()=>5
  for(const key of radarModels()){
   Plan.strategy=()=>key
   section='Portada';view=key
@@ -123,7 +138,7 @@ vm.runInThisContext(`
   verify(!/Entradas escalonadas|en (3|15) partes|Repartos ·/i.test(test),'Comparación en una sola entrada')
   const race=test.split('id="modelComparison"')[1].split('</details>')[0]
   verify((race.match(/<polyline/g)||[]).length===8&&race.includes('Órdenes')&&race.includes('Top 5 · D+1')&&race.includes('Top 4 · D+1'),key+' · siete curvas y SPY')
-  verify(test.includes('Ciclos del adaptativo')===(key==='Adaptativo'),key+' · referencia')
+  verify(test.includes('Ciclos de Adaptativo · D+1')===(key==='Adaptativo'),key+' · referencia')
  }
  section='Portada';view='Tendencia';Plan.strategy=()=>view;Plan.limit=()=>1
  const solo=board().split('id="selectionRisk"')[1].split('</section>')[0]
@@ -136,7 +151,7 @@ vm.runInThisContext(`
  view='Selector';Plan.limit=()=>2
  const before=d.plan.days.at(-2),prev=d.plan.confirmed[before]
  d.plan.confirmed[before]={Selector:['COST','CRWD'],research:record.research}
- verify(board().includes('Aparecen DUK. Dejan la lista CRWD'),'Cambios del mismo modelo')
+ verify(board().includes('Altas · DUK. Bajas · CRWD'),'Cambios del mismo modelo')
  if(prev)d.plan.confirmed[before]=prev
  else delete d.plan.confirmed[before]
  Plan.openJournal();studyKey='';radarKey='';filter='Todo'
