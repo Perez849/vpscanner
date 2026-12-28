@@ -63,6 +63,37 @@
           "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
         }
       ]
+    },
+    {
+      "day": "2026-12-28",
+      "label": "Cierre",
+      "updated": "2026-12-28T22:17:15Z",
+      "title": "Wall Street cede poco, pero los chips acusan el doble frente Cuba-China",
+      "lead": "La sesión terminó peor en semiconductores que en el índice amplio: Nvidia cayó un 2,3% y Micron un 3,2%, mientras el S&P 500 perdió un 0,16%. El petróleo, que saltó tras el ataque a Cuba, acabó bajando.",
+      "paragraphs": [
+        "A las 22:00 de Madrid, el S&P 500 cerró en 7.418,97 puntos, un 0,16% menos; el Nasdaq perdió un 0,38% y el Dow un 0,11%. El ataque estadounidense contra instalaciones militares cubanas elevó la aversión al riesgo, pero la reacción bursátil fue contenida: la isla no interrumpe por sí sola una ruta global de suministro y no apareció una segunda ofensiva durante la sesión.",
+        "Lo que sí se confirmó frente al Morning fue la divergencia tecnológica. La ley aprobada por el Congreso para restringir el acceso chino a chips avanzados entrará en vigor después de que Donald Trump dijera que la dejaría convertirse en ley sin firmarla. Nvidia cayó un 2,3%, Micron un 3,2% y el índice de semiconductores un 1,1%; el S&P 500 de tecnología también quedó rezagado. La tregua comercial con China se prolongó hace pocos días, así que el mercado está valorando un cuello de botella regulatorio, no una ruptura ya consumada.",
+        "El Brent cerró en 90,15 dólares, un 0,7% menos, después de subir al conocerse el ataque. El movimiento indica que la prima de riesgo cubana no se convirtió en una prima persistente de oferta: pesó más la expectativa de conversaciones directas entre Estados Unidos e Irán. El dólar ganó un 0,26% hasta 106,41 y el oro cayó un 1,4%, una combinación más coherente con tipos estadounidenses altos y búsqueda de liquidez que con un pánico geopolítico desordenado."
+      ],
+      "watch": "La lectura cambiaría si Cuba o Washington anuncian una segunda fase, si China responde a la ley con represalias verificables o si el Brent recupera el máximo intradía y lo mantiene. Para los chips, la señal decisiva será la fecha efectiva de las restricciones, las licencias para las plantas en China y si Nvidia y Micron revisan pedidos o guías.",
+      "sources": [
+        {
+          "name": "Reuters · Wall Street",
+          "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
+        },
+        {
+          "name": "AP · Cierre bursátil",
+          "url": "https://apnews.com/article/a810c9f2147ee8a8e9b1cfc45771f3fe"
+        },
+        {
+          "name": "Reuters · Mercados globales",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-28/"
+        },
+        {
+          "name": "Reuters · Petróleo",
+          "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"
+        }
+      ]
     }
   ]
 }
