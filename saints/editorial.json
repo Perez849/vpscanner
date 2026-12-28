@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "day": "2026-12-28",
+      "label": "Morning",
+      "updated": "2026-12-28T10:32:19Z",
+      "title": "EE. UU. ataca Cuba y el petróleo pierde casi todo el repunte",
+      "lead": "El Brent llegó a subir cerca de un dólar. A las 09:21 de Madrid apenas ganaba siete centavos. Para entender ese giro hay que mirar también a los petroleros que cruzan el estrecho de Ormuz.",
+      "paragraphs": [
+        "Donald Trump anunció que Estados Unidos había atacado instalaciones militares en Cuba. Afirmó que el objetivo era destruir un programa de drones y misiles cuya existencia, según Associated Press, seguía sin verificarse. En Madrid, el embajador cubano rechazó esa justificación y dijo que aún esperaba confirmación de La Habana.",
+        "¿Cuántos barriles dejan de llegar a las refinerías por lo ocurrido en Cuba? La isla importa más petróleo del que exporta. Sin indicios de que el ataque haya cortado una ruta de suministro, se entiende mejor que el Brent volviera a 90,87 dólares, un 0,08 % por encima del cierre anterior.",
+        "En Ormuz el riesgo es más directo. El domingo, la agencia británica de seguridad marítima UKMTO informó de que un proyectil había alcanzado a un petrolero frente a Omán. Basta con que varias navieras retrasen sus viajes para que una refinería tenga que buscar un cargamento alternativo y pagar más por recibirlo a tiempo.",
+        "Wall Street tiene otro frente abierto. A las 08:17 de Madrid, el futuro del Nasdaq 100 caía un 0,76 % y el del S&P 500 un 0,37 %. El domingo, Trump dijo que dejaría que la ley para restringir el acceso de China a chips avanzados de inteligencia artificial entrase en vigor sin su firma. Para un fabricante, lo que está en juego es qué pedidos podrá entregar y cuánto le costará encontrar otros clientes."
+      ],
+      "watch": "En la apertura, ¿caen más los fabricantes de chips que el resto del mercado aunque el crudo se estabilice? Esa divergencia daría peso a la lectura tecnológica. Una caída generalizada, con el petróleo de nuevo al alza, obligaría a revisarla.",
+      "sources": [
+        {"name": "AP · El ataque", "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"},
+        {"name": "Reuters · Respuesta del embajador", "url": "https://www.reuters.com/world/americas/cuban-envoy-spain-condemns-us-strike-says-cuba-will-defend-itself-2026-12-28/"},
+        {"name": "Reuters · Crudo y Ormuz", "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"},
+        {"name": "Reuters · Chips y futuros", "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-28/"}
+      ]
+    }
+  ]
+}

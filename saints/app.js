@@ -238,8 +238,21 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('keydown',e=>{if(d&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}})
 addEventListener('popstate',()=>{if(!d)return;section=tabs.find(t=>location.hash==='#'+t)||'Portada';if(section==='Portada')view='';dialog.close();render()})
+// La crónica se publica por separado y puede llegar sin cambiar el corte de precios.
+async function loadEditorial(){
+ try{
+  const res=await fetch('saints/editorial.json?v='+Math.floor(Date.now()/120000),{cache:'no-store',signal:AbortSignal.timeout(10000)})
+  if(!res.ok)return
+  const data=await res.json()
+  if(dialog.open||document.activeElement?.id==='editionPicker')return
+  if(!acceptEditorial(data)||!d)return
+  if(section==='Portada'&&$('.hero.daily'))$('.hero.daily').outerHTML=hero()
+  if(section==='Mercados'&&marketPage==='Crónica'&&$('.morning'))$('.morning').outerHTML=reading()
+ }catch(error){console.warn('Crónica editorial no disponible',error)}
+}
 async function load(){
  let local=window.SAINTS_EDITION
+ if(!local)void loadEditorial()
  let sources=local?[]:['saints/latest.json',raw]
  if(!d&&local){d=local;section=tabs.find(t=>location.hash==='#'+t)||'Portada';render()}
  await Promise.allSettled(sources.map(async url=>{
