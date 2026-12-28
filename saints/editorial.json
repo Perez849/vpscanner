@@ -15,10 +15,53 @@
       ],
       "watch": "En la apertura, ¿caen más los fabricantes de chips que el resto del mercado aunque el crudo se estabilice? Esa divergencia daría peso a la lectura tecnológica. Una caída generalizada, con el petróleo de nuevo al alza, obligaría a revisarla.",
       "sources": [
-        {"name": "AP · El ataque", "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"},
-        {"name": "Reuters · Respuesta del embajador", "url": "https://www.reuters.com/world/americas/cuban-envoy-spain-condemns-us-strike-says-cuba-will-defend-itself-2026-12-28/"},
-        {"name": "Reuters · Crudo y Ormuz", "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"},
-        {"name": "Reuters · Chips y futuros", "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-28/"}
+        {
+          "name": "AP · El ataque",
+          "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+        },
+        {
+          "name": "Reuters · Respuesta del embajador",
+          "url": "https://www.reuters.com/world/americas/cuban-envoy-spain-condemns-us-strike-says-cuba-will-defend-itself-2026-12-28/"
+        },
+        {
+          "name": "Reuters · Crudo y Ormuz",
+          "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"
+        },
+        {
+          "name": "Reuters · Chips y futuros",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-28/"
+        }
+      ]
+    },
+    {
+      "day": "2026-12-28",
+      "label": "Intradiario",
+      "updated": "2026-12-28T15:17:01Z",
+      "title": "Cuba rompe con EE. UU. tras el ataque y Air Europa cancela vuelos a La Habana",
+      "lead": "El canciller Bruno Rodríguez anunció la ruptura con Washington y la salida del personal diplomático estadounidense. El efecto económico más inmediato se ve en los vuelos. Air Europa ha cancelado sus salidas de Madrid a La Habana del lunes y el martes.",
+      "paragraphs": [
+        "Cuando habló esta mañana el embajador cubano en Madrid, aún esperaba confirmación de La Habana. Después, el presidente cubano, Miguel Díaz-Canel, informó de daños y de un herido. Donald Trump aseguró que el bombardeo iba dirigido contra un programa de drones y misiles. La Habana niega que dispusiera de armas ofensivas destinadas a EE. UU. y el alcance del supuesto programa sigue sin verificarse de forma independiente.",
+        "La agencia europea de seguridad aérea recomienda evitar el espacio aéreo cubano hasta el 4 de enero, salvo revisión. American Airlines canceló sus vuelos del lunes a la isla y ya comunicó incidencias en rutas que afectan a Jamaica y México. Cada desvío puede añadir combustible y horas de tripulación. Si se prolongan las cancelaciones, los hoteles cubanos pueden perder reservas por la menor oferta de vuelos.",
+        "El Brent apenas subía un 0,09 % a las 15:15 de Madrid. A las 15:30, el Nasdaq Composite abrió con una caída del 0,62 % y el S&P 500 perdió un 0,48 %. La mayor debilidad tecnológica que apuntaban los futuros por la mañana se vio también en la apertura. La perspectiva de controles más estrictos sobre los chips avanzados vendidos a China ayuda a explicar esa diferencia. Si se endurecen las licencias, fabricantes como Nvidia tendrán que encontrar otros compradores para compensar los pedidos que dejen de entregar en China."
+      ],
+      "watch": "Si EE. UU. prorroga la restricción aérea, prevista hasta las 20:00 de Madrid, o aparecen más desvíos en rutas del Caribe, el coste irá más allá de los vuelos a Cuba. En Wall Street, importa si los fabricantes de chips siguen rezagados si el resto de la bolsa rebota.",
+      "sources": [
+        {
+          "name": "El País",
+          "url": "https://elpais.com/us/2026-12-28/cuba-rompe-relaciones-con-estados-unidos-tras-el-ataque-militar-en-la-habana.html"
+        },
+        {
+          "name": "Reuters · Aviación",
+          "url": "https://www.reuters.com/world/americas/skies-over-cuba-empty-after-us-strikes-airspace-bans-2026-12-28/"
+        },
+        {
+          "name": "Reuters · Petróleo",
+          "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"
+        },
+        {
+          "name": "Reuters · Wall Street",
+          "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
+        }
       ]
     }
   ]
