@@ -19,6 +19,10 @@ const Plan=(()=>{
    next.replayed=!!c.anchor
    if(c.versions)next.versions=c.versions.map(v=>({...v,route:v.route==='Tendencia 12'?'Tendencia 10':v.route}))
   }
+  // Un borrador sin fecha nunca representa una suscripción en vigor.
+  if(family&&!next.anchor&&!family.active.includes(next.route)){
+   return {...next,route:'Selector',lag:1,limit:0}
+  }
   return next
  }
  const proposal=c=>({...single(c),...(c.minEUR==null?{flat:0,rate:.2,minEUR:23}:{})})
@@ -928,7 +932,7 @@ const Plan=(()=>{
    if(!confirm('¿Finalizar el seguimiento local de todas las cestas? Las entradas anteriores quedarán archivadas en este navegador. No se envían órdenes.'))return
    if(!calendar(calendarData(),cfg)){alert('Faltan datos para archivar el plan. Guarda una copia antes de finalizar.');return}
    const archive=personalRows().map(x=>x.stopped?x:{...x,stopped:new Date(Date.now()).toISOString(),state:x.state==='En curso'||x.state==='Salida al cierre'?'Archivado en curso':x.state})
-   cfg={...cfg,replayed:false,archive,uid:null,anchor:'',versions:[],carry:[]};save()
+   cfg=readPlan({...cfg,replayed:false,archive,uid:null,anchor:'',versions:[],carry:[]});openJournal();save()
   }
   if(plan){draft=proposal(cfg);pickDay='';err=''}
   if(visible().includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=1}

@@ -116,6 +116,19 @@ with sync_playwright() as pw:
                 page.evaluate("route('Plan')")
                 assert page.locator('#planform [data-strategy="Consenso"]').count()==1
                 check('Suscripción anterior')
+            page.evaluate("route('Plan')")
+            page.evaluate('''() => localStorage.setItem('saints-plan-v1',JSON.stringify({
+              route:'Adaptativo',anchor:'',cash:10000,parts:1,limit:0,lag:3,flat:0,rate:.17,minEUR:20
+            }))''')
+            page.reload()
+            page.wait_for_selector('#planform')
+            assert page.evaluate('''() => {
+              const c=Plan.budget()
+              return !Plan.subscribed() && c.route==='Selector' && c.lag===1 && c.cash===10000 &&
+                c.rate===.17 && c.minEUR===20 && JSON.parse(localStorage.getItem('saints-plan-v1')).route==='Adaptativo'
+            }''')
+            assert page.locator('saints-audit h1').inner_text()=='Selector'
+            check('Borrador anterior sin suscripción')
             # Solo en la copia de prueba se comprueba la presentación de una pareja ya sellada.
             page.evaluate('''() => {
               localStorage.removeItem('saints-plan-v1')
