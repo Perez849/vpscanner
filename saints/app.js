@@ -182,7 +182,7 @@ document.addEventListener('click',e=>{
    studyDraft=section==='Plan'&&!v.study
    studyKey=v.study||(studyDraft?Plan.budget().route:'')
    const settings=Plan.studyDates(studyRoute())
-   spanView=settings.period;studyStart=studyDraft?settings.start:''
+   spanView=settings.period;studyStart=studyDraft||typeof Strategies!=='undefined'&&Strategies.routes.includes(studyRoute())?settings.start:''
   }
   if(v.tab==='Seguimiento')Plan.openJournal(v.publicModel)
   if(v.tab==='Portada')view='';if(v.tab==='Plan')Plan.enter(v.preview);route(v.tab);}
@@ -229,8 +229,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  if(e.target.id==='methodPicker'){modal(Methods.guide(e.target.value));$('#methodPicker').focus({preventScroll:true});return}
  if(e.target.id==='radarModel'){radarKey=e.target.value;reset();filter='Selección';render();return}
- if(e.target.id==='studyModel'){studyKey=e.target.value;studyDraft=studyKey===Plan.budget().route;studyStart='';render();return}
- if(e.target.id==='studyPeriod'){spanView=e.target.value;studyStart='';render();return}
+ if(e.target.id==='studyModel'){studyKey=e.target.value;studyDraft=studyKey===Plan.budget().route;if(typeof Strategies==='undefined'||!Strategies.routes.includes(studyKey))studyStart='';render();return}
+ if(e.target.id==='studyPeriod'){spanView=e.target.value;if(typeof Strategies==='undefined'||!Strategies.routes.includes(studyRoute()))studyStart='';render();return}
+ if(e.target.id==='studyDay'){studyStart=e.target.value;spanView='Todo el histórico';render();return}
  if(e.target.id==='group')group=e.target.value
  if(e.target.id==='sort')sort=e.target.value
  if(e.target.id==='compare'){compare=e.target.value;render();$('#adaptiveStudy').open=true}

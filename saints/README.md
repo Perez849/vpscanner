@@ -100,6 +100,12 @@ La prueba comienza en 2024 con cada uno de los dos modelos de partida. Descuenta
 
 Para comprobar que el selector solo utiliza información anterior y que los 15 calendarios fijos reproducen el informe, ejecuta `node saints/test_regime.cjs` desde la raíz.
 
+## Tramos de una cartera continua
+
+En Mi plan y Modelos, la primera decisión fija el calendario de simulación. Por defecto es la primera sesión de 2020. Elegir otro tramo conserva el saldo, las unidades y las revisiones de 15 sesiones. Para mostrar un año completo se toma como base el cierre anterior a su primera sesión. Solo cambiar la primera decisión reinicia la simulación.
+
+El gráfico parte de 100 en la fecha base del tramo. Cada saldo en dólares mantiene toda su historia. El neto se calcula dividiendo el saldo de la fecha del cursor por el saldo inicial del tramo y restando uno. El resumen de gastos cuenta las órdenes entre ambos cierres. La tabla compara el neto con la mediana de 15 calendarios que arrancan en sesiones consecutivas, cada uno medido desde el último entre su inicio y la fecha base. Los escenarios están solapados. La mediana es un estadístico de sensibilidad y no representa una cartera ejecutable.
+
 ## Planes al 100 % y primera apertura
 
 [Mi plan](https://perez849.github.io/vpscanner/#Plan) compara Selector, Pulso, Baluarte y Centinela. Las suscripciones previas mantienen su modelo y su historial. La entrada se hace de una vez con el 100 % del saldo, gastos incluidos. Cada 15 sesiones hay una nueva decisión. La comprobación de estabilidad simula los 15 calendarios posibles. La primera apertura tras el cierre de decisión es D+1. Cada pareja se elige de nuevo y puede repetir ambos valores, uno o ninguno. La compra es la sesión 1. Con D+1, todos los modelos revisan la cartera al cierre 15 y operan únicamente los cambios en la siguiente apertura. Con otras demoras, cada lista se fija 15 sesiones después de la anterior y los cambios se ejecutan en la apertura elegida.

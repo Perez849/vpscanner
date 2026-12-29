@@ -40,10 +40,10 @@ const Family=(()=>{
   if(p.family.length===p.days.length&&end(p)<p.days.length-1)return '<p class="note">Comparación común hasta el '+date(p.days[end(p)],true)+'. Falta información para una decisión posterior. Las listas confirmadas se consultan en el historial.</p>'
   return end(p)<p.days.length-1?'<p class="note">Comparación hasta el '+date(p.days[end(p)],true)+'. El estudio termina aquí. Las nuevas listas se mostrarán al confirmarse en un cierre posterior al lanzamiento.</p>':''
  }
- function audit(c,a,b){
+ function audit(c,a,b,left=a){
   if(!active.includes(c.route))return ''
   if(b-a<18)return '<p class="note">Para comparar los 15 calendarios elige al menos 19 sesiones.</p>'
-  return '<section class="card space"><div class="kicker">Análisis de robustez</div><p class="note">Usa el zoom para ver un tramo sin cambiar la cartera. Cambiar la primera decisión sí recalcula el calendario. Estos controles afectan solo a este análisis.</p><saints-audit start="'+a+'" end="'+b+'" model="'+c.route+'" cash="'+c.cash+'" rate="'+c.rate+'" minimum="'+(c.minEUR||0)+'" flat="'+(c.flat||0)+'"></saints-audit></section>'
+  return '<section class="card space"><div class="kicker">Análisis de robustez</div><p class="note">Usa el zoom para ver un tramo sin cambiar la cartera. Cambiar la primera decisión sí recalcula el calendario. Estos controles afectan solo a este análisis.</p><saints-audit first="'+left+'" start="'+a+'" end="'+b+'" model="'+c.route+'" cash="'+c.cash+'" rate="'+c.rate+'" minimum="'+(c.minEUR||0)+'" flat="'+(c.flat||0)+'"></saints-audit></section>'
  }
  return {active,is,menu,summary,strength,alerts,groups,describe,history,prepare,end,note,audit}
 })()

@@ -176,13 +176,14 @@ function thesis(r,route,snap){
 let studyKey='',studyDraft=false,studyStart=''
 const studyRoute=()=>radarModels().includes(studyKey)?studyKey:homeModel()
 // Las curvas comparten fechas y tarifa. Nunca mezclar los calendarios de inicio.
-function compareModels(p,c,a,b,x,spy){
- const dates=p.days.slice(a,b+1),range={start:dates[0],end:dates.at(-1)}
+function compareModels(p,c,a,b,x,spy,left=a){
+ const dates=p.days.slice(left,b+1),range={start:dates[0],end:dates.at(-1)}
  const colors=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#eee995','#71d9f5','#becdc8']
  const rows=(typeof Family!=='undefined'?Family.menu(c.route):[...Strategies.routes,'Adaptativo','Tendencia']).map((route,i)=>{
   const terms=route===c.route?c:{...c,route,limit:0,lag:1}
-  const run=route===c.route?x:Strategies.routes.includes(route)?Strategies.simulate(p,terms,a,b,route):
+  const full=route===c.route?x:Strategies.routes.includes(route)?Strategies.simulate(p,terms,a,b,route):
    p.members?.[route]?Delay.portfolio(p,terms,range,1,1):null
+  const run=left===a?full:Strategies.segment(full,a,left,b,c.cash)
   return {route,run,color:colors[i],label:route+' · Top '+Plan.sizing(terms).k+' · D+'+terms.lag}
  })
  const valid=rows.filter(r=>r.run?.curve.length===dates.length)
@@ -191,7 +192,7 @@ function compareModels(p,c,a,b,x,spy){
  const chart=graph(valid.map(r=>r.run.curve),dates,valid.map(r=>r.route),false,{models:true,selected:c.route,colors:valid.map(r=>r.color)})
  const entries=valid.map(({route,run,color,label})=>'<tr class="'+(route===c.route?'chosen':'')+'"><td style="color:'+color+'">'+label+'</td><td data-label="Neto">'+pct(run.total)+'</td><td data-label="Caída máxima">'+pc(run.dd)+'</td><td data-label="Órdenes">'+(run.orders??'—')+'</td><td data-label="Gastos">'+(run.fees==null?'—':fmt(run.fees,2)+' $')+'</td></tr>').join('')
  return '<details class="moreinfo" id="modelComparison"><summary>Comparar modelos y SPY · Entrada única</summary>'+
-  '<p class="note">'+date(range.start,true)+' — '+date(range.end,true)+' · '+fmt(c.cash,2)+' $ por simulación. La línea destacada usa los ajustes de arriba. Los demás modelos usan la lista completa en D+1 con la misma tarifa. SPY se mantiene sin comisiones.</p>'+
+  '<p class="note">'+date(range.start,true)+' — '+date(range.end,true)+' · '+fmt(c.cash,2)+' $ al iniciar cada cartera el '+date(p.days[a],true)+'. La línea destacada usa los ajustes de arriba. Los demás modelos usan la lista completa en D+1 con la misma tarifa. SPY se mantiene sin comisiones.</p>'+
   chart+'<div class="table"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída máxima</th><th>Órdenes</th><th>Gastos</th></tr></thead><tbody>'+entries+'</tbody></table></div>'+
   (unavailable.length?'<p class="note">Sin simulación completa para estas fechas y presupuesto · '+unavailable.map(r=>r.route).join(', ')+'.</p>':'')+'</details>'
 }
@@ -207,12 +208,13 @@ function model(){
  const chosenPeriod=spanView||Plan.studyDates(route).period
  const selected=periods.find(t=>t[0]===chosenPeriod)||periods[0]
  if(!selected)return '<p class="note">Sin historial suficiente para '+esc(route)+'.</p>'
- const [period,first,b]=selected
- const a=studyStart?p.days.findIndex(t=>t>=studyStart):first,dates=p.days.slice(a,b+1)
+ const w=advanced&&typeof Family!=='undefined'?Strategies.timeline(p,chosenPeriod,studyStart):null
+ const [period,first,b]=w?[w.selected.label,w.min,w.b]:selected
+ const a=w?w.a:studyStart?p.days.findIndex(t=>t>=studyStart):first,left=w?w.left:a,dates=p.days.slice(left,b+1)
  const k=Plan.sizing(c).k
  const pickMenu=(id,caption,keys,chosen)=>'<label>'+caption+' <select id="'+id+'">'+keys.map(v=>'<option '+(chosen===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
  const intro=(typeof Family!=='undefined'&&advanced?Family.note(p):'')+title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
-  '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Recalcular desde',periods.map(t=>t[0]),period)+'</div>'+
+  '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+(w?Strategies.windowMenu(p,w,'studyPeriod','studyDay'):pickMenu('studyPeriod','Recalcular desde',periods.map(t=>t[0]),period))+'</div>'+
   '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
   '<p>'+(advanced?Strategies.explainer(route):route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
   '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · Entrada única · Apertura D+'+c.lag+' · '+'Cada 15 sesiones solo se operan los cambios en la apertura elegida. Los valores repetidos conservan sus unidades.'+'</p>'+
@@ -221,15 +223,18 @@ function model(){
  const curve=[100],book=[]
  const x=advanced?Strategies.simulate(p,c,a,b,route):Delay.portfolio(p,c,{start:p.days[a],end:p.days[b]},c.parts,c.lag,curve,book)
  if(!x||!Plan.sizing(c).ok)return intro+'<p class="warning">Revisa el saldo, los gastos o la cobertura de precios para este periodo.</p>'
- const spy=Strategies.benchmark(p,a,b),wins=advanced?x.wins:x.won
+ const spy=Strategies.benchmark(p,left,b),wins=advanced?x.wins:x.won
+ const v=w?Strategies.segment(x,a,left,b,c.cash):x
+ if(!v)return intro+'<p class="warning">El saldo al comienzo del tramo no permite calcular la rentabilidad.</p>'
+ const rangeStats=w?Strategies.sensitivity(Strategies.scenarios(p,c,w,route,x),b):null
  const log=Strategies.savings(x)+Strategies.history(p,x)
  return intro+'<section class="card space">'+head(route+' frente a SPY',tag('Base 100'))+
-  '<p class="note">'+date(dates[0],true)+' — '+date(dates.at(-1),true)+' · El inicio elegido fija la primera señal. El calendario continúa al cambiar de año.</p>'+
-  '<div class="stats">'+stat('Neto acumulado',pct(x.total))+stat('SPY',pct(spy.total))+stat('Diferencia',signed((x.total-spy.total)*100,1)+' pp')+'</div>'+
-  graph([x.curve||curve,spy.curve],dates,[route,'SPY'])+
-  '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
+  (w?Strategies.windowHint(p,w):'')+'<p class="note">'+date(dates[0],true)+' — '+date(dates.at(-1),true)+(w?' · '+fmt(v.initial,2)+' $ → '+fmt(v.net,2)+' $':' · El inicio elegido fija la primera señal. El calendario continúa al cambiar de año.')+'</p>'+
+  '<div class="stats">'+stat('Neto acumulado',pct(v.total))+stat('SPY',pct(spy.total))+stat('Diferencia',signed((v.total-spy.total)*100,1)+' pp')+'</div>'+
+  graph([v.curve||curve,spy.curve],dates,[route,'SPY'])+
+  '<div class="stats">'+stat('Caída máxima',pc(v.dd))+(rangeStats?stat('Mediana · 15 calendarios',pc(rangeStats.median)):w?stat('Órdenes',v.orders):stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—'))+stat('Gastos',fmt(v.fees,2)+' $')+'</div>'+
   '<p class="note">'+((x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''))+
-  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+Delay.annualTable(p,a,x,c)+compareModels(p,c,a,b,x,spy)+log+'</section>'+(typeof Family!=='undefined'?Family.audit(c,a,b):'')+
+  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+compareModels(p,c,a,b,x,spy,left)+(w?'<h3>Historial completo</h3>':'')+Delay.annualTable(p,a,x,c)+log+'</section>'+(typeof Family!=='undefined'?Family.audit(c,a,b,left):'')+
   (key==='Adaptativo'&&['Desde 2024','Desde 2018','2018–2023'].includes(period)&&!studyStart?'<details class="moreinfo" id="adaptiveStudy"><summary>Estudio de referencia · Adaptativo completo · D+1 · Coste fijo total del 0,20 %</summary>'+adaptiveReference()+'</details>':'')+
   (!advanced?'<details class="moreinfo"><summary>Prueba independiente · Alternar entre Adaptativo y Tendencia</summary>'+regimePanel()+'</details>':'')
 }

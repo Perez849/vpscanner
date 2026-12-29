@@ -40,6 +40,34 @@ with sync_playwright() as pw:
 
         names = ['Selector','Pulso','Baluarte','Centinela']
         assert page.locator('#planform [data-strategy]').all_text_contents() == names
+        if width == 390:
+            def at_cursor(day):
+                page.locator('#scrub').first.evaluate('''(slider,day)=>{
+                  const dates=d.plan.days
+                  slider.value=dates.indexOf(day)-dates.indexOf(document.querySelector('#plusDay').value)
+                  slider.dispatchEvent(new Event('input',{bubbles:true}))
+                }''',day)
+            last_quote=page.locator('#quotestrip').inner_text()
+            page.select_option('#plusPeriod',label='Desde 2023')
+            assert page.locator('#plusDay').input_value()=='2020-01-02'
+            assert page.locator('#quotestrip').inner_text()==last_quote
+            assert page.locator('saints-audit #zoom').input_value()=='from2023'
+            page.locator('#plusDay').fill('2023-01-03')
+            assert page.locator('#plusPeriod').input_value()=='Todo el histórico'
+            at_cursor('2025-05-22')
+            assert '22 de mayo de 2025' in page.locator('#through').inner_text()
+            assert page.evaluate('''() => {
+              const lookup=s=>Number(s.replaceAll('.','').replace(',','.').replace(/[%$ ]/g,''))
+              const quotes=[...document.querySelectorAll('#quotestrip span')].map(e=>lookup(e.textContent.split('·')[1]))
+              return quotes.length===5&&[...document.querySelectorAll('#windowRows tr')].every((r,i)=>
+               Math.abs(lookup(r.cells[1].textContent)-100*(quotes[i]/Plan.budget().cash-1))<.051)
+            }''')
+            page.locator('#plusDay').fill('2021-01-04')
+            page.select_option('#plusPeriod',label='Desde 2023')
+            assert page.locator('#plusDay').input_value()=='2021-01-04'
+            assert '30 de diciembre de 2022' in page.locator('.race .topgrid').first.inner_text()
+            page.locator('#plusDay').fill('2020-01-02')
+            check('Calendario fijo y lectura del cursor')
         for key in names:
             page.locator(f'#planform [data-strategy="{key}"]').click()
             assert page.locator('#planParts').count() == 0

@@ -41,12 +41,12 @@ class SaintsAudit extends HTMLElement{
  const plot='<div class="legend"></div><canvas aria-label="Gráfico interactivo. Usa el control inferior para consultar cada sesión."></canvas><input id="scrub" aria-label="Recorrer sesiones" type="range"><div class="read"></div>'
  function portfolio(){
   const y=z.years.find(t=>t.year===zoom||"from"+t.year===zoom)
-  first=y?y.from:a;last=y&&!zoom.startsWith("from")?y.to:b
+  first=zoom==='window'?+this.getAttribute('first'):y?y.from:a;last=y&&!zoom.startsWith("from")?y.to:b
   const l=first-a,r=last-a,v=z.nav,ret=v[r]/v[l]-1,ref=z.spy[r]/z.spy[l]-1
   const risk=Robust.falls(v.slice(l,r+1))
   const seriesAll=series()
   if(compare)Family.active.filter(k=>k!==model).forEach((k,i)=>{const x=z.simulate(a,k);if(x)seriesAll.splice(seriesAll.length-1,0,line(k,z.usd(x),[green,blue,violet,red][i]))})
-  view('<div class="row"><div><h2>Calendario fijo</h2><p>El zoom mantiene las posiciones. Solo cambiar el inicio de la simulación recalcula las decisiones.</p></div><div class="tools"><label>Zoom del gráfico<select id="zoom">'+opts([['all','Todo el histórico'],...z.years.slice(1).map(t=>['from'+t.year,'Desde '+t.year]),...z.years.map(t=>[t.year,'Solo '+t.year])],zoom)+'</select></label>'+choice('compare',1,'Comparar modelos',compare)+'</div></div>'+
+  view('<div class="row"><div><h2>Calendario fijo</h2><p>El zoom mantiene las posiciones. Solo cambiar el inicio de la simulación recalcula las decisiones.</p></div><div class="tools"><label>Zoom del gráfico<select id="zoom">'+opts([['all','Todo el histórico'],...(zoom==='window'?[['window','Tramo visible']]:[]),...z.years.slice(1).map(t=>['from'+t.year,'Desde '+t.year]),...z.years.map(t=>[t.year,'Solo '+t.year])],zoom)+'</select></label>'+choice('compare',1,'Comparar modelos',compare)+'</div></div>'+
    '<div class="stats">'+badge('Saldo al cierre',cash(v[r]),date(last),'gold')+badge(model,pct(ret),'Neto del tramo',tone(ret))+badge('SPY',pct(ref),'Mismas fechas',tone(ref))+badge('Caída máxima',pct(risk.worst),'Dentro del tramo','down')+'</div>'+
    '<div class="box"><div class="row"><h3>Evolución del capital</h3><span class="mono soft" style="font-size:12px">'+date(first)+' — '+date(last)+'</span></div>'+plot+'<div class="hint"><p id="held"></p></div></div>'+
    '<div class="box"><h3>Cartera continua · Año a año</h3><p>Selecciona un año para verlo sin reiniciar la cartera. El año inicial y el último pueden ser parciales.</p>'+table(['Año',model,'SPY','Caída','Saldo final'],z.years.map(t=>tr(['<button class="link" data-year="'+t.year+'">'+t.year+'</button>',sign(t.total),sign(t.spy),pct(t.dd),cash(t.last*c.cash/100)],t.year===zoom)))+'</div>'+
@@ -173,6 +173,12 @@ class SaintsAudit extends HTMLElement{
  })
  this.observer=new ResizeObserver(()=>renderChart?.());this.observer.observe(this)
  restart()
+ const left=+this.getAttribute('first')
+ if(left>a&&z){
+  const piece=z.years.find(t=>t.from===left)
+  zoom=piece?'from'+piece.year:'window'
+  portfolio()
+ }
  }
  disconnectedCallback(){this.observer?.disconnect()}
 }

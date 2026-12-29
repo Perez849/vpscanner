@@ -615,7 +615,7 @@ const Plan=(()=>{
    '<details><summary>Cómo se simula la cartera</summary><p>La entrada se hace de una vez. Cada 15 sesiones se compara la cartera con la nueva lista al llegar a la apertura elegida. Las coincidencias conservan las unidades. Las bajas se venden y el saldo neto se divide entre las altas. La simulación supone reinversión simultánea y asume el riesgo de la noche.</p><p>El gráfico valora posiciones abiertas al cierre descontando una venta hipotética. Las comisiones pagadas solo reflejan las órdenes efectuadas. SPY incluye dividendos y se mantiene sin gastos. Se admiten fracciones, sin impuestos ni coste de divisa. El universo tiene sesgo de supervivencia. Elegir la demora a posteriori puede sobreajustar los resultados.</p></details></details>'
  }
  function quote(i){
-  return '<b>'+date(probe.dates[i],true)+'</b>'+probe.lines.map((l,j)=>'<span style="color:'+probe.colors[j]+'">'+probe.labels[j]+' · '+usd(probe.cash*l[i]/100)+'</span>').join('')
+  return '<b>'+date(probe.dates[i],true)+'</b>'+probe.lines.map((l,j)=>'<span style="color:'+probe.colors[j]+'">'+probe.labels[j]+' · '+usd((probe.bases?.[j]??probe.cash)*l[i]/100)+'</span>').join('')
  }
  function cursor(i){
   if(!probe)return
@@ -625,6 +625,12 @@ const Plan=(()=>{
   p.setAttribute('d','M'+(50+543*j/(probe.dates.length-1))+' 19v169')
   document.querySelector('#quotestrip').innerHTML=quote(j)
   document.querySelector('#scrub').value=j
+  if(probe.read){
+   const row=probe.read(j)
+   document.querySelector('#through').textContent=row.date
+   document.querySelector('#windowRows').innerHTML=row.data
+   document.querySelector('#windowStats').innerHTML=row.stats
+  }
  }
  function choices(field,values,selected){
   return '<div class="pchoices">'+values.map(([k,name,caption])=>'<button type="button" aria-pressed="'+(k===selected)+'" data-'+field+'="'+k+'">'+name+(caption?'<small>'+caption+'</small>':'')+'</button>').join('')+'</div>'
@@ -814,8 +820,8 @@ const Plan=(()=>{
   if(rolling(draft))return '<div class="ruletext"><b>¿Y si mañana cambia la lista?</b> Solo cuenta la lista de tu calendario. Cada 15 sesiones, conserva los valores repetidos aunque cambien de puesto. Si falta la lista a la hora de apertura, mantén la cartera hasta la siguiente revisión.</div>'
   return '<div class="ruletext"><b>¿Y si mañana cambia la lista?</b> Cada cesta se sigue durante 15 sesiones. Las listas intermedias no generan otra entrada.</div>'
  }
- function plusPlot(lines,dates,labels,colors,selected){
-  probe={lines,dates,labels,colors,cash:draft.cash}
+ function plusPlot(lines,dates,labels,colors,selected,bases,read){
+  probe={lines,dates,labels,colors,cash:draft.cash,bases,read}
   return '<div id="planplot" class="chartbox">'+graph(lines,dates,labels,'plan',{colors,selected,models:true})+
    '<input id="scrub" aria-label="Recorrer los saldos diarios" type="range" min="0" max="'+(dates.length-1)+'" value="'+(dates.length-1)+'"><div class="quotestrip" id="quotestrip">'+quote(dates.length-1)+'</div></div>'
  }
@@ -889,8 +895,8 @@ const Plan=(()=>{
   if(e.target.id==='auditLag'){auditLag=Number(e.target.value);render();return}
   if(e.target.id==='restorePlan'){restore(e.target.files[0]);return}
   if(e.target.id==='planrange'){span=e.target.value;historyStart='';redraw()}
-  if(e.target.id==='plusPeriod'){plusPeriod=e.target.value;plusDay='';redraw();return}
-  if(e.target.id==='plusDay'){plusDay=e.target.value;redraw();return}
+  if(e.target.id==='plusPeriod'){plusPeriod=e.target.value;redraw();return}
+  if(e.target.id==='plusDay'){plusDay=e.target.value;plusPeriod='Todo el histórico';redraw();return}
   if(e.target.id==='entryLag'&&!advanced(draft)){
    draft.lag=Number(e.target.value)
    noticeText='Revisa la fecha de la lista y la apertura para los cambios.'
