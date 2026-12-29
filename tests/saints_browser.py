@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -14,7 +15,7 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 errors = []
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel='chrome', headless=True)
+    browser = pw.chromium.launch(headless=True, **({'executable_path':os.environ['SAINTS_CHROME']} if os.getenv('SAINTS_CHROME') else {'channel':'chrome'}))
     for width in (390, 1440, 320):
         page = browser.new_page(viewport=dict(width=width, height=920), timezone_id='Europe/Madrid')
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -37,18 +38,35 @@ with sync_playwright() as pw:
                 errors.append(f'{width} {name} desbordamiento {overflow} {bad}')
             print(width, name, overflow, flush=True)
 
-        for key in ('Selector', 'Consenso', 'Selector defensivo', 'Consenso defensivo',
-                    'Tendencia 10', 'Adaptativo', 'Tendencia'):
+        names = ['Selector','Pulso','Baluarte','Centinela']
+        assert page.locator('#planform [data-strategy]').all_text_contents() == names
+        for key in names:
             page.locator(f'#planform [data-strategy="{key}"]').click()
             assert page.locator('#planParts').count() == 0
             assert page.evaluate('Plan.budget().parts') == 1
             assert page.evaluate('Plan.sizing(Plan.budget()).part === Plan.budget().cash')
             check(key)
             assert page.locator('.rollsummary').count()
-            if key == 'Adaptativo':
-                page.select_option('#entryLag', '15')
-                assert page.evaluate('Plan.budget().lag') == 15
-                check('Adaptativo D+15')
+            assert page.locator('saints-audit h1').inner_text() == key
+            assert page.locator('#planplot polyline').count() == 5
+            for n in (1,2,3,4,0):
+                page.locator(f'saints-audit [data-tab="{n}"]').click()
+                assert not page.locator('saints-audit #err').count()
+                assert page.locator('saints-audit #view').inner_text()
+            assert page.locator('saints-audit #view').inner_text().find('NaN') < 0
+            if width == 390:
+                page.locator('saints-audit #quick').select_option('2020')
+                page.locator('saints-audit #zoom').select_option('2022')
+                page.locator('saints-audit [data-compare]').click()
+                assert page.locator('saints-audit #quick').input_value() == '2020'
+                page.locator('saints-audit [data-tab="4"]').click()
+                for n in (1,3,5,10):
+                    page.locator(f'saints-audit [data-n="{n}"]').click()
+                page.locator('saints-audit [data-tab="0"]').click()
+            page.evaluate('key=>modal(Methods.guide(key))',key)
+            assert 'undefined' not in page.locator('#body').inner_text()
+            page.evaluate('dialog.close()')
+        page.locator('#planform [data-strategy="Selector"]').click()
         page.locator('.signup').screenshot(path=captures / f'plan-{width}.png')
         button = page.locator('.signup button[form]')
         if button.is_enabled():
@@ -56,8 +74,8 @@ with sync_playwright() as pw:
             page.wait_for_selector('.liveRotation')
             page.reload()
             page.wait_for_selector('.liveRotation')
-            assert 'Tendencia' in page.locator('.liveRotation').text_content()
-            assert page.evaluate('Plan.strategy()') == 'Tendencia'
+            assert 'Selector' in page.locator('.liveRotation').text_content()
+            assert page.evaluate('Plan.strategy()') == 'Selector'
             page.locator('.liveRotation').screenshot(path=captures / f'hoy-{width}.png')
             check('Suscripción')
         else:
@@ -66,10 +84,63 @@ with sync_playwright() as pw:
             page.evaluate('tab=>route(tab)', tab)
             if tab == 'Modelo':
                 page.locator('#modelComparison summary').click()
-                assert page.locator('#modelComparison polyline').count() == 8
-                assert page.locator('#modelComparison tbody tr').count() == 8
+                assert page.locator('#modelComparison polyline').count() == 5
+                assert page.locator('#modelComparison tbody tr').count() == 5
             check(tab)
             page.screenshot(path=captures / f'{tab}-{width}.png')
+        if width == 390:
+            for tab, selector in [('Radar','#radarModel'),('Modelo','#studyModel'),
+                                  ('Seguimiento','#auditModel'),('Experimental','#labBase')]:
+                page.evaluate('tab=>route(tab)',tab)
+                for key in names:
+                    page.select_option(selector, key+(' defensivo' if tab=='Experimental' else ''))
+                    check(tab+' '+key)
+                    if tab=='Modelo':
+                        assert page.locator('saints-audit h1').inner_text() == key
+                    if tab=='Experimental':
+                        assert page.locator('.labtools').count() and page.locator('.race').count()
+            page.evaluate("route('Portada')")
+            for key in names:
+                page.locator(f'[data-view="{key}"]').click()
+                check('Hoy '+key)
+            # Perfil local con una suscripción anterior. La migración no cambia la estrategia.
+            if page.evaluate('Plan.subscribed()'):
+                page.evaluate('''() => {
+                  const key='saints-plan-v1', old=JSON.parse(localStorage.getItem(key))
+                  old.route='Consenso'
+                  localStorage.setItem(key,JSON.stringify(old))
+                }''')
+                page.reload()
+                page.wait_for_selector('.liveRotation')
+                assert page.evaluate('Plan.strategy()')=='Consenso'
+                page.evaluate("route('Plan')")
+                assert page.locator('#planform [data-strategy="Consenso"]').count()==1
+                check('Suscripción anterior')
+            # Solo en la copia de prueba se comprueba la presentación de una pareja ya sellada.
+            page.evaluate('''() => {
+              localStorage.removeItem('saints-plan-v1')
+            }''')
+            page.reload()
+            page.wait_for_selector('#planform')
+            page.evaluate('''() => {
+              const day=Object.keys(d.plan.confirmed).filter(k=>d.plan.confirmed[k].Selector).sort().at(-1), snap=d.plan.confirmed[day]
+              d.date=day
+              d.stage='Cierre'
+              snap.family={row:[['COST','DUK'],1,0,1,0]}
+              Object.assign(snap,{Pulso:['COST','DUK'],Baluarte:snap.Selector,Centinela:['COST','DUK']})
+            }''')
+            for key in names[1:]:
+                page.evaluate("route('Portada')")
+                page.locator(f'[data-view="{key}"]').click()
+                assert page.evaluate('key=>radarSignal(key).locked',key)
+                assert page.locator('#board').inner_text().find('Se aplicó')>=0
+                page.evaluate('key=>detail(radarSignal(key).names[0])',key)
+                assert '¿Por qué' in page.locator('#body').inner_text()
+                page.evaluate('dialog.close()')
+                page.evaluate("route('Plan')")
+                page.locator(f'#planform [data-strategy="{key}"]').click()
+                assert page.evaluate('Plan.budget().route')==key
+                check(key+' confirmado')
         page.close()
     browser.close()
 server.shutdown()

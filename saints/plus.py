@@ -74,9 +74,12 @@ def attach(p,ledger,stamp,bars):
                 p['entryPrices'][j][s]=[round(float(q.o)*1e6),round(float(q.c)*1e6)]
     if not bars:
         return
+    import family
+    family.attach(p,journal,bars,stamp)
     # Guardar las aperturas y salidas de las nuevas cestas en el registro aditivo.
     import pandas as pd
     symbols=sorted({s for row in journal.values() if 'research' in row for group in row['research']['row'][:3] for s in group})
+    symbols=sorted(set(symbols) | {s for row in journal.values() for pair in row.get('family',{}).get('pairs',{}).values() for s in pair})
     if symbols:
         def table(col):
             return pd.DataFrame({s:bars[s][col] for s in symbols if s in bars},index=p['days'])

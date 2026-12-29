@@ -254,13 +254,14 @@ async function load(){
  let local=window.SAINTS_EDITION
  if(!local)void loadEditorial()
  let sources=local?[]:['saints/latest.json',raw]
- if(!d&&local){d=local;section=tabs.find(t=>location.hash==='#'+t)||'Portada';render()}
+ if(!d&&local){if(typeof Family!=='undefined')await Family.prepare(local.plan);d=local;section=tabs.find(t=>location.hash==='#'+t)||'Portada';render()}
  await Promise.allSettled(sources.map(async url=>{
   let res=await fetch(url+'?v='+Math.floor(Date.now()/120000),{cache:'no-store',signal:AbortSignal.timeout(13000)})
   if(!res.ok)return
   let value=await res.json()
   if(value.version!==3||!value.rows?.length||!value.tape.some(x=>x.s===value.ref))return
   if(!value.plan?.days?.length||!value.plan.confirmed||!value.reports?.full)return
+  if(typeof Family!=='undefined')await Family.prepare(value.plan)
   if(!d||value.date>=d.date&&Date.parse(value.stamp)>Date.parse(d.stamp)){
    if(dialog.open||document.activeElement?.matches('main input, main select, main textarea'))return
    const prior=d

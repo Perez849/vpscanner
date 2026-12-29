@@ -1,5 +1,6 @@
 // Lectura de las señales publicadas. Una reconstrucción nunca sustituye a la cesta registrada.
 const Methods=(()=>{
+ const family=typeof Family!=='undefined'?Family:null
  const basic=k=>k==='Adaptativo'||k==='Tendencia'
  const norm=k=>k==='Tendencia 12'?'Tendencia 10':k
  const plain=k=>norm(k).replace(' defensivo','')
@@ -15,6 +16,7 @@ const Methods=(()=>{
  const total=r=>Object.keys(d.weights).reduce((a,k)=>a+weight(r,k),0)
  function trace(x){
   const key=plain(x.key),p=d.plan,i=p.days.indexOf(x.day),rec=x.rec
+  if(family?.is(key))return null
   if(x.pending)return null
   if(basic(key)){
    if(x.day!==d.date)return null
@@ -108,6 +110,7 @@ const Methods=(()=>{
  }
  function explain(x,s,limit=selectedNames(x).length){
   if(!x||!x.names.includes(s))return ''
+  if(family?.is(x.key))return '<h4>¿Por qué '+esc(s)+'?</h4><p>'+esc(Family.describe(x))+'</p>'+guideLink(x.key)
   const t=trace(x),p=t&&profile(x,t,s,Math.min(x.names.length,limit||x.names.length))
   const detail=p?verdict(x,t,p):basic(x.key)&&x.day!==d.date?
    s+' ocupaba el puesto '+(x.names.indexOf(s)+1)+' el '+date(x.day,true)+'. '+(x.names.indexOf(s)<limit?'Estaba dentro':'Quedaba fuera')+' del Top '+limit+' de '+x.key+'. El registro conserva la lista, pero faltan las puntuaciones de los demás candidatos de ese día.':
@@ -141,7 +144,12 @@ const Methods=(()=>{
   const k=plain(key),def=key.endsWith('defensivo')
   const steps=[]
   if(def)steps.push(['Comprueba el mercado','Compara el cierre ajustado de SPY con la media de los últimos 200 cierres, incluido ese día. Solo si la supera se utiliza el saldo disponible. Si queda igual o por debajo, todo el saldo se mantiene en efectivo durante el ciclo. El filtro se revisa en la siguiente decisión.'])
-  if(k==='Tendencia'){
+  if(family?.is(k)){
+   steps.push(['Decide con el mercado',family.summary[k]])
+   if(k!=='Pulso')steps.push(['Mide el liderazgo sectorial',family.groups])
+   if(k==='Centinela')steps.push(['Cuenta los avisos',family.alerts])
+   steps.push(['Si toca Fuerza',family.strength],['Si toca Selector','Elige entre consenso y retroceso con las 126 últimas comparaciones vencidas. La guía de Selector detalla este cálculo.'])
+  }else if(k==='Tendencia'){
    steps.push(['Mide dos recorridos','Calcula cuánto ha subido o bajado cada valor en 60 y en 20 sesiones. El recorrido más largo pesa un 65 % y el reciente un 35 %.'],
     ['Ajusta por los altibajos','Divide el resultado por la desviación típica de los cambios diarios en las últimas 20 sesiones, con un mínimo del 0,3 % diario. Con avances positivos parecidos tiene ventaja el valor más estable.'],
     ['Ordena de mayor a menor','La lista completa incluye cuatro valores. Si eliges Top 2, te quedas con los dos primeros. Pueden coincidir en sector. Incluso si todos caen, la regla conserva a los mejor clasificados.'])
@@ -166,6 +174,7 @@ const Methods=(()=>{
   const t=trace(x)
   let html='<div class="kicker">'+esc(x.status)+' · '+date(x.day,true)+'</div>'
   if(x.pending)return html+'<p>Falta la señal de este modelo. La guía seguirá disponible mientras se publica.</p>'
+  if(family?.is(x.key))return html+'<h4>'+esc(x.names.join(' · '))+'</h4><p>'+esc(family.describe(x))+'</p>'
   if(x.key.endsWith('defensivo'))html+='<p>'+esc(gate(x))+'</p>'
   if(!t)return html+'<p>La información disponible no permite reconstruir la clasificación completa de esta fecha.</p>'
   if(decision(x))html+='<p>'+esc(decision(x))+'</p>'
@@ -179,17 +188,17 @@ const Methods=(()=>{
  }
  function guide(key){
   const k=plain(key),x=radarSignal(key),def=key.endsWith('defensivo')
-  const opts=names.map(name=>'<option '+(name===norm(key)?'selected':'')+'>'+name+'</option>').join('')
+  const opts=(family?radarModels():names).map(name=>'<option '+(name===norm(key)?'selected':'')+'>'+name+'</option>').join('')
   const schedule=basic(key)?'Puedes ajustar el número de valores y la apertura. Toda la cesta entra en una única sesión.':'Cada 15 sesiones se elige una pareja. Si hay entrada, se invierte todo de una vez. En la primera compra cada valor recibe la mitad del saldo, con la comisión de compra incluida.'
-  return '<article class="methodBook"><div class="modalhead"><div class="kicker">Guía de los siete métodos</div><h2>'+esc(key)+'</h2></div>'+
-   '<label>Cambiar de método <select id="methodPicker">'+opts+'</select></label><p class="guideLead">'+(def?'Primero comprueba si el mercado permite entrar. ':'')+summaries[k]+'</p>'+
+  return '<article class="methodBook"><div class="modalhead"><div class="kicker">Guía de los modelos</div><h2>'+esc(key)+'</h2></div>'+
+   '<label>Cambiar de método <select id="methodPicker">'+opts+'</select></label><p class="guideLead">'+(def?'Primero comprueba si el mercado permite entrar. ':'')+(family?.is(k)?'Alterna entre dos parejas según las condiciones del mercado. Mantiene una única cesta hasta la siguiente decisión.':summaries[k])+'</p>'+
    '<div class="methodSteps">'+lessons(key)+'</div>'+
    (k==='Adaptativo'?'<h3>Los cinco factores</h3><p>Pesos en la edición del '+date(d.date,true)+'. Toca cada factor para ver cómo se calcula.</p>'+factorGuide.map(([name,body])=>info(name+' · '+fmt(100*d.weights[name],1)+' %','<p>'+body+'</p>')).join(''):'')+
    '<section class="methodExample"><h3>Ejemplo de esta edición</h3>'+example(x)+'</section>'+
    '<h3>Cómo pasa de lista a cartera</h3><p>'+schedule+' El cierre de selección es D+0. D+1 es la siguiente apertura. El plan vuelve a comparar la cartera con la nueva lista 15 sesiones después. Si un valor sigue en ella, mantienes las mismas unidades aunque cambie de puesto. Solo vendes los que salen y repartes el efectivo neto entre las incorporaciones. Si no hay cambios, no pagas comisión.</p><p>La simulación supone que puedes reinvertir lo vendido en esa misma apertura. Mantener durante la noche añade riesgo y los pesos pueden concentrarse. Si falta una lista, la cartera se conserva hasta la siguiente revisión.'+(def?' Una señal confirmada de efectivo sí implica vender las posiciones y esperar.':'')+'</p>'+
    (key==='Tendencia 12'?'<p>Tendencia 12 es el nombre anterior de esta lista. Su simulación actual utiliza Tendencia 10 con una entrada en D+1.</p>':'')+
-   '<h3>Qué puede salir mal</h3><p>'+caveats[k]+(def?' El filtro puede reaccionar tarde a las caídas o mantener dinero en efectivo durante un rebote.':'')+'</p>'+
-   info('¿De dónde salen los candidatos?','<p>La web parte de una lista de acciones y ETF. Para las clasificaciones de partida exige un precio superior a 2 $, una mediana diaria de negociación superior a 5 millones de dólares en las 20 sesiones anteriores, 126 cierres consecutivos y datos de volumen y sensibilidad al mercado. El universo actual puede favorecer a empresas que han sobrevivido. Los resultados históricos son simulaciones.</p>')+
+   '<h3>Qué puede salir mal</h3><p>'+(family?.is(k)?'Las dos reglas pueden sufrir pérdidas simultáneas. El cambio puede llegar tarde. Estos modelos se eligieron después de comparar alternativas históricas y comparten señales con Selector.':caveats[k])+(def?' El filtro puede reaccionar tarde a las caídas o mantener dinero en efectivo durante un rebote.':'')+'</p>'+
+   (family?.is(k)?'<p class="note">Fuerza exige 127 cierres consecutivos dentro del universo fijo. La muestra actual tiene sesgo de supervivencia.</p>':info('¿De dónde salen los candidatos?','<p>La web parte de una lista de acciones y ETF. Para las clasificaciones de partida exige un precio superior a 2 $, una mediana diaria de negociación superior a 5 millones de dólares en las 20 sesiones anteriores, 126 cierres consecutivos y datos de volumen y sensibilidad al mercado. El universo actual puede favorecer a empresas que han sobrevivido. Los resultados históricos son simulaciones.</p>'))+
    '<p class="note">Consultar esta guía conserva tu suscripción. Las fechas concretas de tu próxima entrada están en Mi plan.</p><div class="actions"><button type="button" class="link" data-tab="Modelo" data-study="'+esc(key)+'">Ver resultados de '+esc(key)+' ↗</button><button type="button" class="link" data-action="close">Cerrar guía</button></div></article>'
  }
  return {guideLink,guide,explain,trace,gate}

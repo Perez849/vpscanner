@@ -80,6 +80,35 @@ class Checks(unittest.TestCase):
         rotation_prices(late,{},bars,'c')
         self.assertNotIn(days[16],late['rotation'])
 
+    def test_family_signals(self):
+        from family import guard
+        from tracebook import record_fills
+        self.assertEqual(guard(2,0,1),1)
+        self.assertEqual(guard(2,0,0),0)
+        self.assertEqual(guard(2,.25,0),1)
+        self.assertIsNone(guard(2,float('nan'),0))
+        self.assertEqual(guard(3,float('nan'),0),1)
+        days=pd.bdate_range('2026-01-02',periods=32).strftime('%Y-%m-%d')
+        px=pd.DataFrame(dict(o=range(100,132),c=100,raw=100),index=days)
+        bars={s:px for s in ('SPY','X','Y','Z','EURUSD=X')}
+        journal={}
+        for i in [0,15]:
+            stamp=days[i]+'T22:17Z'
+            pair=['X','Y'] if i==0 else ['X','Z']
+            journal[days[i]]={'stamp':stamp,'research':{'stamp':stamp,'row':[[],[],[]]},
+                'family':{'pairs':{'Pulso':pair}},'Pulso':pair}
+        plan=dict(confirmed=journal)
+        rotation_prices(plan,{},bars,'test')
+        quotes=plan['rotation'][days[16]]['quotes']
+        self.assertEqual(set(quotes),{'X','Y','Z'})
+        self.assertEqual(quotes['Y']['start'],days[1])
+        table=pd.DataFrame({s:px.c for s in ('X','Y','Z')},index=days)
+        tape=dict(c=table,o=table,obs=dict(price=table))
+        fills=record_fills(tape,31,journal,{},'seen',research=True)
+        self.assertEqual(fills[days[1]]['X']['exit'],days[15])
+        self.assertEqual(set(fills[days[16]]),{'X','Z'})
+        self.assertFalse(fills[days[3]])
+
     def test_rotation_routes(self):
         days=pd.bdate_range('2026-01-02',periods=32).strftime('%Y-%m-%d')
         px=pd.DataFrame(dict(o=range(100,132),c=100,raw=100),index=days)

@@ -40,7 +40,7 @@ vm.runInThisContext(`
  const ok=(q,name)=>{if(!q)throw Error('Guía · '+name)}
  for(const k of radarModels()){
   const page=Methods.guide(k),x=radarSignal(k)
-  ok(page.includes('Guía de los siete métodos')&&page.includes('Qué puede salir mal')&&!/NaN|undefined|Infinity/.test(page),k)
+  ok(page.includes('Guía de los modelos')&&page.includes('Qué puede salir mal')&&!/NaN|undefined|Infinity/.test(page),k)
   for(const s of x.names){
    if(!pick(s))continue
    view=k;section='Portada';focusedSymbol=s

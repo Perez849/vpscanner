@@ -27,13 +27,14 @@ def record_fills(p,stop,journal,ledger,stamp,research=False):
             if 'research' not in signal or i+1>stop:
                 continue
             names=sorted({s for group in signal['research']['row'][:3] for s in group})
+            current=sorted(set(names) | {s for pair in signal.get('family',{}).get('pairs',{}).values() for s in pair})
         for j in ([j for j in (i+1,i+3) if j<=stop] if research else range(i+1,min(stop,i+H)+1)):
             entry=dates[j]
             if signal.setdefault('entries',{}).setdefault(str(j-i),entry)!=entry:
                 raise ValueError('Cambio en las sesiones de entrada '+day)
             table=fills.setdefault(entry,{})
             end=j+H-1
-            for symbol in names:
+            for symbol in (current if research and j==i+1 else names):
                 if symbol not in closes:
                     continue
                 x=table.get(symbol)
@@ -71,6 +72,9 @@ def verify(old,new,plan):
         if not contains(old.get(key,{}),new.get(key,{})):
             raise ValueError('Modificación de un dato sellado en '+key)
     for day,signal in new['confirmedBaskets'].items():
+        for route,pair in signal.get('family',{}).get('pairs',{}).items():
+            if len(pair)!=2 or len(set(pair))!=2 or plan['confirmed'][day].get(route)!=pair:
+                raise ValueError('Pareja incompleta o alterada '+day)
         for route,n in [('Tendencia',4),('Adaptativo',5)]:
             if len(set(signal[route]))!=n or len(signal[route])!=n or signal[route]!=plan['confirmed'][day][route]:
                 raise ValueError('Lista incompleta o alterada '+day)

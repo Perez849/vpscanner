@@ -1,7 +1,7 @@
 // Portada. La selección publicada y las cotizaciones pueden tener fechas diferentes.
 let focusedSymbol='',view='',spanView='',compare='Tendencia'
 const viewField={Selector:null,Consenso:null,'Tendencia 10':null,'Selector defensivo':null,'Consenso defensivo':null,Adaptativo:'score',Tendencia:'trend',Giros:'turn',ETF:'week'}
-const radarModels=()=>Object.keys(viewField).filter(k=>!['Giros','ETF'].includes(k)).map(k=>k==='Tendencia 10'&&Plan.subscribed()&&Plan.strategy()==='Tendencia 12'?'Tendencia 12':k)
+const radarModels=()=>typeof Family!=='undefined'?Family.menu(Plan.subscribed()?Plan.strategy():''):Object.keys(viewField).filter(k=>!['Giros','ETF'].includes(k)).map(k=>k==='Tendencia 10'&&Plan.subscribed()&&Plan.strategy()==='Tendencia 12'?'Tendencia 12':k)
 const homeModel=()=>Plan.subscribed()?Plan.strategy():typeof Strategies==='undefined'?'Adaptativo':'Selector'
 function radarSignal(key,fromDay=''){
  const p=d.plan,advanced=!['Adaptativo','Tendencia'].includes(key)
@@ -16,6 +16,7 @@ function radarSignal(key,fromDay=''){
 }
 function radarExplanation(x){
  if(x.pending)return 'Falta la lista confirmada de este modelo. Se mostrará cuando se publique el cierre.'
+ if(typeof Family!=='undefined'&&Family.is(x.key))return Family.describe(x)
  if(x.cash)return 'SPY no superó su media de 200 sesiones. Si es tu fecha de decisión, el capital permanece en efectivo durante 15 sesiones.'
  if(!x.locked)return 'La lista puede cambiar hasta que se confirme el cierre.'
  const origin=x.rec?.sourceDay?' del '+date(x.rec.sourceDay):''
@@ -178,7 +179,7 @@ const studyRoute=()=>radarModels().includes(studyKey)?studyKey:homeModel()
 function compareModels(p,c,a,b,x,spy){
  const dates=p.days.slice(a,b+1),range={start:dates[0],end:dates.at(-1)}
  const colors=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#eee995','#71d9f5','#becdc8']
- const rows=[...Strategies.routes,'Adaptativo','Tendencia'].map((route,i)=>{
+ const rows=(typeof Family!=='undefined'?Family.menu(c.route):[...Strategies.routes,'Adaptativo','Tendencia']).map((route,i)=>{
   const terms=route===c.route?c:{...c,route,limit:0,lag:1}
   const run=route===c.route?x:Strategies.routes.includes(route)?Strategies.simulate(p,terms,a,b,route):
    p.members?.[route]?Delay.portfolio(p,terms,range,1,1):null
@@ -201,7 +202,7 @@ function model(){
  const base=studyDraft||!Plan.subscribed()?Plan.budget():prior?{...saved,rate:.2,flat:0,minEUR:23,parts:1}:saved
  const same=base.route===route
  const c={...base,route,parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
- const periods=advanced?Strategies.periods(p,p.days.length-1).map(x=>[x.label,x.from,x.to]):
+ const periods=advanced?Strategies.periods(p,typeof Family!=='undefined'?Family.end(p):p.days.length-1).map(x=>[x.label,x.from,x.to]):
   Object.entries(Plan.ranges(p)).map(([label,r])=>[label,p.days.indexOf(r.start),p.days.indexOf(r.end)])
  const chosenPeriod=spanView||Plan.studyDates(route).period
  const selected=periods.find(t=>t[0]===chosenPeriod)||periods[0]
@@ -210,10 +211,10 @@ function model(){
  const a=studyStart?p.days.findIndex(t=>t>=studyStart):first,dates=p.days.slice(a,b+1)
  const k=Plan.sizing(c).k
  const pickMenu=(id,caption,keys,chosen)=>'<label>'+caption+' <select id="'+id+'">'+keys.map(v=>'<option '+(chosen===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
- const intro=title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
-  '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Periodo',periods.map(t=>t[0]),period)+'</div>'+
+ const intro=(typeof Family!=='undefined'&&advanced?Family.note(p):'')+title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
+  '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+pickMenu('studyPeriod','Recalcular desde',periods.map(t=>t[0]),period)+'</div>'+
   '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
-  '<p>'+(advanced?Strategies.explainer(route)+' Cada decisión utiliza las listas de nueve sesiones antes.':route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
+  '<p>'+(advanced?Strategies.explainer(route):route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+
   '<p class="note">'+fmt(c.cash,2)+' $ iniciales · '+Costs.label(c)+' · Entrada única · Apertura D+'+c.lag+' · '+'Cada 15 sesiones solo se operan los cambios en la apertura elegida. Los valores repetidos conservan sus unidades.'+'</p>'+
   '<div class="actions">'+Methods.guideLink(key,'Guía de los métodos')+'<button class="link" data-tab="Plan" data-preview="'+route+'">Probar '+route+' en Mi plan ↗</button><button class="link" data-tab="Seguimiento" data-public-model="'+route+'">Señales confirmadas ↗</button></div></section>'
  if(a<first||a>=b)return intro+'<p class="note">Revisa la fecha de inicio.</p>'
@@ -228,7 +229,7 @@ function model(){
   graph([x.curve||curve,spy.curve],dates,[route,'SPY'])+
   '<div class="stats">'+stat('Caída máxima',pc(x.dd))+stat('Ciclos positivos',x.closed?wins+' / '+x.closed:'—')+stat('Gastos',fmt(x.fees,2)+' $')+'</div>'+
   '<p class="note">'+((x.cashTurns?x.cashTurns+' turnos en efectivo. ':'')+(x.blocked?x.blocked+' turnos sin saldo suficiente. ':''))+
-  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+Delay.annualTable(p,a,x,c)+compareModels(p,c,a,b,x,spy)+log+'</section>'+
+  'SPY se mantiene sin comisiones. El universo actual tiene sesgo de supervivencia. Los resultados son hipotéticos.</p>'+Delay.annualTable(p,a,x,c)+compareModels(p,c,a,b,x,spy)+log+'</section>'+(typeof Family!=='undefined'?Family.audit(c,a,b):'')+
   (key==='Adaptativo'&&['Desde 2024','Desde 2018','2018–2023'].includes(period)&&!studyStart?'<details class="moreinfo" id="adaptiveStudy"><summary>Estudio de referencia · Adaptativo completo · D+1 · Coste fijo total del 0,20 %</summary>'+adaptiveReference()+'</details>':'')+
   (!advanced?'<details class="moreinfo"><summary>Prueba independiente · Alternar entre Adaptativo y Tendencia</summary>'+regimePanel()+'</details>':'')
 }

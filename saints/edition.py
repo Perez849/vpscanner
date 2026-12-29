@@ -334,6 +334,8 @@ def rotation_prices(plan,ledger,bars,stamp):
             keys=['Tendencia','Adaptativo']
             if lag in (1,3):
                 keys.extend(ROUTES)
+            if lag==1:
+                keys.extend(signal.get('family',{}).get('pairs',{}))
             for key in keys:
                 if key not in signal:
                     continue

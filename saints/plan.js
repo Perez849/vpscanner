@@ -1,6 +1,8 @@
 // Plan local. Ni las tarifas ni la fecha elegida viajan al servidor.
 const Plan=(()=>{
  const extra=typeof Strategies==='undefined'?[]:Strategies.routes
+ const family=typeof Family!=='undefined'?Family:null
+ const visible=()=>family?family.menu(cfg.anchor?proposal(cfg).route:''):routes
  const advanced=c=>extra.includes(c.route)||c.route==='Tendencia 12'
  // Un único calendario. Solo se reconocen repartos antiguos al leer una copia.
  const risk=()=>1
@@ -311,14 +313,14 @@ const Plan=(()=>{
  const dirty=()=>!!pickDay||fields.some(k=>draft[k]!==cfg[k])
  function preview(now=Date.now()){
   const data=calendarData(),active=cfg.anchor?calendar(data,cfg,now):null
-  const same=active&&(!rolling(cfg)||!active.active.length||count(cfg)===count(draft))&&rolling(cfg)===rolling(draft)&&draft.cash===cfg.cash&&draft.parts===cfg.parts&&draft.lag===cfg.lag&&!pickDay
+  const same=active&&!(family?.is(draft.route)&&draft.route!==cfg.route&&active.upcoming.signal<dayNY(now)&&!data.confirmed[active.upcoming.signal]?.[draft.route])&&(!rolling(cfg)||!active.active.length||count(cfg)===count(draft))&&rolling(cfg)===rolling(draft)&&draft.cash===cfg.cash&&draft.parts===cfg.parts&&draft.lag===cfg.lag&&!pickDay
   const fresh=calendar(data,{...draft,anchor:'',versions:[],carry:[]},now)
   if(!fresh||cfg.anchor&&!active)return {}
   const carry=active?.active||[]
   const archive=active?.items.filter(x=>x.roll&&!carry.includes(x)&&at(x.entry,true)<=now||['Cerrado','Omitido','Sin saldo','Saldo pendiente','Liquidez'].includes(x.state)&&at(x.entry,true)<=now)||[]
   const pending=active?.upcoming.signal
   const proposed=pending&&fresh.days[fresh.days.indexOf(pending)+draft.lag]
-  const unfilled=active&&!carry.length&&!archive.length&&proposed&&at(proposed,true)>now?pending:fresh.start
+  const unfilled=active&&(!family?.is(draft.route)||pending>=fresh.start)&&!carry.length&&!archive.length&&proposed&&at(proposed,true)>now?pending:fresh.start
   const earliest=carry.reduce((a,x)=>x.exit>a?x.exit:a,unfilled)
   const options=fresh.days.slice(fresh.days.indexOf(earliest),fresh.days.indexOf(earliest)+15)
   const c={...draft,configured:true}
@@ -627,9 +629,10 @@ const Plan=(()=>{
  function editor(){
   const c=draft
   return '<form id="planform" class="card setup">'+
+   (family?'<div class="strategybar current"><div><div class="kicker">Modelos · Una entrada</div>'+choices('strategy',visible().map(k=>[k,k,family.active.includes(k)?'':'Plan anterior']),c.route)+'</div></div>':
    '<div class="strategybar"><div><div class="kicker">Personalizables</div>'+choices('strategy',[['Adaptativo','Adaptativo',''],['Tendencia','Tendencia','']],c.route)+'</div>'+
-   (extra.length?'<div><div class="kicker">Parejas · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>'+
-   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' Usa listas de hace nueve sesiones y fija la pareja al cierre. La simulación aplica los cambios en la siguiente apertura (D+1).</p>':'')+
+   (extra.length?'<div><div class="kicker">Parejas · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>')+
+   (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' La pareja se fija al cierre. La simulación aplica los cambios en la siguiente apertura (D+1).</p>':'')+
    '<p class="note"><b>Entrada única · Revisión cada 15 sesiones.</b> Cuando corresponde invertir, se utiliza el 100 % del saldo disponible, gastos incluidos. La simulación mantiene las posiciones repetidas sin reajustar su peso y reparte el importe neto de las ventas entre las nuevas. Si la lista no cambia, no hay órdenes.</p>'+
    (typeof Methods==='undefined'?'':Methods.guideLink(c.route,'Cómo funciona '+c.route+' · Guía de los métodos'))+
    '<div class="plancontrols simplecontrols" '+(advanced(c)?'style="display:none"':'')+'>'+
@@ -673,7 +676,7 @@ const Plan=(()=>{
    const i=days.indexOf(signal)
    if(i<0)continue
    const entry=snap.entries?.[lag]||days[i+lag],exit=days[i+lag+14]
-   for(const route of routes){
+   for(const route of visible()){
     if(extra.includes(route)){
      if(lag!==1||!Number.isFinite(Date.parse(snap.research?.stamp)))continue
      if(route.endsWith('defensivo')&&snap[route]?.length===0)rows.push({signal,entry,exit,route,lag,state:'Liquidez',parked:true})
@@ -761,17 +764,17 @@ const Plan=(()=>{
  }
  function journal(){
   const key=auditModel||(cfg.anchor?proposal(cfg).route:extra[0]||routes[0])
-  const fixed=extra.includes(key)
+  const fixed=extra.includes(key)||key==='Todos'&&visible().every(k=>extra.includes(k))
   const lag=fixed?1:auditLag||(cfg.anchor&&cfg.route===key?cfg.lag:1)
   const rows=publicRows(lag).filter(t=>key==='Todos'||t.route===key),mine=personalRows()
-  const picker='<label>Modelo <select id="auditModel">'+[...extra,...routes.slice(0,2),'Todos'].map(k=>'<option '+(key===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'
+  const picker='<label>Modelo <select id="auditModel">'+[...(family?visible():[...extra,...routes.slice(0,2)]),'Todos'].map(k=>'<option '+(key===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'
   const personal='<section class="card space"><div class="split"><h3>Mis operaciones simuladas · activas y archivadas</h3>'+go('Plan','Ver calendario')+'</div>'+
     (mine.length?traceTable(mine,true)+'<button class="link" data-log="mine">Mis operaciones en CSV ↓</button>':'<p class="note">Aquí aparecerá cada posición desde su apertura.</p>')+
     '<p class="note">Este historial es local. Antes de borrar datos o cambiar de dispositivo, guarda una copia con tus ajustes. Finalizar archiva el plan y deja de generar compras. Las posiciones abiertas al finalizar quedan archivadas sin inventar una venta.</p>'+
     '<div class="actions"><button class="link" data-log="backup">Guardar copia JSON ↓</button>'+(cfg.originalPlan&&typeof cfg.originalPlan==='string'?'<button class="link" data-log="original">Copia anterior a la corrección ↓</button>':'')+(!cfg.anchor&&!cfg.archive?.length?'<label class="link">Restaurar copia <input id="restorePlan" type="file" accept=".json"></label>':'')+'</div></section>'
   return (saved?'':'<p class="warning">No se pudo guardar. Descarga una copia JSON antes de salir.</p>')+teaser()+(cfg.anchor?progress(calendar(calendarData(),cfg)):'')+personal+'<section class="card space"><h3>Señales confirmadas · '+key+'</h3><p class="note">Archivo diario del modelo. Solo las fechas del calendario personal cuentan para la cartera simulada.</p><div class="tools">'+picker+'<select id="auditLag" '+(fixed?'disabled ':'')+' aria-label="Demora del registro">'+Array.from({length:fixed?1:15},(_,j)=>'<option value="'+(j+1)+'" '+(lag===j+1?'selected':'')+'>D+'+(j+1)+'</option>').join('')+'</select></div>'+
    '<p class="note">'+(key==='Todos'&&lag>1?'Para esta demora solo hay registros de Adaptativo y Tendencia. ':'')+'Cada cierre conserva la lista completa y el orden original. Estas referencias independientes miden cada señal hasta el cierre 15, sin gastos. Para ver los movimientos de tu plan, consulta Mis operaciones. Allí se conservan los repetidos. Los precios se registran tras el cierre de la sesión y el retorno incluye ajustes por dividendos y desdoblamientos.</p>'+
-   traceTable(rows.slice(0,180),false)+'<p class="note">Últimas '+Math.min(rows.length,180)+' de '+rows.length+' registros de esta vista. La descarga incluye todos los modelos y sus demoras disponibles.</p><button class="link" data-log="all">Todas las señales · D+1 a D+15 en CSV ↓</button>'+(key==='Adaptativo'&&d.tracking?.positions?.length?'<button class="link" data-action="csv">Archivo de Adaptativo · valores únicos en CSV ↓</button>':'')+'</section>'
+   traceTable(rows.slice(0,180),false)+'<p class="note">Últimas '+Math.min(rows.length,180)+' de '+rows.length+' registros de esta vista. La descarga incluye todos los modelos y sus demoras disponibles.</p><button class="link" data-log="all">Señales disponibles en CSV ↓</button>'+(key==='Adaptativo'&&d.tracking?.positions?.length?'<button class="link" data-action="csv">Archivo de Adaptativo · valores únicos en CSV ↓</button>':'')+'</section>'
  }
  function validOriginal(raw){
   try{const x=JSON.parse(raw);return !!x&&!x.originalPlan&&validBackup(x)}catch{return false}
@@ -860,6 +863,7 @@ const Plan=(()=>{
   if(e.target.id!=='planform')return
   e.preventDefault()
   if(!e.submitter?.hasAttribute('data-open-date'))return
+  if(!visible().includes(draft.route))return
   if(cfg.anchor&&!dirty())return
   if(!inputAmounts()||!sizing(draft).ok){redraw();return}
   const p=preview()
@@ -927,7 +931,7 @@ const Plan=(()=>{
    cfg={...cfg,replayed:false,archive,uid:null,anchor:'',versions:[],carry:[]};save()
   }
   if(plan){draft=proposal(cfg);pickDay='';err=''}
-  if(routes.includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=1}
+  if(visible().includes(strategy)&&strategy!==draft.route){draft.route=strategy;draft.limit=0;draft.lag=1;if(advanced(draft))draft.parts=1}
   if(limit&&!advanced(draft)&&Number.isInteger(+limit)&&+limit>=1&&+limit<=counts[draft.route])draft.limit=+limit===counts[draft.route]?0:+limit
   if(limit){
    redraw()
@@ -938,7 +942,7 @@ const Plan=(()=>{
   return advanced({route})?{period:plusPeriod,start:plusDay}:{period:span,start:historyStart}
  }
  function enter(route){
-  if(routes.includes(route)&&route!==draft.route&&!err){
+  if(visible().includes(route)&&route!==draft.route&&!err){
    draft={...draft,route,parts:1,lag:1,limit:0}
    pickDay='';noticeText=''
   }
