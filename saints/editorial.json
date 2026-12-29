@@ -94,6 +94,38 @@
           "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/"
         }
       ]
+    },
+    {
+      "day": "2026-12-29",
+      "label": "Morning",
+      "updated": "2026-12-29T07:18:00Z",
+      "title": "La calma en Cuba no evita que Ormuz vuelva a encarecer el petróleo",
+      "lead": "A las 08:17 de Madrid, Asia rebotaba porque Cuba no había respondido al ataque estadounidense; el Brent, en cambio, subía alrededor de un 1,2% tras nuevos ataques a petroleros en Ormuz.",
+      "paragraphs": [
+        "La secuencia nocturna rebajó el riesgo de una escalada inmediata en el Caribe: no se confirmó una represalia cubana y las bolsas asiáticas recuperaron parte de la caída del lunes. Eso explica la reacción medida, no una normalización. Associated Press mantiene sin verificar de forma independiente la afirmación de Washington sobre el programa de drones y misiles que motivó el ataque.",
+        "El frente que sí está tocando una cadena global de costes es Ormuz. UKMTO informó de dos petroleros alcanzados el lunes cerca de Omán y Reuters situó el Brent en 91,21 dólares a las 05:59 GMT, 06:59 de Madrid, un 1,2% más. Irán, además, condicionó cualquier negociación a levantar sanciones y el bloqueo naval. Si continúan los incidentes, subirían flete, seguro y coste de refinado; si cesan, la prima debería desinflarse.",
+        "El segundo foco sigue siendo la ley estadounidense que restringe el acceso chino a chips avanzados de inteligencia artificial y entra en vigor el 1 de enero. AP señala que también puede afectar a empresas de Japón, Corea del Sur y Europa. El mercado está distinguiendo: el lunes castigó a fabricantes estadounidenses, mientras esta mañana subían algunos valores asiáticos de semiconductores. No es evidencia de que el impacto económico haya desaparecido, sino de que aún no hay represalias ni guías empresariales revisadas.",
+        "Para la sesión europea y la apertura de Wall Street, la lectura cambiará si Cuba anuncia una acción militar, si aparece otro incidente en una ruta energética o si Pekín responde formalmente a la ley. Hasta entonces, la divergencia es informativa: el Caribe añade incertidumbre política; Ormuz añade riesgo directo a suministro, márgenes y expectativas de inflación."
+      ],
+      "watch": "Vigilar el Brent por encima de 91 dólares, nuevos avisos de UKMTO y cualquier represalia verificable de Cuba o China. En tecnología, la señal decisiva será que Nvidia, Micron, ASML o Tokyo Electron cuantifiquen pedidos afectados o que Washington publique el alcance efectivo de las licencias.",
+      "sources": [
+        {
+          "name": "Reuters · Mercados asiáticos",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-29/"
+        },
+        {
+          "name": "Reuters · Ormuz y petróleo",
+          "url": "https://www.reuters.com/business/energy/oil-edges-up-hormuz-attacks-stoke-supply-concern-2026-12-29/"
+        },
+        {
+          "name": "AP · Ataque a Cuba",
+          "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+        },
+        {
+          "name": "AP · Restricciones de chips",
+          "url": "https://apnews.com/article/46ae492ad0c609810e270a41f8b913cd"
+        }
+      ]
     }
   ]
 }
