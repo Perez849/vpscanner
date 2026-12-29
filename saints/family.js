@@ -2,7 +2,14 @@
 const Family=(()=>{
  const active=['Selector','Pulso','Baluarte','Centinela']
  const is=k=>active.indexOf(k)>0
- const menu=k=>k&&!active.includes(k)?[...active,k]:active
+ // El orden de active corresponde a las columnas de family.rows y no depende del menú.
+ const original=['Selector','Consenso','Tendencia 10','Selector defensivo','Consenso defensivo','Adaptativo','Tendencia']
+ const experiments=active.slice(1)
+ const catalog=[...original,...experiments]
+ const menu=()=>catalog
+ const colors=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#eee995','#71d9f5','#ffaf63','#b0e08b','#f996cf']
+ const ink=k=>colors[catalog.indexOf(k)]||'#becdc8'
+ const warning='<p class="note"><b>Simulación retrospectiva.</b> Elegimos Pulso, Baluarte y Centinela tras comparar variantes en este histórico. Sus cifras tienen sesgo de selección y no demuestran una ventaja. El universo actual introduce sesgo de supervivencia.</p>'
  const summary={
   Pulso:'Volatilidad · Usa Fuerza cuando la volatilidad anualizada de SPY de las últimas 21 sesiones está por debajo del 20 %. En otro caso usa Selector.',
   Baluarte:'Defensivos · Usa Fuerza si más de la mitad de las acciones supera su media de 50 sesiones y los sectores defensivos no baten a los cíclicos a 63 sesiones. En otro caso usa Selector.',
@@ -45,5 +52,5 @@ const Family=(()=>{
   if(b-a<18)return '<p class="note">Para comparar los 15 calendarios elige al menos 19 sesiones.</p>'
   return '<section class="card space"><div class="kicker">Análisis de robustez</div><p class="note">Usa el zoom para ver un tramo sin cambiar la cartera. Cambiar la primera decisión sí recalcula el calendario. Estos controles afectan solo a este análisis.</p><saints-audit first="'+left+'" start="'+a+'" end="'+b+'" model="'+c.route+'" cash="'+c.cash+'" rate="'+c.rate+'" minimum="'+(c.minEUR||0)+'" flat="'+(c.flat||0)+'"></saints-audit></section>'
  }
- return {active,is,menu,summary,strength,alerts,groups,describe,history,prepare,end,note,audit}
+ return {active,original,experiments,ink,warning,is,menu,summary,strength,alerts,groups,describe,history,prepare,end,note,audit}
 })()

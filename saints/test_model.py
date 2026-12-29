@@ -80,6 +80,22 @@ class Checks(unittest.TestCase):
         rotation_prices(late,{},bars,'c')
         self.assertNotIn(days[16],late['rotation'])
 
+    def test_family_without_future_rows(self):
+        from family import SYMBOLS, extend
+        rng = np.random.default_rng(42)
+        days = pd.bdate_range('2020-01-02', periods=264).strftime('%Y-%m-%d').tolist()
+        c = pd.DataFrame(np.exp(rng.normal(0,.02,(len(days),len(SYMBOLS))).cumsum(0)), index=days, columns=SYMBOLS)
+        x = pd.Series(np.exp(rng.normal(0,.013,len(days)).cumsum()),index=days)
+        credit = rng.normal(0,.4,len(days))
+        def replay(n):
+            rows = [None]*221
+            extend(days[:n],c.iloc[:n],x.iloc[:n],rows,credit[:n])
+            return rows
+        full = replay(len(days))
+        for n in (229,245,261):
+            self.assertIsNotNone(full[n-1])
+            self.assertEqual(full[:n],replay(n))
+
     def test_family_signals(self):
         from family import guard
         from tracebook import record_fills

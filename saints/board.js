@@ -177,14 +177,14 @@ let studyKey='',studyDraft=false,studyStart=''
 const studyRoute=()=>radarModels().includes(studyKey)?studyKey:homeModel()
 // Las curvas comparten fechas y tarifa. Nunca mezclar los calendarios de inicio.
 function compareModels(p,c,a,b,x,spy,left=a){
- const dates=p.days.slice(left,b+1),range={start:dates[0],end:dates.at(-1)}
+ const dates=p.days.slice(left,b+1),range={start:p.days[a],end:p.days[b]}
  const colors=['#f1c47b','#73d6b7','#8ab8fc','#dfa4ff','#f09787','#eee995','#71d9f5','#becdc8']
  const rows=(typeof Family!=='undefined'?Family.menu(c.route):[...Strategies.routes,'Adaptativo','Tendencia']).map((route,i)=>{
   const terms=route===c.route?c:{...c,route,limit:0,lag:1}
   const full=route===c.route?x:Strategies.routes.includes(route)?Strategies.simulate(p,terms,a,b,route):
    p.members?.[route]?Delay.portfolio(p,terms,range,1,1):null
   const run=left===a?full:Strategies.segment(full,a,left,b,c.cash)
-  return {route,run,color:colors[i],label:route+' · Top '+Plan.sizing(terms).k+' · D+'+terms.lag}
+  return {route,run,color:typeof Family!=='undefined'?Family.ink(route):colors[i],label:route+' · Top '+Plan.sizing(terms).k+' · D+'+terms.lag}
  })
  const valid=rows.filter(r=>r.run?.curve.length===dates.length)
  const unavailable=rows.filter(r=>!valid.includes(r))
@@ -192,7 +192,7 @@ function compareModels(p,c,a,b,x,spy,left=a){
  const chart=graph(valid.map(r=>r.run.curve),dates,valid.map(r=>r.route),false,{models:true,selected:c.route,colors:valid.map(r=>r.color)})
  const entries=valid.map(({route,run,color,label})=>'<tr class="'+(route===c.route?'chosen':'')+'"><td style="color:'+color+'">'+label+'</td><td data-label="Neto">'+pct(run.total)+'</td><td data-label="Caída máxima">'+pc(run.dd)+'</td><td data-label="Órdenes">'+(run.orders??'—')+'</td><td data-label="Gastos">'+(run.fees==null?'—':fmt(run.fees,2)+' $')+'</td></tr>').join('')
  return '<details class="moreinfo" id="modelComparison"><summary>Comparar modelos y SPY · Entrada única</summary>'+
-  '<p class="note">'+date(range.start,true)+' — '+date(range.end,true)+' · '+fmt(c.cash,2)+' $ al iniciar cada cartera el '+date(p.days[a],true)+'. La línea destacada usa los ajustes de arriba. Los demás modelos usan la lista completa en D+1 con la misma tarifa. SPY se mantiene sin comisiones.</p>'+
+  (typeof Family!=='undefined'?Family.warning:'')+'<p class="note">'+date(dates[0],true)+' — '+date(range.end,true)+' · '+fmt(c.cash,2)+' $ al iniciar cada cartera el '+date(p.days[a],true)+'. La línea destacada usa los ajustes de arriba. Los demás modelos usan la lista completa en D+1 con la misma tarifa. SPY se mantiene sin comisiones.</p>'+
   chart+'<div class="table"><table><thead><tr><th>Modelo</th><th>Neto</th><th>Caída máxima</th><th>Órdenes</th><th>Gastos</th></tr></thead><tbody>'+entries+'</tbody></table></div>'+
   (unavailable.length?'<p class="note">Sin simulación completa para estas fechas y presupuesto · '+unavailable.map(r=>r.route).join(', ')+'.</p>':'')+'</details>'
 }
@@ -203,17 +203,19 @@ function model(){
  const base=studyDraft||!Plan.subscribed()?Plan.budget():prior?{...saved,rate:.2,flat:0,minEUR:23,parts:1}:saved
  const same=base.route===route
  const c={...base,route,parts:1,lag:advanced||!same?1:base.lag,limit:advanced||!same?0:base.limit}
- const periods=advanced?Strategies.periods(p,typeof Family!=='undefined'?Family.end(p):p.days.length-1).map(x=>[x.label,x.from,x.to]):
+ const experimental=typeof Family!=='undefined'&&Family.is(route)
+ const last=experimental?Family.end(p):p.days.length-1
+ const periods=advanced?Strategies.periods(p,last).map(x=>[x.label,x.from,x.to]):
   Object.entries(Plan.ranges(p)).map(([label,r])=>[label,p.days.indexOf(r.start),p.days.indexOf(r.end)])
  const chosenPeriod=spanView||Plan.studyDates(route).period
  const selected=periods.find(t=>t[0]===chosenPeriod)||periods[0]
  if(!selected)return '<p class="note">Sin historial suficiente para '+esc(route)+'.</p>'
- const w=advanced&&typeof Family!=='undefined'?Strategies.timeline(p,chosenPeriod,studyStart):null
+ const w=advanced&&typeof Family!=='undefined'?Strategies.timeline(p,chosenPeriod,studyStart,last):null
  const [period,first,b]=w?[w.selected.label,w.min,w.b]:selected
  const a=w?w.a:studyStart?p.days.findIndex(t=>t>=studyStart):first,left=w?w.left:a,dates=p.days.slice(left,b+1)
  const k=Plan.sizing(c).k
  const pickMenu=(id,caption,keys,chosen)=>'<label>'+caption+' <select id="'+id+'">'+keys.map(v=>'<option '+(chosen===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
- const intro=(typeof Family!=='undefined'&&advanced?Family.note(p):'')+title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
+ const intro=(experimental?Family.warning+Family.note(p):'')+title('Modelos y pruebas','Simulación histórica con SPY como referencia. Cambiar de modelo aquí conserva tu suscripción.')+
   '<div class="tools">'+pickMenu('studyModel','Modelo',radarModels(),key)+(w?Strategies.windowMenu(p,w,'studyPeriod','studyDay'):pickMenu('studyPeriod','Recalcular desde',periods.map(t=>t[0]),period))+'</div>'+
   '<section class="card"><div class="kicker">'+(studyDraft?'Vista previa de Mi plan':Plan.subscribed()&&!prior&&same&&c.lag===base.lag?'Ajustes de mi suscripción':'Simulación de referencia')+'</div><h2>'+esc(route)+' · Top '+k+'</h2>'+
   '<p>'+(advanced?Strategies.explainer(route):route==='Adaptativo'?'Combina tendencia, persistencia, rotación, retroceso y aprendizaje estadístico. Ajusta el peso de cada factor con operaciones ya vencidas.':'Ordena por el avance a 60 y 20 sesiones, con pesos del 65 % y 35 %, ajustado por la volatilidad de 20 sesiones.')+'</p>'+

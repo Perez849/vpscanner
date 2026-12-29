@@ -39,7 +39,10 @@ with sync_playwright() as pw:
             print(width, name, overflow, flush=True)
 
         names = ['Selector','Pulso','Baluarte','Centinela']
-        assert page.locator('#planform [data-strategy]').all_text_contents() == names
+        original=['Selector','Consenso','Tendencia 10','Selector defensivo','Consenso defensivo','Adaptativo','Tendencia']
+        catalog=original+names[1:]
+        assert page.locator('#planform [data-strategy]').all_text_contents() == catalog
+        assert 'Registro de señales' in page.locator('#publishedRecord').inner_text()
         if width == 390:
             def at_cursor(day):
                 page.locator('#scrub').first.evaluate('''(slider,day)=>{
@@ -59,7 +62,7 @@ with sync_playwright() as pw:
             assert page.evaluate('''() => {
               const lookup=s=>Number(s.replaceAll('.','').replace(',','.').replace(/[%$ ]/g,''))
               const quotes=[...document.querySelectorAll('#quotestrip span')].map(e=>lookup(e.textContent.split('·')[1]))
-              return quotes.length===5&&[...document.querySelectorAll('#windowRows tr')].every((r,i)=>
+              return quotes.length===6&&[...document.querySelectorAll('#windowRows tr')].every((r,i)=>
                Math.abs(lookup(r.cells[1].textContent)-100*(quotes[i]/Plan.budget().cash-1))<.051)
             }''')
             page.locator('#plusDay').fill('2021-01-04')
@@ -68,15 +71,20 @@ with sync_playwright() as pw:
             assert '30 de diciembre de 2022' in page.locator('.race .topgrid').first.inner_text()
             page.locator('#plusDay').fill('2020-01-02')
             check('Calendario fijo y lectura del cursor')
-        for key in names:
+        for key in catalog:
             page.locator(f'#planform [data-strategy="{key}"]').click()
             assert page.locator('#planParts').count() == 0
             assert page.evaluate('Plan.budget().parts') == 1
             assert page.evaluate('Plan.sizing(Plan.budget()).part === Plan.budget().cash')
             check(key)
+            assert key in page.locator('#publishedRecord').inner_text()
+            if key not in names:
+                if key in original[:5]:
+                    assert page.locator('#planplot polyline').count() == 6
+                continue
             assert page.locator('.rollsummary').count()
             assert page.locator('saints-audit h1').inner_text() == key
-            assert page.locator('#planplot polyline').count() == 5
+            assert page.locator('#planplot polyline').count() == (6 if key=='Selector' else 9)
             for n in (1,2,3,4,0):
                 page.locator(f'saints-audit [data-tab="{n}"]').click()
                 assert not page.locator('saints-audit #err').count()
@@ -112,23 +120,27 @@ with sync_playwright() as pw:
             page.evaluate('tab=>route(tab)', tab)
             if tab == 'Modelo':
                 page.locator('#modelComparison summary').click()
-                assert page.locator('#modelComparison polyline').count() == 5
-                assert page.locator('#modelComparison tbody tr').count() == 5
+                n=page.locator('#modelComparison tbody tr').count()
+                assert 8 <= n <= 11 and page.locator('#modelComparison polyline').count()==n
+                assert page.locator('#studyDay').get_attribute('max')==edition['plan']['days'][-5]
+                page.select_option('#studyModel','Pulso')
+                assert page.locator('#modelComparison tbody tr').count()==11
+                page.select_option('#studyModel','Selector')
             check(tab)
             page.screenshot(path=captures / f'{tab}-{width}.png')
         if width == 390:
             for tab, selector in [('Radar','#radarModel'),('Modelo','#studyModel'),
                                   ('Seguimiento','#auditModel'),('Experimental','#labBase')]:
                 page.evaluate('tab=>route(tab)',tab)
-                for key in names:
+                for key in (names+['Consenso'] if tab=='Experimental' else catalog):
                     page.select_option(selector, key+(' defensivo' if tab=='Experimental' else ''))
                     check(tab+' '+key)
-                    if tab=='Modelo':
+                    if tab=='Modelo' and key in names:
                         assert page.locator('saints-audit h1').inner_text() == key
                     if tab=='Experimental':
                         assert page.locator('.labtools').count() and page.locator('.race').count()
             page.evaluate("route('Portada')")
-            for key in names:
+            for key in catalog:
                 page.locator(f'[data-view="{key}"]').click()
                 check('Hoy '+key)
             # Perfil local con una suscripción anterior. La migración no cambia la estrategia.
@@ -152,10 +164,10 @@ with sync_playwright() as pw:
             page.wait_for_selector('#planform')
             assert page.evaluate('''() => {
               const c=Plan.budget()
-              return !Plan.subscribed() && c.route==='Selector' && c.lag===1 && c.cash===10000 &&
+              return !Plan.subscribed() && c.route==='Adaptativo' && c.lag===3 && c.cash===10000 &&
                 c.rate===.17 && c.minEUR===20 && JSON.parse(localStorage.getItem('saints-plan-v1')).route==='Adaptativo'
             }''')
-            assert page.locator('saints-audit h1').inner_text()=='Selector'
+            assert page.locator('#planform [data-strategy="Adaptativo"]').get_attribute('aria-pressed')=='true'
             check('Borrador anterior sin suscripción')
             # Solo en la copia de prueba se comprueba la presentación de una pareja ya sellada.
             page.evaluate('''() => {

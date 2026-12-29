@@ -45,7 +45,7 @@ class SaintsAudit extends HTMLElement{
   const l=first-a,r=last-a,v=z.nav,ret=v[r]/v[l]-1,ref=z.spy[r]/z.spy[l]-1
   const risk=Robust.falls(v.slice(l,r+1))
   const seriesAll=series()
-  if(compare)Family.active.filter(k=>k!==model).forEach((k,i)=>{const x=z.simulate(a,k);if(x)seriesAll.splice(seriesAll.length-1,0,line(k,z.usd(x),[green,blue,violet,red][i]))})
+  if(compare)(Family.is(model)?Family.active:Family.original.filter(k=>Strategies.routes.includes(k))).filter(k=>k!==model).forEach((k,i)=>{const x=z.simulate(a,k);if(x)seriesAll.splice(seriesAll.length-1,0,line(k,z.usd(x),[green,blue,violet,red][i]))})
   view('<div class="row"><div><h2>Calendario fijo</h2><p>El zoom mantiene las posiciones. Solo cambiar el inicio de la simulación recalcula las decisiones.</p></div><div class="tools"><label>Zoom del gráfico<select id="zoom">'+opts([['all','Todo el histórico'],...(zoom==='window'?[['window','Tramo visible']]:[]),...z.years.slice(1).map(t=>['from'+t.year,'Desde '+t.year]),...z.years.map(t=>[t.year,'Solo '+t.year])],zoom)+'</select></label>'+choice('compare',1,'Comparar modelos',compare)+'</div></div>'+
    '<div class="stats">'+badge('Saldo al cierre',cash(v[r]),date(last),'gold')+badge(model,pct(ret),'Neto del tramo',tone(ret))+badge('SPY',pct(ref),'Mismas fechas',tone(ref))+badge('Caída máxima',pct(risk.worst),'Dentro del tramo','down')+'</div>'+
    '<div class="box"><div class="row"><h3>Evolución del capital</h3><span class="mono soft" style="font-size:12px">'+date(first)+' — '+date(last)+'</span></div>'+plot+'<div class="hint"><p id="held"></p></div></div>'+

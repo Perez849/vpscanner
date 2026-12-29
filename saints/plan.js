@@ -20,7 +20,7 @@ const Plan=(()=>{
    if(c.versions)next.versions=c.versions.map(v=>({...v,route:v.route==='Tendencia 12'?'Tendencia 10':v.route}))
   }
   // Un borrador sin fecha nunca representa una suscripción en vigor.
-  if(family&&!next.anchor&&!family.active.includes(next.route)){
+  if(family&&!next.anchor&&!family.menu().includes(next.route)){
    return {...next,route:'Selector',lag:1,limit:0}
   }
   return next
@@ -636,10 +636,28 @@ const Plan=(()=>{
   return '<div class="pchoices">'+values.map(([k,name,caption])=>'<button type="button" aria-pressed="'+(k===selected)+'" data-'+field+'="'+k+'">'+name+(caption?'<small>'+caption+'</small>':'')+'</button>').join('')+'</div>'
  }
  const field=(k,txt,min,max)=>'<label>'+txt+'<input id="budget-'+k+'" name="'+k+'" type="number" inputmode="decimal" step="any" min="'+min+'" max="'+max+'" required value="'+Number(draft[k])+'"></label>'
+ // Solo listas fechadas, independientes de la reconstrucción y de la cartera local.
+ function record(c){
+  const p=d.plan,k=c.route
+  const days=p.days,lag=advanced(c)?1:c.lag||1
+  let published=0,settled=0
+  for(const [day,snap] of Object.entries(p.confirmed||{})){
+   const stamp=Date.parse((family.is(k)?snap.family:advanced(c)?snap.research:snap)?.stamp)
+   const list=snap[k],i=days.indexOf(day)
+   if(i<0||!Array.isArray(list)||!Number.isFinite(stamp)||stamp>Date.now())continue
+   const entry=days[i+lag]||snap.entries?.[lag],exit=days[i+lag+14]
+   if(entry&&stamp>=at(entry,true))continue
+   published++
+   if(exit&&list.length&&p.fills&&Delay.settled(p,day,entry,exit,list))settled++
+  }
+  const msg=!published?'Aún sin listas confirmadas.':published+' listas confirmadas. '+(settled?settled+' con cierre documentado a 15 sesiones. Las listas pueden solaparse.':'Aún sin cestas con cierre documentado a 15 sesiones.')
+  return '<div class="ruletext" id="publishedRecord"><b>'+k+' · Registro de señales</b><br>'+msg+' Se excluyen las listas tardías. Ver detalle en Seguimiento. No son operaciones reales.</div>'
+ }
  function editor(){
   const c=draft
   return '<form id="planform" class="card setup">'+
-   (family?'<div class="strategybar current"><div><div class="kicker">Modelos · Una entrada</div>'+choices('strategy',visible().map(k=>[k,k,family.active.includes(k)?'':'Plan anterior']),c.route)+'</div></div>':
+   (family?'<div class="strategybar current"><div><div class="kicker">Modelos originales</div>'+choices('strategy',family.original.map(k=>[k,k]),c.route)+'</div>'+
+    '<div><div class="kicker">Experimentales · Sin ventaja demostrada</div>'+choices('strategy',family.experiments.map(k=>[k,k]),c.route)+'</div></div>':
    '<div class="strategybar"><div><div class="kicker">Personalizables</div>'+choices('strategy',[['Adaptativo','Adaptativo',''],['Tendencia','Tendencia','']],c.route)+'</div>'+
    (extra.length?'<div><div class="kicker">Parejas · D+1</div>'+choices('strategy',extra.map(k=>[k,k,'']),c.route)+'</div>':'')+'</div>')+
    (advanced(c)?'<p class="note"><b>'+c.route+'.</b> '+Strategies.explainer(c.route)+' La pareja se fija al cierre. La simulación aplica los cambios en la siguiente apertura (D+1).</p>':'')+
@@ -827,8 +845,9 @@ const Plan=(()=>{
  }
  function output(p){
   if(err||!sizing(draft).ok)return '<section class="card"><h3>Revisa los importes</h3><p class="note">Ajusta los campos para volver a calcular la simulación. El plan guardado sigue igual.</p></section>'
-  if(advanced(draft))return Strategies.panel(d.plan,draft,plusPeriod,plusDay,plusPlot)+'<div id="allocation">'+allocation(p)+'</div><div class="agenda10" id="agenda10">'+agenda(p)+message()+'</div>'
-  return analysis(p)
+  const signal=family?record(draft):''
+  if(advanced(draft))return signal+Strategies.panel(d.plan,draft,plusPeriod,plusDay,plusPlot)+'<div id="allocation">'+allocation(p)+'</div><div class="agenda10" id="agenda10">'+agenda(p)+message()+'</div>'
+  return signal+analysis(p)
  }
  function redraw(){
   const p=preview()

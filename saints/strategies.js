@@ -188,8 +188,8 @@ const Strategies=(()=>{
   return n?'<p class="note"><b>¿Se repiten los valores?</b> En '+n+' revisiones consecutivas de parejas, cambiaron los dos en '+tally[0]+', se repitió uno en '+tally[1]+' y se repitieron ambos en '+tally[2]+'. '+(x.roll?'Si se repite, se mantiene sin comisión.':'Cada ciclo se cierra aunque se repita un valor.')+'</p>':''
  }
  // El origen determina las órdenes. El tramo solo cambia la base de lectura.
- function timeline(p,period,start){
-  const b=family?family.end(p):p.days.length-1,choices=periods(p,b)
+ function timeline(p,period,start,b=family?family.end(p):p.days.length-1){
+  const choices=periods(p,b)
   if(!choices.length)return null
   const min=choices[0].from,requested=start?p.days.findIndex(t=>t>=start):min
   const a=requested>=min&&requested<=b-4?requested:min
@@ -241,15 +241,16 @@ const Strategies=(()=>{
  }
  function panel(p,c,period,start,plot){
   if(!p.plus)return '<p class="warning">Esperando la primera edición de los nuevos modelos. Las suscripciones anteriores se conservan.</p>'
-  const w=timeline(p,period,start)
+  const experimental=family?.is(c.route)
+  const w=timeline(p,period,start,experimental?family.end(p):p.days.length-1)
   if(!w)return '<p>Sin muestra suficiente.</p>'
   const {a,left,b}=w
   const menu=windowMenu(p,w,'plusPeriod','plusDay')
-  const labels=family?family.menu(c.route):routes,rows=[],missing=[]
+  const labels=routes.filter(k=>experimental||!family?.is(k)),rows=[],missing=[]
   for(const key of labels){
    const run=simulate(p,c,a,b,key),view=segment(run,a,left,b,c.cash)
    if(!view){missing.push(key);continue}
-   rows.push({key,run,view,paths:scenarios(p,c,w,key,run),ink:color[labels.indexOf(key)]})
+   rows.push({key,run,view,paths:scenarios(p,c,w,key,run),ink:family?family.ink(key):color[labels.indexOf(key)]})
   }
   const picked=rows.find(r=>r.key===c.route)
   if(!picked)return menu+'<p class="warning">Faltan precios o saldo suficiente para completar la comparación. Revisa la fecha, el capital y los gastos.</p>'
@@ -259,7 +260,7 @@ const Strategies=(()=>{
    const end=left+j,ref=rows.at(-1).view.curve[j]/100-1
    const data=rows.map(({key,run,paths,ink})=>{
     const v=segment(run,a,left,end,c.cash),s=paths&&sensitivity(paths,end)
-    const name=paths?'<button class="link" data-strategy="'+key+'" aria-pressed="'+(c.route===key)+'" style="color:'+ink+'">'+(c.route===key?'✓ ':'')+key+'</button>':'SPY'
+    const name=paths?'<button class="link" data-strategy="'+key+'" aria-pressed="'+(c.route===key)+'" style="color:'+ink+'">'+(c.route===key?'✓ ':'')+key.replace(' defensivo',' def.')+'</button>':'SPY'
     return '<tr class="'+(c.route===key?'chosen':'')+'"><td>'+name+(s?.best?'<small class="bestStart">Mejor de 15</small>':'')+'</td><td>'+pct(v.total)+'</td><td>'+(s?pc(s.median):'—')+'</td><td>'+pc(v.dd)+'</td></tr>'
    }).join('')
    const v=segment(x,a,left,end,c.cash),annual=j>=252&&v.net>0
@@ -274,7 +275,7 @@ const Strategies=(()=>{
    return '<tr><td>'+r.key+'</td><td>'+money(r.view.fees)+'</td><td>'+(range?pc(range.min):'—')+'</td><td>'+(range?pc(range.median):'—')+'</td><td>'+(range?pc(range.max):'—')+'</td></tr>'
   }).join('')
   return '<section class="card race"><div class="split charttitle"><h3>Cartera continua · D+1</h3><div class="actions">'+menu+'</div></div>'+
-   windowHint(p,w)+(family?family.note(p):'')+(missing.length?'<p class="note">Sin serie completa · '+missing.join(' · ')+'</p>':'')+
+   (experimental?family.warning+family.note(p):'<p class="note"><b>Simulación retrospectiva de las parejas originales.</b> Las listas históricas se reconstruyen con el universo actual, con sesgo de supervivencia. Esta curva no mide resultados publicados en su día.</p>')+windowHint(p,w)+(missing.length?'<p class="note">Sin serie completa · '+missing.join(' · ')+'</p>':'')+
    '<div class="racegrid"><div><div class="kicker">Índice · Base 100 al inicio del tramo</div>'+chart+'</div><div class="topgrid">'+
    '<p class="note">Del '+date(p.days[left],true)+' al <b id="through">'+last.date+'</b></p>'+
    '<table class="windowReturns"><thead><tr><th>Modelo</th><th>Neto</th><th>Mediana</th><th>Caída</th></tr></thead><tbody id="windowRows">'+last.data+'</tbody></table>'+
@@ -315,7 +316,7 @@ const Strategies=(()=>{
    '<p class="note">La primera cifra indica qué pasaría si hubiera una decisión ese día. La prueba no cambia tu suscripción ni tiene en cuenta el porcentaje de refugios. Las reglas se han elegido después de observar datos históricos y pueden fallar.</p>'+history(p,vary)+'</section>'
  }
  function labPage(){
-  if(!base&&family)base=(family.active.includes(homeModel())?homeModel():'Selector')+' defensivo'
+  if(!base&&family?.is(homeModel()))base=homeModel()+' defensivo'
   if(!base)base=homeModel().startsWith('Consenso')?routes[4]:routes[3]
   const p=d.plan,c={...Plan.budget(),parts:1},last=family?family.end(p):p.days.length-1
   const heading=title('Exposición y refugios','Dos pruebas independientes. Compara cuánto invertir en cada turno y qué hacer con el efectivo de un turno defensivo. Ninguna cambia tu suscripción.')
@@ -326,7 +327,7 @@ const Strategies=(()=>{
   const menu=periods(p,Math.max(0,end)),s=menu.find(x=>x.label===period)||menu[0]
   if(!s||!p.plus)return heading+'<section class="card">Faltan series completas de los cuatro activos. Se mantiene la comparación en pausa.</section>'
   const a=s.from,b=s.to,spy=benchmark(p,a,b)
-  const controls=(family?family.note(p):'')+'<section class="card labtools"><div class="actions"><label class="srperiod">Familia de modelos<select id="labBase">'+(family?family.active.map(k=>k+' defensivo'):routes.slice(3)).map(k=>'<option value="'+k+'" '+(base===k?'selected':'')+'>'+k.replace(' defensivo','')+'</option>').join('')+'</select></label>'+periodPicker(menu,s,'labPeriod')+'<label class="srperiod">Solo refugios · % del efectivo<select id="labShare">'+[25,50,75,100].map(n=>'<option value="'+n+'" '+(n===portion?'selected':'')+'>'+n+' %</option>').join('')+'</select></label></div><p class="note">'+money(c.cash)+' · '+Costs.label(c)+'. Se aplican el capital y los gastos de '+go('Plan','Mi plan')+'.</p></section>'
+  const controls=(family?family.warning+family.note(p):'')+'<section class="card labtools"><div class="actions"><label class="srperiod">Familia de modelos<select id="labBase">'+(family?['Selector','Consenso',...family.experiments].map(k=>k+' defensivo'):routes.slice(3)).map(k=>'<option value="'+k+'" '+(base===k?'selected':'')+'>'+k.replace(' defensivo','')+'</option>').join('')+'</select></label>'+periodPicker(menu,s,'labPeriod')+'<label class="srperiod">Solo refugios · % del efectivo<select id="labShare">'+[25,50,75,100].map(n=>'<option value="'+n+'" '+(n===portion?'selected':'')+'>'+n+' %</option>').join('')+'</select></label></div><p class="note">'+money(c.cash)+' · '+Costs.label(c)+'. Se aplican el capital y los gastos de '+go('Plan','Mi plan')+'.</p></section>'
   const study=riskLab(p,c,a,b)
   if(!rank(p,b))return heading+controls+study+'<p class="warning">Refugios en pausa por falta de datos.</p>'
   const x=simulate(p,c,a,b,base,0,'controlFull'),y=simulate(p,c,a,b,base,portion/100)
