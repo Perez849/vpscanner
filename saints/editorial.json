@@ -189,6 +189,34 @@
           "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
         }
       ]
+    },
+    {
+      "day": "2026-12-30",
+      "label": "Intradiario",
+      "updated": "2026-12-30T15:18:04Z",
+      "title": "La bolsa separa el rebote de tecnología del riesgo de tipos y energía",
+      "lead": "A las 16:03 de Madrid, QQQ subía un 0,28% mientras SPY cedía un 0,08% y USO perdía un 2,27%. El mercado no está comprando un rebote amplio: espera las actas de la Fed y descuenta el aumento de inventarios de crudo.",
+      "paragraphs": [
+        "La reacción observable tras la apertura de Wall Street es selectiva. QQQ avanzaba un 0,28% y SPY retrocedía un 0,08% a las 16:03 de Madrid, después de que los futuros anticiparan una apertura positiva. La divergencia da más peso a la estabilización puntual de los grandes valores tecnológicos que a una recuperación del riesgo general: el volumen de fin de año también reduce la fuerza de la señal.",
+        "El frente que cambió respecto al Morning es el petróleo. USO caía un 2,27% a las 16:03, pese a los ataques hutíes que Reuters recoge contra instalaciones energéticas saudíes y a los incidentes marítimos en Oriente Medio. El API comunicó un aumento de 8,5 millones de barriles en las existencias estadounidenses; la EIA aún debía publicar su dato oficial a las 16:30 de Madrid. La coincidencia entre más oferta disponible y crudo débil es observable; atribuirle todo el movimiento exige esperar la confirmación oficial.",
+        "La tecnología sigue dividida entre el alivio de dos sesiones vendedoras y el coste futuro de la IA. Reuters y AP mantienen como focos el robo de código de dos modelos Gemini, las dudas sobre el retorno de las inversiones financiadas con deuda y las restricciones estadounidenses a los chips avanzados para China. No hay todavía una guía empresarial que cuantifique pedidos perdidos o márgenes; por eso QQQ verde no invalida el riesgo regulatorio ni convierte el ciberincidente en una causa demostrada del movimiento.",
+        "A las 20:00 de Madrid se publican las actas de la reunión de diciembre de la Fed. El mercado descuenta alrededor de un 85% de probabilidad de otra subida de 25 puntos básicos en enero, según las referencias recogidas por Reuters. Si las actas muestran más preocupación por inflación y energía, deberían presionar a los bonos y al crecimiento; si matizan ese endurecimiento, la divergencia tecnológica podría ampliarse. La lectura cambiará antes si la EIA contradice al API o si aparece una interrupción real de flujos."
+      ],
+      "watch": "A las 16:30, comparar el dato de la EIA con el aumento preliminar de 8,5 millones de barriles del API. A las 20:00, buscar votos y argumentos que justifiquen nuevas subidas en 2027. En bolsa, una caída de QQQ junto a SPY, o una recuperación sostenida del crudo pese a más inventarios, invalidaría la lectura de rebote selectivo.",
+      "sources": [
+        {
+          "name": "Reuters · Mercados globales",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-30/"
+        },
+        {
+          "name": "AP · Bolsas y Fed",
+          "url": "https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad"
+        },
+        {
+          "name": "Fed · Calendario",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+        }
+      ]
     }
   ]
 }
