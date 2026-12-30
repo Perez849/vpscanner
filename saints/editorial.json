@@ -158,6 +158,37 @@
           "url": "https://apnews.com/article/46ae492ad0c609810e270a41f8b913cd"
         }
       ]
+    },
+    {
+      "day": "2026-12-30",
+      "label": "Morning",
+      "updated": "2026-12-30T07:17:36Z",
+      "title": "Asia rebota con cautela mientras el ciber-riesgo enfría la narrativa de IA",
+      "lead": "A las 08:17 de Madrid, los futuros de Nasdaq y S&P 500 subían, pero Corea volvía a caer. El petróleo bajaba más de un 1% por inventarios de EE. UU.; las actas de la Fed son el siguiente test de tipos.",
+      "paragraphs": [
+        "La novedad frente al Cierre no es una escalada cubana, sino la amplitud del riesgo tecnológico. Reuters recoge una oleada de ciberataques y el robo de código de dos modelos Gemini; Alphabet terminó el martes un 1,6% abajo. No hay todavía una cifra pública de daño económico ni pruebas de que el incidente cambie los modelos de negocio: sí aumenta el coste esperado de seguridad y cuestiona la rentabilidad de una inversión en IA cada vez más pesada.",
+        "La reacción asiática es selectiva: el Nikkei avanzaba un 0,4%, mientras el Kospi cedía un 1,3% y los fabricantes de memoria seguían débiles; los futuros estadounidenses ganaban un 0,46% en Nasdaq y un 0,18% en S&P 500. Esa divergencia encaja con la ley estadounidense que restringe chips avanzados a China, pero aún no demuestra una ruptura de cadenas: faltan el reglamento, las licencias y una respuesta verificable de Pekín.",
+        "En energía, el Brent caía alrededor de un 1% hasta 88,50 dólares a las 02:30 de Madrid. La API apuntó a un aumento de 8,5 millones de barriles en inventarios estadounidenses, aunque falta el dato oficial de la EIA. Los hutíes dijeron haber atacado instalaciones saudíes, sin confirmación inmediata de Riad; por ahora pesan más los barriles disponibles que la prima geopolítica. El dólar sigue cerca de máximos de 22 meses y el mercado espera las actas del FOMC a las 20:00 de Madrid."
+      ],
+      "watch": "La lectura cambiará si la EIA confirma una acumulación muy distinta, Arabia Saudí verifica daños en sus instalaciones o aparece otro incidente que reduzca los flujos por rutas energéticas. En tecnología, importan el alcance efectivo de las restricciones, una represalia china y cualquier guía de Nvidia, Alphabet o sus clientes que cuantifique ciberseguridad, pedidos y márgenes.",
+      "sources": [
+        {
+          "name": "Reuters · Mercados globales",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-30/"
+        },
+        {
+          "name": "Reuters · Petróleo",
+          "url": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/"
+        },
+        {
+          "name": "AP · Asia y Wall Street",
+          "url": "https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad"
+        },
+        {
+          "name": "Fed · Calendario",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+        }
+      ]
     }
   ]
 }
