@@ -217,6 +217,34 @@
           "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
         }
       ]
+    },
+    {
+      "day": "2026-12-30",
+      "label": "Cierre",
+      "updated": "2026-12-30T22:20:00Z",
+      "title": "Las actas de la Fed apagan el rebote y prolongan el castigo a la IA",
+      "lead": "A las 23:17 de Madrid, el S&P 500 caía un 0,84% y el Nasdaq un 0,83% tras unas actas de la Fed más duras de lo esperado: casi todos vieron más subidas en 2027 y algunos valoraron 50 puntos básicos.",
+      "paragraphs": [
+        "El dato nuevo frente al Intradiario llegó a las 20:00 de Madrid. Las actas de la reunión del 8 y 9 de diciembre muestran que casi todos los miembros consideraban necesarias nuevas subidas en 2027; algunos vieron margen para haber elevado el tipo 50 puntos básicos. La Fed mantuvo el rango en el 4%-4,25%, pero su preocupación por una inflación todavía elevada convirtió el rebote tecnológico en ventas.",
+        "La reacción fue amplia: el Dow perdió un 0,98%, el S&P 500 terminó en 7.331,44 puntos y el Nasdaq en 24.729,82; el Russell 2000 cayó un 1,5%. Nvidia cedió un 2,5%, Alphabet un 1,2%, Meta un 2,3% y Micron un 2%. Con un 86% del S&P en rojo y poco volumen de fin de año, la sesión confirma presión sobre crecimiento y duración, aunque no permite separar por completo tipos de la debilidad propia de la IA.",
+        "El frente energético reforzó esa lectura: el Brent cayó un 2,62% hasta 87,03 dólares y el Treasury a diez años quedó en 5,07%. El aumento de inventarios estadounidenses pesó más que los nuevos ataques atribuidos a los hutíes, sin confirmación inmediata de daños saudíes. La ausencia de represalia cubana también limitó la prima geopolítica. Es una reacción observable; no prueba que un único titular explique todo el movimiento.",
+        "La señal decisiva será si los datos de inflación y empleo permiten a la Fed mantener ese camino en enero y marzo, o si la actividad obliga a frenarlo. En tecnología, cambiaría la lectura una guía de Nvidia, Alphabet o sus clientes que cuantifique pedidos, márgenes y gasto en centros de datos; en energía, una interrupción verificable de flujos o una confirmación oficial de daños devolvería el crudo al centro."
+      ],
+      "watch": "Vigilar las probabilidades de subida de enero, los próximos datos de inflación y empleo, y si los rendimientos vuelven a máximos pese a una bolsa débil. En IA, importan pedidos y márgenes, no solo el precio. En energía, la confirmación de daños o de desvíos marítimos distinguirá riesgo real de prima temporal.",
+      "sources": [
+        {
+          "name": "Reuters · Mercados globales",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-30/"
+        },
+        {
+          "name": "AP · Cierre de Wall Street",
+          "url": "https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad"
+        },
+        {
+          "name": "Fed · Actas FOMC",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
+        }
+      ]
     }
   ]
 }
