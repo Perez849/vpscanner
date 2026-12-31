@@ -305,6 +305,38 @@
           "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
         }
       ]
+    },
+    {
+      "day": "2026-12-31",
+      "label": "Cierre",
+      "updated": "2026-12-31T22:17:34Z",
+      "title": "Wall Street cierra 2026 bajo presión: petróleo, cobre y tipos",
+      "lead": "El S&P 500 cayó un 0,9% y el Nasdaq un 1% en la última sesión del año. El crudo subió un 7,1% por la hipótesis de nuevos ataques a Irán y el cobre saltó un 10,1% tras el arancel estadounidense.",
+      "paragraphs": [
+        "La sesión confirmó el cambio frente al Intradiario: el temor a una escalada con Irán dejó de ser solo un titular para dominar petróleo, bonos y acciones. Reuters sitúa la subida del Brent en el 7,1%, hasta 90,33 dólares; la Casa Blanca no confirmó que haya una decisión militar. El mercado, por tanto, ha pagado una prima de riesgo, no una interrupción de suministro ya demostrada.",
+        "La transmisión fue amplia. El S&P 500 perdió 0,9% hasta 7.265,61 puntos y el Nasdaq 1% a las 22:00 de Madrid; cayó alrededor del 88% del S&P. La rentabilidad del Treasury a diez años terminó en 5,21%, frente al 5,06% del miércoles: energía más cara eleva la inflación esperada y una deuda más rentable comprime múltiplos y encarece financiación. La coincidencia encaja con la hipótesis de tipos, pero el volumen navideño fue inferior al normal.",
+        "El cobre añadió un segundo frente verificable: Trump firmó un arancel del 15% al refinado desde el 1 de enero de 2027, que subirá al 30% en 2028. El metal llegó a ganar 10,1% y Freeport-McMoRan 12,5%, mientras los fabricantes afrontan un insumo más caro. En tecnología, Nvidia cayó 1,3%, Micron 2,6% y AMD 1,4%; la ley que restringe chips avanzados a China entra mañana y sigue sin conocerse su impacto final en licencias y pedidos.",
+        "La Fed completa el cuadro: las actas publicadas el miércoles mostraron que casi todos veían necesarias más subidas en 2027. Eso explica mejor la presión sobre duración que una sola noticia geopolítica. La lectura cambiará si Washington confirma o descarta la operación contra Irán, si el Brent mantiene 90 dólares sin daños ni desvíos marítimos verificados, o si inflación y empleo alteran las expectativas de enero."
+      ],
+      "watch": "La próxima señal decisiva será una confirmación oficial sobre Irán o una interrupción física en Ormuz. En mercados, vigilar Brent, Treasury a diez años y el diferencial Nasdaq-S&P; en cobre, si el salto se sostiene cuando entre en vigor el arancel. Para chips, importan las licencias y pedidos cuantificados por Nvidia, Micron o AMD.",
+      "sources": [
+        {
+          "name": "Reuters · Cierre Wall Street",
+          "url": "https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/"
+        },
+        {
+          "name": "AP · Mercados de EE. UU.",
+          "url": "https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273"
+        },
+        {
+          "name": "Reuters · Petróleo y cobre",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-31/"
+        },
+        {
+          "name": "Fed · Actas FOMC",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
+        }
+      ]
     }
   ]
 }
