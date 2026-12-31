@@ -245,6 +245,34 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
         }
       ]
+    },
+    {
+      "day": "2026-12-31",
+      "label": "Morning",
+      "updated": "2026-12-31T07:17:17Z",
+      "title": "La Fed endurece 2027 y el petróleo vuelve a poner a Irán en primer plano",
+      "lead": "A las 08:17 de Madrid, los futuros del S&P 500 cedían alrededor de un 0,2% y el Brent subía más de un 3% tras un informe sobre posibles nuevos ataques a Irán. La señal confirmada sigue siendo la Fed: el mercado teme que la inflación obligue a subir tipos otra vez.",
+      "paragraphs": [
+        "La novedad confirmada frente al Cierre es el contenido de las actas de la Fed, publicadas ayer a las 20:00 de Madrid: una mayoría sólida vio necesarias nuevas subidas en 2027, después del alza de 25 puntos básicos de diciembre. Reuters recoge una probabilidad cercana al 85% de otra subida en enero. Eso encarece la financiación, presiona duración y deja menos margen para múltiplos tecnológicos exigentes.",
+        "La bolsa asiática apenas cedía un 0,1% y los futuros de Nasdaq estaban planos, mientras el dólar alcanzaba máximos de 22 meses. La lectura no es pánico: es una repricing gradual del coste del dinero. La inquietud adicional es quién captura el beneficio de la inversión en IA cuando suben deuda, costes de capital y restricciones a los chips; no hay todavía una guía empresarial que demuestre un frenazo de pedidos o márgenes.",
+        "El segundo frente es Irán. El Brent llegó a subir más de un 3%, hasta unos 87,30 dólares, después de que un informe apuntara a que Trump estudia nuevos ataques. La fuente describe una posibilidad, no una decisión anunciada ni un daño confirmado. Si se materializa una interrupción de flujos, subirían energía, inflación y costes de transporte; si Washington lo desmiente o no actúa, la prima debería ceder. El cobre también saltó tras anunciarse aranceles estadounidenses al cobre refinado, pero falta ver su alcance efectivo.",
+        "La sesión de Wall Street distinguirá hipótesis de hechos: una caída persistente de tecnológicas junto con Treasury al alza reforzaría la lectura de tipos; un crudo firme con ampliación de diferenciales energéticos apuntaría a oferta. La cambiarían una decisión oficial sobre Irán, datos de inflación o empleo que alteren las expectativas de enero, o una comunicación de Nvidia y sus clientes que cuantifique pedidos, márgenes y gasto en centros de datos."
+      ],
+      "watch": "Vigilar si el Brent mantiene la subida tras la apertura europea, si aparece una orden o daño confirmado en Irán y si el dólar supera sus máximos recientes. En renta variable, comparar la caída de Nasdaq con la del S&P 500; en bonos, si el Treasury a diez años vuelve sobre el 5%. En IA, la señal decisiva serán pedidos y márgenes cuantificados, no titulares.",
+      "sources": [
+        {
+          "name": "Reuters · Mercados globales",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-31/"
+        },
+        {
+          "name": "AP · Cierre de Wall Street",
+          "url": "https://apnews.com/article/452fc0f1432ad4cb4c2f33d1ca5b34a4"
+        },
+        {
+          "name": "Fed · Actas FOMC",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
+        }
+      ]
     }
   ]
 }
