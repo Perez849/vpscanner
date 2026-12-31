@@ -273,6 +273,38 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
         }
       ]
+    },
+    {
+      "day": "2026-12-31",
+      "label": "Intradiario",
+      "updated": "2026-12-31T15:19:45Z",
+      "title": "El crudo y el cobre reabren la inflación mientras Wall Street amplía la caída",
+      "lead": "A las 16:18 de Madrid, SPY perdía un 0,43%, QQQ un 0,55% e IWM un 0,73%. El mercado ya no descuenta solo dudas sobre la IA: el petróleo y el cobre han reintroducido inflación y riesgo comercial.",
+      "paragraphs": [
+        "Desde el Morning, el cambio más relevante es energético. Reuters situó el Brent cerca de 90 dólares, con una subida aproximada del 5%, después de que The New York Times informara de que la Administración Trump estudia nuevos ataques contra Irán tras los incidentes contra buques en Ormuz. Reuters no obtuvo confirmación de la Casa Blanca: por ahora es una hipótesis de escalada, no una decisión militar.",
+        "El segundo frente sí tiene una medida oficial: Trump anunció un arancel del 15% al cobre refinado desde el 1 de enero, que subiría al 30% en 2028. El cobre llegó a dispararse alrededor de un 9% antes de recortar parte del avance. Eso favorece por ahora a mineras como grupo, pero encarece un insumo de electrificación y puede trasladarse a márgenes industriales si la oferta no se recoloca fuera de Estados Unidos.",
+        "La transmisión a la bolsa es más amplia que esta mañana: el VIX sube a 17,61 y el Treasury a diez años alcanza el 5,16%, mientras SPY cae un 0,43%. QQQ queda por detrás de SPY y la defensa tampoco lidera; el ETF de ciberseguridad gana en cinco sesiones, pero COPX encabeza el día. La coincidencia con el repunte del crudo no prueba causalidad, aunque sí encaja con una prima de inflación y financiación más cara.",
+        "La lectura cambiaría si Washington confirma o descarta la operación contra Irán, si el Brent mantiene 90 dólares y si el arancel provoca compras preventivas o escasez física. También importa la apertura de Wall Street: una caída de los chips junto a un petróleo firme confirmaría presión simultánea sobre múltiplos y costes; un crudo que deshaga el salto dejaría a la IA y a las actas hawkish de la Fed como explicación principal."
+      ],
+      "watch": "Vigilar una confirmación oficial sobre Irán, el Brent alrededor de 90 dólares, la evolución del Treasury a diez años y si COPX conserva el salto mientras SPY y QQQ siguen débiles. La reacción de mineras, industriales y semiconductores en la apertura distinguirá arancel anticipado de inflación persistente.",
+      "sources": [
+        {
+          "name": "Reuters · Petróleo y cobre",
+          "url": "https://live.euronext.com/en/financial-news/oil-and-copper-jump-trump-imposes-new-tariffs-and-speculation-grows-over-iran"
+        },
+        {
+          "name": "Reuters · Wall Street",
+          "url": "https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/"
+        },
+        {
+          "name": "AP · Mercados de EE. UU.",
+          "url": "https://apnews.com/article/stock-markets-holiday-rates-inflation-jobs-98875c4d203d516faf7cc4cf894e86a2"
+        },
+        {
+          "name": "Reserva Federal · Actas",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+        }
+      ]
     }
   ]
 }
