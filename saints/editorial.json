@@ -337,6 +337,38 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261209.pdf"
         }
       ]
+    },
+    {
+      "day": "2027-01-01",
+      "label": "Morning",
+      "updated": "2027-01-01T07:18:47Z",
+      "title": "El petróleo abre 2027 con prima iraní y el arancel canadiense añade inflación",
+      "lead": "Trump elevó al 35% el arancel a los vehículos y piezas canadienses y dijo que no hay un ataque inminente contra Irán. El Brent cerró 2026 en 90,33 dólares; hoy Wall Street permanece cerrado.",
+      "paragraphs": [
+        "La novedad de la madrugada es comercial: la Casa Blanca anunció el jueves, a las 22:47 de Madrid, que el arancel a los automóviles y componentes canadienses sube del 25% al 35%. Mark Carney dijo que la medida viola el USMCA y Ottawa estudia responder. El tipo es menor que el 50% amenazado, pero vuelve a encarecer una cadena norteamericana muy integrada.",
+        "El frente que domina costes y expectativas es Irán. Trump dijo el jueves que no había nada inminente sobre nuevos ataques, después de que sus asesores de seguridad discutieran opciones el miércoles. El Brent subió un 7,1% hasta 90,33 dólares y Teherán afirmó estar preparado para volver a la guerra; el supuesto incendio de nueve petroleros en Ormuz no está verificado de forma independiente.",
+        "La reacción observable pertenece al cierre del 31 de diciembre, no a la sesión de hoy: el S&P 500 cayó un 0,9%, el Nasdaq un 1% y la rentabilidad del Treasury a diez años saltó al 5,21%, desde el 5,06%. AP confirma que las bolsas asiáticas y Wall Street están cerradas por Año Nuevo, de modo que no hay precio estadounidense nuevo que atribuir a esta franja.",
+        "La transmisión es doble: más arancel significa riesgo de costes, márgenes y precios para fabricantes y proveedores; más crudo significa presión sobre inflación, transporte y bancos centrales. La lectura cambiará si el arancel se publica y entra en vigor dentro de la semana prevista, si Canadá anuncia represalias concretas o si Irán y EE. UU. convierten la tensión en un incidente que altere la navegación por Ormuz."
+      ],
+      "watch": "Vigilar la publicación del arancel en el Federal Register y la respuesta canadiense; en energía, nuevos incidentes verificables en Ormuz, cambios en los desvíos de petroleros y cualquier anuncio diplomático regional. La ausencia de una nueva acción militar no elimina la prima mientras siga restringido el tráfico.",
+      "sources": [
+        {
+          "name": "Reuters · Arancel canadiense",
+          "url": "https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/"
+        },
+        {
+          "name": "Reuters · Irán y petróleo",
+          "url": "https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/"
+        },
+        {
+          "name": "AP · Mercados de Año Nuevo",
+          "url": "https://apnews.com/article/336451e25b4884a601ec0e85366b7543"
+        },
+        {
+          "name": "NYSE · Calendario 2027",
+          "url": "https://www.nyse.com/trade/hours-calendars?ecid=EMOWNSGCBUEN4K05"
+        }
+      ]
     }
   ]
 }
